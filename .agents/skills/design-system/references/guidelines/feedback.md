@@ -2,12 +2,6 @@
 
 Every action gets an answer: at once for the press, then for the result.
 
-## In practice
-
-Save shows progress on the button and then a toast. Archive can be undone, so it does not ask first.
-
-<!-- example: patterns/feedback -->
-
 ## Where feedback goes
 
 | Situation | Use |

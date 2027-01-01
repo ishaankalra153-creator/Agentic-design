@@ -1,0 +1,31 @@
+.mb { min-height: 100dvh; background: var(--ds-color-bg-canvas-rest); color: var(--ds-color-fg-neutral-rest); font-family: var(--ds-typography-body-font-family); font-size: var(--ds-typography-body-font-size); line-height: var(--ds-typography-body-line-height); }
+.mb *, .mb-form * { box-sizing: border-box; }
+.mb-page { display: flex; flex-direction: column; gap: var(--ds-space-gap-lg); max-width: 52rem; margin: 0 auto; padding: var(--ds-space-inset-xl) var(--ds-space-inset-md); container: mb / inline-size; }
+.mb-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--ds-space-gap-md); }
+.mb-head h1 { margin: 0; font-size: var(--ds-typography-heading-lg-font-size); line-height: var(--ds-typography-heading-lg-line-height); font-weight: var(--ds-typography-heading-lg-font-weight); }
+.mb p { margin: 0; }
+.mb-muted { color: var(--ds-color-fg-neutral-muted); font-weight: 400; }
+.mb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.mb-seats { display: flex; flex-direction: column; gap: var(--ds-space-gap-sm); padding: var(--ds-space-inset-md); border: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); border-radius: var(--ds-radius-surface); background: var(--ds-color-bg-surface-rest); }
+.mb-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--ds-space-gap-md); }
+.mb-search { flex: 1 1 16rem; }
+.mb-toolbar > :last-child { min-width: 10rem; }
+.mb-list { margin: 0; padding: 0; list-style: none; }
+.mb-row { display: flex; align-items: center; gap: var(--ds-space-gap-md); padding: var(--ds-space-inset-sm) 0; border-bottom: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); }
+.mb-who { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.mb-who > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mb-who strong { font-weight: var(--ds-typography-label-font-weight); }
+.mb-when { width: 8rem; font-size: var(--ds-typography-caption-font-size); }
+.mb-role { width: 7.5rem; }
+.mb-form { display: flex; flex-direction: column; gap: var(--ds-space-gap-lg); }
+.mb-teams { display: flex; flex-wrap: wrap; gap: var(--ds-space-gap-lg); margin: 0; padding: 0; border: 0; }
+.mb-teams legend { margin-bottom: var(--ds-space-gap-sm); padding: 0; font-weight: var(--ds-typography-label-font-weight); }
+.mb-actions { display: grid; grid-template-columns: auto 1fr auto auto; gap: var(--ds-space-gap-sm); }
+@media (max-width: 30rem) { .mb-actions { grid-template-columns: 1fr; } .mb-actions > span { display: none; } }
+@container mb (max-width: 34rem) {
+  .mb-when { display: none; }
+  .mb-row { flex-wrap: wrap; }
+  .mb-who { flex: 1 1 calc(100% - 7rem); }
+  /* Member rows keep the menu beside the name; the role moves below it. */
+  .mb-role { order: 1; margin-inline-start: 2.75rem; }
+}

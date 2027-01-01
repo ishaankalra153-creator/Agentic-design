@@ -69,14 +69,23 @@ Set the platform with `PlatformProvider`. See [mobile overview](../../../docs/mo
 - [typography](references/foundations/typography.md)
 
 ## Patterns
-- [accessibility](references/patterns/accessibility.md)
-- [feedback](references/patterns/feedback.md)
-- [forms](references/patterns/forms.md)
-- [overlays](references/patterns/overlays.md)
-- [records-list](references/patterns/records-list.md)
-- [invite-people](references/patterns/invite-people.md)
-- [plan-and-usage](references/patterns/plan-and-usage.md)
-- [loading-empty-error](references/patterns/loading-empty-error.md)
+Complete screens. Start from one before composing your own.
+- [issue-tracker](references/patterns/issue-tracker.md): code in `site/examples/patterns/issue-tracker.tsx`
+- [create-issue](references/patterns/create-issue.md): code in `site/examples/patterns/create-issue.tsx`
+- [members](references/patterns/members.md): code in `site/examples/patterns/members.tsx`
+- [settings](references/patterns/settings.md): code in `site/examples/patterns/settings.tsx`
+- [cycle-dashboard](references/patterns/cycle-dashboard.md): code in `site/examples/patterns/cycle-dashboard.tsx`
+- [place-search](references/patterns/place-search.md): code in `site/examples/patterns/place-search.tsx`
+- [search-filters](references/patterns/search-filters.md): code in `site/examples/patterns/search-filters.tsx`
+- [account](references/patterns/account.md): code in `site/examples/patterns/account.tsx`
+- [what earns a place](references/patterns/overview.md)
+
+## Guidelines
+- [accessibility](references/guidelines/accessibility.md)
+- [forms](references/guidelines/forms.md)
+- [overlays](references/guidelines/overlays.md)
+- [feedback](references/guidelines/feedback.md)
+- [loading-empty-error](references/guidelines/loading-empty-error.md)
 
 ## Tokens
 Read [naming](../../../docs/tokens/naming.md) and [extending](../../../docs/tokens/extending.md). Token categories are covered by the foundation files above.

@@ -3,7 +3,19 @@ import { Code } from './Code';
 import { tokenRows } from './expand.mjs';
 import { read } from './registry';
 
-const examples = import.meta.glob<{ default: ComponentType }>('./examples/**/*.tsx', { eager: true });
+const examples = import.meta.glob<{ default: ComponentType }>(['./examples/**/*.tsx', '!./examples/patterns/*'], { eager: true });
+
+const portable = (code: string) => code.replace(/'\.\.\/\.\.\/\.\.\/src'/g, "'agentic-design'");
+
+/** The two files that make a pattern. */
+export function Source({ slug }: { slug: string }) {
+  return (
+    <>
+      <Code label={`${slug}.tsx`} code={portable(read(`site/examples/patterns/${slug}.tsx`))} />
+      <Code label={`${slug}.css`} language="css" code={read(`site/examples/patterns/${slug}.css`)} />
+    </>
+  );
+}
 
 export function Example({ id }: { id: string }) {
   const Demo = examples[`./examples/${id}.tsx`]!.default;

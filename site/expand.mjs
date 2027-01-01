@@ -19,6 +19,9 @@ export function expand(text, read, pages) {
       const code = read(`site/examples/${id}.tsx`).replace(/'\.\.\/\.\.\/\.\.\/src'/g, "'agentic-design'");
       return '```tsx\n' + code.trimEnd() + '\n```';
     })
+    .replace(/<!-- screen: ([\w-]+) \w+ -->/g, (_, slug) => `Live preview: /preview/${slug}`)
+    .replace(/<!-- source: ([\w-]+) -->/g, (_, slug) => ['tsx', 'css'].map((ext) =>
+      `\`${slug}.${ext}\`\n\n\`\`\`${ext}\n${read(`site/examples/patterns/${slug}.${ext}`).replace(/'\.\.\/\.\.\/\.\.\/src'/g, "'agentic-design'").trimEnd()}\n\`\`\``).join('\n\n'))
     .replace(/<!-- tokens: ([\w-]+) -->/g, (_, name) => {
       const rows = tokenRows(JSON.parse(read(`tokens/component/${name}.json`)));
       return '| Variable | Points to |\n| --- | --- |\n' + rows.map(([n, v]) => `| \`${n}\` | \`${v}\` |`).join('\n');

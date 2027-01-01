@@ -3,7 +3,7 @@ import list from './pages.json';
 import { expand } from './expand.mjs';
 
 const raw = import.meta.glob<string>(
-  ['../docs/**/*.md', '../.agents/skills/design-system/**/*.md', './examples/**/*.tsx', '../tokens/component/*.json'],
+  ['../docs/**/*.md', '../.agents/skills/design-system/**/*.md', './examples/**/*.tsx', './examples/patterns/*.css', '../tokens/component/*.json'],
   { query: '?raw', import: 'default', eager: true },
 );
 export const read = (path: string) =>

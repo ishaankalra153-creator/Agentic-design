@@ -2,12 +2,6 @@
 
 A form asks for the least it can, in one column, and never loses what was typed.
 
-## A complete form
-
-Labels sit above fields, related fields stay together, and one primary button names the outcome. Submit it empty to see the error.
-
-<!-- example: patterns/form -->
-
 ## Choosing a control
 
 Pick by the number of choices and by when the value takes effect.
@@ -25,9 +19,7 @@ Pick by the number of choices and by when the value takes effect.
 
 ## Settings
 
-Settings save as they change, so there is no Save button. Put the control at the end of each row and separate rows with hairlines.
-
-<!-- example: patterns/settings -->
+Settings save as they change, so there is no Save button. Put the control at the end of each row. See the [Settings](/patterns/settings) pattern.
 
 ## Layout
 

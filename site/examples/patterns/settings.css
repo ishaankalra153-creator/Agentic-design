@@ -1,0 +1,37 @@
+.st { display: grid; grid-template-columns: 15rem minmax(0, 1fr); height: 100dvh; overflow: hidden; background: var(--ds-color-bg-canvas-rest); color: var(--ds-color-fg-neutral-rest); font-family: var(--ds-typography-body-font-family); font-size: var(--ds-typography-body-font-size); line-height: var(--ds-typography-body-line-height); }
+.st * { box-sizing: border-box; }
+.st-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.st p, .st h1, .st h2 { margin: 0; }
+.st-muted { color: var(--ds-color-fg-neutral-muted); }
+.st-nav { padding: var(--ds-space-inset-md) var(--ds-space-inset-sm); overflow-y: auto; border-inline-end: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); }
+.st-nav ul { margin: 0; padding: 0; list-style: none; }
+.st .st-back-app { display: block; padding: var(--ds-space-inset-xs) var(--ds-space-inset-sm); color: var(--ds-color-fg-neutral-muted); text-decoration: none; }
+.st p.st-nav-title { margin: var(--ds-space-gap-lg) var(--ds-space-inset-sm) var(--ds-space-gap-xs); color: var(--ds-color-fg-neutral-muted); font-size: var(--ds-typography-caption-font-size); }
+.st-nav-item { display: flex; align-items: center; width: 100%; min-height: var(--ds-size-control-md); padding: 0 var(--ds-space-inset-sm); border: 0; border-radius: var(--ds-radius-control); background: none; color: inherit; font: inherit; cursor: pointer; }
+.st-nav-item[aria-current="page"] { background: var(--ds-color-bg-neutral-hover); font-weight: var(--ds-typography-label-font-weight); }
+@media (hover: hover) { .st-nav-item:hover { background: var(--ds-color-bg-neutral-hover); } }
+.st-main { overflow-y: auto; overscroll-behavior: contain; container: st / inline-size; }
+.st-page { display: flex; flex-direction: column; gap: var(--ds-space-gap-xl); max-width: 42rem; margin: 0 auto; padding: var(--ds-space-inset-xl) var(--ds-space-inset-md); }
+.st-page h1 { font-size: var(--ds-typography-heading-lg-font-size); line-height: var(--ds-typography-heading-lg-line-height); font-weight: var(--ds-typography-heading-lg-font-weight); outline: 0; }
+.st-page h2 { margin-bottom: var(--ds-space-gap-sm); font-size: var(--ds-typography-body-font-size); font-weight: var(--ds-typography-label-font-weight); }
+.st-back { display: none; align-self: flex-start; }
+.st-card { border: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); border-radius: var(--ds-radius-surface); background: var(--ds-color-bg-surface-rest); }
+.st-row { display: flex; justify-content: space-between; align-items: center; gap: var(--ds-space-gap-lg); min-height: 4rem; padding: var(--ds-space-inset-sm) var(--ds-space-inset-md); }
+.st-row + .st-row, .st-row + .st-fields { border-top: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); }
+.st-row-title { font-weight: var(--ds-typography-label-font-weight); }
+.st-row p + p { font-size: var(--ds-typography-caption-font-size); }
+.st-control { flex: none; max-width: 50%; }
+.st-form { display: flex; flex-direction: column; gap: var(--ds-space-gap-xl); }
+.st-fields { display: flex; flex-direction: column; gap: var(--ds-space-gap-lg); padding: var(--ds-space-inset-md); }
+.st-save { position: sticky; bottom: var(--ds-space-inset-md); z-index: var(--ds-layer-sticky); display: flex; align-items: center; gap: var(--ds-space-gap-sm); padding: var(--ds-space-inset-sm) var(--ds-space-inset-md); border: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); border-radius: var(--ds-radius-surface); background: var(--ds-color-bg-surface-rest); box-shadow: var(--ds-shadow-overlay); }
+.st-save span:first-child { margin-inline-end: auto; }
+.st-section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--ds-space-gap-sm); }
+.st-section-head h2 { margin: 0; }
+@media (max-width: 48rem) {
+  .st { grid-template-columns: minmax(0, 1fr); }
+  .st-nav { display: none; border: 0; }
+  .st[data-menu] .st-nav { display: block; }
+  .st[data-menu] .st-main { display: none; }
+  .st-back { display: inline-flex; }
+}
+.st[data-pointer] button, .st[data-pointer] label { cursor: pointer; }

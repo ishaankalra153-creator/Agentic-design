@@ -2,12 +2,6 @@
 
 An overlay borrows attention, so use the lightest one that does the job.
 
-## The four overlays
-
-Open each one and compare how much of the page it takes over.
-
-<!-- example: patterns/overlays -->
-
 ## Which one
 
 | Need | Use | Blocks the page | Opens on |

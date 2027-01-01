@@ -648,7 +648,7 @@
   --ds-combobox-popup-radius: var(--ds-radius-surface);
   --ds-combobox-popup-padding: var(--ds-space-inset-xs);
   --ds-combobox-popup-shadow: var(--ds-ref-shadow-overlay);
-  --ds-combobox-popup-layer: var(--ds-layer-dropdown);
+  --ds-combobox-popup-layer: var(--ds-layer-modal);
   --ds-combobox-popup-duration: var(--ds-motion-duration-enter);
   --ds-combobox-popup-easing: var(--ds-motion-easing-enter);
   --ds-combobox-item-height-md: var(--ds-size-control-md);
@@ -735,7 +735,7 @@
   --ds-menu-popup-radius: var(--ds-radius-surface);
   --ds-menu-popup-padding: var(--ds-space-inset-xs);
   --ds-menu-popup-shadow: var(--ds-ref-shadow-overlay);
-  --ds-menu-popup-layer: var(--ds-layer-dropdown);
+  --ds-menu-popup-layer: var(--ds-layer-modal);
   --ds-menu-popup-duration: var(--ds-motion-duration-enter);
   --ds-menu-popup-easing: var(--ds-motion-easing-enter);
   --ds-menu-popup-bg-rest: var(--ds-color-bg-overlay-rest);
@@ -785,7 +785,7 @@
   --ds-popover-bg-rest: var(--ds-color-bg-overlay-rest);
   --ds-popover-fg-rest: var(--ds-color-fg-neutral-rest);
   --ds-popover-shadow: var(--ds-ref-shadow-overlay);
-  --ds-popover-layer: var(--ds-layer-dropdown);
+  --ds-popover-layer: var(--ds-layer-modal);
   --ds-popover-duration: var(--ds-motion-duration-enter);
   --ds-popover-easing: var(--ds-motion-easing-enter);
   --ds-progress-gap: var(--ds-space-gap-xs);
@@ -844,7 +844,7 @@
   --ds-select-popup-radius: var(--ds-radius-surface);
   --ds-select-popup-padding: var(--ds-space-inset-xs);
   --ds-select-popup-shadow: var(--ds-ref-shadow-overlay);
-  --ds-select-popup-layer: var(--ds-layer-dropdown);
+  --ds-select-popup-layer: var(--ds-layer-modal);
   --ds-select-popup-duration: var(--ds-motion-duration-enter);
   --ds-select-popup-easing: var(--ds-motion-easing-enter);
   --ds-select-popup-bg-rest: var(--ds-color-bg-overlay-rest);

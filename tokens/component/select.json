@@ -56,7 +56,7 @@
         "$value": "{shadow.overlay}"
       },
       "layer": {
-        "$value": "{layer.dropdown}"
+        "$value": "{layer.modal}"
       },
       "duration": {
         "$value": "{motion.duration.enter}"

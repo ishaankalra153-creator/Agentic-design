@@ -87,7 +87,31 @@
   "path": "/foundations/accessibility",
   "title": "Accessibility",
   "group": "Foundations",
-  "source": ".agents/skills/design-system/references/patterns/accessibility.md"
+  "source": ".agents/skills/design-system/references/guidelines/accessibility.md"
+ },
+ {
+  "path": "/foundations/forms",
+  "title": "Forms",
+  "group": "Foundations",
+  "source": ".agents/skills/design-system/references/guidelines/forms.md"
+ },
+ {
+  "path": "/foundations/overlays",
+  "title": "Overlays",
+  "group": "Foundations",
+  "source": ".agents/skills/design-system/references/guidelines/overlays.md"
+ },
+ {
+  "path": "/foundations/feedback",
+  "title": "Feedback and loading",
+  "group": "Foundations",
+  "source": ".agents/skills/design-system/references/guidelines/feedback.md"
+ },
+ {
+  "path": "/foundations/loading-empty-error",
+  "title": "Loading, empty and error",
+  "group": "Foundations",
+  "source": ".agents/skills/design-system/references/guidelines/loading-empty-error.md"
  },
  {
   "path": "/components",
@@ -396,46 +420,66 @@
   "category": "Pickers"
  },
  {
-  "path": "/patterns/records-list",
-  "title": "Records list",
+  "path": "/patterns",
+  "title": "Overview",
   "group": "Patterns",
-  "source": ".agents/skills/design-system/references/patterns/records-list.md"
+  "source": ".agents/skills/design-system/references/patterns/overview.md"
  },
  {
-  "path": "/patterns/invite-people",
-  "title": "Invite people",
+  "path": "/patterns/issue-tracker",
+  "title": "Issue tracker",
   "group": "Patterns",
-  "source": ".agents/skills/design-system/references/patterns/invite-people.md"
+  "category": "SaaS and enterprise",
+  "source": ".agents/skills/design-system/references/patterns/issue-tracker.md"
  },
  {
-  "path": "/patterns/plan-and-usage",
-  "title": "Plan and usage",
+  "path": "/patterns/create-issue",
+  "title": "Create issue",
   "group": "Patterns",
-  "source": ".agents/skills/design-system/references/patterns/plan-and-usage.md"
+  "category": "SaaS and enterprise",
+  "source": ".agents/skills/design-system/references/patterns/create-issue.md"
  },
  {
-  "path": "/patterns/loading-empty-error",
-  "title": "Loading, empty and error",
+  "path": "/patterns/members",
+  "title": "Members and invitations",
   "group": "Patterns",
-  "source": ".agents/skills/design-system/references/patterns/loading-empty-error.md"
+  "category": "SaaS and enterprise",
+  "source": ".agents/skills/design-system/references/patterns/members.md"
  },
  {
-  "path": "/patterns/forms",
-  "title": "Forms",
+  "path": "/patterns/settings",
+  "title": "Settings and profile",
   "group": "Patterns",
-  "source": ".agents/skills/design-system/references/patterns/forms.md"
+  "category": "SaaS and enterprise",
+  "source": ".agents/skills/design-system/references/patterns/settings.md"
  },
  {
-  "path": "/patterns/overlays",
-  "title": "Overlays",
+  "path": "/patterns/cycle-dashboard",
+  "title": "Cycle dashboard",
   "group": "Patterns",
-  "source": ".agents/skills/design-system/references/patterns/overlays.md"
+  "category": "SaaS and enterprise",
+  "source": ".agents/skills/design-system/references/patterns/cycle-dashboard.md"
  },
  {
-  "path": "/patterns/feedback",
-  "title": "Feedback and loading",
+  "path": "/patterns/place-search",
+  "title": "Search and results",
   "group": "Patterns",
-  "source": ".agents/skills/design-system/references/patterns/feedback.md"
+  "category": "Mobile screens",
+  "source": ".agents/skills/design-system/references/patterns/place-search.md"
+ },
+ {
+  "path": "/patterns/search-filters",
+  "title": "Search filters",
+  "group": "Patterns",
+  "category": "Mobile screens",
+  "source": ".agents/skills/design-system/references/patterns/search-filters.md"
+ },
+ {
+  "path": "/patterns/account",
+  "title": "Account and profile",
+  "group": "Patterns",
+  "category": "Mobile screens",
+  "source": ".agents/skills/design-system/references/patterns/account.md"
  },
  {
   "path": "/tokens/architecture",

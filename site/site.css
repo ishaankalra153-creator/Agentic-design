@@ -351,3 +351,11 @@ button.token-name { cursor: pointer; }
 .phone > .ds-search { padding: var(--ds-space-inset-sm); box-sizing: border-box; }
 .phone > .ds-list[data-platform="ios"] { box-sizing: border-box; padding-inline: var(--ds-space-inset-sm); }
 .canvas .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Pattern previews */
+.screen { margin-block: var(--ds-space-gap-lg); border: 1px solid var(--line); border-radius: var(--ds-radius-surface); overflow: hidden; }
+.screen-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--ds-space-gap-sm); padding: var(--ds-space-inset-sm); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 0.8125rem; }
+.screen-tools { display: flex; gap: var(--ds-space-gap-xs); }
+.screen-stage { background: var(--ds-color-bg-muted-rest); overflow: hidden; }
+.screen iframe { display: block; border: 0; transform-origin: top left; background: var(--ds-color-bg-canvas-rest); }
+.screen-tools a { text-decoration: none; }
