@@ -90,6 +90,7 @@ Tabs.Root
 | TabItem | `disabled` | `boolean` (`false`) |  |
 | Tabs | `variant` | `'underline' \| 'segmented'` (`'underline'`) | Page sections or a view switch |
 | TabItem | `icon` | `ReactNode` | 16px decorative icon |
+| TabItem | `count` | `number` | Count beside the label |
 
 ## Keyboard
 

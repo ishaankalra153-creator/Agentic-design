@@ -78,6 +78,8 @@ RadioGroup
 | SegmentedControl | `size` | `sm` \| `md` (`md`) |  |
 | SegmentedControl | `className` | `string` |  |
 | SegmentedControl | `aria-label` | `string` **required** | Names the set |
+| SegmentedControl | `fullWidth` | `boolean` (`false`) | Segments share the width |
+| SegmentedOption | `icon` | `ReactNode` | Decorative icon |
 
 ## Keyboard
 

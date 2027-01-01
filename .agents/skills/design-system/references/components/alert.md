@@ -78,7 +78,7 @@ div (role="note" or "alert")
 
 | Part | Prop | Values (default) | Note |
 | --- | --- | --- | --- |
-| Alert | `variant` | `info` \| `success` \| `warning` \| `destructive` (`info`) |  |
+| Alert | `variant` | `neutral` \| `info` \| `success` \| `warning` \| `destructive` (`info`) |  |
 | Alert | `title` | `ReactNode` **required** |  |
 | Alert | `action` | `ReactNode` | Usually a small Button |
 | Alert | `children` | `ReactNode` | Description |

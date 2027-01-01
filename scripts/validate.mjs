@@ -11,7 +11,7 @@ const ROLES = ['canvas', 'surface', 'overlay', 'muted', 'disabled', 'scrim', 'in
 const MODIFIERS = ['rest', 'hover', 'active', 'subtle', 'muted', 'strong', 'disabled', 'on', 'text'];
 const PROPS = ['bg', 'fg', 'border', 'border-width', 'radius', 'height', 'width', 'padding', 'padding-x', 'padding-y', 'gap', 'shadow', 'gradient', 'layer', 'duration', 'easing'];
 const STATES = ['rest', 'hover', 'active', 'focus', 'disabled', 'invalid', 'checked', 'selected', 'highlighted'];
-const SIZES = ['sm', 'md', 'lg'];
+const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'];
 
 for (const k of [...primitive.keys(), ...semantic.keys(), ...component.keys()])
   for (const s of k.split('.')) if (!SEGMENT.test(s)) fail(`${k}: segment "${s}" must be lowercase kebab-case`);

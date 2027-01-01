@@ -16,3 +16,5 @@
 }
 @media (hover: hover) { .ds-alert-dismiss:hover { background: var(--ds-color-bg-neutral-hover); } }
 .ds-alert-dismiss:active { transform: scale(var(--ds-motion-scale-press)); }
+.ds-alert[data-variant="neutral"] .ds-alert-icon { background: var(--ds-color-bg-muted-rest); color: var(--ds-color-fg-neutral-muted); }
+.ds-alert-body { overflow-wrap: anywhere; }

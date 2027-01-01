@@ -4,11 +4,13 @@
       "ds": {
         "parts": [],
         "variants": [
+          "destructive",
           "neutral",
+          "outline",
           "primary",
+          "solid",
           "success",
-          "warning",
-          "destructive"
+          "warning"
         ]
       }
     },
@@ -19,7 +21,12 @@
       "$value": "{space.inset.sm}"
     },
     "height": {
-      "$value": "{size.icon.lg}"
+      "sm": {
+        "$value": "{size.icon.md}"
+      },
+      "md": {
+        "$value": "{size.icon.lg}"
+      }
     },
     "gap": {
       "$value": "{space.gap.xs}"
@@ -81,6 +88,75 @@
       "fg": {
         "rest": {
           "$value": "{color.fg.destructive.text}"
+        }
+      }
+    },
+    "solid": {
+      "neutral": {
+        "bg": {
+          "rest": {
+            "$value": "{color.bg.inverse.rest}"
+          }
+        },
+        "fg": {
+          "rest": {
+            "$value": "{color.fg.inverse.on}"
+          }
+        }
+      },
+      "primary": {
+        "bg": {
+          "rest": {
+            "$value": "{color.bg.primary.rest}"
+          }
+        },
+        "fg": {
+          "rest": {
+            "$value": "{color.fg.primary.on}"
+          }
+        }
+      },
+      "success": {
+        "bg": {
+          "rest": {
+            "$value": "{color.bg.success.rest}"
+          }
+        },
+        "fg": {
+          "rest": {
+            "$value": "{color.fg.success.on}"
+          }
+        }
+      },
+      "warning": {
+        "bg": {
+          "rest": {
+            "$value": "{color.bg.warning.rest}"
+          }
+        },
+        "fg": {
+          "rest": {
+            "$value": "{color.fg.warning.on}"
+          }
+        }
+      },
+      "destructive": {
+        "bg": {
+          "rest": {
+            "$value": "{color.bg.destructive.rest}"
+          }
+        },
+        "fg": {
+          "rest": {
+            "$value": "{color.fg.destructive.on}"
+          }
+        }
+      }
+    },
+    "outline": {
+      "border": {
+        "rest": {
+          "$value": "{color.border.neutral.rest}"
         }
       }
     }

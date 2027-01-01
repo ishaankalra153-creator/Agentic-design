@@ -77,6 +77,10 @@ Field.Root
 | RadioGroup | `disabled` | `boolean` |  |
 | RadioGroup | `required` | `boolean` |  |
 | RadioGroup | `name` | `string` | Form field name |
+| RadioGroup | `variant` | `'default' \| 'card'` (`'default'`) | Bordered rows for comparison |
+| RadioGroup | `orientation` | `'vertical' \| 'horizontal'` (`'vertical'`) | Horizontal wraps |
+| RadioGroup | `description` | `ReactNode` | Help for the group |
+| RadioOption | `meta` | `ReactNode` | Value at the end of the row, such as a price |
 
 ## Keyboard
 

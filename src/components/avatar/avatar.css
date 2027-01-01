@@ -1,5 +1,5 @@
 .ds-avatar {
-  display: inline-flex; flex: none; align-items: center; justify-content: center; overflow: hidden;
+  display: inline-flex; flex: none; align-items: center; justify-content: center; position: relative;
   width: var(--ds-avatar-height-md); height: var(--ds-avatar-height-md);
   border-radius: var(--ds-avatar-radius); background: var(--ds-avatar-bg-rest); color: var(--ds-avatar-fg-rest);
   box-shadow: var(--ds-avatar-shadow); user-select: none;
@@ -7,4 +7,15 @@
 }
 .ds-avatar[data-size="sm"] { width: var(--ds-avatar-height-sm); height: var(--ds-avatar-height-sm); }
 .ds-avatar[data-size="lg"] { width: var(--ds-avatar-height-lg); height: var(--ds-avatar-height-lg); font-size: var(--ds-typography-label-font-size); }
-.ds-avatar-image { width: 100%; height: 100%; object-fit: cover; }
+.ds-avatar-image { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.ds-avatar[data-size="xs"] { width: var(--ds-avatar-height-xs); height: var(--ds-avatar-height-xs); font-size: 0.5625rem; }
+.ds-avatar[data-size="xl"] { width: var(--ds-avatar-height-xl); height: var(--ds-avatar-height-xl); font-size: var(--ds-typography-title-font-size); }
+.ds-avatar[data-shape="square"] { border-radius: var(--ds-avatar-square-radius); }
+.ds-avatar-status { position: absolute; right: 0; bottom: 0; width: 28%; height: 28%; min-width: var(--ds-space-gap-xs); min-height: var(--ds-space-gap-xs); border-radius: var(--ds-radius-pill); box-shadow: 0 0 0 var(--ds-border-width-focus) var(--ds-color-bg-surface-rest); }
+.ds-avatar-status[data-status="online"] { background: var(--ds-avatar-status-online-bg-rest); }
+.ds-avatar-status[data-status="away"] { background: var(--ds-avatar-status-away-bg-rest); }
+.ds-avatar-status[data-status="busy"] { background: var(--ds-avatar-status-busy-bg-rest); }
+.ds-avatar-status[data-status="offline"] { background: var(--ds-avatar-status-offline-bg-rest); }
+.ds-avatar-group { display: inline-flex; flex: none; }
+.ds-avatar-group .ds-avatar { box-shadow: 0 0 0 var(--ds-border-width-focus) var(--ds-color-bg-surface-rest); }
+.ds-avatar-group .ds-avatar + .ds-avatar { margin-inline-start: calc(-1 * var(--ds-space-gap-xs)); }

@@ -4,7 +4,7 @@ import { cx } from '../../utils/cx';
 import { ChevronIcon } from '../../utils/icons';
 import './accordion.css';
 
-export type AccordionItem = { value: string; title: ReactNode; content: ReactNode; disabled?: boolean };
+export type AccordionItem = { value: string; title: ReactNode; content: ReactNode; meta?: ReactNode; disabled?: boolean };
 
 export type AccordionProps = {
   items: AccordionItem[];
@@ -31,7 +31,8 @@ export function Accordion({ items, multiple = false, headingLevel: Heading = 'h3
         <BaseAccordion.Item key={item.value} value={item.value} disabled={item.disabled} className="ds-accordion-item">
           <BaseAccordion.Header className="ds-accordion-header" render={<Heading />}>
             <BaseAccordion.Trigger className="ds-accordion-trigger ds-focusable ds-text-label">
-              {item.title}
+              <span className="ds-accordion-title">{item.title}</span>
+              {item.meta && <span className="ds-accordion-meta">{item.meta}</span>}
               <ChevronIcon className="ds-icon ds-accordion-icon" />
             </BaseAccordion.Trigger>
           </BaseAccordion.Header>

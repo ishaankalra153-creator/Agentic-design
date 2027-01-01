@@ -33,3 +33,5 @@
 .ds-menu-shortcut { font-family: var(--ds-typography-caption-font-family); font-size: var(--ds-typography-caption-font-size); color: var(--ds-color-fg-neutral-muted); }
 /* Highlight follows the pointer at once: it happens too often to animate. */
 .ds-menu-item:active:not([data-disabled]) { transform: scale(var(--ds-motion-scale-press)); }
+.ds-menu-heading { padding: var(--ds-space-inset-xs) var(--ds-menu-item-padding-x); color: var(--ds-color-fg-neutral-muted); font-size: var(--ds-typography-caption-font-size); }
+.ds-menu-item .ds-option-text { padding-block: var(--ds-space-inset-xs); }

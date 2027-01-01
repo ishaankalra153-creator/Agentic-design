@@ -17,3 +17,5 @@
 @media (prefers-reduced-motion: reduce) { .ds-accordion-panel, .ds-accordion-icon { transition: none; } }
 .ds-accordion-content { transition: opacity var(--ds-accordion-panel-duration) var(--ds-accordion-panel-easing); }
 .ds-accordion-panel[data-starting-style] .ds-accordion-content, .ds-accordion-panel[data-ending-style] .ds-accordion-content { opacity: var(--ds-opacity-hidden); }
+.ds-accordion-title { flex: 1; min-width: 0; text-align: start; }
+.ds-accordion-meta { flex: none; color: var(--ds-color-fg-neutral-muted); font-weight: 400; }

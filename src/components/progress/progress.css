@@ -12,3 +12,4 @@
 .ds-progress-indicator[data-indeterminate] { position: absolute; inset-block: 0; width: 40%; animation: ds-progress-slide 1.4s var(--ds-motion-easing-move) infinite; }
 @keyframes ds-progress-slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
 @media (prefers-reduced-motion: reduce) { .ds-progress-indicator[data-indeterminate] { animation: none; width: 100%; opacity: var(--ds-opacity-disabled); } .ds-progress-indicator { transition: none; } }
+.ds-progress[data-tone="warning"] .ds-progress-indicator { background: var(--ds-color-bg-warning-rest); }

@@ -110,6 +110,8 @@ A single element. While loading, an `aria-hidden` spinner is added before the la
 | Button | `...props` | `button` attributes | `onClick`, `type`, `form`, `aria-*`, `data-*` |
 | Button | `iconStart` | `ReactNode` | Before the label; replaced by the spinner while loading |
 | Button | `iconEnd` | `ReactNode` | After the label |
+| Button | `iconOnly` | `boolean` (`false`) | Square, icon from `iconStart`; needs `aria-label` |
+| Button | `fullWidth` | `boolean` (`false`) | Fills the container |
 
 ## Keyboard
 

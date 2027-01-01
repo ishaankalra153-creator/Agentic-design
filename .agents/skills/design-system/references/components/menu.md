@@ -92,6 +92,8 @@ Menu.Root
 | MenuAction | `disabled` | `boolean` (`false`) |  |
 | MenuAction | `icon` | `ReactNode` | 16px decorative icon |
 | MenuAction | `shortcut` | `string` | Displayed only; bind the key yourself |
+| MenuAction | `description` | `string` | Second line |
+| MenuAction | `checked` | `boolean` | Toggle item with a check mark |
 
 ## Keyboard
 

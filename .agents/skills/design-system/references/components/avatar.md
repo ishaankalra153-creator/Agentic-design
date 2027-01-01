@@ -73,6 +73,11 @@ Avatar.Root (role="img")
 | Avatar | `src` | `string` | Image address |
 | Avatar | `size` | `sm` \| `md` \| `lg` (`md`) |  |
 | Avatar | `className` | `string` | On the root |
+| Avatar | `shape` | `'circle' \| 'square'` (`'circle'`) | Square for workspaces |
+| Avatar | `status` | `'online' \| 'away' \| 'busy' \| 'offline'` | Presence, read with the name |
+| AvatarGroup | `people` | `{ name, src? }[]` **required** | Who is shown |
+| AvatarGroup | `max` | `number` (`4`) | Slots before +N |
+| AvatarGroup | `label` | `string` **required** | Names the group |
 
 ## Keyboard
 

@@ -107,6 +107,7 @@ Field
 | Combobox | `disabled` | `boolean` (`false`) |  |
 | Combobox | `required` | `boolean` (`false`) |  |
 | Combobox | `name` | `string` | For form submission |
+| ComboboxOption | `description` | `string` | Second line in the list |
 
 ## Keyboard
 

@@ -97,6 +97,11 @@ Field
 | Input | `type` | `string` (`'text'`) | Any native input type |
 | Input | `className` | `string \| (state) => string` | On the `input` |
 | Input | `...props` | `input` attributes except `size` | `name`, `required`, `inputMode`, `autoComplete`, `placeholder` |
+| Input | `size` | `'sm' \| 'md' \| 'lg'` (`'md'`) | Height matches Button |
+| Input | `iconStart` | `ReactNode` | Decorative icon inside the field |
+| Input | `prefix` | `ReactNode` | Fixed text before the value |
+| Input | `suffix` | `ReactNode` | Unit or small control after the value |
+| Input | `optional` | `boolean` (`false`) | Adds an Optional marker |
 
 ## Keyboard
 

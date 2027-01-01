@@ -17,3 +17,6 @@
 .ds-checkbox[data-disabled] { background-image: none; box-shadow: none; }
 .ds-checkbox-indicator { transition: opacity var(--ds-motion-duration-fast) var(--ds-motion-easing-enter), transform var(--ds-motion-duration-press) var(--ds-motion-easing-enter); }
 .ds-checkbox-indicator[data-starting-style], .ds-checkbox-indicator[data-ending-style] { opacity: var(--ds-opacity-hidden); transform: scale(var(--ds-motion-scale-enter)); }
+.ds-choice[data-variant="card"] { box-sizing: border-box; width: 100%; padding: var(--ds-space-inset-md); border-radius: var(--ds-radius-surface); background: var(--ds-color-bg-surface-rest); box-shadow: inset 0 0 0 var(--ds-border-width-default) var(--ds-color-border-neutral-rest); }
+.ds-choice[data-variant="card"]:has([data-checked]) { background: var(--ds-color-bg-primary-subtle); box-shadow: inset 0 0 0 var(--ds-border-width-focus) var(--ds-color-border-primary-rest); }
+.ds-choice[data-variant="card"][data-invalid] { box-shadow: inset 0 0 0 var(--ds-border-width-default) var(--ds-color-border-destructive-rest); }

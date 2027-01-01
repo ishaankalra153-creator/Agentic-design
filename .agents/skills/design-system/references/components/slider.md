@@ -68,7 +68,7 @@ Slider.Root
 | Part | Prop | Values (default) | Note |
 | --- | --- | --- | --- |
 | Slider | `label` | `ReactNode` **required** |  |
-| Slider | `value` | `number` | Controlled |
+| Slider | `value` | `number \| [number, number]` | A pair draws a range |
 | Slider | `defaultValue` | `number` (`0`) |  |
 | Slider | `onValueChange` | `(value: number) => void` |  |
 | Slider | `min` | `number` (`0`) |  |

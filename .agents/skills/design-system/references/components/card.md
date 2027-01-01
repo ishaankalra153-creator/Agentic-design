@@ -83,6 +83,9 @@ Card (article)
 | CardTitle | `as` | `h2` \| `h3` \| `h4` (`'h3'`) | Match the page outline |
 | CardDescription | `...props` | `p` attributes |  |
 | CardFooter | `...props` | `div` attributes | Wraps actions |
+| Card | `interactive` | `boolean` (`false`) | The title link or button covers the card |
+| Card | `selected` | `boolean` (`false`) | Chosen card in a set |
+| CardHeader | `action` | `ReactNode` | Badge, menu or button at the end |
 
 ## Keyboard
 

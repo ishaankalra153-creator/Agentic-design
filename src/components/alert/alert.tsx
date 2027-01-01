@@ -4,7 +4,7 @@ import { AlertIcon, CheckIcon, CloseIcon, InfoIcon, WarningIcon } from '../../ut
 import './alert.css';
 
 export type AlertProps = Omit<ComponentPropsWithoutRef<'div'>, 'title'> & {
-  variant?: 'info' | 'success' | 'warning' | 'destructive';
+  variant?: 'neutral' | 'info' | 'success' | 'warning' | 'destructive';
   title: ReactNode;
   /** One follow-up control, usually a small Button. */
   action?: ReactNode;
@@ -12,7 +12,7 @@ export type AlertProps = Omit<ComponentPropsWithoutRef<'div'>, 'title'> & {
   onDismiss?: () => void;
 };
 
-const icons = { info: InfoIcon, success: CheckIcon, warning: WarningIcon, destructive: AlertIcon };
+const icons = { neutral: InfoIcon, info: InfoIcon, success: CheckIcon, warning: WarningIcon, destructive: AlertIcon };
 
 export function Alert({ variant = 'info', title, action, onDismiss, className, children, ...props }: AlertProps) {
   const Icon = icons[variant];

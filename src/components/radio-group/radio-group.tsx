@@ -4,7 +4,7 @@ import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group';
 import { useId, type ReactNode } from 'react';
 import './radio-group.css';
 
-export type RadioOption = { value: string; label: string; description?: ReactNode; disabled?: boolean };
+export type RadioOption = { value: string; label: string; description?: ReactNode; meta?: ReactNode; disabled?: boolean };
 
 export type RadioGroupProps = {
   /** Names the group. */
@@ -17,15 +17,23 @@ export type RadioGroupProps = {
   disabled?: boolean;
   required?: boolean;
   name?: string;
+  /** `card` for choices worth comparing, such as plans or fares. */
+  variant?: 'default' | 'card';
+  /** `horizontal` wraps onto new lines when space runs out. */
+  orientation?: 'vertical' | 'horizontal';
+  /** Context for the whole group. */
+  description?: ReactNode;
 };
 
-export function RadioGroup({ label, options, value, defaultValue, onValueChange, error, disabled, required, name }: RadioGroupProps) {
+export function RadioGroup({ label, options, value, defaultValue, onValueChange, error, disabled, required, name, variant = 'default', orientation = 'vertical', description }: RadioGroupProps) {
   const id = useId();
   return (
     <Field.Root className="ds-field" invalid={Boolean(error)} disabled={disabled} name={name}>
       <span id={id} className="ds-field-label ds-text-label">{label}</span>
       <BaseRadioGroup
         className="ds-radio-group"
+        data-variant={variant}
+        data-orientation={orientation}
         aria-labelledby={id}
         value={value}
         defaultValue={defaultValue}
@@ -41,9 +49,11 @@ export function RadioGroup({ label, options, value, defaultValue, onValueChange,
               <span>{option.label}</span>
               {option.description && <span className="ds-radio-description">{option.description}</span>}
             </span>
+            {option.meta && <span className="ds-radio-meta">{option.meta}</span>}
           </label>
         ))}
       </BaseRadioGroup>
+      {description && <Field.Description className="ds-field-description ds-text-body">{description}</Field.Description>}
       {error && <Field.Error match className="ds-field-error ds-text-body">{error}</Field.Error>}
     </Field.Root>
   );

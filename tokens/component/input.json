@@ -11,6 +11,12 @@
     "height": {
       "md": {
         "$value": "{size.control.md}"
+      },
+      "sm": {
+        "$value": "{size.control.sm}"
+      },
+      "lg": {
+        "$value": "{size.control.lg}"
       }
     },
     "radius": {

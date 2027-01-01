@@ -99,6 +99,8 @@ label
 | Checkbox | `className` | `string \| (state) => string` | On the box |
 | Checkbox | `...props` | Base UI `Checkbox.Root` props |  |
 | Checkbox | `description` | `ReactNode` | Detail under the label |
+| Checkbox | `variant` | `'default' \| 'card'` (`'default'`) | Bordered selectable row |
+| Checkbox | `error` | `ReactNode` | Marks invalid and explains why |
 
 ## Keyboard
 

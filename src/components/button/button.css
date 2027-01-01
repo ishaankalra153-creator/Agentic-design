@@ -42,3 +42,9 @@
 .ds-button[data-variant="destructive"] { background-image: var(--ds-button-destructive-gradient); box-shadow: var(--ds-button-destructive-shadow); }
 .ds-button[data-variant="secondary"] { box-shadow: var(--ds-button-secondary-shadow); }
 .ds-button[data-disabled]:not([data-loading]) { background-image: none; box-shadow: none; }
+.ds-button { max-width: 100%; }
+.ds-button-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ds-button[data-full] { width: 100%; }
+.ds-button[data-icon-only] { width: var(--ds-button-height-md); padding-inline: 0; flex: none; }
+.ds-button[data-icon-only][data-size="sm"] { width: var(--ds-button-height-sm); }
+.ds-button[data-icon-only][data-size="lg"] { width: var(--ds-button-height-lg); }

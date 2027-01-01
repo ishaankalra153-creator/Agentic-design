@@ -69,6 +69,7 @@ Field.Root
 | Textarea | `description` | `ReactNode` | Help text |
 | Textarea | `error` | `ReactNode` | Marks invalid |
 | Textarea | `...props` | `textarea` props | `rows` defaults to 4 |
+| Textarea | `showCount` | `boolean` (`false`) | Character count, against `maxLength` when set |
 
 ## Keyboard
 

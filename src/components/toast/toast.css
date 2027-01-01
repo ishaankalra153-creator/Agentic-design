@@ -40,3 +40,7 @@
 .ds-toast-icon { box-sizing: content-box; padding: var(--ds-space-inset-xs); border-radius: var(--ds-radius-pill); }
 .ds-toast[data-type="success"] .ds-toast-icon { background: var(--ds-toast-success-icon-bg-rest); }
 .ds-toast[data-type="destructive"] .ds-toast-icon { background: var(--ds-toast-destructive-icon-bg-rest); }
+.ds-toast[data-type="warning"] .ds-toast-icon { background: var(--ds-color-bg-warning-subtle); color: var(--ds-color-fg-warning-text); }
+.ds-toast-spinner { flex: none; width: var(--ds-size-icon-md); height: var(--ds-size-icon-md); box-sizing: border-box; border: var(--ds-border-width-focus) solid var(--ds-color-border-neutral-rest); border-top-color: var(--ds-color-bg-primary-rest); border-radius: var(--ds-radius-pill); animation: ds-toast-spin 0.8s linear infinite; }
+@keyframes ds-toast-spin { to { transform: rotate(360deg); } }
+.ds-toast-content { overflow-wrap: anywhere; }

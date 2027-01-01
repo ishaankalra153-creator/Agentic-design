@@ -79,6 +79,7 @@ Accordion.Root
 | Accordion | `defaultValue` | `string[]` |  |
 | Accordion | `onValueChange` | `(value: string[]) => void` |  |
 | Accordion | `className` | `string` |  |
+| AccordionItem | `meta` | `ReactNode` | Short value at the end of the trigger |
 
 ## Keyboard
 

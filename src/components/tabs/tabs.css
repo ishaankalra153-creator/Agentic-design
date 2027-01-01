@@ -41,3 +41,5 @@
   border-radius: var(--ds-tabs-segmented-indicator-radius); background: var(--ds-tabs-segmented-indicator-bg-rest); box-shadow: var(--ds-tabs-segmented-indicator-shadow);
 }
 @media (prefers-reduced-motion: reduce) { .ds-tabs-indicator { transition: none; } }
+.ds-tab-count { padding-inline: var(--ds-space-inset-xs); border-radius: var(--ds-radius-indicator); background: var(--ds-color-bg-muted-rest); color: var(--ds-color-fg-neutral-muted); font-size: var(--ds-typography-caption-font-size); font-variant-numeric: tabular-nums; }
+.ds-tab[data-active] .ds-tab-count { background: var(--ds-color-bg-primary-subtle); color: var(--ds-color-fg-primary-text); }

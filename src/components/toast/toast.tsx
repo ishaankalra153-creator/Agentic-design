@@ -1,9 +1,9 @@
 import { Toast as BaseToast } from '@base-ui/react/toast';
 import type { ReactNode } from 'react';
-import { AlertIcon, CheckIcon, CloseIcon } from '../../utils/icons';
+import { AlertIcon, WarningIcon, CheckIcon, CloseIcon } from '../../utils/icons';
 import './toast.css';
 
-export type ToastVariant = 'default' | 'success' | 'destructive';
+export type ToastVariant = 'default' | 'success' | 'warning' | 'destructive' | 'loading';
 
 export type ToastOptions = {
   title: string;
@@ -40,6 +40,9 @@ export function useToast() {
         priority: variant === 'destructive' ? 'high' : 'low',
         actionProps: action ? { children: action.label, onClick: action.onClick } : undefined,
       }),
+    /** Replace a toast in place, typically a `loading` one once the work finishes. */
+    update: (id: string, { title, description, variant = 'default', timeout }: ToastOptions) =>
+      manager.update(id, { title, description, type: variant, timeout: timeout ?? 5000 }),
     dismiss: manager.close,
   };
 }
@@ -48,6 +51,8 @@ function ToastList() {
   const { toasts } = BaseToast.useToastManager();
   return toasts.map((toast) => (
     <BaseToast.Root key={toast.id} toast={toast} className="ds-toast ds-text-body" swipeDirection={['right', 'down']}>
+      {toast.type === 'loading' && <span className="ds-toast-spinner" aria-hidden="true" />}
+      {toast.type === 'warning' && <WarningIcon className="ds-icon ds-toast-icon" />}
       {toast.type === 'success' && <CheckIcon className="ds-icon ds-toast-icon" />}
       {toast.type === 'destructive' && <AlertIcon className="ds-icon ds-toast-icon" />}
       <BaseToast.Content className="ds-toast-content">

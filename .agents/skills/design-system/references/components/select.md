@@ -100,6 +100,9 @@ Field
 | SelectOption | `value` | `string` **required** | Unique |
 | SelectOption | `label` | `string` **required** |  |
 | SelectOption | `disabled` | `boolean` (`false`) |  |
+| Select | `size` | `'sm' \| 'md'` (`'md'`) | `sm` for toolbars |
+| SelectOption | `description` | `string` | Second line in the list |
+| SelectOption | `icon` | `ReactNode` | Decorative icon in the list |
 
 ## Keyboard
 

@@ -72,6 +72,9 @@ span
 | Badge | `variant` | `neutral` \| `primary` \| `success` \| `warning` \| `destructive` (`neutral`) | Tone |
 | Badge | `dot` | `boolean` (`false`) | Status dot |
 | Badge | `...props` | `span` props |  |
+| Badge | `appearance` | `'subtle' \| 'outline' \| 'solid'` (`'subtle'`) | Emphasis |
+| Badge | `size` | `'sm' \| 'md'` (`'md'`) | `sm` for dense rows |
+| Badge | `icon` | `ReactNode` | Replaces the dot |
 
 ## Keyboard
 
