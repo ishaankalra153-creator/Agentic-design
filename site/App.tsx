@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { Button, Card, CardDescription, CardTitle, Input, Switch } from '../src';
+import { useCopy } from './Code';
 import { Markdown } from './Markdown';
-import { ComponentDemo } from './pages/ComponentDemo';
 import { foundationViews } from './pages/Foundations';
-import { components, markdown, pages, type Page } from './registry';
+import { pageMarkdown, pages, read, type Page } from './registry';
 
 function useTheme() {
   const [theme, setTheme] = useState(() => {
@@ -21,43 +21,55 @@ function useTheme() {
   return [theme, setTheme] as const;
 }
 
-function Home() {
+/** The first paragraph of a page, used as its description. */
+const summary = (page: Page) =>
+  read(page.source).split('\n\n').find((block) => block && !/^(#|<|---)/.test(block)) ?? '';
+
+function ComponentGrid() {
   return (
-    <>
-      <h1>Agentic Design System</h1>
-      <p className="lead">Tokens first, then components on Base UI. Written for people and coding agents.</p>
-      <div className="grid">
-        {components.map((name) => (
-          <Link key={name} to={`/components/${name.toLowerCase()}`} className="card-link ds-focusable">
-            <Card>
-              <CardTitle as="h2">{name}</CardTitle>
-              <CardDescription>{markdown(`.agents/skills/design-system/references/components/${name.toLowerCase()}.md`).split('\n')[2]}</CardDescription>
-            </Card>
-          </Link>
-        ))}
-      </div>
-    </>
+    <div className="grid">
+      {pages.filter((p) => p.group === 'Components').map((p) => (
+        <Link key={p.path} to={p.path} className="card-link ds-focusable">
+          <Card>
+            <CardTitle>{p.title}</CardTitle>
+            <CardDescription>{summary(p).split('. ')[0]!.replace(/`/g, '').replace(/\.?$/, '.')}</CardDescription>
+          </Card>
+        </Link>
+      ))}
+    </div>
   );
 }
 
 function PageView({ page, theme }: { page: Page; theme: string }) {
-  if (page.view === 'home') return <Home />;
-  const text = markdown(page.source!);
-  if (page.view === 'component') {
-    const split = text.indexOf('## When to use');
-    return (
-      <>
-        <Markdown theme={theme} text={text.slice(0, split)} />
-        <ComponentDemo name={page.title.toLowerCase()} />
-        <Markdown theme={theme} text={text.slice(split)} />
-      </>
-    );
-  }
-  const Foundation = page.view ? foundationViews[page.view] : undefined;
+  const copy = useCopy();
+  const [title, ...rest] = read(page.source).replace(/^---[\s\S]*?\n---\n/, '').split('\n');
+  const body = rest.join('\n').trimStart();
+  const end = body.indexOf('\n\n');
+  const lead = /^[A-Za-z`_]/.test(body) ? body.slice(0, end) : '';
+  const view = page.path.startsWith('/foundations/') ? foundationViews[page.path.split('/')[2]!] : undefined;
+  const View = view;
+  const index = pages.indexOf(page);
+  const previous = pages[index - 1];
+  const next = pages[index + 1];
+  const md = page.path === '/' ? '/index.md' : `${page.path}.md`;
   return (
     <>
-      <Markdown theme={theme} text={text} />
-      {Foundation && <div className="prose"><Foundation /></div>}
+      <header className="page-header">
+        <p className="eyebrow">{page.group}</p>
+        <h1>{title!.replace(/^#\s*/, '')}</h1>
+        {lead && <div className="lead"><Markdown theme={theme} text={lead} /></div>}
+        <div className="row">
+          <Button variant="secondary" size="sm" onClick={() => copy(pageMarkdown(page), 'Page')}>Copy page</Button>
+          <Button variant="ghost" size="sm" nativeButton={false} render={<a href={md} />}>View as Markdown</Button>
+        </div>
+      </header>
+      <Markdown theme={theme} text={lead ? body.slice(end) : body} />
+      {View && <div className="prose"><View /></div>}
+      {page.path === '/' && <ComponentGrid />}
+      <nav className="pager" aria-label="Pages">
+        {previous ? <Link className="ds-focusable" to={previous.path}><span>Previous</span>{previous.title}</Link> : <span />}
+        {next && <Link className="ds-focusable next" to={next.path}><span>Next</span>{next.title}</Link>}
+      </nav>
     </>
   );
 }
@@ -74,6 +86,7 @@ export function App() {
     window.scrollTo(0, 0);
     const page = pages.find((p) => p.path === pathname);
     document.title = page ? `${page.title} · Agentic Design System` : 'Agentic Design System';
+    document.querySelector('.sidebar a.active')?.scrollIntoView({ block: 'nearest' });
   }, [pathname]);
 
   useEffect(() => {
@@ -83,12 +96,14 @@ export function App() {
         setOpen(true);
         requestAnimationFrame(() => search.current?.querySelector('input')?.focus());
       }
+      if (event.key === 'Escape') setOpen(false);
     };
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
   }, []);
 
-  const matches = pages.filter((p) => p.title.toLowerCase().includes(query.toLowerCase()));
+  const needle = query.trim().toLowerCase();
+  const matches = pages.filter((p) => !needle || p.title.toLowerCase().includes(needle) || read(p.source).toLowerCase().includes(needle));
   const groups = [...new Set(matches.map((p) => p.group))];
 
   return (
@@ -115,7 +130,7 @@ export function App() {
       <main>
         <Routes>
           {pages.map((page) => (
-            <Route key={page.path} path={page.path} element={<PageView page={page} theme={theme} />} />
+            <Route key={page.path} path={page.path} element={<PageView key={page.path} page={page} theme={theme} />} />
           ))}
           <Route path="*" element={<><h1>Page not found</h1><Link to="/">Go to the introduction</Link></>} />
         </Routes>

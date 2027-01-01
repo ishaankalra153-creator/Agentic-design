@@ -1,52 +1,108 @@
 # Checkbox
 
-Selects zero or more options, or confirms a statement.
+A box with a visible label for choosing zero or more options, or confirming a statement.
 
-## When to use
-- Picking several items from a list
-- Accepting terms before submitting
+<!-- playground: checkbox -->
 
-## When not to use
-- A setting that applies immediately: use Switch
-- One choice from a set: use Select
+## Examples
 
-## Implementation
+### States
+
+Unchecked, checked, indeterminate and disabled.
+
+<!-- example: checkbox/basic -->
+
+### Controlled
+
+Keep the value in state.
+
+<!-- example: checkbox/controlled -->
+
+### Select all
+
+The parent is indeterminate when only some are checked.
+
+<!-- example: checkbox/group -->
+
+## Import
+
 ```tsx
 import { Checkbox } from '../src';
+import type { CheckboxProps } from '../src';
+```
 
-<Checkbox label="Email me about updates" defaultChecked />
-<Checkbox label="Select all" indeterminate />
+## Anatomy
+
+```
+label
+├─ Checkbox.Root
+│  └─ Checkbox.Indicator (check or minus)
+└─ label text
 ```
 
 ## Props
-| Prop | Type | Default | Notes |
+
+| Part | Prop | Values (default) | Note |
 | --- | --- | --- | --- |
-| `label` | `ReactNode` |  | Required |
-| `checked` | `boolean` |  | Controlled |
-| `defaultChecked` | `boolean` | false |  |
-| `indeterminate` | `boolean` | false | Partial selection |
-| `onCheckedChange` | `(checked: boolean) => void` |  |  |
-| `disabled` | `boolean` | false |  |
-| `...rest` | `Base UI Checkbox.Root props` |  |  |
+| Checkbox | `label` | `ReactNode` **required** | The whole row is the target |
+| Checkbox | `checked` | `boolean` | Controlled |
+| Checkbox | `defaultChecked` | `boolean` (`false`) |  |
+| Checkbox | `indeterminate` | `boolean` (`false`) | Shows a minus |
+| Checkbox | `onCheckedChange` | `(checked, eventDetails) => void` |  |
+| Checkbox | `disabled` | `boolean` (`false`) |  |
+| Checkbox | `readOnly` | `boolean` (`false`) | Focusable, cannot change |
+| Checkbox | `required` | `boolean` (`false`) |  |
+| Checkbox | `name` | `string` | For form submission |
+| Checkbox | `value` | `string` | Submitted when checked |
+| Checkbox | `uncheckedValue` | `string` | Submitted when unchecked |
+| Checkbox | `className` | `string \| (state) => string` | On the box |
+| Checkbox | `...props` | Base UI `Checkbox.Root` props |  |
 
-## Variants and states
-- Unchecked, checked, indeterminate, disabled
+## Keyboard
 
-## Interaction
-- Space toggles
-- The label toggles too
+| Key | Action |
+| --- | --- |
+| Space | Toggle |
+| Tab | Move focus |
 
 ## Accessibility
-- The visible label is the accessible name
 
-## Responsive and touch
-- The row is at least a control height tall
+- The visible label is the accessible name.
+- Indeterminate is announced as mixed.
+
+## Styling hooks
+
+Classes `ds-choice`, `ds-checkbox`. Attributes: `data-checked`, `data-unchecked`, `data-indeterminate`, `data-disabled`, `data-invalid`.
+
+<!-- tokens: checkbox -->
+
+## Gotchas
+
+- `indeterminate` is visual state you manage; checking a child does not set it.
+- There is no built-in group or error message yet.
+
+## Patterns
+
+Phrase labels positively.
+
+```tsx
+// Don't
+<Checkbox label="Don't send me email" />
+
+// Do
+<Checkbox label="Email me about updates" />
+```
+
+## When to use
+
+- Picking several items
+- Agreeing to terms before submitting
+
+## When not to use
+
+- A setting that applies at once: use Switch
+- One of many: use Select
 
 ## Rules
-- `rule/checkbox-positive-label`: Phrase the label so that checked means yes.
 
-## Do
-- Stack related checkboxes vertically
-
-## Don't
-- Use a checkbox to trigger an action
+- `rule/checkbox-positive-label`: Checked should mean yes.

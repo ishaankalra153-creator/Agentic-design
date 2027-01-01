@@ -1,6 +1,6 @@
-import { Button, Dialog, DialogClose } from '../../src';
+import { Button, Dialog, DialogClose } from '../../../src';
 
-export default function Demo() {
+export default function Example() {
   return (
     <Dialog
       trigger={<Button variant="destructive">Delete project</Button>}

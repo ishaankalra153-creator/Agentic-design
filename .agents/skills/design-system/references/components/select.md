@@ -1,56 +1,121 @@
 # Select
 
-Picks one value from a list.
+Picks one value from a list, with label, help text and error like Input.
 
-## When to use
-- Five or more known options
+<!-- playground: select -->
 
-## When not to use
-- Two to four options: show them all with Tabs or checkboxes
-- Running actions: use Menu
-- Searching very long lists: a combobox is not covered yet
+## Examples
 
-## Implementation
+### Label and description
+
+The popup matches the trigger width.
+
+<!-- example: select/basic -->
+
+### Invalid
+
+`error` marks the field and shows the message.
+
+<!-- example: select/invalid -->
+
+### Controlled
+
+Hold the value in state.
+
+<!-- example: select/controlled -->
+
+### Disabled
+
+The whole field is disabled.
+
+<!-- example: select/disabled -->
+
+## Import
+
 ```tsx
 import { Select } from '../src';
+import type { SelectOption, SelectProps } from '../src';
+```
 
-<Select label="Region" options={[{ value: 'in', label: 'India' }, { value: 'us', label: 'United States' }]} />
+## Anatomy
+
+```
+Field
+└─ Select.Root
+   ├─ Label
+   ├─ Trigger → Value + Icon
+   └─ Portal → Positioner → Popup → List → Item → ItemText + ItemIndicator
 ```
 
 ## Props
-| Prop | Type | Default | Notes |
+
+| Part | Prop | Values (default) | Note |
 | --- | --- | --- | --- |
-| `label` | `ReactNode` |  | Required |
-| `options` | `SelectOption[]` |  | `value`, `label`, `disabled` |
-| `placeholder` | `string` | 'Select…' |  |
-| `value` | `string \| null` |  | Controlled |
-| `defaultValue` | `string \| null` |  |  |
-| `onValueChange` | `(value: string \| null) => void` |  |  |
-| `description` | `ReactNode` |  |  |
-| `error` | `ReactNode` |  | Marks invalid |
-| `disabled` | `boolean` | false |  |
-| `required` | `boolean` | false |  |
-| `name` | `string` |  | For form submission |
+| Select | `label` | `ReactNode` **required** |  |
+| Select | `options` | `SelectOption[]` **required** | See below |
+| Select | `placeholder` | `string` (`'Select…'`) | Shown with no value |
+| Select | `value` | `string \| null` | Controlled |
+| Select | `defaultValue` | `string \| null` | Initial value |
+| Select | `onValueChange` | `(value: string \| null) => void` |  |
+| Select | `description` | `ReactNode` |  |
+| Select | `error` | `ReactNode` | Marks invalid |
+| Select | `disabled` | `boolean` (`false`) |  |
+| Select | `required` | `boolean` (`false`) |  |
+| Select | `name` | `string` | For form submission |
+| SelectOption | `value` | `string` **required** | Unique |
+| SelectOption | `label` | `string` **required** |  |
+| SelectOption | `disabled` | `boolean` (`false`) |  |
 
-## Variants and states
-- Closed, open, highlighted item, selected item, invalid, disabled
+## Keyboard
 
-## Interaction
-- Arrow keys move, type to jump, Enter selects, Escape closes
-- Keyboard opening does not animate
+| Key | Action |
+| --- | --- |
+| Enter, Space, Arrow down | Open |
+| Arrow up, Arrow down | Move |
+| Home, End | First or last |
+| Typing | Jump to a match |
+| Enter | Choose |
+| Escape | Close |
 
 ## Accessibility
-- Listbox semantics and focus handling come from Base UI
 
-## Responsive and touch
-- Popup matches the trigger width and scrolls when tall
-- Items are 44px on touch
+- Listbox roles and focus return come from Base UI.
+- The label names the trigger.
+
+## Styling hooks
+
+Classes `ds-select`, `ds-select-popup`, `ds-select-item`. Attributes: `data-popup-open`, `data-placeholder`, `data-highlighted`, `data-selected`, `data-invalid`, `data-disabled`.
+
+<!-- tokens: select -->
+
+## Gotchas
+
+- Only single selection. Multi-select and search are not covered.
+- There is no `className` prop.
+- Define `options` outside render, or memoise it, for long lists.
+
+## Patterns
+
+Do not preselect a risky default.
+
+```tsx
+// Don't
+<Select label="Plan" options={plans} defaultValue="enterprise" />
+
+// Do
+<Select label="Plan" options={plans} placeholder="Choose a plan" />
+```
+
+## When to use
+
+- Five or more known options
+
+## When not to use
+
+- Two to four options: show them all
+- Running actions: use Menu
+- Very long searchable lists: a combobox is not covered yet
 
 ## Rules
-- `rule/select-default`: Preselect a value only when one is clearly safe.
 
-## Do
-- Order options in a way people expect
-
-## Don't
-- Use it for navigation
+- `rule/select-default`: Preselect only when one value is clearly safe.

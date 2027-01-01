@@ -1,64 +1,105 @@
 # Dialog
 
-A modal task or decision. A bottom sheet on narrow screens.
+A modal task or decision with a title, optional body and actions. Centred on wide screens, a bottom sheet below 640px.
 
-## When to use
-- Confirming a destructive action
-- A short form that must finish before continuing
+<!-- playground: dialog -->
 
-## When not to use
-- Passing feedback: use Toast
-- Long or multi-step flows: use a page
+## Examples
 
-## Implementation
+### Confirmation
+
+State the consequence; put the action last.
+
+<!-- example: dialog/confirm -->
+
+### Form
+
+Control `open` to close after saving.
+
+<!-- example: dialog/form -->
+
+## Import
+
 ```tsx
-import { Button, Dialog, DialogClose } from '../src';
+import { Dialog, DialogClose } from '../src';
+import type { DialogProps } from '../src';
+```
 
-<Dialog
-  trigger={<Button variant="destructive">Delete project</Button>}
-  title="Delete project?"
-  description="This removes the project and its files. It cannot be undone."
-  footer={
-    <>
-      <DialogClose render={<Button variant="secondary" />}>Cancel</DialogClose>
-      <DialogClose render={<Button variant="destructive" />}>Delete project</DialogClose>
-    </>
-  }
-/>
+## Anatomy
+
+```
+Dialog.Root
+├─ Trigger
+└─ Portal
+   ├─ Backdrop
+   └─ Popup
+      ├─ Title + close button
+      ├─ Description
+      ├─ children
+      └─ footer
 ```
 
 ## Props
-| Prop | Type | Default | Notes |
+
+| Part | Prop | Values (default) | Note |
 | --- | --- | --- | --- |
-| `title` | `ReactNode` |  | Required |
-| `trigger` | `ReactElement` |  | Opens the dialog |
-| `description` | `ReactNode` |  |  |
-| `children` | `ReactNode` |  | Body |
-| `footer` | `ReactNode` |  | Actions |
-| `open` | `boolean` |  | Controlled |
-| `onOpenChange` | `(open: boolean) => void` |  |  |
+| Dialog | `title` | `ReactNode` **required** | Names the dialog |
+| Dialog | `trigger` | `ReactElement` | Opens it |
+| Dialog | `description` | `ReactNode` |  |
+| Dialog | `children` | `ReactNode` | Body |
+| Dialog | `footer` | `ReactNode` | Actions, primary last |
+| Dialog | `open` | `boolean` | Controlled |
+| Dialog | `onOpenChange` | `(open: boolean) => void` | Fires for Escape, backdrop, close and trigger |
+| DialogClose | `render` | `ReactElement` | Usually a `Button` |
 
-## Variants and states
-- Closed, opening, open, closing
+## Keyboard
 
-## Interaction
-- Escape, backdrop press and the close button dismiss it
-- Centred and scaled on wide screens; slides up below 640px
+| Key | Action |
+| --- | --- |
+| Escape | Close |
+| Tab, Shift+Tab | Cycle inside the dialog |
+| Enter, Space | Press the focused button |
 
 ## Accessibility
-- Focus is trapped and returns to the trigger
-- `title` names the dialog
 
-## Responsive and touch
-- Footer actions stack on phones, primary on top
-- Respects the safe area
+- Focus is trapped and returns to the trigger.
+- `title` and `description` are announced.
+
+## Styling hooks
+
+Classes `ds-dialog`, `ds-dialog-backdrop`, `ds-dialog-footer`. Attributes: `data-open`, `data-closed`, `data-starting-style`, `data-ending-style`.
+
+<!-- tokens: dialog -->
+
+## Gotchas
+
+- On phones the footer is reversed visually, so the last action appears on top.
+- There is no size prop; width comes from `--ds-dialog-width`.
+- Reset form state yourself when it closes.
+
+## Patterns
+
+Do not nest dialogs.
+
+```tsx
+// Don't
+<Dialog title="Settings"><Dialog title="Confirm" /></Dialog>
+
+// Do
+<Dialog title="Delete project?" />
+```
+
+## When to use
+
+- Confirming destructive actions
+- A short form that must finish first
+
+## When not to use
+
+- Passing feedback: use Toast
+- Long flows: use a page
 
 ## Rules
+
 - `rule/dialog-no-nesting`: Never open a dialog from a dialog.
-- `rule/dialog-title-question`: Title a confirmation with the action, such as Delete project?
-
-## Do
-- Say what will happen and whether it can be undone
-
-## Don't
-- Open one without a user action
+- `rule/dialog-title-question`: Title a confirmation with the action.

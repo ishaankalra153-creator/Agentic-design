@@ -24,6 +24,9 @@ description: Use whenever building or reviewing UI with this design system - cho
 
 ## Foundations
 - [color](references/foundations/color.md)
+- [icons](references/foundations/icons.md)
+- [interaction](references/foundations/interaction.md)
+- [focus](references/foundations/focus.md)
 - [layout](references/foundations/layout.md)
 - [motion](references/foundations/motion.md)
 - [radius-border-elevation](references/foundations/radius-border-elevation.md)
@@ -40,5 +43,5 @@ description: Use whenever building or reviewing UI with this design system - cho
 Read [naming](../../../docs/tokens/naming.md) and [extending](../../../docs/tokens/extending.md). Token categories are covered by the foundation files above.
 
 ## Extending
-- A new component needs: folder in `src/components`, token file, reference file here, demo in `site/demos`, entry in `site/registry.ts`.
+- A new component needs: folder in `src/components`, token file, reference file here, examples in `site/examples/<name>`, a playground in `site/playgrounds.tsx`, entry in `site/pages.json`.
 - If no rule covers a case, say so and propose one. Do not turn a single example into a rule without a person agreeing.

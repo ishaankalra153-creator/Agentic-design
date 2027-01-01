@@ -1,7 +1,10 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { Link } from 'react-router-dom';
 import remarkGfm from 'remark-gfm';
+import { Example, TokenTable } from './blocks';
+import { Code } from './Code';
+import { Playground } from './playgrounds';
 import { routeFor } from './registry';
 
 function Mermaid({ chart, theme }: { chart: string; theme: string }) {
@@ -21,34 +24,54 @@ function Mermaid({ chart, theme }: { chart: string; theme: string }) {
   return <div className="diagram" dangerouslySetInnerHTML={{ __html: svg }} />;
 }
 
-export function Markdown({ text, theme }: { text: string; theme: string }) {
+const slug = (children: ReactNode) =>
+  String(Array.isArray(children) ? children.join('') : children).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+function Text({ text, theme }: { text: string; theme: string }) {
   return (
-    <div className="prose">
-      <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
-        components={{
-          a: ({ href = '', children }) => {
-            if (href.startsWith('http')) return <a href={href}>{children}</a>;
-            const route = routeFor(href);
-            return route ? <Link to={route}>{children}</Link> : <span>{children}</span>;
-          },
-          table: ({ children }) => (
-            <div className="table-scroll" tabIndex={0}>
-              <table>{children}</table>
-            </div>
-          ),
-          pre: ({ children, node }) => {
-            const code = node?.children[0];
-            if (code?.type === 'element' && String(code.properties.className).includes('language-mermaid')) {
-              const chart = code.children[0]?.type === 'text' ? code.children[0].value : '';
-              return <Mermaid chart={chart} theme={theme} />;
-            }
-            return <pre tabIndex={0}>{children}</pre>;
-          },
-        }}
-      >
-        {text.replace(/^---[\s\S]*?\n---\n/, '')}
-      </ReactMarkdown>
-    </div>
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm]}
+      components={{
+        a: ({ href = '', children }) => {
+          if (href.startsWith('http')) return <a href={href}>{children}</a>;
+          const route = routeFor(href);
+          return route ? <Link to={route}>{children}</Link> : <span>{children}</span>;
+        },
+        h2: ({ children }) => <h2 id={slug(children)}>{children}</h2>,
+        h3: ({ children }) => <h3 id={slug(children)}>{children}</h3>,
+        table: ({ children }) => (
+          <div className="table-scroll" tabIndex={0}>
+            <table>{children}</table>
+          </div>
+        ),
+        pre: ({ node }) => {
+          const code = node?.children[0];
+          if (code?.type !== 'element') return null;
+          const source = code.children[0]?.type === 'text' ? code.children[0].value : '';
+          return String(code.properties.className).includes('language-mermaid')
+            ? <Mermaid chart={source} theme={theme} />
+            : <Code code={source} />;
+        },
+      }}
+    >
+      {text}
+    </ReactMarkdown>
   );
+}
+
+const MARKER = /<!-- (playground|example|tokens): ([\w/-]+) -->/g;
+
+/** Markdown with live blocks where the source has markers. */
+export function Markdown({ text, theme }: { text: string; theme: string }) {
+  const parts = text.replace(/^---[\s\S]*?\n---\n/, '').split(MARKER);
+  const out: ReactNode[] = [];
+  for (let i = 0; i < parts.length; i += 3) {
+    out.push(<Text key={i} text={parts[i]!} theme={theme} />);
+    const kind = parts[i + 1];
+    const id = parts[i + 2]!;
+    if (kind === 'playground') out.push(<Playground key={id} name={id} />);
+    if (kind === 'example') out.push(<Example key={id} id={id} />);
+    if (kind === 'tokens') out.push(<TokenTable key={`t-${id}`} name={id} />);
+  }
+  return <div className="prose">{out}</div>;
 }

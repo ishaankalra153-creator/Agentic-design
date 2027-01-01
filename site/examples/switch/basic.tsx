@@ -1,6 +1,6 @@
-import { Switch } from '../../src';
+import { Switch } from '../../../src';
 
-export default function Demo() {
+export default function Example() {
   return (
     <div className="stack">
       <Switch label="Notifications" defaultChecked />

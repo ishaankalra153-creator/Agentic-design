@@ -1,5 +1,5 @@
 // Every prop a component declares must appear in its guidance file.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { root } from './lib.mjs';
 
@@ -8,6 +8,10 @@ const errors = [];
 for (const name of names) {
   const code = readFileSync(join(root, `src/components/${name}/${name}.tsx`), 'utf8');
   const doc = readFileSync(join(root, `.agents/skills/design-system/references/components/${name}.md`), 'utf8');
+  for (const [, id] of doc.matchAll(/<!-- example: ([\w/-]+) -->/g))
+    if (!existsSync(join(root, `site/examples/${id}.tsx`))) errors.push(`${name}: example "${id}" is missing`);
+  for (const heading of ['Examples', 'Import', 'Anatomy', 'Props', 'Keyboard', 'Accessibility', 'Styling hooks', 'Gotchas', 'When to use', 'Rules'])
+    if (!doc.includes(`## ${heading}\n`)) errors.push(`${name}: section "${heading}" is missing`);
   for (const [, body] of code.matchAll(/export type \w+(?:Props|Options) = [^{;]*\{\n([\s\S]*?)\n\};/g))
     for (const [, prop] of body.matchAll(/^ {2}'?([\w-]+)'?\??:/gm))
       if (!doc.includes(`| \`${prop}\` |`)) errors.push(`${name}: prop "${prop}" is not documented`);

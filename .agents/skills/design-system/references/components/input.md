@@ -1,54 +1,114 @@
 # Input
 
-A single-line text field with its label, help and error.
+A single-line text field with its label, help text and error wired together. Use it for short free text.
 
-## When to use
-- Short free text: names, email, search
+<!-- playground: input -->
 
-## When not to use
-- Choosing from known options: use Select
-- Yes or no: use Checkbox or Switch
-- Several lines of text: not covered yet
+## Examples
 
-## Implementation
+### Label and description
+
+Help text sits under the field and is announced with it.
+
+<!-- example: input/basic -->
+
+### Invalid
+
+Passing `error` marks the field invalid and shows the message.
+
+<!-- example: input/invalid -->
+
+### Disabled and read-only
+
+Use `readOnly` when the value should still be selectable.
+
+<!-- example: input/disabled -->
+
+### Controlled
+
+Read each change with `onValueChange`.
+
+<!-- example: input/controlled -->
+
+## Import
+
 ```tsx
 import { Input } from '../src';
+import type { InputProps } from '../src';
+```
 
-<Input label="Email" type="email" autoComplete="email" description="We send receipts here." />
-<Input label="Project name" error="Enter a project name." />
+## Anatomy
+
+```
+Field
+├─ Label
+├─ Control (input)
+├─ Description   (optional)
+└─ Error         (when `error` is set)
 ```
 
 ## Props
-| Prop | Type | Default | Notes |
+
+| Part | Prop | Values (default) | Note |
 | --- | --- | --- | --- |
-| `label` | `ReactNode` |  | Required |
-| `description` | `ReactNode` |  | Help text |
-| `error` | `ReactNode` |  | Marks the field invalid |
-| `disabled` | `boolean` | false |  |
-| `...rest` | `Base UI Field.Control props` |  | `type`, `value`, `onValueChange`, `inputMode` |
+| Input | `label` | `ReactNode` **required** | Visible label |
+| Input | `description` | `ReactNode` | Help text |
+| Input | `error` | `ReactNode` | Marks the field invalid |
+| Input | `disabled` | `boolean` (`false`) |  |
+| Input | `value` | `string` | Controlled value |
+| Input | `defaultValue` | `string \| number` | Initial value |
+| Input | `onValueChange` | `(value, eventDetails) => void` | Fires on each change |
+| Input | `type` | `string` (`'text'`) | Any native input type |
+| Input | `className` | `string \| (state) => string` | On the `input` |
+| Input | `...props` | `input` attributes except `size` | `name`, `required`, `inputMode`, `autoComplete`, `placeholder` |
 
-## Variants and states
-- Rest, focus, invalid, disabled
+## Keyboard
 
-## Interaction
-- Clicking the label focuses the field
+| Key | Action |
+| --- | --- |
+| Tab | Move focus into and out of the field |
 
 ## Accessibility
-- Label, description and error are linked to the input by Base UI
-- State the error in words, not by colour alone
 
-## Responsive and touch
-- Full width of its container
-- 16px text on touch, so iOS does not zoom
+- Label, description and error are linked by Base UI.
+- Errors are text, not colour alone.
+
+## Styling hooks
+
+Classes `ds-field`, `ds-input`. Attributes on the input: `data-invalid`, `data-disabled`, `data-focused`, `data-filled`.
+
+<!-- tokens: input -->
+
+## Gotchas
+
+- There is no size or icon prop yet.
+- `error` is what you pass; the component does not validate for you.
+- A placeholder disappears on typing, so never use it as the label.
+
+## Patterns
+
+Say how to fix it.
+
+```tsx
+// Don't
+<Input label="Email" error="Invalid input" />
+
+// Do
+<Input label="Email" error="Enter an address like name@example.com." />
+```
+
+## When to use
+
+- Names, email, search and other short text
+
+## When not to use
+
+- A fixed set of options: use Select
+- Yes or no: use Checkbox or Switch
+- Several lines: not covered yet
 
 ## Rules
-- `rule/input-label-visible`: Always pass a visible `label`; a placeholder is not a label.
+
+- `rule/input-label-visible`: Always pass a visible `label`.
 - `rule/input-error-fix`: Write errors that say how to fix the problem.
-- `rule/input-input-type`: Set `type`, `inputMode` and `autoComplete` so phones show the right keyboard.
-
-## Do
-- Validate after the user leaves the field or submits
-
-## Don't
-- Show errors while the first value is still being typed
-- Put required information only in the placeholder
+- `rule/input-input-type`: Set `type`, `inputMode` and `autoComplete` for phone keyboards.

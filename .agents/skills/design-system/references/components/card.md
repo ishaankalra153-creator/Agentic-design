@@ -2,48 +2,92 @@
 
 A container for one subject and its actions.
 
-## When to use
-- Grouping content in a grid or list
+<!-- playground: card -->
 
-## When not to use
-- Wrapping a whole page
-- Spacing alone is enough to group
+## Examples
 
-## Implementation
+### Variants
+
+Outlined by default; raised for content that sits above the page.
+
+<!-- example: card/variants -->
+
+### Free content
+
+Any content can sit between the title and footer.
+
+<!-- example: card/content -->
+
+## Import
+
 ```tsx
-import { Button, Card, CardDescription, CardFooter, CardTitle } from '../src';
+import { Card, CardDescription, CardFooter, CardTitle } from '../src';
+import type { CardProps, CardTitleProps } from '../src';
+```
 
-<Card>
-  <CardTitle>Starter plan</CardTitle>
-  <CardDescription>For small teams.</CardDescription>
-  <CardFooter><Button variant="secondary">Choose Starter</Button></CardFooter>
-</Card>
+## Anatomy
+
+```
+Card (article)
+├─ CardTitle (h3)
+├─ CardDescription (p)
+├─ your content
+└─ CardFooter (div)
 ```
 
 ## Props
-| Prop | Type | Default | Notes |
+
+| Part | Prop | Values (default) | Note |
 | --- | --- | --- | --- |
-| `variant` | `'outlined' \| 'raised'` | 'outlined' |  |
-| `as` | `'h2' \| 'h3' \| 'h4'` | 'h3' | On `CardTitle` |
-| `...rest` | `article props` |  |  |
+| Card | `variant` | `outlined` \| `raised` (`'outlined'`) |  |
+| Card | `...props` | `article` attributes |  |
+| CardTitle | `as` | `h2` \| `h3` \| `h4` (`'h3'`) | Match the page outline |
+| CardDescription | `...props` | `p` attributes |  |
+| CardFooter | `...props` | `div` attributes | Wraps actions |
 
-## Variants and states
-- Outlined, raised
+## Keyboard
 
-## Interaction
-- The card itself is not clickable; put a link or button inside
+| Key | Action |
+| --- | --- |
+| Tab | Reaches the controls inside; the card itself is not focusable |
 
 ## Accessibility
-- Use a heading for the title; pick its level to fit the page
 
-## Responsive and touch
-- Fills its grid column; lay cards out with `auto-fit` grids
+- Use a heading level that fits the page.
+- The card is not a button; put a link or button inside.
+
+## Styling hooks
+
+Classes `ds-card`, `ds-card-title`, `ds-card-description`, `ds-card-footer`. Attribute: `data-variant`.
+
+<!-- tokens: card -->
+
+## Gotchas
+
+- There is no clickable-card prop.
+- Card fills its grid column; set the layout on the parent.
+
+## Patterns
+
+Do not nest cards.
+
+```tsx
+// Don't
+<Card><Card>Details</Card></Card>
+
+// Do
+<Card><CardTitle>Details</CardTitle></Card>
+```
+
+## When to use
+
+- Grouping related content in a grid or list
+
+## When not to use
+
+- Wrapping a whole page
+- When spacing alone groups well
 
 ## Rules
-- `rule/card-no-nesting`: Do not put cards inside cards.
 
-## Do
-- Keep one primary action
-
-## Don't
-- Make the whole card a hidden button
+- `rule/card-no-nesting`: No cards inside cards.
