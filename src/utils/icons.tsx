@@ -20,3 +20,4 @@ export const WarningIcon = icon('M8 6.5V9M8 11h.01M7 2.9L1.9 11.7a1.1 1.1 0 001 
 export const PlusIcon = icon('M3.5 8h9M8 3.5v9');
 export const BackIcon = icon('M10 3L5 8l5 5');
 export const ArrowBackIcon = icon('M13 8H3M7.5 3.5L3 8l4.5 4.5');
+export const SearchIcon = icon('M7 2.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9zM10.5 10.5L13.5 13.5');

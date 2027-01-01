@@ -1,0 +1,48 @@
+{
+  "date-picker": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "day"
+        ],
+        "variants": [
+          "ios",
+          "android"
+        ]
+      }
+    },
+    "bg": {
+      "rest": {
+        "$value": "{color.bg.overlay.rest}"
+      }
+    },
+    "fg": {
+      "rest": {
+        "$value": "{color.fg.neutral.rest}"
+      }
+    },
+    "day": {
+      "bg": {
+        "hover": {
+          "$value": "{color.bg.neutral.hover}"
+        },
+        "selected": {
+          "$value": "{color.bg.primary.rest}"
+        }
+      },
+      "fg": {
+        "selected": {
+          "$value": "{color.fg.primary.on}"
+        }
+      },
+      "border": {
+        "rest": {
+          "$value": "{color.border.primary.rest}"
+        }
+      },
+      "radius": {
+        "$value": "{radius.pill}"
+      }
+    }
+  }
+}

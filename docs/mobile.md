@@ -24,3 +24,23 @@ Set it once at the root. Any component also takes a `platform` prop.
 | Main action | In the top bar | Floating action button | Fab (Android only) |
 | Side navigation | Not typical | Navigation drawer | Drawer |
 | On and off, choices | Switch, segmented control | Switch, segmented button | Switch, Segmented Control |
+| Lists and settings | Inset grouped list, swipe actions | List, swipe actions | List |
+| Search | Search field with Cancel | Search bar | Search Bar |
+| Brief messages | Top banner | Snackbar | Snackbar |
+| Date and time | Wheels | Calendar; wheels for time | Date Picker, Time Picker |
+
+## Not built yet
+
+| Need | Use for now |
+| --- | --- |
+| Pull to refresh | A refresh button in Top Bar |
+| Long-press context menu | List swipe actions or Action Sheet |
+| Navigation rail for tablets | Tab Bar |
+| Material clock dial and 12-hour time | Time Picker |
+| Date ranges | Two Date Pickers |
+| Chips | Toggle Group |
+| Page dots and carousel | None |
+
+## Tested
+
+Checked in Chromium with touch emulation. Not tested on physical phones, in Safari, or with VoiceOver or TalkBack.

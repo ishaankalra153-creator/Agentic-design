@@ -338,3 +338,7 @@ button.token-name { cursor: pointer; }
 .phone { display: flex; flex-direction: column; flex: 1 1 15rem; max-width: 20rem; width: 100%; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--ds-radius-overlay); background: var(--ds-color-bg-canvas-rest); }
 .canvas > .phone { flex: none; }
 .phone-body { min-height: 8rem; display: grid; place-items: center; margin: 0; color: var(--muted); }
+.phone-note { margin: 0; padding: var(--ds-space-inset-sm) var(--ds-space-inset-md); color: var(--muted); font-size: 0.8125rem; }
+.phone > .ds-search { padding: var(--ds-space-inset-sm); box-sizing: border-box; }
+.phone > .ds-list[data-platform="ios"] { box-sizing: border-box; padding-inline: var(--ds-space-inset-sm); }
+.canvas .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

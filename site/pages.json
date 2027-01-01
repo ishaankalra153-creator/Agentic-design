@@ -348,6 +348,48 @@
   "category": "Buttons"
  },
  {
+  "path": "/mobile/list",
+  "title": "List",
+  "group": "Mobile",
+  "source": ".agents/skills/design-system/references/components/list.md",
+  "category": "Lists and search"
+ },
+ {
+  "path": "/mobile/search-bar",
+  "title": "Search Bar",
+  "group": "Mobile",
+  "source": ".agents/skills/design-system/references/components/search-bar.md",
+  "category": "Lists and search"
+ },
+ {
+  "path": "/mobile/snackbar",
+  "title": "Snackbar",
+  "group": "Mobile",
+  "source": ".agents/skills/design-system/references/components/snackbar.md",
+  "category": "Feedback"
+ },
+ {
+  "path": "/mobile/wheel-picker",
+  "title": "Wheel Picker",
+  "group": "Mobile",
+  "source": ".agents/skills/design-system/references/components/wheel-picker.md",
+  "category": "Pickers"
+ },
+ {
+  "path": "/mobile/date-picker",
+  "title": "Date Picker",
+  "group": "Mobile",
+  "source": ".agents/skills/design-system/references/components/date-picker.md",
+  "category": "Pickers"
+ },
+ {
+  "path": "/mobile/time-picker",
+  "title": "Time Picker",
+  "group": "Mobile",
+  "source": ".agents/skills/design-system/references/components/time-picker.md",
+  "category": "Pickers"
+ },
+ {
   "path": "/patterns/records-list",
   "title": "Records list",
   "group": "Patterns",

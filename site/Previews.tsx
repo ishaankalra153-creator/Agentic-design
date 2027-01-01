@@ -46,4 +46,10 @@ export const previews: Record<string, ReactNode> = {
   'action-sheet': <div className="mini mini-actions"><b>Share</b><b>Duplicate</b><b data-danger>Delete</b></div>,
   'alert-dialog': <div className="mini mini-actions"><strong>Delete draft?</strong><b>Cancel</b><b data-danger>Delete</b></div>,
   fab: <Fab icon={<PlusIcon />} label="Compose" extended />,
+  list: <div className="mini mini-card mini-table"><span><i>Profile</i><i>›</i></span><span><i>Plan</i><i>Team</i></span></div>,
+  'search-bar': <div className="mini mini-card mini-bar"><i>⌕ Search</i></div>,
+  snackbar: <div className="mini mini-card mini-bar"><span>Archived</span><strong>Undo</strong></div>,
+  'wheel-picker': <div className="mini mini-actions"><span>11</span><b>12</b><span>13</span></div>,
+  'date-picker': <div className="mini mini-actions"><strong>January</strong><span>13 14 15 16 17</span></div>,
+  'time-picker': <div className="mini mini-actions"><b>08 : 30</b></div>,
 };

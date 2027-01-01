@@ -1,0 +1,38 @@
+{
+  "search-bar": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "field"
+        ],
+        "variants": [
+          "ios",
+          "android"
+        ]
+      }
+    },
+    "bg": {
+      "rest": {
+        "$value": "{color.bg.muted.rest}"
+      }
+    },
+    "fg": {
+      "rest": {
+        "$value": "{color.fg.neutral.rest}"
+      }
+    },
+    "radius": {
+      "$value": "{radius.pill}"
+    },
+    "ios": {
+      "height": {
+        "$value": "{size.control.md}"
+      }
+    },
+    "android": {
+      "height": {
+        "$value": "{size.mobile.fab}"
+      }
+    }
+  }
+}

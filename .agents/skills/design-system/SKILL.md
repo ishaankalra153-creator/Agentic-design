@@ -50,6 +50,12 @@ Set the platform with `PlatformProvider`. See [mobile overview](../../../docs/mo
 - [action-sheet](references/components/action-sheet.md)
 - [alert-dialog](references/components/alert-dialog.md)
 - [fab](references/components/fab.md)
+- [list](references/components/list.md)
+- [search-bar](references/components/search-bar.md)
+- [snackbar](references/components/snackbar.md)
+- [wheel-picker](references/components/wheel-picker.md)
+- [date-picker](references/components/date-picker.md)
+- [time-picker](references/components/time-picker.md)
 
 ## Foundations
 - [color](references/foundations/color.md)

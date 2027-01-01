@@ -1,0 +1,50 @@
+{
+  "snackbar": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "action"
+        ],
+        "variants": [
+          "ios",
+          "android"
+        ]
+      }
+    },
+    "bg": {
+      "rest": {
+        "$value": "{color.bg.inverse.rest}"
+      }
+    },
+    "fg": {
+      "rest": {
+        "$value": "{color.fg.inverse.on}"
+      }
+    },
+    "radius": {
+      "$value": "{radius.control}"
+    },
+    "shadow": {
+      "$value": "{shadow.modal}"
+    },
+    "layer": {
+      "$value": "{layer.toast}"
+    },
+    "duration": {
+      "$value": "{motion.duration.overlay}"
+    },
+    "easing": {
+      "$value": "{motion.easing.enter}"
+    },
+    "padding": {
+      "$value": "{space.inset.md}"
+    },
+    "action": {
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.inverse.on}"
+        }
+      }
+    }
+  }
+}
