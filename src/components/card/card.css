@@ -1,0 +1,15 @@
+.ds-card {
+  display: flex; flex-direction: column; gap: var(--ds-card-gap); min-width: 0;
+  padding: var(--ds-card-padding);
+  border: var(--ds-card-border-width) solid var(--ds-card-border-rest);
+  border-radius: var(--ds-card-radius);
+  background: var(--ds-card-bg-rest); color: var(--ds-card-fg-rest);
+}
+.ds-card[data-variant="raised"] { box-shadow: var(--ds-card-shadow); }
+.ds-card-title {
+  margin: 0;
+  font-size: var(--ds-typography-title-font-size); line-height: var(--ds-typography-title-line-height);
+  font-weight: var(--ds-typography-title-font-weight); letter-spacing: var(--ds-typography-title-letter-spacing);
+}
+.ds-card-description { margin: 0; color: var(--ds-color-fg-neutral-muted); }
+.ds-card-footer { display: flex; flex-wrap: wrap; gap: var(--ds-space-gap-sm); }

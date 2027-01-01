@@ -91,7 +91,7 @@ Add the new name, point consumers to it, then delete the old one in a later rele
 
 ## Checklist for people and agents
 
-- [ ] Right tier, using the four-step test in [naming](naming.md)
-- [ ] Both themes updated
-- [ ] Contrast pairs added for new colour combinations
-- [ ] `npm run build` passes
+- Right tier, using the four-step test in [naming](naming.md)
+- Both themes updated
+- Contrast pairs added for new colour combinations
+- `npm run build` passes

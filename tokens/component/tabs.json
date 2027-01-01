@@ -1,0 +1,67 @@
+{
+  "tabs": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "list",
+          "tab",
+          "indicator"
+        ],
+        "variants": []
+      }
+    },
+    "list": {
+      "gap": {
+        "$value": "{space.gap.xs}"
+      },
+      "border-width": {
+        "$value": "{border-width.default}"
+      },
+      "border": {
+        "rest": {
+          "$value": "{color.border.neutral.rest}"
+        }
+      }
+    },
+    "tab": {
+      "height": {
+        "md": {
+          "$value": "{size.control.md}"
+        }
+      },
+      "padding-x": {
+        "$value": "{space.inset.sm}"
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.neutral.muted}"
+        },
+        "hover": {
+          "$value": "{color.fg.neutral.rest}"
+        },
+        "selected": {
+          "$value": "{color.fg.neutral.rest}"
+        },
+        "disabled": {
+          "$value": "{color.fg.neutral.disabled}"
+        }
+      }
+    },
+    "indicator": {
+      "height": {
+        "$value": "{border-width.focus}"
+      },
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.primary.rest}"
+        }
+      },
+      "duration": {
+        "$value": "{motion.duration.enter}"
+      },
+      "easing": {
+        "$value": "{motion.easing.move}"
+      }
+    }
+  }
+}

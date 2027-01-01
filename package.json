@@ -4,7 +4,36 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "vite",
+    "tokens": "node scripts/validate.mjs && node scripts/build.mjs",
     "validate": "node scripts/validate.mjs",
-    "build": "node scripts/validate.mjs && node scripts/build.mjs"
+    "typecheck": "tsc -p .",
+    "lint": "node scripts/check-styles.mjs && node scripts/check-docs.mjs",
+    "check": "npm run tokens && npm run lint && npm run typecheck",
+    "build": "npm run check && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@fontsource-variable/geist": "^6.0.2",
+    "@fontsource-variable/geist-mono": "^6.0.2",
+    "mermaid": "^13.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "react-router-dom": "^7.18.8",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "description": "Token-first design system on Base UI",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./dist/tokens.css"
   }
 }

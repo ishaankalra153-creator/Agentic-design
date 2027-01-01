@@ -2,14 +2,38 @@
 
 Foundation-first design system: design tokens first, Base UI components second.
 
-**Status:** foundations and token architecture. No components yet.
+Ten components on Base UI, a documentation site that renders them, and guidance files for coding agents.
+
+Button, Input, Checkbox, Switch, Select, Dialog, Menu, Tabs, Card, Toast.
 
 ```bash
-npm run validate   # tier rules, naming, references, theme parity, contrast
-npm run build      # validate, then generate dist/tokens.css and the reference page
+npm install
+npm run dev      # documentation site
+npm run check    # token rules, contrast, style lint, prop docs, types
+npm run build    # check, then build the site into site-dist/
 ```
 
-No dependencies to install. Node 18 or later.
+Requires Node 20.19 or later.
+
+## Use the components
+
+The source is consumed directly; it is not published to npm yet.
+
+```tsx
+import { Button, ToastProvider } from './src';
+```
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `tokens/` | Token source (DTCG JSON) |
+| `dist/tokens.css` | Generated CSS variables |
+| `src/components/` | One folder per component |
+| `site/` | Documentation site and demos |
+| `.agents/skills/design-system/` | Guidance for agents, also rendered by the site |
+| `scripts/` | Token build and checks |
+| `docs/` | Token docs, decisions, research notes |
 
 ## Use the tokens
 
@@ -19,7 +43,7 @@ No dependencies to install. Node 18 or later.
 
 Set `data-theme="dark"` on `<html>` or any subtree for dark mode.
 
-Geist is the typeface. The tokens name it but do not load it: install the `geist` package (or self-host the fonts) in the app that consumes them.
+Geist is the typeface. The tokens name it but do not load it: load `geist` or `@fontsource-variable/geist` in the consuming app.
 
 ## Docs
 

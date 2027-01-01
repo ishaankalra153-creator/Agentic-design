@@ -41,6 +41,9 @@
         },
         "active": {
           "$value": "{color.neutral.200}"
+        },
+        "strong": {
+          "$value": "{color.neutral.500}"
         }
       },
       "primary": {

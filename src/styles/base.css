@@ -1,0 +1,22 @@
+@import "../../dist/tokens.css";
+
+.ds-icon { width: var(--ds-size-icon-md); height: var(--ds-size-icon-md); flex: none; }
+
+/* One focus treatment for every interactive part. */
+.ds-focusable:focus-visible {
+  outline: var(--ds-border-width-focus) solid var(--ds-color-border-focus-rest);
+  outline-offset: var(--ds-border-width-focus);
+}
+
+.ds-text-label {
+  font-family: var(--ds-typography-label-font-family);
+  font-size: var(--ds-typography-label-font-size);
+  line-height: var(--ds-typography-label-line-height);
+  font-weight: var(--ds-typography-label-font-weight);
+}
+.ds-text-body {
+  font-family: var(--ds-typography-body-font-family);
+  font-size: var(--ds-typography-body-font-size);
+  line-height: var(--ds-typography-body-line-height);
+  font-weight: var(--ds-typography-body-font-weight);
+}

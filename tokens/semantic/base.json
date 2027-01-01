@@ -75,6 +75,26 @@
       },
       "page": {
         "$value": "{size.1200}"
+      },
+      "menu": {
+        "$value": "{size.200}"
+      },
+      "toast": {
+        "$value": "{size.360}"
+      }
+    },
+    "toggle": {
+      "box": {
+        "$value": "{size.18}"
+      },
+      "track-width": {
+        "$value": "{size.36}"
+      },
+      "track-height": {
+        "$value": "{size.20}"
+      },
+      "thumb": {
+        "$value": "{size.16}"
       }
     }
   },
@@ -91,6 +111,9 @@
     },
     "pill": {
       "$value": "{radius.full}"
+    },
+    "indicator": {
+      "$value": "{radius.sm}"
     }
   },
   "border-width": {
@@ -155,6 +178,9 @@
       },
       "overlay": {
         "$value": "{duration.250}"
+      },
+      "hover": {
+        "$value": "{duration.120}"
       }
     },
     "easing": {
@@ -170,6 +196,9 @@
       },
       "drawer": {
         "$value": "{easing.drawer}"
+      },
+      "color": {
+        "$value": "{easing.standard}"
       }
     },
     "scale": {
@@ -179,6 +208,9 @@
       },
       "rest": {
         "$value": "{scale.100}"
+      },
+      "enter": {
+        "$value": "{scale.96}"
       }
     }
   },

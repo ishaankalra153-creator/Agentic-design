@@ -30,7 +30,10 @@ const out = [
   block('[data-theme="dark"]', `  color-scheme: dark;\n${decls('semantic', themes.dark)}`),
   // Re-declared on [data-theme] so nested themed subtrees re-resolve the var() chain.
   block(':root, [data-theme]', decls('component', component)),
-  `@media (prefers-reduced-motion: reduce) {\n  :root {\n${[...base.keys()].filter((k) => k.startsWith('motion.duration.')).map((k) => `    ${cssName('semantic', k)}: var(--ds-ref-duration-0);`).join('\n')}\n    ${cssName('semantic', 'motion.scale.press')}: var(--ds-ref-scale-100);\n  }\n}\n`,
+  // Touch: every control reaches a 44px target.
+  `@media (pointer: coarse) {\n  :root {\n    --ds-size-control-sm: var(--ds-ref-size-44);\n    --ds-size-control-md: var(--ds-ref-size-44);\n  }\n}\n`,
+  // Reduced motion: keep fades, remove scaling. Components remove translation.
+  `@media (prefers-reduced-motion: reduce) {\n  :root {\n    --ds-motion-scale-press: var(--ds-ref-scale-100);\n    --ds-motion-scale-enter: var(--ds-ref-scale-100);\n  }\n}\n`,
 ].join('\n');
 mkdirSync(join(root, 'dist'), { recursive: true });
 writeFileSync(join(root, 'dist/tokens.css'), out);

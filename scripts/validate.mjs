@@ -92,6 +92,7 @@ for (const r of ['success', 'warning', 'info']) pairs.push([`fg.${r}.on`, `bg.${
 for (const r of ['primary', 'destructive', 'success', 'warning', 'info']) {
   pairs.push([`fg.${r}.text`, 'bg.canvas.rest', 4.5], [`fg.${r}.text`, `bg.${r}.subtle`, 4.5]);
 }
+pairs.push(['fg.primary.on', 'bg.neutral.strong', 3]);
 for (const b of ['focus.rest', 'neutral.strong', 'destructive.rest']) pairs.push([`border.${b}`, 'bg.canvas.rest', 3], [`border.${b}`, 'bg.surface.rest', 3]);
 
 let checked = 0;

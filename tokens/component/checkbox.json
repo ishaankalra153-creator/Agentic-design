@@ -1,0 +1,59 @@
+{
+  "checkbox": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "indicator"
+        ],
+        "variants": []
+      }
+    },
+    "width": {
+      "$value": "{size.toggle.box}"
+    },
+    "height": {
+      "$value": "{size.toggle.box}"
+    },
+    "radius": {
+      "$value": "{radius.indicator}"
+    },
+    "border-width": {
+      "$value": "{border-width.default}"
+    },
+    "gap": {
+      "$value": "{space.gap.sm}"
+    },
+    "bg": {
+      "rest": {
+        "$value": "{color.bg.surface.rest}"
+      },
+      "checked": {
+        "$value": "{color.bg.primary.rest}"
+      },
+      "disabled": {
+        "$value": "{color.bg.disabled.rest}"
+      }
+    },
+    "border": {
+      "rest": {
+        "$value": "{color.border.neutral.strong}"
+      },
+      "checked": {
+        "$value": "{color.bg.primary.rest}"
+      },
+      "invalid": {
+        "$value": "{color.border.destructive.rest}"
+      }
+    },
+    "indicator": {
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.primary.on}"
+        },
+        "disabled": {
+          "$value": "{color.fg.neutral.disabled}"
+        }
+      }
+    }
+  }
+}

@@ -1,8 +1,9 @@
-# Rules for agents
+# Agent instructions
+
+Before any UI work, load `.agents/skills/design-system/SKILL.md`.
 
 - Edit `tokens/*.json`. Never edit `dist/` or `docs/tokens/reference.md`.
-- Read `docs/tokens/naming.md` before adding any token.
-- No hardcoded colours, spacing, radii, shadows, durations or z-indexes in component code.
+- No hardcoded colours, spacing, radii, shadows, durations or z-indexes in component CSS.
 - Update light and dark together.
-- Run `npm run build` before finishing. Do not weaken a validator rule to make it pass; raise it with a person.
-- Build components only on Base UI, and only on these tokens.
+- Build interactive components on Base UI.
+- Run `npm run check` before finishing. Do not weaken a check to make it pass; raise it with a person.

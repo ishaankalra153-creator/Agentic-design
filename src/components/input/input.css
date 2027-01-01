@@ -1,0 +1,19 @@
+.ds-field { display: flex; flex-direction: column; gap: var(--ds-space-gap-xs); min-width: 0; }
+.ds-field-label { color: var(--ds-color-fg-neutral-rest); }
+.ds-field-description { margin: 0; color: var(--ds-color-fg-neutral-muted); }
+.ds-field-error { color: var(--ds-color-fg-destructive-text); }
+.ds-input {
+  box-sizing: border-box; width: 100%;
+  height: var(--ds-input-height-md);
+  padding-inline: var(--ds-input-padding-x);
+  border: var(--ds-input-border-width) solid var(--ds-input-border-rest);
+  border-radius: var(--ds-input-radius);
+  background: var(--ds-input-bg-rest); color: var(--ds-input-fg-rest);
+  font-family: var(--ds-typography-body-font-family); font-size: var(--ds-typography-body-font-size);
+}
+.ds-input::placeholder { color: var(--ds-input-placeholder-fg-rest); }
+.ds-input:focus { border-color: var(--ds-input-border-focus); }
+.ds-input[data-invalid] { border-color: var(--ds-input-border-invalid); }
+.ds-input[data-disabled] { background: var(--ds-input-bg-disabled); color: var(--ds-input-fg-disabled); cursor: not-allowed; }
+/* 16px stops iOS Safari zooming the page on focus. */
+@media (pointer: coarse) { .ds-input { font-size: var(--ds-typography-body-lg-font-size); } }

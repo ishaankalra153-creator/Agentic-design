@@ -4,6 +4,8 @@
 
 ```mermaid
 flowchart LR
+  accTitle: Token tiers
+  accDescr: Primitive tokens feed semantic tokens, which feed component tokens, which style components
   P["Primitive<br/>raw values<br/>color.blue.600"] --> S["Semantic<br/>intent<br/>color.bg.primary.rest"] --> C["Component<br/>usage<br/>button.primary.bg.rest"] --> UI["Component CSS"]
 ```
 
@@ -28,6 +30,8 @@ Rules 1 to 3 are enforced by `npm run validate`. Rule 4 needs a CSS linter, to b
 
 ```mermaid
 flowchart TD
+  accTitle: One token chain
+  accDescr: The primary button background resolves to a different blue in light and dark
   A["button.primary.bg.rest"] --> B["color.bg.primary.rest"]
   B -->|light| L["color.blue.600"]
   B -->|dark| D["color.blue.400"]

@@ -1,0 +1,84 @@
+{
+  "toast": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "title",
+          "description",
+          "icon"
+        ],
+        "variants": [
+          "success",
+          "destructive"
+        ]
+      }
+    },
+    "width": {
+      "$value": "{size.container.toast}"
+    },
+    "radius": {
+      "$value": "{radius.surface}"
+    },
+    "padding": {
+      "$value": "{space.inset.md}"
+    },
+    "gap": {
+      "$value": "{space.gap.md}"
+    },
+    "shadow": {
+      "$value": "{shadow.overlay}"
+    },
+    "layer": {
+      "$value": "{layer.toast}"
+    },
+    "border-width": {
+      "$value": "{border-width.default}"
+    },
+    "duration": {
+      "$value": "{motion.duration.overlay}"
+    },
+    "easing": {
+      "$value": "{motion.easing.enter}"
+    },
+    "bg": {
+      "rest": {
+        "$value": "{color.bg.overlay.rest}"
+      }
+    },
+    "fg": {
+      "rest": {
+        "$value": "{color.fg.neutral.rest}"
+      }
+    },
+    "border": {
+      "rest": {
+        "$value": "{color.border.neutral.rest}"
+      }
+    },
+    "description": {
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.neutral.muted}"
+        }
+      }
+    },
+    "success": {
+      "icon": {
+        "fg": {
+          "rest": {
+            "$value": "{color.fg.success.text}"
+          }
+        }
+      }
+    },
+    "destructive": {
+      "icon": {
+        "fg": {
+          "rest": {
+            "$value": "{color.fg.destructive.text}"
+          }
+        }
+      }
+    }
+  }
+}

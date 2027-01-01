@@ -1,0 +1,7 @@
+/* Shared row layout for Checkbox and Switch. */
+.ds-choice {
+  display: inline-flex; align-items: center; gap: var(--ds-space-gap-sm);
+  min-height: var(--ds-size-control-md);
+  color: var(--ds-color-fg-neutral-rest); cursor: pointer;
+}
+.ds-choice:has([data-disabled]) { color: var(--ds-color-fg-neutral-disabled); cursor: not-allowed; }

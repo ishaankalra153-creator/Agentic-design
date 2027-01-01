@@ -1,0 +1,39 @@
+.ds-toast-viewport {
+  position: fixed; right: var(--ds-space-inset-md); bottom: calc(var(--ds-space-inset-md) + env(safe-area-inset-bottom));
+  z-index: var(--ds-toast-layer);
+  display: flex; flex-direction: column-reverse; gap: var(--ds-space-gap-sm);
+  width: min(var(--ds-toast-width), calc(100vw - 2 * var(--ds-space-inset-md)));
+}
+.ds-toast {
+  display: flex; align-items: flex-start; gap: var(--ds-toast-gap);
+  box-sizing: border-box; padding: var(--ds-toast-padding);
+  border: var(--ds-toast-border-width) solid var(--ds-toast-border-rest);
+  border-radius: var(--ds-toast-radius);
+  background: var(--ds-toast-bg-rest); color: var(--ds-toast-fg-rest); box-shadow: var(--ds-toast-shadow);
+  transform: translateX(var(--toast-swipe-movement-x)) translateY(var(--toast-swipe-movement-y));
+  touch-action: none; user-select: none;
+  transition:
+    opacity var(--ds-toast-duration) var(--ds-toast-easing),
+    transform var(--ds-toast-duration) var(--ds-toast-easing);
+}
+.ds-toast[data-swiping] { transition: none; }
+.ds-toast[data-limited] { display: none; }
+.ds-toast[data-starting-style], .ds-toast[data-ending-style] { opacity: var(--ds-opacity-hidden); transform: translateY(100%); }
+.ds-toast[data-type="success"] .ds-toast-icon { color: var(--ds-toast-success-icon-fg-rest); }
+.ds-toast[data-type="destructive"] .ds-toast-icon { color: var(--ds-toast-destructive-icon-fg-rest); }
+.ds-toast-content { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: var(--ds-space-gap-xs); min-width: 0; }
+.ds-toast-title { margin: 0; }
+.ds-toast-description { margin: 0; color: var(--ds-toast-description-fg-rest); }
+.ds-toast-action, .ds-toast-close {
+  border: 0; border-radius: var(--ds-radius-control);
+  background: var(--ds-color-bg-neutral-rest); cursor: pointer;
+}
+.ds-toast-action { min-height: var(--ds-size-control-sm); padding: 0; color: var(--ds-color-fg-primary-text); }
+.ds-toast-close {
+  display: inline-flex; flex: none; align-items: center; justify-content: center;
+  width: var(--ds-size-control-sm); height: var(--ds-size-control-sm); padding: 0; color: var(--ds-color-fg-neutral-muted);
+}
+@media (hover: hover) { .ds-toast-close:hover { background: var(--ds-color-bg-neutral-hover); } }
+@media (prefers-reduced-motion: reduce) {
+  .ds-toast[data-starting-style], .ds-toast[data-ending-style] { transform: none; }
+}

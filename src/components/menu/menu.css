@@ -1,0 +1,30 @@
+.ds-menu-positioner { z-index: var(--ds-menu-popup-layer); outline: 0; }
+.ds-menu-popup {
+  box-sizing: border-box; max-height: var(--available-height); overflow-y: auto;
+  padding: var(--ds-menu-popup-padding);
+  border: var(--ds-menu-popup-border-width) solid var(--ds-menu-popup-border-rest);
+  border-radius: var(--ds-menu-popup-radius);
+  background: var(--ds-menu-popup-bg-rest); color: var(--ds-menu-popup-fg-rest);
+  box-shadow: var(--ds-menu-popup-shadow); outline: 0;
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--ds-menu-popup-duration) var(--ds-menu-popup-easing),
+    transform var(--ds-menu-popup-duration) var(--ds-menu-popup-easing);
+}
+.ds-menu-popup[data-starting-style], .ds-menu-popup[data-ending-style] { opacity: var(--ds-opacity-hidden); transform: scale(var(--ds-motion-scale-enter)); }
+.ds-menu-popup[data-ending-style] { transition-duration: var(--ds-motion-duration-exit); }
+/* Keyboard-initiated opens and closes do not animate. */
+.ds-menu-popup[data-instant] { transition: none; }
+.ds-menu-item {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--ds-menu-item-gap); min-height: var(--ds-menu-item-height-md);
+  padding-inline: var(--ds-menu-item-padding-x); border-radius: var(--ds-menu-item-radius);
+  background: var(--ds-menu-item-bg-rest); color: var(--ds-menu-item-fg-rest);
+  cursor: pointer; user-select: none; outline: 0;
+}
+.ds-menu-item[data-highlighted] { background: var(--ds-menu-item-bg-highlighted); }
+.ds-menu-item[data-disabled] { color: var(--ds-menu-item-fg-disabled); cursor: not-allowed; }
+.ds-menu-popup { min-width: var(--ds-menu-popup-width); }
+.ds-menu-item[data-variant="destructive"] { color: var(--ds-menu-destructive-fg-rest); }
+.ds-menu-item[data-variant="destructive"][data-highlighted] { background: var(--ds-menu-destructive-bg-highlighted); }
+.ds-menu-separator { height: var(--ds-border-width-default); margin-block: var(--ds-space-gap-xs); background: var(--ds-menu-separator-bg-rest); }

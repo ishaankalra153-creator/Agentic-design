@@ -1,0 +1,108 @@
+{
+  "menu": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "popup",
+          "item",
+          "separator"
+        ],
+        "variants": [
+          "destructive"
+        ]
+      }
+    },
+    "popup": {
+      "radius": {
+        "$value": "{radius.surface}"
+      },
+      "padding": {
+        "$value": "{space.inset.xs}"
+      },
+      "shadow": {
+        "$value": "{shadow.overlay}"
+      },
+      "layer": {
+        "$value": "{layer.dropdown}"
+      },
+      "border-width": {
+        "$value": "{border-width.default}"
+      },
+      "duration": {
+        "$value": "{motion.duration.enter}"
+      },
+      "easing": {
+        "$value": "{motion.easing.enter}"
+      },
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.overlay.rest}"
+        }
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.neutral.rest}"
+        }
+      },
+      "border": {
+        "rest": {
+          "$value": "{color.border.neutral.rest}"
+        }
+      },
+      "width": {
+        "$value": "{size.container.menu}"
+      }
+    },
+    "item": {
+      "height": {
+        "md": {
+          "$value": "{size.control.md}"
+        }
+      },
+      "padding-x": {
+        "$value": "{space.inset.sm}"
+      },
+      "radius": {
+        "$value": "{radius.control}"
+      },
+      "gap": {
+        "$value": "{space.gap.sm}"
+      },
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.neutral.rest}"
+        },
+        "highlighted": {
+          "$value": "{color.bg.neutral.hover}"
+        }
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.neutral.rest}"
+        },
+        "disabled": {
+          "$value": "{color.fg.neutral.disabled}"
+        }
+      }
+    },
+    "separator": {
+      "bg": {
+        "rest": {
+          "$value": "{color.border.neutral.rest}"
+        }
+      }
+    },
+    "destructive": {
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.destructive.text}"
+        }
+      },
+      "bg": {
+        "highlighted": {
+          "$value": "{color.bg.destructive.subtle}"
+        }
+      }
+    }
+  }
+}
