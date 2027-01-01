@@ -12,7 +12,7 @@ const noop = () => {};
 export const previews: Record<string, ReactNode> = {
   accordion: <Accordion defaultValue={['a']} items={[{ value: 'a', title: 'Billing', content: 'Monthly.' }, { value: 'b', title: 'Limits', content: '' }]} />,
   alert: <Alert variant="success" title="Domain verified" />,
-  avatar: <div className="row"><Avatar name="Asha Rao" size="sm" /><Avatar name="Dev Mehta" /><Avatar name="Mia Chen" size="lg" /></div>,
+  avatar: <div className="row"><Avatar name="Priya Raman" size="sm" /><Avatar name="Marcus Chen" /><Avatar name="Elena Voss" size="lg" /></div>,
   badge: <div className="row"><Badge variant="success" dot>Live</Badge><Badge variant="primary">Review</Badge><Badge>Draft</Badge></div>,
   button: <div className="row"><Button>Publish</Button><Button variant="secondary">Preview</Button></div>,
   card: <div className="mini mini-card"><strong>Team plan</strong><span>Shared libraries.</span></div>,

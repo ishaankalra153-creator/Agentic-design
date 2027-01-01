@@ -22,51 +22,51 @@ const attrs = (v: Values, controls: Record<string, Control>) =>
     })
     .join('');
 
-const options = [{ value: 'in', label: 'India' }, { value: 'eu', label: 'Europe' }];
-const groups = [[{ label: 'Rename' }], [{ label: 'Delete', variant: 'destructive' as const }]];
-const items = [{ value: 'a', label: 'Overview', content: 'Summary.' }, { value: 'b', label: 'Activity', content: 'Changes.' }];
+const options = [{ value: 'progress', label: 'In progress' }, { value: 'review', label: 'In review' }, { value: 'done', label: 'Done' }];
+const groups = [[{ label: 'Copy link' }, { label: 'Duplicate' }], [{ label: 'Delete issue', variant: 'destructive' as const }]];
+const items = [{ value: 'a', label: 'Overview', content: 'Cut checkout from five steps to two.' }, { value: 'b', label: 'Issues', count: 18, content: '12 done, 4 in progress, 2 blocked.' }];
 
 /* The first value of each list is the component's default. */
-const button = { variant: ['primary', 'secondary', 'ghost', 'destructive'], size: ['md', 'sm', 'lg'], loading: false, disabled: false };
-const input = { disabled: false, readOnly: false };
-const checkbox = { indeterminate: false, disabled: false };
-const toggle = { size: ['md', 'sm'], side: ['start', 'end'], description: false, disabled: false };
+const button = { variant: ['primary', 'secondary', 'ghost', 'destructive'], size: ['md', 'sm', 'lg'], fullWidth: false, loading: false, disabled: false };
+const input = { size: ['md', 'sm', 'lg'], disabled: false, readOnly: false, optional: false };
+const checkbox = { variant: ['default', 'card'], indeterminate: false, disabled: false };
+const toggle = { size: ['md', 'sm'], side: ['start', 'end'], description: false, loading: false, disabled: false };
 const tabs = { variant: ['underline', 'segmented'], disabledSecondTab: false };
 const select = { disabled: false };
 const menu = { align: ['start', 'center', 'end'] };
-const card = { variant: ['outlined', 'raised'] };
-const toast = { variant: ['default', 'success', 'destructive'] };
+const card = { variant: ['outlined', 'raised'], selected: false };
+const toast = { variant: ['default', 'success', 'warning', 'destructive'] };
 
-const badge = { variant: ['neutral', 'primary', 'success', 'warning', 'destructive'], dot: false };
-const avatar = { size: ['md', 'sm', 'lg'] };
+const badge = { variant: ['neutral', 'primary', 'success', 'warning', 'destructive'], appearance: ['subtle', 'outline', 'solid'], size: ['md', 'sm'], dot: false };
+const avatar = { size: ['md', 'xs', 'sm', 'lg', 'xl'], shape: ['circle', 'square'], status: ['none', 'online', 'away', 'busy', 'offline'] };
 const tooltip = { side: ['top', 'bottom', 'left', 'right'], shortcut: false };
 const popover = { side: ['bottom', 'top', 'left', 'right'], align: ['center', 'start', 'end'] };
 const accordion = { multiple: false };
-const radio = { disabled: false, error: false };
+const radio = { variant: ['default', 'card'], orientation: ['vertical', 'horizontal'], disabled: false, error: false };
 const segmented = { size: ['md', 'sm'] };
 const slider = { showValue: true, disabled: false };
 const textarea = { disabled: false, error: false };
-const alert = { variant: ['info', 'success', 'warning', 'destructive'] };
-const radios = [{ value: 'solo', label: 'Solo' }, { value: 'team', label: 'Team' }];
+const alert = { variant: ['info', 'neutral', 'success', 'warning', 'destructive'] };
+const radios = [{ value: 'saver', label: 'Saver', description: 'Cabin bag only', meta: '$612' }, { value: 'flex', label: 'Flex', description: 'Checked bag, one change', meta: '$742' }];
 const views = [{ value: 'list', label: 'List' }, { value: 'board', label: 'Board' }];
-const faqs = [{ value: 'a', title: 'When am I billed?', content: 'Monthly.' }, { value: 'b', title: 'Can I cancel?', content: 'At any time.' }];
+const faqs = [{ value: 'a', title: 'Baggage', content: 'One cabin bag and one checked bag.' }, { value: 'b', title: 'Changes and refunds', content: 'One free change up to 24 hours before.' }];
 
 function ToastDemo({ v }: { v: Values }) {
   const { toast: show } = useToast();
-  return <Button variant="secondary" onClick={() => show({ title: 'Changes saved', variant: v.variant as 'success' })}>Show toast</Button>;
+  return <Button variant="secondary" onClick={() => show({ title: 'Itinerary shared', variant: v.variant as 'success' })}>Show toast</Button>;
 }
 
 function PaginationDemo({ v }: { v: Values }) {
   const [page, setPage] = useState(3);
   return <Pagination label="Preview pages" page={page} pageCount={12} onPageChange={setPage} size={v.size as 'md'} />;
 }
-const cityOptions = [{ value: 'del', label: 'Delhi' }, { value: 'mum', label: 'Mumbai' }, { value: 'pun', label: 'Pune' }];
-const styles = [{ value: 'b', label: 'Bold' }, { value: 'i', label: 'Italic' }];
-const crumbs = [{ label: 'Home', href: '#' }, { label: 'Projects', href: '#' }, { label: 'Design', href: '#' }, { label: 'Icons' }];
+const cityOptions = [{ value: 'LIS', label: 'Lisbon (LIS)' }, { value: 'BLR', label: 'Bengaluru (BLR)' }, { value: 'BER', label: 'Berlin (BER)' }];
+const styles = [{ value: 'wifi', label: 'Wi-Fi' }, { value: 'breakfast', label: 'Breakfast' }];
+const crumbs = [{ label: 'Wayfare Labs', href: '#' }, { label: 'Mobile app', href: '#' }, { label: 'Sprint 14', href: '#' }, { label: 'MOB-412' }];
 const multiple = { multiple: false, disabled: false };
 const numberSpec = { size: ['md', 'sm'], disabled: false };
 const toggles = { size: ['md', 'sm'], multiple: false, disabled: false };
-const progressSpec = { tone: ['default', 'success', 'destructive'], size: ['md', 'sm'] };
+const progressSpec = { tone: ['default', 'success', 'warning', 'destructive'], size: ['md', 'sm'] };
 const skeletonSpec = { shape: ['text', 'block', 'circle'] };
 const emptySpec = { size: ['md', 'sm'] };
 const tableSpec = { density: ['comfortable', 'compact'], selectable: false, loading: false };
@@ -160,23 +160,23 @@ const specs: Record<string, Spec> = {
 
   combobox: {
     controls: multiple,
-    render: (v) => <div className="stack"><Combobox key={String(v.multiple)} label="City" options={cityOptions} multiple={Boolean(v.multiple)} disabled={Boolean(v.disabled)} placeholder="Search" /></div>,
-    code: (v) => `<Combobox label="City" options={cities}${attrs(v, multiple)} />`,
+    render: (v) => <div className="stack"><Combobox key={String(v.multiple)} label="Airport" options={cityOptions} multiple={Boolean(v.multiple)} disabled={Boolean(v.disabled)} placeholder="Search" /></div>,
+    code: (v) => `<Combobox label="Airport" options={airports}${attrs(v, multiple)} />`,
   },
   'number-field': {
     controls: numberSpec,
-    render: (v) => <div className="stack"><NumberField label="Seats" defaultValue={5} min={1} size={v.size as 'md'} disabled={Boolean(v.disabled)} /></div>,
-    code: (v) => `<NumberField label="Seats" defaultValue={5} min={1}${attrs(v, numberSpec)} />`,
+    render: (v) => <div className="stack"><NumberField label="Travellers" defaultValue={5} min={1} size={v.size as 'md'} disabled={Boolean(v.disabled)} /></div>,
+    code: (v) => `<NumberField label="Travellers" defaultValue={5} min={1}${attrs(v, numberSpec)} />`,
   },
   'toggle-group': {
     controls: toggles,
-    render: (v) => <ToggleGroup key={String(v.multiple)} aria-label="Text style" options={styles} size={v.size as 'md'} multiple={Boolean(v.multiple)} disabled={Boolean(v.disabled)} />,
-    code: (v) => `<ToggleGroup aria-label="Text style" options={styles}${attrs(v, toggles)} />`,
+    render: (v) => <ToggleGroup key={String(v.multiple)} aria-label="Filters" options={styles} size={v.size as 'md'} multiple={Boolean(v.multiple)} disabled={Boolean(v.disabled)} />,
+    code: (v) => `<ToggleGroup aria-label="Filters" options={filters}${attrs(v, toggles)} />`,
   },
   progress: {
     controls: progressSpec,
-    render: (v) => <div className="stack"><Progress label="Uploading" value={64} tone={v.tone as 'default'} size={v.size as 'md'} /></div>,
-    code: (v) => `<Progress label="Uploading" value={64}${attrs(v, progressSpec)} />`,
+    render: (v) => <div className="stack"><Progress label="visa-letter.pdf" value={64} tone={v.tone as 'default'} size={v.size as 'md'} /></div>,
+    code: (v) => `<Progress label="visa-letter.pdf" value={64}${attrs(v, progressSpec)} />`,
   },
   skeleton: {
     controls: skeletonSpec,
@@ -185,19 +185,19 @@ const specs: Record<string, Spec> = {
   },
   'empty-state': {
     controls: emptySpec,
-    render: (v) => <EmptyState headingLevel={2} size={v.size as 'md'} title="No projects yet" description="Create one to start tracking work." actions={<Button size="sm">New project</Button>} />,
-    code: (v) => `<EmptyState${attrs(v, emptySpec)}\n  title="No projects yet"\n  description="Create one to start tracking work."\n  actions={<Button size="sm">New project</Button>}\n/>`,
+    render: (v) => <EmptyState headingLevel={2} size={v.size as 'md'} title="No trips yet" description="Itineraries and receipts collect here." actions={<Button size="sm">New trip</Button>} />,
+    code: (v) => `<EmptyState${attrs(v, emptySpec)}\n  title="No trips yet"\n  description="Itineraries and receipts collect here."\n  actions={<Button size="sm">New trip</Button>}\n/>`,
   },
   table: {
     controls: tableSpec,
     render: (v) => (
       <Table
-        caption="Files" density={v.density as 'compact'} selectable={Boolean(v.selectable)} loading={Boolean(v.loading)}
-        rows={[{ id: '1', name: 'Brief.pdf', size: '220 KB' }, { id: '2', name: 'Logo.svg', size: '12 KB' }]} rowKey={(r) => r.id}
+        caption="Travel documents" density={v.density as 'compact'} selectable={Boolean(v.selectable)} loading={Boolean(v.loading)}
+        rows={[{ id: '1', name: 'boarding-pass.pdf', size: '220 KB' }, { id: '2', name: 'visa-letter.pdf', size: '12 KB' }]} rowKey={(r) => r.id}
         columns={[{ key: 'name', header: 'Name', sortValue: (r) => r.name }, { key: 'size', header: 'Size', align: 'end' }]}
       />
     ),
-    code: (v) => `<Table caption="Files" columns={columns} rows={rows} rowKey={(r) => r.id}${attrs(v, tableSpec)} />`,
+    code: (v) => `<Table caption="Travel documents" columns={columns} rows={rows} rowKey={(r) => r.id}${attrs(v, tableSpec)} />`,
   },
   pagination: {
     controls: pageSpec,
@@ -217,44 +217,44 @@ const specs: Record<string, Spec> = {
 
   button: {
     controls: button,
-    render: (v) => <Button {...(v as object)}>Create project</Button>,
-    code: (v) => `<Button${attrs(v, button)}>Create project</Button>`,
+    render: (v) => <Button {...(v as object)}>Create issue</Button>,
+    code: (v) => `<Button${attrs(v, button)}>Create issue</Button>`,
   },
   input: {
     controls: { ...input, error: false, description: false },
-    render: (v) => <Input label="Email" disabled={Boolean(v.disabled)} readOnly={Boolean(v.readOnly)} error={v.error ? 'Enter your email.' : undefined} description={v.description ? 'We send receipts here.' : undefined} />,
-    code: (v) => `<Input label="Email"${attrs(v, input)}${v.description ? ' description="We send receipts here."' : ''}${v.error ? ' error="Enter your email."' : ''} />`,
+    render: (v) => <Input label="Work email" size={v.size as 'md'} optional={Boolean(v.optional)} disabled={Boolean(v.disabled)} readOnly={Boolean(v.readOnly)} error={v.error ? 'Enter your email.' : undefined} description={v.description ? 'We send receipts here.' : undefined} />,
+    code: (v) => `<Input label="Work email"${attrs(v, input)}${v.description ? ' description="We send receipts here."' : ''}${v.error ? ' error="Enter your email."' : ''} />`,
   },
   checkbox: {
     controls: checkbox,
-    render: (v) => <Checkbox label="Share usage data" {...(v as object)} />,
-    code: (v) => `<Checkbox label="Share usage data"${attrs(v, checkbox)} />`,
+    render: (v) => <Checkbox label="Flexible ticket · $48" description="Change dates once without a fee." {...(v as object)} />,
+    code: (v) => `<Checkbox label="Flexible ticket · $48"${attrs(v, checkbox)} />`,
   },
   switch: {
     controls: toggle,
     render: (v) => (
       <div className="stack">
-        <Switch label="Notifications" size={v.size as 'md'} side={v.side as 'start'} disabled={Boolean(v.disabled)} description={v.description ? 'Mentions and replies.' : undefined} defaultChecked />
+        <Switch label="Gate and time changes" size={v.size as 'md'} side={v.side as 'start'} disabled={Boolean(v.disabled)} loading={Boolean(v.loading)} description={v.description ? 'Push and text, any hour.' : undefined} defaultChecked />
       </div>
     ),
-    code: (v) => `<Switch label="Notifications"${attrs(v, { size: toggle.size, side: toggle.side, disabled: false })}${v.description ? ' description="Mentions and replies."' : ''} />`,
+    code: (v) => `<Switch label="Gate and time changes"${attrs(v, { size: toggle.size, side: toggle.side, loading: false, disabled: false })}${v.description ? ' description="Push and text, any hour."' : ''} />`,
   },
   select: {
     controls: { ...select, error: false },
-    render: (v) => <Select label="Region" options={options} disabled={Boolean(v.disabled)} error={v.error ? 'Choose a region.' : undefined} />,
-    code: (v) => `const options = [{ value: 'in', label: 'India' }, { value: 'eu', label: 'Europe' }];\n\n<Select label="Region" options={options}${attrs(v, select)}${v.error ? ' error="Choose a region."' : ''} />`,
+    render: (v) => <Select label="Status" options={options} disabled={Boolean(v.disabled)} error={v.error ? 'Choose a status.' : undefined} />,
+    code: (v) => `const options = [{ value: 'progress', label: 'In progress' }, { value: 'review', label: 'In review' }, { value: 'done', label: 'Done' }];\n\n<Select label="Status" options={options}${attrs(v, select)}${v.error ? ' error="Choose a status."' : ''} />`,
   },
   dialog: {
     controls: { description: true, footer: true },
     render: (v) => (
       <Dialog
         trigger={<Button variant="secondary">Open dialog</Button>}
-        title="Archive project?"
+        title="Archive MOB-365?"
         description={v.description ? 'You can restore it later.' : undefined}
         footer={v.footer ? <DialogClose render={<Button />}>Archive</DialogClose> : undefined}
       />
     ),
-    code: (v) => `<Dialog\n  trigger={<Button variant="secondary">Open dialog</Button>}\n  title="Archive project?"${v.description ? '\n  description="You can restore it later."' : ''}${v.footer ? '\n  footer={<DialogClose render={<Button />}>Archive</DialogClose>}' : ''}\n/>`,
+    code: (v) => `<Dialog\n  trigger={<Button variant="secondary">Open dialog</Button>}\n  title="Archive MOB-365?"${v.description ? '\n  description="You can restore it later."' : ''}${v.footer ? '\n  footer={<DialogClose render={<Button />}>Archive</DialogClose>}' : ''}\n/>`,
   },
   menu: {
     controls: menu,
@@ -268,18 +268,18 @@ const specs: Record<string, Spec> = {
   },
   card: {
     controls: card,
-    render: (v) => <Card variant={v.variant as 'outlined'}><CardTitle as="h2">Team plan</CardTitle><CardDescription>Shared libraries and roles.</CardDescription></Card>,
-    code: (v) => `<Card${attrs(v, card)}>\n  <CardTitle>Team plan</CardTitle>\n  <CardDescription>Shared libraries and roles.</CardDescription>\n</Card>`,
+    render: (v) => <Card variant={v.variant as 'outlined'} selected={Boolean(v.selected)}><CardTitle as="h2">Flex · $742</CardTitle><CardDescription>Direct, 11 h 05 m, one free change.</CardDescription></Card>,
+    code: (v) => `<Card${attrs(v, card)}>\n  <CardTitle>Flex · $742</CardTitle>\n  <CardDescription>Direct, 11 h 05 m.</CardDescription>\n</Card>`,
   },
   badge: {
     controls: badge,
-    render: (v) => <Badge {...(v as object)}>Published</Badge>,
-    code: (v) => `<Badge${attrs(v, badge)}>Published</Badge>`,
+    render: (v) => <Badge {...(v as object)}>In review</Badge>,
+    code: (v) => `<Badge${attrs(v, badge)}>In review</Badge>`,
   },
   avatar: {
     controls: avatar,
-    render: (v) => <Avatar name="Asha Rao" size={v.size as 'md'} />,
-    code: (v) => `<Avatar name="Asha Rao"${attrs(v, avatar)} />`,
+    render: (v) => <Avatar name="Priya Raman" size={v.size as 'md'} shape={v.shape as 'circle'} status={v.status === 'none' ? undefined : (v.status as 'online')} />,
+    code: (v) => `<Avatar name="Priya Raman"${attrs(v, avatar)} />`,
   },
   tooltip: {
     controls: tooltip,
@@ -288,8 +288,8 @@ const specs: Record<string, Spec> = {
   },
   popover: {
     controls: popover,
-    render: (v) => <Popover side={v.side as 'top'} align={v.align as 'start'} trigger={<Button variant="secondary">Open popover</Button>} title="Share project" description="Anyone with the link can view." />,
-    code: (v) => `<Popover${attrs(v, popover)}\n  trigger={<Button variant="secondary">Open popover</Button>}\n  title="Share project"\n  description="Anyone with the link can view."\n/>`,
+    render: (v) => <Popover side={v.side as 'top'} align={v.align as 'start'} trigger={<Button variant="secondary">Open popover</Button>} title="Share itinerary" description="Anyone with the link can view." />,
+    code: (v) => `<Popover${attrs(v, popover)}\n  trigger={<Button variant="secondary">Open popover</Button>}\n  title="Share itinerary"\n  description="Anyone with the link can view."\n/>`,
   },
   accordion: {
     controls: accordion,
@@ -298,8 +298,8 @@ const specs: Record<string, Spec> = {
   },
   'radio-group': {
     controls: radio,
-    render: (v) => <RadioGroup label="Plan" options={radios} defaultValue="team" disabled={Boolean(v.disabled)} error={v.error ? 'Choose a plan.' : undefined} />,
-    code: (v) => `<RadioGroup label="Plan" options={options}${attrs(v, { disabled: false })}${v.error ? ' error="Choose a plan."' : ''} />`,
+    render: (v) => <div className="narrow"><RadioGroup variant={v.variant as 'card'} orientation={v.orientation as 'vertical'} label="Fare" options={radios} defaultValue="flex" disabled={Boolean(v.disabled)} error={v.error ? 'Choose a fare.' : undefined} /></div>,
+    code: (v) => `<RadioGroup label="Fare" options={fares}${attrs(v, { variant: radio.variant, orientation: radio.orientation, disabled: false })}${v.error ? ' error="Choose a fare."' : ''} />`,
   },
   'segmented-control': {
     controls: segmented,
@@ -308,23 +308,23 @@ const specs: Record<string, Spec> = {
   },
   slider: {
     controls: slider,
-    render: (v) => <Slider label="Volume" defaultValue={40} showValue={Boolean(v.showValue)} disabled={Boolean(v.disabled)} />,
-    code: (v) => `<Slider label="Volume" defaultValue={40}${v.showValue ? '' : ' showValue={false}'}${v.disabled ? ' disabled' : ''} />`,
+    render: (v) => <Slider label="Longest layover (hours)" defaultValue={4} max={12} showValue={Boolean(v.showValue)} disabled={Boolean(v.disabled)} />,
+    code: (v) => `<Slider label="Longest layover (hours)" defaultValue={4} max={12}${v.showValue ? '' : ' showValue={false}'}${v.disabled ? ' disabled' : ''} />`,
   },
   textarea: {
     controls: textarea,
-    render: (v) => <Textarea label="Feedback" disabled={Boolean(v.disabled)} error={v.error ? 'Write at least one sentence.' : undefined} />,
-    code: (v) => `<Textarea label="Feedback"${v.disabled ? ' disabled' : ''}${v.error ? ' error="Write at least one sentence."' : ''} />`,
+    render: (v) => <Textarea label="Trip review" disabled={Boolean(v.disabled)} error={v.error ? 'Write at least one sentence.' : undefined} />,
+    code: (v) => `<Textarea label="Trip review"${v.disabled ? ' disabled' : ''}${v.error ? ' error="Write at least one sentence."' : ''} />`,
   },
   alert: {
     controls: alert,
-    render: (v) => <Alert variant={v.variant as 'info'} title="Your trial ends in 3 days">Add a payment method to keep your projects.</Alert>,
-    code: (v) => `<Alert${attrs(v, alert)} title="Your trial ends in 3 days">\n  Add a payment method to keep your projects.\n</Alert>`,
+    render: (v) => <Alert variant={v.variant as 'info'} title="Passport expires within 6 months">Some countries will refuse entry.</Alert>,
+    code: (v) => `<Alert${attrs(v, alert)} title="Passport expires within 6 months">\n  Some countries will refuse entry.\n</Alert>`,
   },
   toast: {
     controls: toast,
     render: (v) => <ToastDemo v={v} />,
-    code: (v) => `const { toast } = useToast();\n\ntoast({ title: 'Changes saved'${v.variant === 'default' ? '' : `, variant: '${v.variant}'`} });`,
+    code: (v) => `const { toast } = useToast();\n\ntoast({ title: 'Itinerary shared'${v.variant === 'default' ? '' : `, variant: '${v.variant}'`} });`,
   },
 };
 

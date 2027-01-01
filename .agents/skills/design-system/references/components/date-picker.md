@@ -15,17 +15,29 @@ Chooses a calendar date: wheels in a sheet on iOS, a calendar dialog on Android.
 
 ## Examples
 
-### Platforms
+### Travel dates
 
-Same value, native-feeling control.
+The return cannot be before departure.
 
-<!-- example: date-picker/basic -->
+<!-- example: date-picker/dates -->
 
-### Limits
+## Choosing a variant
 
-Bounded and disabled.
+| Option | Use it when |
+| --- | --- |
+| `min` / `max` | Rule out impossible dates |
+| `locale` | Match the person’s format |
 
-<!-- example: date-picker/limits -->
+## Writing the content
+
+- Label with what the date is for.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Far-off dates | Typing is faster for birthdays |
+| Time zones | The value is a local calendar day |
 
 ## Platform differences
 

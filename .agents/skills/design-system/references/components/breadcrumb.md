@@ -17,17 +17,30 @@ Shows where the current page sits and lets people go back up.
 
 ## Examples
 
-### Basic
+### Where this record sits
 
-The last item is the current page.
+The last item is the current page and is not a link.
 
-<!-- example: breadcrumb/basic -->
+<!-- example: breadcrumb/path -->
 
-### Collapsed
+## Choosing a variant
 
-Middle levels move into a menu.
+| Option | Use it when |
+| --- | --- |
+| `maxItems` | Deep trees: the middle collapses |
+| `onNavigate` | A client-side router handles links |
 
-<!-- example: breadcrumb/collapsed -->
+## Writing the content
+
+- Use the page’s own title for each step.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Long names | Truncate with an ellipsis |
+| Phones | Collapse to the parent and current page |
+| One level | Leave it out |
 
 ## Variants and states
 

@@ -13,6 +13,8 @@ export default function ProjectForm() {
     toast({ title: `Created ${name.trim()}`, variant: 'success' });
   };
   return (
+    <div className="narrow">
+    <div className="app-head"><span className="app-title">New project in Wayfare Labs</span></div>
     <form className="form" onSubmit={submit} noValidate>
       <Input label="Project name" value={name} error={error} onValueChange={(next) => { setName(next); if (next.trim()) setError(''); }} />
       <Textarea label="Description" description="Optional. Shown to your team." rows={3} />
@@ -24,5 +26,6 @@ export default function ProjectForm() {
         <Button type="submit">Create project</Button>
       </div>
     </form>
+    </div>
   );
 }

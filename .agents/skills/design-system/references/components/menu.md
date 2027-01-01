@@ -17,29 +17,41 @@ A list of actions that opens from a button.
 
 ## Examples
 
-### Groups
+### Actions on a row
 
-Groups are separated; destructive actions go last.
+Group by intent, keep destructive actions last and apart.
 
-<!-- example: menu/basic -->
+<!-- example: menu/row -->
 
-### Handling a choice
+### Display options
 
-`onSelect` runs and the menu closes.
+Checkable items keep view settings in one place, under headings.
 
-<!-- example: menu/select -->
+<!-- example: menu/display -->
 
-### Alignment and disabled items
+## Choosing a variant
 
-Align to the end for triggers at the right edge.
+| Option | Use it when |
+| --- | --- |
+| Plain item | A command |
+| `description` | The outcome is not obvious, or why it is disabled |
+| `checked` | A setting that stays on |
+| `variant="destructive"` | Removes or revokes |
+| Group `label` | Two or more kinds of action |
 
-<!-- example: menu/align -->
+## Writing the content
 
-### Icons and shortcuts
+- Verbs for commands, nouns for toggles.
+- End with an ellipsis when more input follows: "Move…".
 
-Help people scan and learn the keys.
+## States and edge cases
 
-<!-- example: menu/icons -->
+| Situation | What happens, and what you do |
+| --- | --- |
+| Long label | Wraps |
+| Many items | Scrolls; consider a Combobox above about ten |
+| Shortcuts | Displayed only: bind them yourself |
+| Touch | Targets stay large |
 
 ## Guidelines
 

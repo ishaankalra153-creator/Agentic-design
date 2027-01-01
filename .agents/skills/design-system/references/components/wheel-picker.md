@@ -15,11 +15,29 @@ A scrolling column that snaps to a value, the basis of the date and time pickers
 
 ## Examples
 
-### One column
+### Choosing from a short ordered set
 
-Scroll, tap or use arrow keys.
+The selected row is announced as it changes.
 
-<!-- example: wheel-picker/basic -->
+<!-- example: wheel-picker/passengers -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| Wheel | Ordered values people flick through |
+| Select | Unordered or long lists |
+
+## Writing the content
+
+- Include the unit in each label.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Mouse and keyboard | Arrows and click work |
+| Reduced motion | No momentum animation |
 
 ## Platform differences
 

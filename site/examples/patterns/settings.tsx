@@ -2,18 +2,20 @@ import { Card, CardDescription, CardTitle, SegmentedControl, Slider, Switch } fr
 
 export default function Settings() {
   return (
+    <div className="narrow">
     <Card>
-      <CardTitle>Playback</CardTitle>
+      <CardTitle>Booking preferences</CardTitle>
       <CardDescription>Applied as you change them.</CardDescription>
       <div className="settings">
-        <Switch side="end" label="Autoplay" description="Start the next item automatically." defaultChecked />
-        <Switch side="end" label="Captions" />
+        <Switch side="end" label="Hold fares automatically" description="Keeps a price for 24 hours while you wait for approval." defaultChecked />
+        <Switch side="end" label="Share my itinerary with the team" />
         <div className="settings-row">
-          <span>Quality</span>
-          <SegmentedControl aria-label="Quality" size="sm" defaultValue="auto" options={[{ value: 'auto', label: 'Auto' }, { value: 'high', label: 'High' }]} />
+          <span>Seat</span>
+          <SegmentedControl aria-label="Seat" size="sm" defaultValue="aisle" options={[{ value: 'aisle', label: 'Aisle' }, { value: 'window', label: 'Window' }]} />
         </div>
-        <Slider label="Volume" defaultValue={60} />
+        <Slider label="Longest layover (hours)" max={12} defaultValue={4} />
       </div>
     </Card>
+    </div>
   );
 }

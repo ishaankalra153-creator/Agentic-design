@@ -4,9 +4,9 @@ import { Avatar, Badge, Button, EmptyState, Input, Menu, Pagination, Table, Togg
 type Member = { id: string; name: string; team: string; status: 'Active' | 'Invited'; tasks: number };
 
 const members: Member[] = [
-  ['Asha Rao', 'Design', 'Active', 12], ['Dev Mehta', 'Engineering', 'Active', 7], ['Mia Chen', 'Product', 'Invited', 0],
-  ['Kabir Singh', 'Engineering', 'Active', 15], ['Lena Fischer', 'Design', 'Invited', 0], ['Omar Haddad', 'Product', 'Active', 9],
-  ['Priya Nair', 'Engineering', 'Active', 4],
+  ['Priya Raman', 'Design', 'Active', 12], ['Marcus Chen', 'Engineering', 'Active', 7], ['Elena Voss', 'Product', 'Invited', 0],
+  ['Tomás Ortega', 'Engineering', 'Active', 15], ['Aisha Bello', 'Design', 'Invited', 0], ['Wen Li', 'Product', 'Active', 9],
+  ['Sofia Marin', 'Engineering', 'Active', 4],
 ].map(([name, team, status, tasks], i) => ({ id: String(i), name, team, status, tasks }) as Member);
 
 const PER_PAGE = 4;

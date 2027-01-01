@@ -17,23 +17,40 @@ Rows of records with shared columns, with sorting, selection, loading and empty 
 
 ## Examples
 
-### Sortable
+### Working through a list
 
-Sorting happens in the browser unless `sort` is controlled.
+Sortable headers, selection with a bulk action, and rich cells.
 
-<!-- example: table/basic -->
-
-### Selectable and compact
-
-With a header checkbox.
-
-<!-- example: table/selectable -->
+<!-- example: table/issues -->
 
 ### Loading and empty
 
-Both keep the header in place.
+The header stays in place so the page does not jump.
 
 <!-- example: table/states -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| `density="compact"` | Working lists people scan all day |
+| `density="comfortable"` | Occasional reading |
+| `selectable` | There are actions for several rows |
+| `hideHeader` | A row action column |
+
+## Writing the content
+
+- Numbers align to the end with their unit in the header or cell.
+- One idea per column.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Narrow screen | The table scrolls sideways inside its region |
+| Long text | Wraps; keep the identifying column first |
+| Thousands of rows | Paginate on the server |
+| Selection across pages | Say how many are selected in total |
 
 ## Variants and states
 

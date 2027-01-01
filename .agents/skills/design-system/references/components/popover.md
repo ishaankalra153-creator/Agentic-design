@@ -17,11 +17,38 @@ A small non-modal panel anchored to the control that opened it.
 
 ## Examples
 
-### Quick edit
+### A small edit in place
 
-One field and one action.
+Settings for one thing, beside that thing.
 
-<!-- example: popover/basic -->
+<!-- example: popover/due -->
+
+### Explaining a number
+
+A press reveals the detail without leaving the summary.
+
+<!-- example: popover/breakdown -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| Popover | Interactive content opened on press |
+| Tooltip | A few words naming a control |
+| Menu | A list of commands |
+| Dialog | The task must be finished or cancelled |
+
+## Writing the content
+
+- Give every popover a title.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Near a viewport edge | Flips and shifts to stay visible |
+| Tall content | Keep it short; move to Drawer |
+| Focus | Returns to the trigger on close |
 
 ## Guidelines
 

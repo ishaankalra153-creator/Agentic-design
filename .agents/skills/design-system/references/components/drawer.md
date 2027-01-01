@@ -18,17 +18,38 @@ A panel that slides from an edge for a task or detail that keeps the page in vie
 
 ## Examples
 
-### Form
+### Issue detail beside the list
 
-Header, scrolling body and pinned actions.
+The list stays in place, so people can close and open the next one.
 
-<!-- example: drawer/basic -->
+<!-- example: drawer/detail -->
 
-### Sides
+### Filters
 
-Swipe toward the edge to close.
+Left for navigation, right for detail and filters, bottom on phones.
 
-<!-- example: drawer/sides -->
+<!-- example: drawer/filters -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| `side="right"` | Detail and editing |
+| `side="left"` | Navigation |
+| `side="bottom"` | Phones |
+| `size` | Match the width of the longest control, not the screen |
+
+## Writing the content
+
+- Title with the object’s name.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Long content | Body scrolls, footer stays |
+| Swipe to close | Works toward the entry edge |
+| Text selection or sliders | Drags inside controls do not close it |
 
 ## Variants and states
 

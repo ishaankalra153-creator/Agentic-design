@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { Avatar, Badge, Button, Card, CardDescription, CardTitle, EmptyState, SegmentedControl, Skeleton } from '../../../src';
 
 const projects = [
-  { name: 'Website redesign', owner: 'Asha Rao', state: 'Active' },
-  { name: 'Mobile app', owner: 'Dev Mehta', state: 'Review' },
+  { name: 'Website redesign', owner: 'Priya Raman', state: 'Active' },
+  { name: 'Mobile app', owner: 'Marcus Chen', state: 'Review' },
 ];
 
 export default function States() {

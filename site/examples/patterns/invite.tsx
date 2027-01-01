@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Button, Combobox, Drawer, DrawerClose, Select, Textarea, useToast } from '../../../src';
+import { Avatar, Button, Combobox, Drawer, DrawerClose, Select, Textarea, useToast } from '../../../src';
 
-const people = ['Asha Rao', 'Dev Mehta', 'Mia Chen', 'Kabir Singh', 'Lena Fischer'].map((name) => ({ value: name, label: name }));
+const people = ['Priya Raman', 'Marcus Chen', 'Elena Voss', 'Tomás Ortega', 'Aisha Bello'].map((name) => ({ value: name, label: name }));
 
 /** Render inside `ToastProvider`, mounted once at the app root. */
 export default function Invite() {
@@ -24,12 +24,16 @@ export default function Invite() {
   };
 
   return (
+    <div className="app">
+      <div className="app-head">
+        <div className="col"><span className="app-title">Lisbon offsite</span><span className="muted small">2 organisers · link sharing off</span></div>
     <Drawer
+
       open={open}
       onOpenChange={(next) => { setOpen(next); setError(''); }}
-      trigger={<Button>Invite people</Button>}
+      trigger={<Button size="sm">Invite people</Button>}
       title="Invite people"
-      description="They get an email with a link to this project."
+      description="They get an email with a link to this trip."
       footer={
         <>
           <DrawerClose render={<Button variant="secondary" />}>Cancel</DrawerClose>
@@ -41,5 +45,11 @@ export default function Invite() {
       <Select label="Role" defaultValue="viewer" options={[{ value: 'viewer', label: 'Can view' }, { value: 'editor', label: 'Can edit' }]} />
       <Textarea label="Message" description="Optional." rows={3} />
     </Drawer>
+      </div>
+      <ul className="items">
+        <li className="item"><Avatar name="Priya Raman" size="sm" /><span className="item-main"><span className="item-title">Priya Raman</span><span className="muted small">Organiser</span></span></li>
+        <li className="item"><Avatar name="Wen Li" size="sm" /><span className="item-main"><span className="item-title">Wen Li</span><span className="muted small">Organiser</span></span></li>
+      </ul>
+    </div>
   );
 }

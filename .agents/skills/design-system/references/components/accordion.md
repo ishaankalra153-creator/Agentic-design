@@ -16,17 +16,32 @@ Shows headings and reveals their content on demand, in place.
 
 ## Examples
 
-### Single
+### Reference material
 
-Opening one closes the other.
+Titles must let people choose without opening. `meta` answers the question at a glance.
 
-<!-- example: accordion/basic -->
+<!-- example: accordion/policy -->
 
-### Multiple
+## Choosing a variant
 
-Let readers compare.
+| Option | Use it when |
+| --- | --- |
+| Single (default) | Answers read one at a time |
+| `multiple` | People compare sections |
+| `meta` | A short value or status belongs to the title |
+| Tabs instead | Every section is equally important |
 
-<!-- example: accordion/multiple -->
+## Writing the content
+
+- Write titles as the thing people look for.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Long title | Wraps; meta stays on the right |
+| Find in page | Closed text is not searchable; do not hide essentials |
+| Errors inside | Open that section for the person |
 
 ## Guidelines
 

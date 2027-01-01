@@ -16,17 +16,36 @@ The bar at the top of a screen: where you are, how to go back and what you can d
 
 ## Examples
 
-### Back and actions
+### A detail screen
 
-Both platforms.
+Back on the leading edge, one or two actions at the end.
 
-<!-- example: top-bar/basic -->
+<!-- example: top-bar/detail -->
 
-### Large title
+### A top-level screen
 
-For top-level screens.
+The large title orients people on the root of a tab.
 
 <!-- example: top-bar/large -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| `largeTitle` | Root screens |
+| `subtitle` | Context needed to act, such as dates |
+| `onBack` | Any screen reached from another |
+
+## Writing the content
+
+- Titles name the place, not the app.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Long title | Truncates; keep it under about 20 characters |
+| More than two actions | Move the rest into an Action Sheet |
 
 ## Platform differences
 

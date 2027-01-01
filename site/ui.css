@@ -46,3 +46,6 @@
 [data-theme].app { color: var(--ds-color-fg-neutral-rest); }
 .narrow { width: 100%; max-width: 26rem; text-align: start; }
 .canvas > .narrow { align-self: center; }
+.fab-dock { display: flex; justify-content: flex-end; padding-block-start: var(--ds-space-gap-md); }
+.canvas > .pattern { width: 100%; }
+.pattern > .cards { width: 100%; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); display: grid; }

@@ -17,11 +17,31 @@ A short label for a control, shown on hover and keyboard focus.
 
 ## Examples
 
-### With a shortcut
+### Naming icon buttons
 
-Keycaps teach the keyboard route.
+The button already has an accessible name; the tooltip shows it, with the shortcut.
 
-<!-- example: tooltip/basic -->
+<!-- example: tooltip/toolbar -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| `shortcut` | A key does the same thing |
+| `side` | Avoid covering what the person is working on |
+
+## Writing the content
+
+- Two to five words, no full stop.
+- Never the only place for information: touch has no hover.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Disabled control | It receives no focus; put the reason in visible text |
+| Moving along a toolbar | Later tooltips open at once |
+| Long text | Use Popover |
 
 ## Guidelines
 

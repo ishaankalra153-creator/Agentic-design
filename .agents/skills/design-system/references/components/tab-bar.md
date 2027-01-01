@@ -17,17 +17,31 @@ Moves between the top-level sections of an app. A tab bar on iOS, a navigation b
 
 ## Examples
 
-### Badges
+### The top level of an app
 
-A dot or a count.
+Badges count what needs attention; a dot says something changed.
 
-<!-- example: tab-bar/basic -->
+<!-- example: tab-bar/app -->
 
-### Controlled
+## Choosing a variant
 
-You own the current section.
+| Option | Use it when |
+| --- | --- |
+| 3 to 5 items | The main destinations |
+| Number badge | A count people act on |
+| Dot badge | Something new, count unimportant |
 
-<!-- example: tab-bar/controlled -->
+## Writing the content
+
+- One word per label. Never icons alone.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| More than five | Use a More destination |
+| Large counts | Capped at 99+ |
+| Actions | Tabs navigate; use Fab to create |
 
 ## Platform differences
 

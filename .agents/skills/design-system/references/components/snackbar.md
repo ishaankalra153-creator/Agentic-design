@@ -16,11 +16,30 @@ A brief message about something that just happened, with an optional Undo. A sna
 
 ## Examples
 
-### Both platforms
+### Undo on mobile
 
-With an Undo action.
+One line, one action, at the bottom of the screen.
 
-<!-- example: snackbar/basic -->
+<!-- example: snackbar/undo -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| Snackbar | Brief confirmation on phones |
+| Toast | Desktop, or richer messages |
+
+## Writing the content
+
+- A past-tense fact: "Trip archived".
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| A second message | Replaces the first |
+| Tab bar | Sits above it |
+| Errors that matter | Show them in the page |
 
 ## Platform differences
 
