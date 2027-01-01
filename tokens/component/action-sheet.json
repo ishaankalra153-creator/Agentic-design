@@ -1,0 +1,79 @@
+{
+  "action-sheet": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "backdrop",
+          "item"
+        ],
+        "variants": [
+          "ios",
+          "android"
+        ]
+      }
+    },
+    "bg": {
+      "rest": {
+        "$value": "{color.bg.overlay.rest}"
+      }
+    },
+    "fg": {
+      "rest": {
+        "$value": "{color.fg.neutral.rest}"
+      }
+    },
+    "shadow": {
+      "$value": "{shadow.modal}"
+    },
+    "layer": {
+      "$value": "{layer.modal}"
+    },
+    "duration": {
+      "$value": "{motion.duration.overlay}"
+    },
+    "easing": {
+      "$value": "{motion.easing.drawer}"
+    },
+    "radius": {
+      "$value": "{radius.overlay}"
+    },
+    "padding": {
+      "$value": "{space.inset.md}"
+    },
+    "backdrop": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.scrim.rest}"
+        }
+      },
+      "layer": {
+        "$value": "{layer.modal}"
+      }
+    },
+    "item": {
+      "bg": {
+        "hover": {
+          "$value": "{color.bg.neutral.hover}"
+        },
+        "active": {
+          "$value": "{color.bg.neutral.active}"
+        }
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.primary.text}"
+        }
+      }
+    },
+    "ios": {
+      "height": {
+        "$value": "{size.mobile.top-android}"
+      }
+    },
+    "android": {
+      "height": {
+        "$value": "{size.mobile.touch-android}"
+      }
+    }
+  }
+}

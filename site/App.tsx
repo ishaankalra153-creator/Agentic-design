@@ -24,8 +24,9 @@ function useTheme() {
   return [theme, setTheme] as const;
 }
 
-const componentPages = pages.filter((p) => p.category);
-const categories = [...new Set(componentPages.map((p) => p.category!))];
+const categoriesOf = (group: string) => [...new Set(pages.filter((p) => p.group === group && p.category).map((p) => p.category!))];
+const componentPages = pages.filter((p) => p.group === 'Components' && p.category);
+const categories = categoriesOf('Components');
 const slugOf = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 /** The first paragraph of a page, used as its description. */
@@ -41,14 +42,14 @@ const destinations = [
 ];
 
 /** Component cards, grouped by the job they do. */
-function Gallery() {
+function Gallery({ group }: { group: string }) {
   return (
     <>
-      {categories.map((category) => (
+      {categoriesOf(group).map((category) => (
         <section key={category}>
           <div className="prose"><h2 id={slugOf(category)}>{category}</h2></div>
           <div className="gallery">
-            {componentPages.filter((p) => p.category === category).map((p) => (
+            {pages.filter((p) => p.group === group && p.category === category).map((p) => (
               <div key={p.path} className="tile-card">
                 <div className="preview" aria-hidden="true" inert>{previews[p.path.split('/').pop()!]}</div>
                 <div className="destination-text">
@@ -121,7 +122,8 @@ function PageView({ page, theme }: { page: Page; theme: string }) {
         </div>
       </header>
       {body.trim() && <Markdown theme={theme} text={body} />}
-      {page.path === '/components' && <Gallery />}
+      {page.path === '/components' && <Gallery group="Components" />}
+      {page.path === '/mobile' && <Gallery group="Mobile" />}
       {home && <Home />}
       <nav className="pager" aria-label="Pages">
         {previous && (
@@ -235,7 +237,7 @@ export function App() {
             <div key={group}>
               <h2>{group}</h2>
               {inGroup.filter((p) => !p.category).map(link)}
-              {group === 'Components' && categories.map((category) => (
+              {categoriesOf(group).map((category) => (
                 <div key={category} className="sub">
                   <h3>{category}</h3>
                   {inGroup.filter((p) => p.category === category).map(link)}

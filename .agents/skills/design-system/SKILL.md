@@ -42,6 +42,15 @@ description: Use whenever building or reviewing UI with this design system - cho
 - [toggle-group](references/components/toggle-group.md): A row of buttons that stay pressed, for switching options on and off.
 - [tooltip](references/components/tooltip.md): A short label for a control, shown on hover and keyboard focus.
 
+## Mobile
+Set the platform with `PlatformProvider`. See [mobile overview](../../../docs/mobile.md).
+- [top-bar](references/components/top-bar.md)
+- [tab-bar](references/components/tab-bar.md)
+- [bottom-sheet](references/components/bottom-sheet.md)
+- [action-sheet](references/components/action-sheet.md)
+- [alert-dialog](references/components/alert-dialog.md)
+- [fab](references/components/fab.md)
+
 ## Foundations
 - [color](references/foundations/color.md)
 - [icons](references/foundations/icons.md)

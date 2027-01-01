@@ -1,0 +1,54 @@
+{
+  "tab-bar": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "indicator",
+          "item"
+        ],
+        "variants": [
+          "ios",
+          "android"
+        ]
+      }
+    },
+    "bg": {
+      "rest": {
+        "$value": "{color.bg.surface.rest}"
+      }
+    },
+    "fg": {
+      "rest": {
+        "$value": "{color.fg.neutral.muted}"
+      },
+      "selected": {
+        "$value": "{color.fg.primary.text}"
+      }
+    },
+    "border": {
+      "rest": {
+        "$value": "{color.border.neutral.rest}"
+      }
+    },
+    "indicator": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.primary.subtle}"
+        }
+      },
+      "radius": {
+        "$value": "{radius.pill}"
+      }
+    },
+    "ios": {
+      "height": {
+        "$value": "{size.mobile.tab-ios}"
+      }
+    },
+    "android": {
+      "height": {
+        "$value": "{size.mobile.tab-android}"
+      }
+    }
+  }
+}

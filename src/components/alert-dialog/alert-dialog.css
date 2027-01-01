@@ -1,0 +1,21 @@
+.ds-alertdialog-backdrop { position: fixed; inset: 0; z-index: var(--ds-alert-dialog-backdrop-layer); background: var(--ds-alert-dialog-backdrop-bg-rest); transition: opacity var(--ds-alert-dialog-duration) var(--ds-motion-easing-enter); }
+.ds-alertdialog { position: fixed; top: 50%; left: 50%; z-index: var(--ds-alert-dialog-layer); box-sizing: border-box; width: min(var(--ds-size-container-menu) * 1.4, calc(100vw - var(--ds-size-control-lg))); max-height: 90dvh; overflow-y: auto; outline: 0; border-radius: var(--ds-alert-dialog-radius); background: var(--ds-alert-dialog-bg-rest); color: var(--ds-alert-dialog-fg-rest); box-shadow: var(--ds-alert-dialog-shadow); transform: translate(-50%, -50%); transition: opacity var(--ds-alert-dialog-duration) var(--ds-motion-easing-enter), transform var(--ds-alert-dialog-duration) var(--ds-motion-easing-enter); }
+.ds-alertdialog:is([data-starting-style], [data-ending-style]) { opacity: var(--ds-opacity-hidden); transform: translate(-50%, -50%) scale(0.95); }
+.ds-alertdialog-backdrop:is([data-starting-style], [data-ending-style]) { opacity: var(--ds-opacity-hidden); }
+.ds-alertdialog-text { padding: var(--ds-alert-dialog-padding); text-align: center; }
+.ds-alertdialog-title { margin: 0; font-size: 1.0625rem; font-weight: 600; }
+.ds-alertdialog-message { margin: var(--ds-space-gap-sm) 0 0; color: var(--ds-color-fg-neutral-muted); }
+.ds-alertdialog-actions { display: flex; border-top: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); }
+.ds-alertdialog-actions[data-stacked] { flex-direction: column; }
+.ds-alertdialog-button { flex: 1; min-height: var(--ds-size-mobile-touch-ios); padding: 0 var(--ds-space-inset-md); border: 0; background: none; color: var(--ds-alert-dialog-button-fg-rest); font: inherit; font-size: 1.0625rem; cursor: pointer; }
+.ds-alertdialog-button + .ds-alertdialog-button { border-inline-start: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); }
+[data-stacked] > .ds-alertdialog-button + .ds-alertdialog-button { border-inline-start: 0; border-top: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); }
+.ds-alertdialog-button:active { background: var(--ds-alert-dialog-button-bg-active); }
+@media (hover: hover) { .ds-alertdialog-button:hover { background: var(--ds-alert-dialog-button-bg-hover); } }
+.ds-alertdialog-button[data-role="cancel"] { font-weight: 600; }
+.ds-alertdialog-button[data-role="destructive"] { color: var(--ds-color-fg-destructive-text); }
+.ds-alertdialog[data-platform="android"] .ds-alertdialog-text { text-align: start; }
+.ds-alertdialog[data-platform="android"] .ds-alertdialog-title { font-size: 1.5rem; font-weight: 400; }
+.ds-alertdialog[data-platform="android"] .ds-alertdialog-actions { flex-wrap: wrap; justify-content: flex-end; gap: var(--ds-space-gap-sm); border: 0; padding: 0 var(--ds-alert-dialog-padding) var(--ds-alert-dialog-padding); }
+.ds-alertdialog[data-platform="android"] .ds-alertdialog-button { flex: none; min-height: var(--ds-size-mobile-touch-android); border: 0; border-radius: var(--ds-radius-pill); font-size: 0.875rem; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .ds-alertdialog:is([data-starting-style], [data-ending-style]) { transform: translate(-50%, -50%); } }

@@ -1,0 +1,69 @@
+{
+  "alert-dialog": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "backdrop",
+          "button"
+        ],
+        "variants": [
+          "ios",
+          "android"
+        ]
+      }
+    },
+    "bg": {
+      "rest": {
+        "$value": "{color.bg.overlay.rest}"
+      }
+    },
+    "fg": {
+      "rest": {
+        "$value": "{color.fg.neutral.rest}"
+      }
+    },
+    "shadow": {
+      "$value": "{shadow.modal}"
+    },
+    "layer": {
+      "$value": "{layer.modal}"
+    },
+    "duration": {
+      "$value": "{motion.duration.overlay}"
+    },
+    "easing": {
+      "$value": "{motion.easing.drawer}"
+    },
+    "radius": {
+      "$value": "{radius.overlay}"
+    },
+    "padding": {
+      "$value": "{space.inset.lg}"
+    },
+    "backdrop": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.scrim.rest}"
+        }
+      },
+      "layer": {
+        "$value": "{layer.modal}"
+      }
+    },
+    "button": {
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.primary.text}"
+        }
+      },
+      "bg": {
+        "hover": {
+          "$value": "{color.bg.neutral.hover}"
+        },
+        "active": {
+          "$value": "{color.bg.neutral.active}"
+        }
+      }
+    }
+  }
+}

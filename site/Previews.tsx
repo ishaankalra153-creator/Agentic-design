@@ -2,7 +2,9 @@ import type { ReactNode } from 'react';
 import {
   Accordion, Alert, Avatar, Badge, Breadcrumb, Button, Checkbox, Combobox, EmptyState, Input, NumberField, Pagination, Progress, RadioGroup,
   SegmentedControl, Skeleton, Slider, Switch, Textarea, ToggleGroup,
+  Fab,
 } from '../src';
+import { PlusIcon } from '../src/utils/icons';
 
 const noop = () => {};
 
@@ -38,4 +40,10 @@ export const previews: Record<string, ReactNode> = {
   skeleton: <div className="mini mini-skeleton"><Skeleton lines={3} /></div>,
   table: <div className="mini mini-card mini-table"><span><b>Name</b><b>Tasks</b></span><span><i>Asha</i><i>12</i></span><span><i>Dev</i><i>7</i></span></div>,
   'toggle-group': <ToggleGroup aria-label="Style" multiple defaultValue={['b']} options={[{ value: 'b', label: 'Bold' }, { value: 'i', label: 'Italic' }]} />,
+  'top-bar': <div className="mini mini-card mini-bar"><b>‹</b><strong>Messages</strong><i>Edit</i></div>,
+  'tab-bar': <div className="mini mini-card mini-bar"><strong>Home</strong><i>Search</i><i>Profile</i></div>,
+  'bottom-sheet': <div className="mini mini-sheet"><em /><strong>New list</strong><span /><span /></div>,
+  'action-sheet': <div className="mini mini-actions"><b>Share</b><b>Duplicate</b><b data-danger>Delete</b></div>,
+  'alert-dialog': <div className="mini mini-actions"><strong>Delete draft?</strong><b>Cancel</b><b data-danger>Delete</b></div>,
+  fab: <Fab icon={<PlusIcon />} label="Compose" extended />,
 };

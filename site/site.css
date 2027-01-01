@@ -323,3 +323,18 @@ button.token-name { cursor: pointer; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--ds-space-gap-md); min-height: 11rem; align-content: start; }
 .cards > .ds-empty { grid-column: 1 / -1; }
 .pattern > .ds-card, .pattern > .ds-alert { width: 100%; max-width: none; align-self: stretch; }
+
+/* Mobile previews and demos */
+.mini-bar { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; min-width: 11rem; }
+.mini-bar i { font-style: normal; color: var(--muted); }
+.mini-sheet { align-self: flex-end; width: 11rem; margin-bottom: calc(-1 * var(--ds-space-inset-md)); display: flex; flex-direction: column; gap: 0.5rem; padding: var(--ds-space-inset-md); background: var(--ds-color-bg-overlay-rest); border-radius: var(--ds-radius-overlay) var(--ds-radius-overlay) 0 0; box-shadow: var(--ds-shadow-modal); }
+.mini-sheet em { align-self: center; width: 2rem; height: 0.25rem; border-radius: var(--ds-radius-pill); background: var(--ds-color-bg-neutral-strong); }
+.mini-sheet span { height: 0.75rem; border-radius: var(--ds-radius-indicator); background: var(--ds-color-bg-muted-rest); }
+.mini-actions { display: flex; flex-direction: column; gap: 0.4rem; min-width: 9rem; text-align: center; padding: var(--ds-space-inset-md); background: var(--ds-color-bg-overlay-rest); border-radius: var(--ds-radius-overlay); box-shadow: var(--ds-shadow-modal); }
+.mini-actions b { font-weight: 500; color: var(--ds-color-fg-primary-text); }
+.mini-actions b[data-danger] { color: var(--ds-color-fg-destructive-text); }
+.phones { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ds-space-gap-lg); width: 100%; }
+.canvas > .phones { align-self: stretch; }
+.phone { display: flex; flex-direction: column; flex: 1 1 15rem; max-width: 20rem; width: 100%; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--ds-radius-overlay); background: var(--ds-color-bg-canvas-rest); }
+.canvas > .phone { flex: none; }
+.phone-body { min-height: 8rem; display: grid; place-items: center; margin: 0; color: var(--muted); }
