@@ -6,6 +6,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { ToastProvider } from '../src';
 import { App } from './App';
 import './site.css';
+import './ui.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

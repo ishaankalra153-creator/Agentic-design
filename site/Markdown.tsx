@@ -5,6 +5,7 @@ import remarkGfm from 'remark-gfm';
 import { Example, TokenTable } from './blocks';
 import { Code } from './Code';
 import { demos } from './pages/Foundations';
+import { tokenDemos } from './pages/Tokens';
 import { Playground } from './playgrounds';
 import { routeFor } from './registry';
 
@@ -89,7 +90,7 @@ export function Markdown({ text, theme }: { text: string; theme: string }) {
     }
     const kind = parts[i + 1];
     const id = parts[i + 2]!;
-    const Demo = kind === 'demo' ? demos[id] : undefined;
+    const Demo = kind === 'demo' ? { ...demos, ...tokenDemos }[id] : undefined;
     if (Demo) out.push(<Demo key={id} />);
     if (kind === 'playground') out.push(<Playground key={id} name={id} />);
     if (kind === 'example') out.push(<Example key={id} id={id} />);

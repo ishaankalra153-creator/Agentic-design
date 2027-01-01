@@ -4,7 +4,7 @@ import base from '../../tokens/semantic/base.json';
 import theme from '../../tokens/semantic/theme.light.json';
 import dimension from '../../tokens/primitive/dimension.json';
 import color from '../../tokens/primitive/color.json';
-import { Button, Input, SegmentedControl, Select, Switch } from '../../src';
+import { Alert, Avatar, Badge, Button, Input, SegmentedControl, Select, Switch } from '../../src';
 import { useCopy } from '../Code';
 
 const keys = (o: object) => Object.keys(o).filter((k) => !k.startsWith('$'));
@@ -61,18 +61,41 @@ function Tokens({ property, pick }: { property: string; pick: string[] }) {
   );
 }
 
+/** A booking workspace: every colour on it is a semantic token, switchable by theme. */
 function ColourPlay() {
-  const [surface, setSurface] = useState('surface');
-  const [text, setText] = useState('rest');
+  const [mode, setMode] = useState('light');
+  const [show, setShow] = useState('product');
+  const note = (token: string) => (show === 'tokens' ? <code className="token-note">{token}</code> : null);
   return (
     <Stage controls={<>
-      <Pick label="Surface" values={['canvas', 'surface', 'overlay', 'muted']} value={surface} set={setSurface} />
-      <Pick label="Text" values={['rest', 'muted']} value={text} set={setText} />
+      <Pick label="Theme" values={['light', 'dark']} value={mode} set={setMode} />
+      <Pick label="Show" values={['product', 'tokens']} value={show} set={setShow} />
     </>}>
-      <div className="sample-card" style={{ background: `var(--ds-color-bg-${surface}-rest)`, color: `var(--ds-color-fg-neutral-${text})` }}>
-        <strong>Weekly report</strong>
-        <span>Twelve tasks closed, two waiting on review.</span>
-        <div className="row"><Button size="sm">Open</Button><Button size="sm" variant="secondary">Share</Button></div>
+      <div className="app" data-width="lg" data-theme={mode}>
+        <div className="app-head">
+          <div className="cluster"><span className="app-title">Team offsite · Lisbon</span><Badge variant="primary">6 travellers</Badge></div>
+          <Button size="sm">Book all</Button>
+        </div>
+        <div className="shell">
+          <div className="shell-nav">{note('bg.canvas')}<span data-current>Flights</span><span>Stays</span><span>Transfers</span><span>Expenses</span></div>
+          <div>
+            <ul className="items">
+              {([['Priya Raman', 'BLR → LIS · 14 Mar, 02:10', 'success', 'Ticketed'], ['Marcus Chen', 'SFO → LIS · 14 Mar, 17:45', 'warning', 'Hold ends today'], ['Elena Voss', 'BER → LIS · 15 Mar, 09:30', 'destructive', 'Payment failed'], ['Aisha Bello', 'LOS → LIS · 14 Mar, 23:05', 'neutral', 'Not booked']] as const).map(([name, route, tone, status], i) => (
+                <li className="item" key={name} data-current={i === 1 || undefined}>
+                  <Avatar name={name} size="sm" />
+                  <span className="item-main"><span className="item-title">{name}</span><span className="muted small num">{route}</span></span>
+                  <Badge variant={tone} dot>{status}</Badge>
+                </li>
+              ))}
+            </ul>
+            {note('bg.surface · fg.neutral · bg.primary.subtle (selected row)')}
+            <div className="app-body">
+              <Alert variant="warning" title="Fare hold ends in 3 hours" action={<Button size="sm" variant="secondary">Review</Button>}>Marcus's fare rises by $214 after that.</Alert>
+              {note('bg.warning.subtle · fg.warning.text')}
+            </div>
+          </div>
+        </div>
+        <div className="app-foot"><span className="muted">Estimated total <strong className="num">$4,870</strong></span>{note('fg.neutral.muted · border.neutral')}<Button size="sm" variant="ghost">Export</Button></div>
       </div>
     </Stage>
   );

@@ -24,6 +24,12 @@
   "source": "docs/get-started/for-agents.md"
  },
  {
+  "path": "/foundations/tokens",
+  "title": "Design tokens",
+  "group": "Foundations",
+  "source": ".agents/skills/design-system/references/foundations/tokens.md"
+ },
+ {
   "path": "/foundations/color",
   "title": "Color",
   "group": "Foundations",
