@@ -22,7 +22,7 @@
 .ds-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ds-space-gap-md); }
 .ds-card-heading { display: flex; flex-direction: column; min-width: 0; }
 .ds-card-action { flex: none; position: relative; z-index: var(--ds-layer-base); }
-.ds-card[data-selected] { box-shadow: inset 0 0 0 var(--ds-border-width-focus) var(--ds-color-border-primary-rest); }
+.ds-card[data-selected] { outline: var(--ds-border-width-focus) solid var(--ds-color-border-primary-rest); outline-offset: calc(-1 * var(--ds-border-width-focus)); }
 .ds-card[data-interactive] { transition: box-shadow var(--ds-motion-duration-hover) var(--ds-motion-easing-color); }
 .ds-card[data-interactive]:focus-within { outline: var(--ds-border-width-focus) solid var(--ds-color-border-focus-rest); outline-offset: var(--ds-border-width-focus); }
 @media (hover: hover) { .ds-card[data-interactive]:hover:not([data-selected]) { box-shadow: var(--ds-card-shadow-active); } }

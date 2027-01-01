@@ -17,29 +17,49 @@ A single line of text with its label, help text and error message wired together
 
 ## Examples
 
-### Label and description
+### Inviting a teammate
 
-Help text sits under the field and is announced with it.
+Adornments carry the fixed part of a value so people type only what changes. The error says how to fix it.
 
-<!-- example: input/basic -->
+<!-- example: input/invite -->
 
-### Invalid
+### Workspace settings
 
-Passing `error` marks the field invalid and shows the message.
+Prefixes show where the value lands. Units sit after the number.
 
-<!-- example: input/invalid -->
+<!-- example: input/workspace -->
 
-### Disabled and read-only
+### Search and filter bar
 
-Use `readOnly` when the value should still be selectable.
+Small inputs match small buttons. A search icon replaces a visible prefix, never the label.
 
-<!-- example: input/disabled -->
+<!-- example: input/toolbar -->
 
-### Controlled
+## Choosing a variant
 
-Read each change with `onValueChange`.
+| Option | Use it when |
+| --- | --- |
+| `size="sm"` | Toolbars and table filters |
+| `size="lg"` | Sign-in and checkout |
+| `prefix` / `suffix` | Part of the value is fixed or has a unit |
+| `iconStart` | The field type has a recognised symbol |
+| `optional` | Most fields are required and this one is not |
 
-<!-- example: input/controlled -->
+## Writing the content
+
+- Label with a noun: "Work email".
+- Use placeholders for an example value only.
+- Errors say what to do, not only what is wrong.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Value longer than the field | Scrolls while typing and shows an ellipsis at rest |
+| Long error | Wraps under the field |
+| Read-only | Tinted, focusable and copyable; use instead of disabled when the value matters |
+| Touch devices | Text is 16px so iOS does not zoom |
+| Validation timing | Validate on blur or submit, then live while correcting |
 
 ## Guidelines
 

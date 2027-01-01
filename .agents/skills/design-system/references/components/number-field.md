@@ -16,23 +16,30 @@ A numeric input with buttons to step the value, and locale-aware formatting.
 
 ## Examples
 
-### Basic
+### Counting people and rooms
 
-With limits.
+Buttons for small changes, typing for large ones.
 
-<!-- example: number-field/basic -->
+<!-- example: number-field/travellers -->
 
-### Formatted
+### Money and units
 
-Currency and percent through `Intl.NumberFormat`.
+Formatting follows `Intl.NumberFormat`.
 
-<!-- example: number-field/format -->
+<!-- example: number-field/money -->
 
-### Sizes and states
+## Writing the content
 
-Small, invalid and disabled.
+- Put limits in the description before they are hit.
 
-<!-- example: number-field/states -->
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Past a limit | The button disables; typed values clamp on blur |
+| Empty | Value is `null`, not zero |
+| Large values | Formatted with separators |
+| Not a quantity | Use Input for codes and card numbers |
 
 ## Variants and states
 

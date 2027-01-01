@@ -17,17 +17,34 @@ A placeholder in the shape of content that has not arrived yet.
 
 ## Examples
 
-### Shapes
+### A list that is loading
 
-Circle, text and block.
+Placeholders take the shape of the rows they stand for, so nothing jumps when data arrives.
 
-<!-- example: skeleton/basic -->
+<!-- example: skeleton/list -->
 
-### Swapping in content
+### A detail card
 
-The placeholder holds the same space as what replaces it.
+Text lines, a media block and a button keep the layout reserved.
 
-<!-- example: skeleton/swap -->
+<!-- example: skeleton/card -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| `text` | A line of copy; `lines` for a paragraph |
+| `circle` | An avatar |
+| `block` | Images, charts and controls |
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Load under half a second | Show nothing; a flash of placeholders is worse |
+| Load over a few seconds | Add text saying what is loading |
+| Failure | Replace with an Alert or Empty State and a retry |
+| Screen readers | Skeletons are hidden; set `aria-busy` on the region |
 
 ## Variants and states
 

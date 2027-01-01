@@ -17,29 +17,45 @@ Includes or excludes an option. The value applies when the form is submitted.
 
 ## Examples
 
-### States
+### Bulk selection
 
-Unchecked, checked, indeterminate and disabled.
+The header box shows a mixed state when only some rows are chosen.
 
-<!-- example: checkbox/basic -->
+<!-- example: checkbox/bulk -->
 
-### Controlled
+### Optional extras
 
-Keep the value in state.
+Card checkboxes suit choices that carry a price or need a sentence of explanation.
 
-<!-- example: checkbox/controlled -->
+<!-- example: checkbox/addons -->
 
-### Select all
+### Required agreement
 
-The parent is indeterminate when only some are checked.
+The error sits with the box and is read with it.
 
-<!-- example: checkbox/group -->
+<!-- example: checkbox/consent -->
 
-### With description
+## Choosing a variant
 
-Explain the consequence under the label.
+| Option | Use it when |
+| --- | --- |
+| Default | Lists, forms and tables |
+| `variant="card"` | Extras worth comparing |
+| `indeterminate` | A parent of a partly chosen set |
+| Switch instead | The change applies immediately |
 
-<!-- example: checkbox/description -->
+## Writing the content
+
+- Word the label so ticked means yes.
+- Avoid negatives such as "Do not email me".
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Long label | Wraps; the box stays aligned with the first line |
+| Nested choices | Indent children and drive the parent from them |
+| Required | Explain on submit, beside the box |
 
 ## Guidelines
 

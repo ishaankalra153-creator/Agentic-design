@@ -44,3 +44,5 @@
 .theme-pane { padding: var(--ds-space-inset-md); border-radius: var(--ds-radius-surface); background: var(--ds-color-bg-canvas-rest); box-shadow: inset 0 0 0 1px var(--ds-color-border-neutral-rest); }
 .token-note { display: block; margin: var(--ds-space-gap-xs); padding: 0 var(--ds-space-inset-xs); border-radius: var(--ds-radius-indicator); background: var(--ds-color-bg-inverse-rest); color: var(--ds-color-fg-inverse-on); font-size: 0.6875rem; }
 [data-theme].app { color: var(--ds-color-fg-neutral-rest); }
+.narrow { width: 100%; max-width: 26rem; text-align: start; }
+.canvas > .narrow { align-self: center; }

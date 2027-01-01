@@ -16,11 +16,37 @@ Picks a number from a range by dragging or with the keyboard.
 
 ## Examples
 
-### Formats and states
+### Filtering by price
 
-The value uses tabular figures so it does not jitter.
+Two thumbs set a range, and the result count updates with it.
 
-<!-- example: slider/basic -->
+<!-- example: slider/price -->
+
+### Approximate settings
+
+Use a slider when the feel of "more or less" matters more than an exact figure.
+
+<!-- example: slider/limits -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| One thumb | A single level or limit |
+| Two thumbs (array) | A from–to range |
+| Number Field instead | The exact figure matters |
+
+## Writing the content
+
+- Put the unit in the label or format.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Fine steps on touch | Offer a field beside it |
+| Range thumbs meeting | They cannot cross |
+| Live results | Update on release if it is expensive |
 
 ## Guidelines
 

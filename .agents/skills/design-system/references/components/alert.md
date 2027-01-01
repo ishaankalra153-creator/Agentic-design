@@ -17,23 +17,48 @@ A message that stays in the page next to what it is about.
 
 ## Examples
 
-### Variants
+### A problem that needs action
 
-Each has its own icon, so colour is not the only signal.
+The title says what happened, the body what it means, and the action fixes it.
+
+<!-- example: alert/page-banner -->
+
+### Context beside the decision
+
+Warnings and notes sit next to the control they affect, not at the top of the page.
+
+<!-- example: alert/inline -->
+
+### All tones
+
+Only `destructive` interrupts a screen reader.
 
 <!-- example: alert/variants -->
 
-### With an action
+## Choosing a variant
 
-One follow-up control.
+| Option | Use it when |
+| --- | --- |
+| `neutral` | A fact worth knowing that is not a status |
+| `info` | Something new or helpful |
+| `success` | A lasting result; use Toast for a passing one |
+| `warning` | A risk the person can still avoid |
+| `destructive` | Something failed and needs attention now |
 
-<!-- example: alert/action -->
+## Writing the content
 
-### Dismissible
+- Put the fact in the title, not a category such as "Warning".
+- Say what happens next and by when.
+- One action. Link to details instead of explaining everything.
 
-Remove it yourself in `onDismiss`.
+## States and edge cases
 
-<!-- example: alert/dismiss -->
+| Situation | What happens, and what you do |
+| --- | --- |
+| Narrow container | The action wraps under the text |
+| Several at once | Show the most severe; summarise the rest |
+| Dismissal | Only dismiss information the person can find again |
+| Appears after load | `destructive` is announced; for others, move focus or use Toast |
 
 ## Guidelines
 

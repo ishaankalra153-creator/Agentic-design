@@ -16,17 +16,42 @@ A short report on something that just happened, shown briefly in a corner.
 
 ## Examples
 
-### Variants
+### Undo instead of confirm
 
-Default, success and destructive.
+For a reversible action, do it at once and offer the way back.
+
+<!-- example: toast/undo -->
+
+### Work that takes a while
+
+One toast starts as loading and is updated in place with the outcome, so messages do not pile up.
+
+<!-- example: toast/progress -->
+
+### All tones
+
+Failures stay long enough to act on and are announced assertively.
 
 <!-- example: toast/variants -->
 
-### With an action
+## Choosing a variant
 
-Offer Undo or Retry, and keep it open with `timeout: 0` if it matters.
+| Option | Use it when |
+| --- | --- |
+| `default`, `success` | Confirming something the person just did |
+| `warning` | It worked, with a caveat |
+| `destructive` | It failed; set `timeout: 0` if they must act |
+| `loading` | The result is a few seconds away; follow with `update` |
+| `action` | Undo, or view the result |
 
-<!-- example: toast/action -->
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Many in a row | Three are visible; older ones are held back |
+| Important information | Never only in a toast: show it on the page too |
+| Reading time | Keep under two lines |
+| Touch | Swipe right or down to dismiss |
 
 ## Guidelines
 

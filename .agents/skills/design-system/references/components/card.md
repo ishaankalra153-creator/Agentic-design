@@ -16,23 +16,41 @@ Groups related content and its actions on one surface.
 
 ## Examples
 
-### Variants
+### Choosing a plan
 
-Outlined by default; raised for content that sits above the page.
+Cards hold comparable objects. The chosen one is outlined in brand blue and says so in text.
 
-<!-- example: card/variants -->
+<!-- example: card/plans -->
 
-### Free content
+### Cards that open something
 
-Any content can sit between the title and footer.
+With `interactive`, the title link covers the whole card, so there is one target, one focus ring and no nested clicks.
 
-<!-- example: card/content -->
+<!-- example: card/trips -->
 
-### With a footer
+### A settings section
 
-The footer sits on its own band, set apart from the content.
+Related controls share one card, and the footer holds the action that saves them.
 
-<!-- example: card/footer -->
+<!-- example: card/settings -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| `outlined` | The default, on the page canvas |
+| `raised` | Content that sits above its surroundings |
+| `interactive` | The card is one destination |
+| `selected` | One of a set is chosen |
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Long title or unbroken text | Wraps; the header action keeps its size |
+| Cards of unequal content | Let the grid stretch them so footers align |
+| A second action on an interactive card | Put it in `CardHeader` `action`, which stays above the link |
+| Loading | Keep the card and replace its content with Skeleton |
 
 ## Guidelines
 

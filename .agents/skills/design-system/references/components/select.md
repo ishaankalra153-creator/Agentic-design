@@ -17,29 +17,40 @@ Picks one value from a list that is too long to show in full.
 
 ## Examples
 
-### Label and description
+### Properties of an issue
 
-The popup matches the trigger width.
+Small selects work as inline properties. Options can carry an icon and a second line.
 
-<!-- example: select/basic -->
+<!-- example: select/assign -->
 
-### Invalid
+### Choices that need explaining
 
-`error` marks the field and shows the message.
+Descriptions help people compare inside the list. Unavailable options stay visible with the reason.
 
-<!-- example: select/invalid -->
+<!-- example: select/cabin -->
 
-### Controlled
+## Choosing a variant
 
-Hold the value in state.
+| Option | Use it when |
+| --- | --- |
+| Select | 5 to 15 known options |
+| Radio Group | Fewer than 5 worth seeing at once |
+| Combobox | Long lists people search |
+| `size="sm"` | Toolbars and property rows |
 
-<!-- example: select/controlled -->
+## Writing the content
 
-### Disabled
+- The placeholder says what to do, not "Select…" alone.
+- Order options by likelihood or a natural sequence.
 
-The whole field is disabled.
+## States and edge cases
 
-<!-- example: select/disabled -->
+| Situation | What happens, and what you do |
+| --- | --- |
+| Long option label | Truncates in the trigger and wraps in the list |
+| Many options | The list scrolls within the viewport |
+| No options | Disable and explain in the description |
+| Keyboard | Type to jump to an option |
 
 ## Guidelines
 

@@ -19,3 +19,4 @@
 .ds-avatar-group { display: inline-flex; flex: none; }
 .ds-avatar-group .ds-avatar { box-shadow: 0 0 0 var(--ds-border-width-focus) var(--ds-color-bg-surface-rest); }
 .ds-avatar-group .ds-avatar + .ds-avatar { margin-inline-start: calc(-1 * var(--ds-space-gap-xs)); }
+.ds-avatar-group .ds-avatar { background: var(--ds-color-bg-muted-rest); }

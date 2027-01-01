@@ -619,7 +619,7 @@
   --ds-card-footer-border-rest: var(--ds-color-border-neutral-rest);
   --ds-checkbox-width: var(--ds-size-toggle-box);
   --ds-checkbox-height: var(--ds-size-toggle-box);
-  --ds-checkbox-radius: var(--ds-radius-indicator);
+  --ds-checkbox-radius: var(--ds-radius-thumb);
   --ds-checkbox-border-width: var(--ds-border-width-default);
   --ds-checkbox-gap: var(--ds-space-gap-sm);
   --ds-checkbox-bg-rest: var(--ds-color-bg-surface-rest);

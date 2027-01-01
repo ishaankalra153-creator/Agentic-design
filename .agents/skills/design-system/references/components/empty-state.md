@@ -18,17 +18,35 @@ Explains why an area is empty and offers the next step.
 
 ## Examples
 
-### First use
+### Nothing yet
 
-A title, a reason and the action that fills the space.
+Explain what will appear here and offer the action that creates it.
 
-<!-- example: empty-state/basic -->
+<!-- example: empty-state/first-run -->
 
-### No results
+### No matches
 
-Smaller, inside a list or table.
+Name what was searched and offer the way out.
 
-<!-- example: empty-state/search -->
+<!-- example: empty-state/no-results -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| First run | Teach what the space is for and offer to create |
+| No results | Repeat the query and offer to clear it |
+| All done | Say so plainly; no action needed |
+| No permission | Say who can grant it |
+| `size="sm"` | Inside cards, tables and panels |
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Error | An error is not empty: say it failed and offer retry |
+| Still loading | Show Skeleton, never the empty state first |
+| Long description | Two lines at most |
 
 ## Variants and states
 

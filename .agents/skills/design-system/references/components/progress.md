@@ -18,17 +18,37 @@ Shows how far a task has got, or that it is still running.
 
 ## Examples
 
-### Determinate
+### Uploads with different outcomes
 
-Percent by default, or any unit.
+Each bar says what it is, how far along it is, and how it ended.
 
-<!-- example: progress/basic -->
+<!-- example: progress/uploads -->
 
-### Tones and sizes
+### Usage against a limit
 
-The last one has no known length.
+Tone changes as the limit nears, and the text says what that means.
 
-<!-- example: progress/tones -->
+<!-- example: progress/quota -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| `default` | Work under way |
+| `success` | Finished |
+| `warning` | Near a limit |
+| `destructive` | Failed, or over the limit |
+| `value={null}` | Length unknown |
+| `size="sm"` | Inside rows and cards |
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Value above `max` | Clamp it and say the overage in text |
+| Very short task | Skip the bar; use a button spinner |
+| Unknown length | Say what is happening in the label |
+| Failure | Keep the bar where it stopped and offer retry |
 
 ## Variants and states
 
@@ -87,7 +107,7 @@ Progress.Root
 | Progress | `max` | `number` (`100`) |  |
 | Progress | `showValue` | `boolean` (`true`) |  |
 | Progress | `format` | `Intl.NumberFormatOptions` |  |
-| Progress | `tone` | `'default' \| 'success' \| 'destructive'` (`'default'`) |  |
+| Progress | `tone` | `'default' \| 'success' \| 'warning' \| 'destructive'` (`'default'`) |  |
 | Progress | `size` | `'sm' \| 'md'` (`'md'`) |  |
 | Progress | `className` | `string` |  |
 

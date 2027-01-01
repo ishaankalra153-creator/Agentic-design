@@ -17,11 +17,44 @@ Exactly one choice from a short list, with every option visible.
 
 ## Examples
 
-### With descriptions
+### Comparing fares
 
-Help the reader decide.
+Card rows line up price on the right so options compare at a glance.
 
-<!-- example: radio-group/basic -->
+<!-- example: radio-group/fares -->
+
+### Billing period
+
+Short choices sit side by side and wrap when space runs out.
+
+<!-- example: radio-group/billing -->
+
+### Errors and unavailable options
+
+One message for the group; disabled options keep their explanation.
+
+<!-- example: radio-group/states -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| Default | Settings and forms |
+| `variant="card"` | Plans, fares and shipping choices |
+| `orientation="horizontal"` | Two or three short options |
+
+## Writing the content
+
+- Keep options parallel in wording.
+- Preselect the safe or most common choice; leave empty when it must be deliberate.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| More than about six | Use Select |
+| Long descriptions | Wrap; the price column keeps its width |
+| Narrow screen | Horizontal groups stack |
 
 ## Guidelines
 

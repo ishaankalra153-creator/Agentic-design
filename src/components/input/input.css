@@ -32,3 +32,4 @@
 .ds-input-adornment { display: inline-flex; flex: none; align-items: center; color: var(--ds-color-fg-neutral-muted); white-space: nowrap; }
 .ds-input-adornment > .ds-button:last-child { margin-inline-end: calc(-1 * var(--ds-space-inset-sm)); }
 @media (pointer: coarse) { .ds-input-bare { font-size: var(--ds-typography-body-lg-font-size); } }
+.ds-input-group .ds-button { flex: 0 0 auto; }

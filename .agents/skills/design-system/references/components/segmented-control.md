@@ -17,17 +17,38 @@ Picks one of a few options that change how the same content is shown.
 
 ## Examples
 
-### Two options
+### Switching a view
 
-A setting that applies at once.
+The choice changes how the same data is shown, not which data.
 
-<!-- example: segmented-control/basic -->
+<!-- example: segmented-control/view -->
 
-### Controlled, small
+### A full-width choice in a form
 
-Drive the view from state.
+Segments share the width on narrow panels.
 
-<!-- example: segmented-control/controlled -->
+<!-- example: segmented-control/trip-type -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| Segmented Control | 2 to 4 short, exclusive views or values |
+| Tabs | Each choice has its own content region |
+| Radio Group | Options need descriptions |
+| `fullWidth` | Forms and mobile |
+
+## Writing the content
+
+- One word per segment.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Too many or too long | Move to Select |
+| Disabled segment | Explain elsewhere why |
+| Keyboard | Arrows move and select |
 
 ## Guidelines
 

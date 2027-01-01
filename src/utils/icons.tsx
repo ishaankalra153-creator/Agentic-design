@@ -21,3 +21,7 @@ export const PlusIcon = icon('M3.5 8h9M8 3.5v9');
 export const BackIcon = icon('M10 3L5 8l5 5');
 export const ArrowBackIcon = icon('M13 8H3M7.5 3.5L3 8l4.5 4.5');
 export const SearchIcon = icon('M7 2.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9zM10.5 10.5L13.5 13.5');
+export const MoreIcon = icon('M3.5 8h.01M8 8h.01M12.5 8h.01');
+export const FilterIcon = icon('M2.5 4h11M4.5 8h7M6.5 12h3');
+export const CalendarIcon = icon('M3 4h10v9H3zM3 7h10M5.5 2.5v3M10.5 2.5v3');
+export const LinkIcon = icon('M7 9a2.5 2.5 0 003.5 0l2-2A2.5 2.5 0 009 3.5l-1 1M9 7a2.5 2.5 0 00-3.5 0l-2 2A2.5 2.5 0 007 12.500l1-1');

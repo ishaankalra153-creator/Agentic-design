@@ -16,17 +16,42 @@ A person or team, shown as a picture or initials.
 
 ## Examples
 
-### Sizes
+### Assignees and reviewers
 
-24, 32 and 40 pixels.
+Groups show who is involved at a glance. Beyond the limit the rest are counted, and their names are still read aloud.
+
+<!-- example: avatar/assignees -->
+
+### Presence in a support inbox
+
+The dot is part of the accessible name, so availability is not colour alone. The text repeats it where it matters.
+
+<!-- example: avatar/presence -->
+
+### Sizes and shapes
+
+Circles are people. Squares are workspaces and companies. Initials stand in when there is no photo or it fails to load.
 
 <!-- example: avatar/sizes -->
 
-### With a name
+## Choosing a variant
 
-Pair it with text wherever there is room.
+| Option | Use it when |
+| --- | --- |
+| `xs` | Inside a single-line row or next to a name in text |
+| `sm`, `md` | Lists and comments |
+| `lg`, `xl` | Profile headers |
+| `shape="square"` | The subject is an organisation, not a person |
+| `AvatarGroup` | Two or more people share one item |
 
-<!-- example: avatar/group -->
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| No image or broken link | Initials from the first two words of the name |
+| One-word name | One initial |
+| More than `max` | The last slot becomes `+N` with every hidden name in its label |
+| Avatar beside the visible name | It repeats the name to screen readers; wrap it in `aria-hidden` if that is noise |
 
 ## Guidelines
 

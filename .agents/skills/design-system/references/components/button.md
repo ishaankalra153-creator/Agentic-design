@@ -18,41 +18,56 @@ Starts an action: saving, sending, creating or deleting. Use a link, not a Butto
 
 ## Examples
 
-### Variants
+### Page header actions
 
-One primary action per view; the rest step down in weight.
+One primary action per view. Filters and overflow stay quiet beside it, and the primary button is the only blue on the surface.
 
-<!-- example: button/variants -->
+<!-- example: button/page-header -->
 
-### Sizes
+### A checkout step that waits for the server
 
-32, 36 and 44px. On touch screens `sm` and `md` grow to 44px.
+The label says what is paid. While the request runs the button keeps its width, shows a spinner and ignores further presses.
 
-<!-- example: button/sizes -->
+<!-- example: button/checkout -->
 
-### Loading
+### Destructive actions
 
-`loading` blocks presses, keeps focus and shows a spinner beside the label.
+Red is reserved for what cannot be undone. The consequence sits next to the button, and a blocked action says why.
 
-<!-- example: button/loading -->
+<!-- example: button/danger-zone -->
 
-### Disabled
+### Every variant, size and state
 
-Say why nearby, so people know how to enable it.
+A reference sheet for design review.
 
-<!-- example: button/disabled -->
+<!-- example: button/all-variants -->
 
-### As a link
+## Choosing a variant
 
-Renders an anchor with button styling.
+| Option | Use it when |
+| --- | --- |
+| `primary` | The one action that completes the task on this surface |
+| `secondary` | A real alternative, or any action when nothing is primary |
+| `ghost` | Toolbars, table rows and dismissals |
+| `destructive` | Deleting or revoking, at the point of confirmation |
+| `size="lg"` | The single action of a checkout or sign-in step |
+| `iconOnly` | The icon is universally understood and space is tight |
 
-<!-- example: button/link -->
+## Writing the content
 
-### Icons
+- Start with a verb and name the object: "Create project", not "Submit".
+- Keep it to three words where possible. Put explanation beside the button.
+- Repeat the verb in the confirmation: "Delete project" opens a dialog whose button says "Delete project".
 
-An icon before or after the label.
+## States and edge cases
 
-<!-- example: button/icons -->
+| Situation | What happens, and what you do |
+| --- | --- |
+| Long or translated label | The label truncates with an ellipsis inside the button; give it `fullWidth` or wrap the row |
+| Narrow screen | Stack actions with `fullWidth`, primary first |
+| Request in flight | `loading` keeps focus, blocks presses and announces busy |
+| Action not permitted | Prefer saying why in text over a silent disabled button |
+| Navigation | Render a link: `render={<a href="…" />}` with `nativeButton={false}` |
 
 ## Guidelines
 

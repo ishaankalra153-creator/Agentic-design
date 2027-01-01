@@ -1,2 +1,2 @@
-export { Avatar } from './avatar';
+export * from './avatar';
 export type { AvatarProps } from './avatar';
