@@ -6,14 +6,15 @@
   box-sizing: border-box; width: 100%;
   height: var(--ds-input-height-md);
   padding-inline: var(--ds-input-padding-x);
-  border: var(--ds-input-border-width) solid var(--ds-input-border-rest);
+  border: 0; outline: 0; box-shadow: var(--ds-input-shadow-rest);
   border-radius: var(--ds-input-radius);
   background: var(--ds-input-bg-rest); color: var(--ds-input-fg-rest);
   font-family: var(--ds-typography-body-font-family); font-size: var(--ds-typography-body-font-size);
+  transition: box-shadow var(--ds-motion-duration-hover) var(--ds-motion-easing-color);
 }
 .ds-input::placeholder { color: var(--ds-input-placeholder-fg-rest); }
-.ds-input:focus { border-color: var(--ds-input-border-focus); }
-.ds-input[data-invalid] { border-color: var(--ds-input-border-invalid); }
+.ds-input:focus, .ds-input:focus-visible { box-shadow: var(--ds-input-shadow-focus); outline: 0; }
+.ds-input[data-invalid] { box-shadow: var(--ds-input-shadow-invalid); }
 .ds-input[data-disabled] { background: var(--ds-input-bg-disabled); color: var(--ds-input-fg-disabled); cursor: not-allowed; }
 /* 16px stops iOS Safari zooming the page on focus. */
 @media (pointer: coarse) { .ds-input { font-size: var(--ds-typography-body-lg-font-size); } }

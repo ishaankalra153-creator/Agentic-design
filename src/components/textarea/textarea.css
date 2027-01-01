@@ -1,0 +1,12 @@
+.ds-textarea {
+  box-sizing: border-box; width: 100%; resize: vertical; border: 0; outline: 0;
+  padding: var(--ds-textarea-padding-y) var(--ds-textarea-padding-x); border-radius: var(--ds-textarea-radius);
+  background: var(--ds-textarea-bg-rest); color: var(--ds-textarea-fg-rest); box-shadow: var(--ds-textarea-shadow-rest);
+  font-family: var(--ds-typography-body-font-family);
+  transition: box-shadow var(--ds-motion-duration-hover) var(--ds-motion-easing-color);
+}
+.ds-textarea::placeholder { color: var(--ds-color-fg-neutral-muted); }
+.ds-textarea:focus { box-shadow: var(--ds-textarea-shadow-focus); }
+.ds-textarea[data-invalid] { box-shadow: var(--ds-textarea-shadow-invalid); }
+.ds-textarea[data-disabled] { background: var(--ds-textarea-bg-disabled); color: var(--ds-textarea-fg-disabled); cursor: not-allowed; resize: none; }
+@media (pointer: coarse) { .ds-textarea { font-size: var(--ds-typography-body-lg-font-size); } }

@@ -57,6 +57,12 @@
         "rest": {
           "$value": "{color.fg.primary.on}"
         }
+      },
+      "shadow": {
+        "$value": "{shadow.solid}"
+      },
+      "gradient": {
+        "$value": "{gradient.sheen}"
       }
     },
     "secondary": {
@@ -75,6 +81,9 @@
         "rest": {
           "$value": "{color.fg.secondary.on}"
         }
+      },
+      "shadow": {
+        "$value": "{shadow.control}"
       }
     },
     "destructive": {
@@ -93,6 +102,12 @@
         "rest": {
           "$value": "{color.fg.destructive.on}"
         }
+      },
+      "shadow": {
+        "$value": "{shadow.solid}"
+      },
+      "gradient": {
+        "$value": "{gradient.sheen}"
       }
     },
     "ghost": {

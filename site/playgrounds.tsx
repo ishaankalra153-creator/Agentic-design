@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import {
-  Button, Card, CardDescription, CardTitle, Checkbox, Dialog, DialogClose, Input, Menu, Select, Switch, Tabs, useToast,
+  Accordion, Alert, Avatar, Badge, Button, Card, CardDescription, CardTitle, Checkbox, Dialog, DialogClose, Input, Menu, Popover,
+  RadioGroup, SegmentedControl, Select, Slider, Switch, Tabs, Textarea, Tooltip, useToast,
 } from '../src';
 import { Code } from './Code';
 
@@ -31,6 +32,20 @@ const select = { disabled: false };
 const menu = { align: ['start', 'center', 'end'] };
 const card = { variant: ['outlined', 'raised'] };
 const toast = { variant: ['default', 'success', 'destructive'] };
+
+const badge = { variant: ['neutral', 'primary', 'success', 'warning', 'destructive'], dot: false };
+const avatar = { size: ['md', 'sm', 'lg'] };
+const tooltip = { side: ['top', 'bottom', 'left', 'right'], shortcut: false };
+const popover = { side: ['bottom', 'top', 'left', 'right'], align: ['center', 'start', 'end'] };
+const accordion = { multiple: false };
+const radio = { disabled: false, error: false };
+const segmented = { size: ['md', 'sm'] };
+const slider = { showValue: true, disabled: false };
+const textarea = { disabled: false, error: false };
+const alert = { variant: ['info', 'success', 'warning', 'destructive'] };
+const radios = [{ value: 'solo', label: 'Solo' }, { value: 'team', label: 'Team' }];
+const views = [{ value: 'list', label: 'List' }, { value: 'board', label: 'Board' }];
+const faqs = [{ value: 'a', title: 'When am I billed?', content: 'Monthly.' }, { value: 'b', title: 'Can I cancel?', content: 'At any time.' }];
 
 function ToastDemo({ v }: { v: Values }) {
   const { toast: show } = useToast();
@@ -90,6 +105,56 @@ const specs: Record<string, Spec> = {
     render: (v) => <Card variant={v.variant as 'outlined'}><CardTitle as="h2">Team plan</CardTitle><CardDescription>Shared libraries and roles.</CardDescription></Card>,
     code: (v) => `<Card${attrs(v, card)}>\n  <CardTitle>Team plan</CardTitle>\n  <CardDescription>Shared libraries and roles.</CardDescription>\n</Card>`,
   },
+  badge: {
+    controls: badge,
+    render: (v) => <Badge {...(v as object)}>Published</Badge>,
+    code: (v) => `<Badge${attrs(v, badge)}>Published</Badge>`,
+  },
+  avatar: {
+    controls: avatar,
+    render: (v) => <Avatar name="Asha Rao" size={v.size as 'md'} />,
+    code: (v) => `<Avatar name="Asha Rao"${attrs(v, avatar)} />`,
+  },
+  tooltip: {
+    controls: tooltip,
+    render: (v) => <Tooltip content="Search" side={v.side as 'top'} shortcut={v.shortcut ? ['⌘', 'K'] : undefined}><Button variant="secondary">Hover or focus me</Button></Tooltip>,
+    code: (v) => `<Tooltip content="Search"${v.side === 'top' ? '' : ` side="${v.side}"`}${v.shortcut ? " shortcut={['⌘', 'K']}" : ''}>\n  <Button variant="secondary">Search</Button>\n</Tooltip>`,
+  },
+  popover: {
+    controls: popover,
+    render: (v) => <Popover side={v.side as 'top'} align={v.align as 'start'} trigger={<Button variant="secondary">Open popover</Button>} title="Share project" description="Anyone with the link can view." />,
+    code: (v) => `<Popover${attrs(v, popover)}\n  trigger={<Button variant="secondary">Open popover</Button>}\n  title="Share project"\n  description="Anyone with the link can view."\n/>`,
+  },
+  accordion: {
+    controls: accordion,
+    render: (v) => <Accordion key={String(v.multiple)} headingLevel="h2" multiple={Boolean(v.multiple)} items={faqs} />,
+    code: (v) => `<Accordion${attrs(v, accordion)} items={items} />`,
+  },
+  'radio-group': {
+    controls: radio,
+    render: (v) => <RadioGroup label="Plan" options={radios} defaultValue="team" disabled={Boolean(v.disabled)} error={v.error ? 'Choose a plan.' : undefined} />,
+    code: (v) => `<RadioGroup label="Plan" options={options}${attrs(v, { disabled: false })}${v.error ? ' error="Choose a plan."' : ''} />`,
+  },
+  'segmented-control': {
+    controls: segmented,
+    render: (v) => <SegmentedControl aria-label="View" size={v.size as 'md'} options={views} />,
+    code: (v) => `<SegmentedControl aria-label="View" options={options}${attrs(v, segmented)} />`,
+  },
+  slider: {
+    controls: slider,
+    render: (v) => <Slider label="Volume" defaultValue={40} showValue={Boolean(v.showValue)} disabled={Boolean(v.disabled)} />,
+    code: (v) => `<Slider label="Volume" defaultValue={40}${v.showValue ? '' : ' showValue={false}'}${v.disabled ? ' disabled' : ''} />`,
+  },
+  textarea: {
+    controls: textarea,
+    render: (v) => <Textarea label="Feedback" disabled={Boolean(v.disabled)} error={v.error ? 'Write at least one sentence.' : undefined} />,
+    code: (v) => `<Textarea label="Feedback"${v.disabled ? ' disabled' : ''}${v.error ? ' error="Write at least one sentence."' : ''} />`,
+  },
+  alert: {
+    controls: alert,
+    render: (v) => <Alert variant={v.variant as 'info'} title="Your trial ends in 3 days">Add a payment method to keep your projects.</Alert>,
+    code: (v) => `<Alert${attrs(v, alert)} title="Your trial ends in 3 days">\n  Add a payment method to keep your projects.\n</Alert>`,
+  },
   toast: {
     controls: toast,
     render: (v) => <ToastDemo v={v} />,
@@ -107,26 +172,22 @@ export function Playground({ name }: { name: string }) {
     <div className="example playground">
       <div className="canvas">{spec.render(values)}</div>
       <div className="controls">
-        {Object.entries(spec.controls).map(([key, control]) =>
-          typeof control === 'boolean' ? (
-            <div className="control" key={key}>
+        {Object.entries(spec.controls).map(([key, control]) => (
+          <div className="control" key={key}>
+            {typeof control === 'boolean' ? (
               <Switch label={key} checked={Boolean(values[key])} onCheckedChange={(on) => set(key, on)} />
-            </div>
-          ) : (
-            <fieldset className="control" key={key}>
-              <legend>{key}</legend>
-              <div className="segments">
-                {control.map((option) => (
-                  <Button key={option} size="sm" variant={values[key] === option ? 'secondary' : 'ghost'} aria-pressed={values[key] === option} onClick={() => set(key, option)}>
-                    {option}
-                  </Button>
-                ))}
-              </div>
-            </fieldset>
-          ),
-        )}
+            ) : (
+              <>
+                <span>{key}</span>
+                <div className="segments">
+                  <SegmentedControl size="sm" aria-label={key} value={String(values[key])} onValueChange={(v) => set(key, v)} options={control.map((o) => ({ value: o, label: o }))} />
+                </div>
+              </>
+            )}
+          </div>
+        ))}
       </div>
-      <Code code={spec.code(values)} />
+      <Code code={spec.code(values)} label="Usage.tsx" />
     </div>
   );
 }

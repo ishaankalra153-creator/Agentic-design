@@ -1,0 +1,62 @@
+{
+  "accordion": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "trigger",
+          "panel"
+        ],
+        "variants": []
+      }
+    },
+    "radius": {
+      "$value": "{radius.surface}"
+    },
+    "padding-x": {
+      "$value": "{space.inset.md}"
+    },
+    "bg": {
+      "rest": {
+        "$value": "{color.bg.surface.rest}"
+      }
+    },
+    "fg": {
+      "rest": {
+        "$value": "{color.fg.neutral.rest}"
+      }
+    },
+    "shadow": {
+      "$value": "{shadow.control}"
+    },
+    "border": {
+      "rest": {
+        "$value": "{color.border.neutral.rest}"
+      }
+    },
+    "trigger": {
+      "height": {
+        "md": {
+          "$value": "{size.control.lg}"
+        }
+      },
+      "bg": {
+        "hover": {
+          "$value": "{color.bg.neutral.hover}"
+        }
+      }
+    },
+    "panel": {
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.neutral.muted}"
+        }
+      },
+      "duration": {
+        "$value": "{motion.duration.enter}"
+      },
+      "easing": {
+        "$value": "{motion.easing.enter}"
+      }
+    }
+  }
+}

@@ -19,9 +19,6 @@
     "padding-x": {
       "$value": "{space.inset.sm}"
     },
-    "border-width": {
-      "$value": "{border-width.default}"
-    },
     "bg": {
       "rest": {
         "$value": "{color.bg.surface.rest}"
@@ -38,22 +35,22 @@
         "$value": "{color.fg.neutral.disabled}"
       }
     },
-    "border": {
-      "rest": {
-        "$value": "{color.border.neutral.strong}"
-      },
-      "focus": {
-        "$value": "{color.border.focus.rest}"
-      },
-      "invalid": {
-        "$value": "{color.border.destructive.rest}"
-      }
-    },
     "placeholder": {
       "fg": {
         "rest": {
           "$value": "{color.fg.neutral.muted}"
         }
+      }
+    },
+    "shadow": {
+      "rest": {
+        "$value": "{shadow.control}"
+      },
+      "focus": {
+        "$value": "{shadow.focus}"
+      },
+      "invalid": {
+        "$value": "{shadow.invalid}"
       }
     }
   }

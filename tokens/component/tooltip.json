@@ -1,0 +1,59 @@
+{
+  "tooltip": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "kbd"
+        ],
+        "variants": []
+      }
+    },
+    "radius": {
+      "$value": "{radius.control}"
+    },
+    "padding-x": {
+      "$value": "{space.inset.sm}"
+    },
+    "padding-y": {
+      "$value": "{space.inset.xs}"
+    },
+    "gap": {
+      "$value": "{space.gap.sm}"
+    },
+    "bg": {
+      "rest": {
+        "$value": "{color.bg.inverse.rest}"
+      }
+    },
+    "fg": {
+      "rest": {
+        "$value": "{color.fg.inverse.on}"
+      }
+    },
+    "shadow": {
+      "$value": "{shadow.overlay}"
+    },
+    "layer": {
+      "$value": "{layer.tooltip}"
+    },
+    "duration": {
+      "$value": "{motion.duration.fast}"
+    },
+    "easing": {
+      "$value": "{motion.easing.enter}"
+    },
+    "kbd": {
+      "radius": {
+        "$value": "{radius.indicator}"
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.inverse.muted}"
+        }
+      },
+      "shadow": {
+        "$value": "{shadow.control}"
+      }
+    }
+  }
+}

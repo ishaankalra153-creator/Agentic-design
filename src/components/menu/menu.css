@@ -2,7 +2,7 @@
 .ds-menu-popup {
   box-sizing: border-box; max-height: var(--available-height); overflow-y: auto;
   padding: var(--ds-menu-popup-padding);
-  border: var(--ds-menu-popup-border-width) solid var(--ds-menu-popup-border-rest);
+  border: 0;
   border-radius: var(--ds-menu-popup-radius);
   background: var(--ds-menu-popup-bg-rest); color: var(--ds-menu-popup-fg-rest);
   box-shadow: var(--ds-menu-popup-shadow); outline: 0;
@@ -28,3 +28,4 @@
 .ds-menu-item[data-variant="destructive"] { color: var(--ds-menu-destructive-fg-rest); }
 .ds-menu-item[data-variant="destructive"][data-highlighted] { background: var(--ds-menu-destructive-bg-highlighted); }
 .ds-menu-separator { height: var(--ds-border-width-default); margin-block: var(--ds-space-gap-xs); background: var(--ds-menu-separator-bg-rest); }
+.ds-menu-separator { margin-inline: calc(-1 * var(--ds-menu-popup-padding)); }

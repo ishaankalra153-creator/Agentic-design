@@ -4,7 +4,7 @@
     "bg": {
       "canvas": {
         "rest": {
-          "$value": "{color.white}"
+          "$value": "{color.neutral.25}"
         }
       },
       "surface": {
@@ -19,12 +19,12 @@
       },
       "muted": {
         "rest": {
-          "$value": "{color.neutral.100}"
+          "$value": "{color.neutral.75}"
         }
       },
       "disabled": {
         "rest": {
-          "$value": "{color.neutral.100}"
+          "$value": "{color.neutral.75}"
         }
       },
       "scrim": {
@@ -37,13 +37,13 @@
           "$value": "{color.transparent}"
         },
         "hover": {
-          "$value": "{color.neutral.100}"
+          "$value": "{color.neutral.75}"
         },
         "active": {
           "$value": "{color.neutral.200}"
         },
         "strong": {
-          "$value": "{color.neutral.500}"
+          "$value": "{color.neutral.450}"
         }
       },
       "primary": {
@@ -62,13 +62,13 @@
       },
       "secondary": {
         "rest": {
-          "$value": "{color.neutral.100}"
+          "$value": "{color.white}"
         },
         "hover": {
-          "$value": "{color.neutral.200}"
+          "$value": "{color.neutral.50}"
         },
         "active": {
-          "$value": "{color.neutral.300}"
+          "$value": "{color.neutral.100}"
         }
       },
       "destructive": {
@@ -107,6 +107,11 @@
         },
         "subtle": {
           "$value": "{color.blue.50}"
+        }
+      },
+      "inverse": {
+        "rest": {
+          "$value": "{color.neutral.900}"
         }
       }
     },
@@ -166,6 +171,14 @@
         "text": {
           "$value": "{color.blue.700}"
         }
+      },
+      "inverse": {
+        "on": {
+          "$value": "{color.neutral.50}"
+        },
+        "muted": {
+          "$value": "{color.neutral.300}"
+        }
       }
     },
     "border": {
@@ -174,7 +187,7 @@
           "$value": "{color.neutral.200}"
         },
         "strong": {
-          "$value": "{color.neutral.500}"
+          "$value": "{color.neutral.450}"
         }
       },
       "focus": {
@@ -196,14 +209,41 @@
   },
   "shadow": {
     "$type": "shadow",
+    "control": {
+      "$value": "{shadow.control}"
+    },
     "raised": {
-      "$value": "{shadow.sm}"
+      "$value": "{shadow.raised}"
     },
     "overlay": {
-      "$value": "{shadow.md}"
+      "$value": "{shadow.overlay}"
     },
     "modal": {
-      "$value": "{shadow.lg}"
+      "$value": "{shadow.modal}"
+    },
+    "solid": {
+      "$value": "{shadow.solid}"
+    },
+    "well": {
+      "$value": "{shadow.well}"
+    },
+    "knob": {
+      "$value": "{shadow.knob}"
+    },
+    "focus": {
+      "$value": "{shadow.focus}"
+    },
+    "invalid": {
+      "$value": "{shadow.invalid}"
+    }
+  },
+  "gradient": {
+    "$type": "gradient",
+    "sheen": {
+      "$value": "{gradient.sheen}"
+    },
+    "knob": {
+      "$value": "{gradient.knob}"
     }
   }
 }

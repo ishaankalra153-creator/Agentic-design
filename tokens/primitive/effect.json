@@ -4,23 +4,59 @@
     "none": {
       "$value": "0 0 #0000"
     },
-    "sm": {
-      "$value": "0 1px 2px oklch(0 0 0 / 0.06)"
+    "control": {
+      "$value": "0 0 0 0.5px oklch(0 0 0 / 0.16), 0 1px 2px -0.5px oklch(0 0 0 / 0.12), inset 0 0 0 0.5px oklch(1 0 0 / 0.8)"
     },
-    "md": {
-      "$value": "0 4px 12px oklch(0 0 0 / 0.08)"
+    "control-deep": {
+      "$value": "0 0 0 0.5px oklch(0 0 0 / 0.6), 0 1px 2px -0.5px oklch(0 0 0 / 0.5), inset 0 0.5px 0 oklch(1 0 0 / 0.12), inset 0 0 0 0.5px oklch(1 0 0 / 0.07)"
     },
-    "lg": {
-      "$value": "0 16px 40px oklch(0 0 0 / 0.14)"
+    "raised": {
+      "$value": "0 0 0 0.5px oklch(0 0 0 / 0.14), 0 1px 2px -0.5px oklch(0 0 0 / 0.1), 0 4px 8px -4px oklch(0 0 0 / 0.1)"
     },
-    "sm-deep": {
-      "$value": "0 1px 2px oklch(0 0 0 / 0.4)"
+    "raised-deep": {
+      "$value": "0 0 0 0.5px oklch(0 0 0 / 0.6), 0 2px 4px -1px oklch(0 0 0 / 0.4), 0 6px 12px -4px oklch(0 0 0 / 0.4), inset 0 0 0 0.5px oklch(1 0 0 / 0.08)"
     },
-    "md-deep": {
-      "$value": "0 4px 12px oklch(0 0 0 / 0.5)"
+    "overlay": {
+      "$value": "0 0 0 0.5px oklch(0 0 0 / 0.16), 0 2px 4px -1px oklch(0 0 0 / 0.08), 0 8px 16px -4px oklch(0 0 0 / 0.1), 0 20px 32px -12px oklch(0 0 0 / 0.12)"
     },
-    "lg-deep": {
-      "$value": "0 16px 40px oklch(0 0 0 / 0.6)"
+    "overlay-deep": {
+      "$value": "0 0 0 0.5px oklch(0 0 0 / 0.7), 0 4px 8px -2px oklch(0 0 0 / 0.4), 0 16px 32px -8px oklch(0 0 0 / 0.55), inset 0 0.5px 0 oklch(1 0 0 / 0.14), inset 0 0 0 0.5px oklch(1 0 0 / 0.08)"
+    },
+    "modal": {
+      "$value": "0 0 0 0.5px oklch(0 0 0 / 0.16), 0 4px 8px -2px oklch(0 0 0 / 0.08), 0 16px 32px -8px oklch(0 0 0 / 0.14), 0 40px 64px -24px oklch(0 0 0 / 0.24)"
+    },
+    "modal-deep": {
+      "$value": "0 0 0 0.5px oklch(0 0 0 / 0.7), 0 8px 16px -4px oklch(0 0 0 / 0.45), 0 40px 64px -16px oklch(0 0 0 / 0.7), inset 0 0.5px 0 oklch(1 0 0 / 0.14), inset 0 0 0 0.5px oklch(1 0 0 / 0.08)"
+    },
+    "solid": {
+      "$value": "inset 0 1px 0 oklch(1 0 0 / 0.22), 0 0 0 0.5px oklch(0 0 0 / 0.34), 0 1px 2px oklch(0 0 0 / 0.2), 0 3px 6px -2px oklch(0 0 0 / 0.18)"
+    },
+    "solid-deep": {
+      "$value": "inset 0 1px 0 oklch(1 0 0 / 0.18), 0 0 0 0.5px oklch(0 0 0 / 0.7), 0 1px 2px oklch(0 0 0 / 0.5), 0 3px 6px -2px oklch(0 0 0 / 0.4)"
+    },
+    "well": {
+      "$value": "inset 0 1px 2px oklch(0 0 0 / 0.16), inset 0 0 0 0.5px oklch(0 0 0 / 0.12)"
+    },
+    "well-deep": {
+      "$value": "inset 0 1px 2px oklch(0 0 0 / 0.55), inset 0 0 0 0.5px oklch(1 0 0 / 0.08)"
+    },
+    "knob": {
+      "$value": "0 0 0 0.5px oklch(0 0 0 / 0.14), 0 1px 3px oklch(0 0 0 / 0.3), inset 0 1px 0 oklch(1 0 0 / 1), inset 0 -1px 1px oklch(0 0 0 / 0.08)"
+    },
+    "knob-deep": {
+      "$value": "0 0 0 0.5px oklch(0 0 0 / 0.5), 0 1px 3px oklch(0 0 0 / 0.5), inset 0 1px 0 oklch(1 0 0 / 1)"
+    },
+    "focus": {
+      "$value": "0 0 0 1px oklch(0.55 0.2058 258), 0 0 0 4px oklch(0.55 0.2058 258 / 0.18)"
+    },
+    "focus-deep": {
+      "$value": "0 0 0 1px oklch(0.72 0.1785 258), 0 0 0 4px oklch(0.72 0.1785 258 / 0.24)"
+    },
+    "invalid": {
+      "$value": "0 0 0 1px oklch(0.55 0.2156 27), 0 0 0 4px oklch(0.55 0.2156 27 / 0.14)"
+    },
+    "invalid-deep": {
+      "$value": "0 0 0 1px oklch(0.72 0.187 27), 0 0 0 4px oklch(0.72 0.187 27 / 0.22)"
     }
   },
   "opacity": {
@@ -133,6 +169,18 @@
     },
     "96": {
       "$value": 0.96
+    }
+  },
+  "gradient": {
+    "$type": "gradient",
+    "sheen": {
+      "$value": "linear-gradient(to bottom, oklch(1 0 0 / 0.16), oklch(1 0 0 / 0))"
+    },
+    "knob": {
+      "$value": "linear-gradient(to bottom, oklch(1 0 0), oklch(0.94 0 0))"
+    },
+    "none": {
+      "$value": "none"
     }
   }
 }

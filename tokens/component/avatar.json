@@ -1,0 +1,37 @@
+{
+  "avatar": {
+    "$extensions": {
+      "ds": {
+        "parts": [],
+        "variants": []
+      }
+    },
+    "radius": {
+      "$value": "{radius.pill}"
+    },
+    "height": {
+      "sm": {
+        "$value": "{size.avatar.sm}"
+      },
+      "md": {
+        "$value": "{size.avatar.md}"
+      },
+      "lg": {
+        "$value": "{size.avatar.lg}"
+      }
+    },
+    "bg": {
+      "rest": {
+        "$value": "{color.bg.muted.rest}"
+      }
+    },
+    "fg": {
+      "rest": {
+        "$value": "{color.fg.neutral.muted}"
+      }
+    },
+    "shadow": {
+      "$value": "{shadow.control}"
+    }
+  }
+}

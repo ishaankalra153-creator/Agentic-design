@@ -18,6 +18,12 @@ Any content can sit between the title and footer.
 
 <!-- example: card/content -->
 
+### With a footer
+
+The footer sits on its own band, set apart from the content.
+
+<!-- example: card/footer -->
+
 ## Import
 
 ```tsx

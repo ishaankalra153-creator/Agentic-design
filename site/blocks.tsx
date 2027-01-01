@@ -10,7 +10,7 @@ export function Example({ id }: { id: string }) {
   return (
     <div className="example">
       <div className="canvas"><Demo /></div>
-      <Code code={read(`site/examples/${id}.tsx`).replace(/'\.\.\/\.\.\/\.\.\/src'/g, "'agentic-design'")} />
+      <Code label={`${id}.tsx`} code={read(`site/examples/${id}.tsx`).replace(/'\.\.\/\.\.\/\.\.\/src'/g, "'agentic-design'")} />
     </div>
   );
 }
@@ -22,7 +22,14 @@ export function TokenTable({ name }: { name: string }) {
         <thead><tr><th>Variable</th><th>Points to</th></tr></thead>
         <tbody>
           {tokenRows(JSON.parse(read(`tokens/component/${name}.json`))).map(([variable, value]) => (
-            <tr key={variable}><td><code>{variable}</code></td><td><code>{value}</code></td></tr>
+            <tr key={variable}>
+              <td><code>{variable}</code></td>
+              <td>
+                {String(value).startsWith('color.') && <span className="dot-swatch" style={{ background: `var(${variable})` }} />}
+                {String(value).startsWith('shadow.') && <span className="dot-shadow" style={{ boxShadow: `var(${variable})` }} />}
+                <code>{value}</code>
+              </td>
+            </tr>
           ))}
         </tbody>
       </table>

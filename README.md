@@ -2,9 +2,9 @@
 
 Foundation-first design system: design tokens first, Base UI components second.
 
-Ten components on Base UI, a documentation site that renders them, and guidance files for coding agents.
+Twenty components on Base UI, a documentation site that renders them, and guidance files for coding agents.
 
-Button, Input, Checkbox, Switch, Select, Dialog, Menu, Tabs, Card, Toast.
+Accordion, Alert, Avatar, Badge, Button, Card, Checkbox, Dialog, Input, Menu, Popover, Radio Group, Segmented Control, Select, Slider, Switch, Tabs, Textarea, Toast, Tooltip.
 
 ```bash
 npm install

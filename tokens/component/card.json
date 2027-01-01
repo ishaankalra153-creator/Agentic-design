@@ -2,7 +2,9 @@
   "card": {
     "$extensions": {
       "ds": {
-        "parts": [],
+        "parts": [
+          "footer"
+        ],
         "variants": []
       }
     },
@@ -15,9 +17,6 @@
     "gap": {
       "$value": "{space.gap.md}"
     },
-    "border-width": {
-      "$value": "{border-width.default}"
-    },
     "bg": {
       "rest": {
         "$value": "{color.bg.surface.rest}"
@@ -28,13 +27,25 @@
         "$value": "{color.fg.neutral.rest}"
       }
     },
-    "border": {
+    "shadow": {
       "rest": {
-        "$value": "{color.border.neutral.rest}"
+        "$value": "{shadow.control}"
+      },
+      "active": {
+        "$value": "{shadow.raised}"
       }
     },
-    "shadow": {
-      "$value": "{shadow.raised}"
+    "footer": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.canvas.rest}"
+        }
+      },
+      "border": {
+        "rest": {
+          "$value": "{color.border.neutral.rest}"
+        }
+      }
     }
   }
 }

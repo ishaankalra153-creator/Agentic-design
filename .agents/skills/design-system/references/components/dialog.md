@@ -48,6 +48,7 @@ Dialog.Root
 | Dialog | `description` | `ReactNode` |  |
 | Dialog | `children` | `ReactNode` | Body |
 | Dialog | `footer` | `ReactNode` | Actions, primary last |
+| Dialog | `initialFocus` | `RefObject<HTMLElement \| null>` | Focused on open; first focusable by default |
 | Dialog | `open` | `boolean` | Controlled |
 | Dialog | `onOpenChange` | `(open: boolean) => void` | Fires for Escape, backdrop, close and trigger |
 | DialogClose | `render` | `ReactElement` | Usually a `Button` |

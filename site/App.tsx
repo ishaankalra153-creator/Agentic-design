@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
-import { Button, Card, CardDescription, CardTitle, Input, Switch } from '../src';
+import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { Button, Dialog, Input, Tooltip } from '../src';
+import { Blueprint, cardArt } from './art';
 import { useCopy } from './Code';
+import { ArrowIcon, CodeIcon, CopyIcon, FileIcon, Logo, MenuIcon, MoonIcon, SearchIcon, SunIcon } from './icons';
 import { Markdown } from './Markdown';
 import { foundationViews } from './pages/Foundations';
+import { previews } from './Previews';
 import { pageMarkdown, pages, read, type Page } from './registry';
+import { Toc } from './Toc';
 
 function useTheme() {
   const [theme, setTheme] = useState(() => {
@@ -21,68 +25,144 @@ function useTheme() {
   return [theme, setTheme] as const;
 }
 
+const componentPages = pages.filter((p) => p.group === 'Components');
+
 /** The first paragraph of a page, used as its description. */
 const summary = (page: Page) =>
-  read(page.source).split('\n\n').find((block) => block && !/^(#|<|---)/.test(block)) ?? '';
+  (read(page.source).split('\n\n').find((block) => block && !/^(#|<|---)/.test(block)) ?? '')
+    .split('. ')[0]!.replace(/`/g, '').replace(/\.?$/, '.');
 
-function ComponentGrid() {
+const destinations = [
+  { to: '/get-started/install', title: 'Install', text: 'Add the package and render your first component.', art: cardArt.install },
+  { to: '/get-started/how-it-works', title: 'How it works', text: 'Three token tiers, two themes, one styling model.', art: cardArt.how },
+  { to: '/get-started/for-agents', title: 'For agents', text: 'Skill files and a Markdown copy of every page.', art: cardArt.agents },
+  { to: '/foundations/color', title: 'Foundations', text: 'The rules behind colour, type, space and motion.', art: cardArt.color },
+];
+
+function Home() {
   return (
-    <div className="grid">
-      {pages.filter((p) => p.group === 'Components').map((p) => (
-        <Link key={p.path} to={p.path} className="card-link ds-focusable">
-          <Card>
-            <CardTitle>{p.title}</CardTitle>
-            <CardDescription>{summary(p).split('. ')[0]!.replace(/`/g, '').replace(/\.?$/, '.')}</CardDescription>
-          </Card>
-        </Link>
-      ))}
-    </div>
+    <>
+      <div className="prose"><h2 id="where-to-go">Where to go</h2></div>
+      <div className="destinations">
+        {destinations.map((d) => (
+          <div key={d.to} className="tray destination">
+            <div className="paper art" aria-hidden="true">{d.art}</div>
+            <div className="destination-text">
+              <Link to={d.to} className="stretched ds-focusable">{d.title}</Link>
+              <span>{d.text}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="prose"><h2 id="components">Components</h2></div>
+      <div className="gallery">
+        {componentPages.map((p) => (
+          <div key={p.path} className="tray tile-card">
+            <div className="paper preview" aria-hidden="true" inert>{previews[p.path.split('/').pop()!]}</div>
+            <div className="destination-text">
+              <Link to={p.path} className="stretched ds-focusable">{p.title}</Link>
+              <span>{summary(p)}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      <Blueprint />
+    </>
   );
 }
 
 function PageView({ page, theme }: { page: Page; theme: string }) {
   const copy = useCopy();
   const [title, ...rest] = read(page.source).replace(/^---[\s\S]*?\n---\n/, '').split('\n');
-  const body = rest.join('\n').trimStart();
+  let body = rest.join('\n').trimStart();
   const end = body.indexOf('\n\n');
   const lead = /^[A-Za-z`_]/.test(body) ? body.slice(0, end) : '';
-  const view = page.path.startsWith('/foundations/') ? foundationViews[page.path.split('/')[2]!] : undefined;
-  const View = view;
+  if (lead) body = body.slice(end);
+  const home = page.path === '/';
+  // The introduction draws its own link cards in place of the Markdown list.
+  if (home) body = body.split('## Where to go')[0]!;
+  const View = page.path.startsWith('/foundations/') ? foundationViews[page.path.split('/')[2]!] : undefined;
   const index = pages.indexOf(page);
   const previous = pages[index - 1];
   const next = pages[index + 1];
-  const md = page.path === '/' ? '/index.md' : `${page.path}.md`;
+  const md = home ? '/index.md' : `${page.path}.md`;
   return (
-    <>
+    <article>
       <header className="page-header">
         <p className="eyebrow">{page.group}</p>
-        <h1>{title!.replace(/^#\s*/, '')}</h1>
-        {lead && <div className="lead"><Markdown theme={theme} text={lead} /></div>}
-        <div className="row">
-          <Button variant="secondary" size="sm" onClick={() => copy(pageMarkdown(page), 'Page')}>Copy page</Button>
-          <Button variant="ghost" size="sm" nativeButton={false} render={<a href={md} />}>View as Markdown</Button>
+        <div className="title-row">
+          <h1>{title!.replace(/^#\s*/, '')}</h1>
+          <div className="page-actions">
+            <Button variant="secondary" size="sm" onClick={() => copy(pageMarkdown(page), 'Page')}><CopyIcon />Copy page</Button>
+            <Tooltip content="View as Markdown">
+              <Button variant="secondary" size="sm" className="icon-button" aria-label="View as Markdown" nativeButton={false} render={<a href={md} />}><FileIcon /></Button>
+            </Tooltip>
+          </div>
         </div>
+        {lead && <div className="lead"><Markdown theme={theme} text={lead} /></div>}
       </header>
-      <Markdown theme={theme} text={lead ? body.slice(end) : body} />
+      {body.trim() && <Markdown theme={theme} text={body} />}
       {View && <div className="prose"><View /></div>}
-      {page.path === '/' && <ComponentGrid />}
+      {home && <Home />}
       <nav className="pager" aria-label="Pages">
-        {previous ? <Link className="ds-focusable" to={previous.path}><span>Previous</span>{previous.title}</Link> : <span />}
-        {next && <Link className="ds-focusable next" to={next.path}><span>Next</span>{next.title}</Link>}
+        {previous && (
+          <Link className="ds-focusable previous" to={previous.path}><span>Previous</span><strong>{previous.title}</strong></Link>
+        )}
+        {next && (
+          <Link className="ds-focusable next" to={next.path}><span>Next</span><strong>{next.title} <ArrowIcon /></strong></Link>
+        )}
       </nav>
-    </>
+    </article>
+  );
+}
+
+function Search({ open, setOpen }: { open: boolean; setOpen: (open: boolean) => void }) {
+  const [query, setQuery] = useState('');
+  const navigate = useNavigate();
+  const field = useRef<HTMLInputElement>(null);
+  const needle = query.trim().toLowerCase();
+  const byTitle = pages.filter((p) => p.title.toLowerCase().includes(needle));
+  const byText = needle ? pages.filter((p) => !byTitle.includes(p) && read(p.source).toLowerCase().includes(needle)) : [];
+  const matches = [...byTitle, ...byText];
+  const go = (path: string) => {
+    setOpen(false);
+    navigate(path);
+  };
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={(next) => { setOpen(next); setQuery(''); }}
+      title="Search the docs"
+      initialFocus={field}
+      trigger={
+        <Button variant="secondary" size="sm" className="search-trigger" aria-label="Search docs ⌘K">
+          <SearchIcon /><span>Search docs</span><kbd aria-hidden="true">⌘K</kbd>
+        </Button>
+      }
+    >
+      <form onSubmit={(event) => { event.preventDefault(); if (matches[0]) go(matches[0].path); }}>
+        <Input ref={field} label="Page or term" type="search" autoComplete="off" value={query} onValueChange={setQuery} />
+      </form>
+      <ul className="results">
+        {matches.map((p) => (
+          <li key={p.path}>
+            <button type="button" className="ds-focusable" onClick={() => go(p.path)}><span>{p.title}</span><small>{p.group}</small></button>
+          </li>
+        ))}
+        {matches.length === 0 && <li className="empty">No pages match “{query}”.</li>}
+      </ul>
+    </Dialog>
   );
 }
 
 export function App() {
   const [theme, setTheme] = useTheme();
-  const [query, setQuery] = useState('');
-  const [open, setOpen] = useState(false);
-  const search = useRef<HTMLDivElement>(null);
+  const [menu, setMenu] = useState(false);
+  const [searching, setSearching] = useState(false);
   const { pathname } = useLocation();
 
   useEffect(() => {
-    setOpen(false);
+    setMenu(false);
     window.scrollTo(0, 0);
     const page = pages.find((p) => p.path === pathname);
     document.title = page ? `${page.title} · Agentic Design System` : 'Agentic Design System';
@@ -93,48 +173,51 @@ export function App() {
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key === 'k') {
         event.preventDefault();
-        setOpen(true);
-        requestAnimationFrame(() => search.current?.querySelector('input')?.focus());
+        setSearching(true);
       }
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Escape') setMenu(false);
     };
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
   }, []);
 
-  const needle = query.trim().toLowerCase();
-  const matches = pages.filter((p) => !needle || p.title.toLowerCase().includes(needle) || read(p.source).toLowerCase().includes(needle));
-  const groups = [...new Set(matches.map((p) => p.group))];
+  const groups = [...new Set(pages.map((p) => p.group))];
+  const dark = theme === 'dark';
 
   return (
     <div className="layout">
       <header className="topbar">
-        <Button variant="ghost" size="sm" className="menu-button" aria-expanded={open} onClick={() => setOpen(!open)}>Menu</Button>
-        <Link to="/" className="brand ds-focusable">Agentic DS</Link>
-        <Switch label="Dark mode" checked={theme === 'dark'} onCheckedChange={(on) => setTheme(on ? 'dark' : 'light')} />
+        <Button variant="ghost" size="sm" className="icon-button menu-button" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}><MenuIcon /></Button>
+        <Link to="/" className="brand ds-focusable"><Logo />Agentic<span>Design System</span></Link>
+        <Search open={searching} setOpen={setSearching} />
+        <Tooltip content="Source on GitHub" side="bottom">
+          <Button variant="ghost" size="sm" className="icon-button" aria-label="Source on GitHub" nativeButton={false} render={<a href="https://github.com/ishaankalra153-creator/Agentic-design" />}><CodeIcon /></Button>
+        </Tooltip>
+        <Tooltip content={dark ? 'Light theme' : 'Dark theme'} side="bottom">
+          <Button variant="ghost" size="sm" className="icon-button theme-toggle" aria-label="Dark theme" aria-pressed={dark} onClick={() => setTheme(dark ? 'light' : 'dark')}>
+            {dark ? <MoonIcon /> : <SunIcon />}
+          </Button>
+        </Tooltip>
       </header>
-      <nav className="sidebar" data-open={open || undefined} aria-label="Documentation">
-        <div ref={search}>
-          <Input label="Search (Ctrl or ⌘ K)" type="search" value={query} onValueChange={setQuery} />
-        </div>
+      <nav className="sidebar" data-open={menu || undefined} aria-label="Documentation">
         {groups.map((group) => (
           <div key={group}>
             <h2>{group}</h2>
-            {matches.filter((p) => p.group === group).map((p) => (
+            {pages.filter((p) => p.group === group).map((p) => (
               <NavLink key={p.path} to={p.path} end className="ds-focusable">{p.title}</NavLink>
             ))}
           </div>
         ))}
-        {matches.length === 0 && <p>No pages match.</p>}
       </nav>
       <main>
         <Routes>
           {pages.map((page) => (
             <Route key={page.path} path={page.path} element={<PageView key={page.path} page={page} theme={theme} />} />
           ))}
-          <Route path="*" element={<><h1>Page not found</h1><Link to="/">Go to the introduction</Link></>} />
+          <Route path="*" element={<article><h1>Page not found</h1><Link to="/">Go to the introduction</Link></article>} />
         </Routes>
       </main>
+      <Toc path={pathname} />
     </div>
   );
 }

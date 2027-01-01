@@ -1,0 +1,13 @@
+.ds-badge {
+  display: inline-flex; align-items: center; gap: var(--ds-badge-gap);
+  height: var(--ds-badge-height); padding-inline: var(--ds-badge-padding-x);
+  border-radius: var(--ds-badge-radius); white-space: nowrap;
+  font-family: var(--ds-typography-caption-font-family); font-size: var(--ds-typography-caption-font-size);
+  font-weight: var(--ds-typography-label-font-weight);
+  background: var(--ds-badge-neutral-bg-rest); color: var(--ds-badge-neutral-fg-rest);
+}
+.ds-badge[data-variant="primary"] { background: var(--ds-badge-primary-bg-rest); color: var(--ds-badge-primary-fg-rest); }
+.ds-badge[data-variant="success"] { background: var(--ds-badge-success-bg-rest); color: var(--ds-badge-success-fg-rest); }
+.ds-badge[data-variant="warning"] { background: var(--ds-badge-warning-bg-rest); color: var(--ds-badge-warning-fg-rest); }
+.ds-badge[data-variant="destructive"] { background: var(--ds-badge-destructive-bg-rest); color: var(--ds-badge-destructive-fg-rest); }
+.ds-badge-dot { width: var(--ds-space-gap-xs); height: var(--ds-space-gap-xs); border-radius: var(--ds-radius-pill); background: currentColor; }

@@ -23,9 +23,6 @@
     "gap": {
       "$value": "{space.gap.sm}"
     },
-    "border-width": {
-      "$value": "{border-width.default}"
-    },
     "bg": {
       "rest": {
         "$value": "{color.bg.surface.rest}"
@@ -45,14 +42,6 @@
         "$value": "{color.fg.neutral.disabled}"
       }
     },
-    "border": {
-      "rest": {
-        "$value": "{color.border.neutral.strong}"
-      },
-      "invalid": {
-        "$value": "{color.border.destructive.rest}"
-      }
-    },
     "popup": {
       "radius": {
         "$value": "{radius.surface}"
@@ -65,9 +54,6 @@
       },
       "layer": {
         "$value": "{layer.dropdown}"
-      },
-      "border-width": {
-        "$value": "{border-width.default}"
       },
       "duration": {
         "$value": "{motion.duration.enter}"
@@ -83,11 +69,6 @@
       "fg": {
         "rest": {
           "$value": "{color.fg.neutral.rest}"
-        }
-      },
-      "border": {
-        "rest": {
-          "$value": "{color.border.neutral.rest}"
         }
       }
     },
@@ -121,6 +102,14 @@
         "disabled": {
           "$value": "{color.fg.neutral.disabled}"
         }
+      }
+    },
+    "shadow": {
+      "rest": {
+        "$value": "{shadow.control}"
+      },
+      "invalid": {
+        "$value": "{shadow.invalid}"
       }
     }
   }

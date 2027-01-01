@@ -1,0 +1,70 @@
+{
+  "segmented": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "item",
+          "thumb"
+        ],
+        "variants": []
+      }
+    },
+    "radius": {
+      "$value": "{radius.control}"
+    },
+    "padding": {
+      "$value": "{border-width.focus}"
+    },
+    "height": {
+      "sm": {
+        "$value": "{size.control.sm}"
+      },
+      "md": {
+        "$value": "{size.control.md}"
+      }
+    },
+    "bg": {
+      "rest": {
+        "$value": "{color.bg.muted.rest}"
+      }
+    },
+    "shadow": {
+      "$value": "{shadow.well}"
+    },
+    "item": {
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.neutral.muted}"
+        },
+        "checked": {
+          "$value": "{color.fg.neutral.rest}"
+        },
+        "disabled": {
+          "$value": "{color.fg.neutral.disabled}"
+        }
+      },
+      "padding-x": {
+        "$value": "{space.inset.md}"
+      }
+    },
+    "thumb": {
+      "radius": {
+        "$value": "{radius.indicator}"
+      },
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.secondary.rest}"
+        }
+      },
+      "shadow": {
+        "$value": "{shadow.control}"
+      },
+      "duration": {
+        "$value": "{motion.duration.enter}"
+      },
+      "easing": {
+        "$value": "{motion.easing.move}"
+      }
+    }
+  }
+}

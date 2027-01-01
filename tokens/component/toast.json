@@ -31,9 +31,6 @@
     "layer": {
       "$value": "{layer.toast}"
     },
-    "border-width": {
-      "$value": "{border-width.default}"
-    },
     "duration": {
       "$value": "{motion.duration.overlay}"
     },
@@ -50,11 +47,6 @@
         "$value": "{color.fg.neutral.rest}"
       }
     },
-    "border": {
-      "rest": {
-        "$value": "{color.border.neutral.rest}"
-      }
-    },
     "description": {
       "fg": {
         "rest": {
@@ -68,6 +60,11 @@
           "rest": {
             "$value": "{color.fg.success.text}"
           }
+        },
+        "bg": {
+          "rest": {
+            "$value": "{color.bg.success.subtle}"
+          }
         }
       }
     },
@@ -76,6 +73,11 @@
         "fg": {
           "rest": {
             "$value": "{color.fg.destructive.text}"
+          }
+        },
+        "bg": {
+          "rest": {
+            "$value": "{color.bg.destructive.subtle}"
           }
         }
       }

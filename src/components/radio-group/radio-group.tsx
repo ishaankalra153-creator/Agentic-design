@@ -1,0 +1,50 @@
+import { Field } from '@base-ui/react/field';
+import { Radio } from '@base-ui/react/radio';
+import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group';
+import { useId, type ReactNode } from 'react';
+import './radio-group.css';
+
+export type RadioOption = { value: string; label: string; description?: ReactNode; disabled?: boolean };
+
+export type RadioGroupProps = {
+  /** Names the group. */
+  label: ReactNode;
+  options: RadioOption[];
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (value: string) => void;
+  error?: ReactNode;
+  disabled?: boolean;
+  required?: boolean;
+  name?: string;
+};
+
+export function RadioGroup({ label, options, value, defaultValue, onValueChange, error, disabled, required, name }: RadioGroupProps) {
+  const id = useId();
+  return (
+    <Field.Root className="ds-field" invalid={Boolean(error)} disabled={disabled} name={name}>
+      <span id={id} className="ds-field-label ds-text-label">{label}</span>
+      <BaseRadioGroup
+        className="ds-radio-group"
+        aria-labelledby={id}
+        value={value}
+        defaultValue={defaultValue}
+        required={required}
+        onValueChange={(next) => onValueChange?.(String(next))}
+      >
+        {options.map((option) => (
+          <label key={option.value} className="ds-radio-row ds-text-body">
+            <Radio.Root value={option.value} disabled={option.disabled} className="ds-radio ds-focusable">
+              <Radio.Indicator className="ds-radio-indicator" />
+            </Radio.Root>
+            <span className="ds-radio-text">
+              <span>{option.label}</span>
+              {option.description && <span className="ds-radio-description">{option.description}</span>}
+            </span>
+          </label>
+        ))}
+      </BaseRadioGroup>
+      {error && <Field.Error match className="ds-field-error ds-text-body">{error}</Field.Error>}
+    </Field.Root>
+  );
+}

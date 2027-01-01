@@ -37,7 +37,14 @@ function Text({ text, theme }: { text: string; theme: string }) {
           const route = routeFor(href);
           return route ? <Link to={route}>{children}</Link> : <span>{children}</span>;
         },
-        h2: ({ children }) => <h2 id={slug(children)}>{children}</h2>,
+        h2: ({ children }) => {
+          const step = typeof children === 'string' ? /^Step (\d+)\. (.*)/.exec(children) : null;
+          return (
+            <h2 id={slug(children)} className={step ? 'step' : undefined}>
+              {step ? <><span className="step-number">{step[1]}</span>{step[2]}</> : children}
+            </h2>
+          );
+        },
         h3: ({ children }) => <h3 id={slug(children)}>{children}</h3>,
         table: ({ children }) => (
           <div className="table-scroll" tabIndex={0}>
@@ -50,7 +57,7 @@ function Text({ text, theme }: { text: string; theme: string }) {
           const source = code.children[0]?.type === 'text' ? code.children[0].value : '';
           return String(code.properties.className).includes('language-mermaid')
             ? <Mermaid chart={source} theme={theme} />
-            : <Code code={source} />;
+            : <Code code={source} language={String(code.properties.className ?? '').replace('language-', '') || undefined} />;
         },
       }}
     >
@@ -66,7 +73,11 @@ export function Markdown({ text, theme }: { text: string; theme: string }) {
   const parts = text.replace(/^---[\s\S]*?\n---\n/, '').split(MARKER);
   const out: ReactNode[] = [];
   for (let i = 0; i < parts.length; i += 3) {
-    out.push(<Text key={i} text={parts[i]!} theme={theme} />);
+    // Numbered steps are grouped so each one can carry its own rail.
+    for (const [n, chunk] of parts[i]!.split(/^(?=## )/m).entries()) {
+      const text = <Text key={`${i}-${n}`} text={chunk} theme={theme} />;
+      out.push(/^## Step \d/.test(chunk) ? <section key={`s${i}-${n}`} className="step-section">{text}</section> : text);
+    }
     const kind = parts[i + 1];
     const id = parts[i + 2]!;
     if (kind === 'playground') out.push(<Playground key={id} name={id} />);

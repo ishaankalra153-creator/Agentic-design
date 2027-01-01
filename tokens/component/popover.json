@@ -1,0 +1,44 @@
+{
+  "popover": {
+    "$extensions": {
+      "ds": {
+        "parts": [],
+        "variants": []
+      }
+    },
+    "radius": {
+      "$value": "{radius.surface}"
+    },
+    "padding": {
+      "$value": "{space.inset.md}"
+    },
+    "gap": {
+      "$value": "{space.gap.md}"
+    },
+    "width": {
+      "$value": "{size.container.toast}"
+    },
+    "bg": {
+      "rest": {
+        "$value": "{color.bg.overlay.rest}"
+      }
+    },
+    "fg": {
+      "rest": {
+        "$value": "{color.fg.neutral.rest}"
+      }
+    },
+    "shadow": {
+      "$value": "{shadow.overlay}"
+    },
+    "layer": {
+      "$value": "{layer.dropdown}"
+    },
+    "duration": {
+      "$value": "{motion.duration.enter}"
+    },
+    "easing": {
+      "$value": "{motion.easing.enter}"
+    }
+  }
+}

@@ -7,9 +7,9 @@ const semantic = new Map([...base, ...themes.light]);
 const SEGMENT = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const CATEGORIES = new Set([...primitive.keys(), ...semantic.keys()].map((k) => k.split('.')[0]));
 const COLOR_PROPS = ['color', 'bg', 'fg', 'border'];
-const ROLES = ['canvas', 'surface', 'overlay', 'muted', 'disabled', 'scrim', 'neutral', 'focus', 'primary', 'secondary', 'destructive', 'success', 'warning', 'info'];
+const ROLES = ['canvas', 'surface', 'overlay', 'muted', 'disabled', 'scrim', 'inverse', 'neutral', 'focus', 'primary', 'secondary', 'destructive', 'success', 'warning', 'info'];
 const MODIFIERS = ['rest', 'hover', 'active', 'subtle', 'muted', 'strong', 'disabled', 'on', 'text'];
-const PROPS = ['bg', 'fg', 'border', 'border-width', 'radius', 'height', 'width', 'padding', 'padding-x', 'padding-y', 'gap', 'shadow', 'layer', 'duration', 'easing'];
+const PROPS = ['bg', 'fg', 'border', 'border-width', 'radius', 'height', 'width', 'padding', 'padding-x', 'padding-y', 'gap', 'shadow', 'gradient', 'layer', 'duration', 'easing'];
 const STATES = ['rest', 'hover', 'active', 'focus', 'disabled', 'invalid', 'checked', 'selected', 'highlighted'];
 const SIZES = ['sm', 'md', 'lg'];
 
@@ -55,7 +55,7 @@ for (const [k, t] of component) {
 
   if (!isRef(t.value)) { fail(`${k}: component tokens must be references`); continue; }
   const target = t.value.slice(1, -1);
-  const themed = isColor || ['shadow', 'duration', 'easing', 'layer'].includes(prop);
+  const themed = isColor || ['shadow', 'gradient', 'duration', 'easing', 'layer'].includes(prop);
   if (!semantic.has(target) && !primitive.has(target)) fail(`${k}: ${t.value} does not exist (component tokens cannot reference each other)`);
   else if (themed && !semantic.has(target)) fail(`${k}: "${prop}" must go through a semantic token`);
 }
@@ -93,6 +93,7 @@ for (const r of ['primary', 'destructive', 'success', 'warning', 'info']) {
   pairs.push([`fg.${r}.text`, 'bg.canvas.rest', 4.5], [`fg.${r}.text`, `bg.${r}.subtle`, 4.5]);
 }
 pairs.push(['fg.primary.on', 'bg.neutral.strong', 3]);
+for (const f of ['on', 'muted']) pairs.push([`fg.inverse.${f}`, 'bg.inverse.rest', 4.5]);
 for (const b of ['focus.rest', 'neutral.strong', 'destructive.rest']) pairs.push([`border.${b}`, 'bg.canvas.rest', 3], [`border.${b}`, 'bg.surface.rest', 3]);
 
 let checked = 0;

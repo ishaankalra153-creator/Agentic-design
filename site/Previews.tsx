@@ -1,0 +1,28 @@
+import type { ReactNode } from 'react';
+import { Accordion, Alert, Avatar, Badge, Button, Checkbox, Input, RadioGroup, SegmentedControl, Slider, Switch, Textarea } from '../src';
+
+const noop = () => {};
+
+/** Small, inert renderings for the component index. */
+export const previews: Record<string, ReactNode> = {
+  accordion: <Accordion defaultValue={['a']} items={[{ value: 'a', title: 'Billing', content: 'Monthly.' }, { value: 'b', title: 'Limits', content: '' }]} />,
+  alert: <Alert variant="success" title="Domain verified" />,
+  avatar: <div className="row"><Avatar name="Asha Rao" size="sm" /><Avatar name="Dev Mehta" /><Avatar name="Mia Chen" size="lg" /></div>,
+  badge: <div className="row"><Badge variant="success" dot>Live</Badge><Badge variant="primary">Review</Badge><Badge>Draft</Badge></div>,
+  button: <div className="row"><Button>Publish</Button><Button variant="secondary">Preview</Button></div>,
+  card: <div className="mini mini-card"><strong>Team plan</strong><span>Shared libraries.</span></div>,
+  checkbox: <div className="mini"><Checkbox label="Email me" checked onCheckedChange={noop} /><Checkbox label="Text me" /></div>,
+  dialog: <div className="mini mini-panel"><strong>Archive project?</strong><span>You can restore it later.</span><div className="mini-foot"><Button size="sm">Archive</Button></div></div>,
+  input: <Input label="Email" placeholder="you@company.com" />,
+  menu: <div className="mini mini-panel mini-menu"><span data-on>Rename</span><span>Duplicate</span><span className="mini-danger">Delete</span></div>,
+  popover: <div className="mini mini-panel"><strong>Share project</strong><span>Anyone with the link can view.</span></div>,
+  'radio-group': <RadioGroup label="Plan" defaultValue="team" options={[{ value: 'solo', label: 'Solo' }, { value: 'team', label: 'Team' }]} />,
+  'segmented-control': <SegmentedControl aria-label="View" options={[{ value: 'list', label: 'List' }, { value: 'board', label: 'Board' }]} />,
+  select: <div className="mini mini-field"><span>Region</span><span>India ▾</span></div>,
+  slider: <Slider label="Volume" defaultValue={60} />,
+  switch: <div className="mini"><Switch label="Autosave" defaultChecked /><Switch label="Compact" /></div>,
+  tabs: <div className="mini mini-tabs"><span data-on>Overview</span><span>Activity</span><span>Settings</span></div>,
+  textarea: <Textarea label="Feedback" rows={2} placeholder="Tell us more" />,
+  toast: <div className="mini mini-panel"><strong>Changes saved</strong><span>Just now</span></div>,
+  tooltip: <div className="mini mini-tip">Search <kbd>⌘</kbd><kbd>K</kbd></div>,
+};

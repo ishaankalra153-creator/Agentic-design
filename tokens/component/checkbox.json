@@ -54,6 +54,14 @@
           "$value": "{color.fg.neutral.disabled}"
         }
       }
+    },
+    "shadow": {
+      "rest": {
+        "$value": "{shadow.control}"
+      },
+      "checked": {
+        "$value": "{shadow.solid}"
+      }
     }
   }
 }

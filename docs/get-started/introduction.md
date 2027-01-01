@@ -1,6 +1,6 @@
 # Agentic Design System
 
-A token-first React design system on Base UI: ten components, one set of rules, and documentation that people and coding agents read from the same files.
+A token-first React design system on Base UI: twenty components, one set of rules, and documentation that people and coding agents read from the same files.
 
 ## Where to go
 

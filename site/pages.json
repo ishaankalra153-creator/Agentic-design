@@ -108,6 +108,30 @@
   "source": "docs/tokens/reference.md"
  },
  {
+  "path": "/components/accordion",
+  "title": "Accordion",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/accordion.md"
+ },
+ {
+  "path": "/components/alert",
+  "title": "Alert",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/alert.md"
+ },
+ {
+  "path": "/components/avatar",
+  "title": "Avatar",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/avatar.md"
+ },
+ {
+  "path": "/components/badge",
+  "title": "Badge",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/badge.md"
+ },
+ {
   "path": "/components/button",
   "title": "Button",
   "group": "Components",
@@ -144,10 +168,34 @@
   "source": ".agents/skills/design-system/references/components/menu.md"
  },
  {
+  "path": "/components/popover",
+  "title": "Popover",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/popover.md"
+ },
+ {
+  "path": "/components/radio-group",
+  "title": "Radio Group",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/radio-group.md"
+ },
+ {
+  "path": "/components/segmented-control",
+  "title": "Segmented Control",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/segmented-control.md"
+ },
+ {
   "path": "/components/select",
   "title": "Select",
   "group": "Components",
   "source": ".agents/skills/design-system/references/components/select.md"
+ },
+ {
+  "path": "/components/slider",
+  "title": "Slider",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/slider.md"
  },
  {
   "path": "/components/switch",
@@ -162,10 +210,22 @@
   "source": ".agents/skills/design-system/references/components/tabs.md"
  },
  {
+  "path": "/components/textarea",
+  "title": "Textarea",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/textarea.md"
+ },
+ {
   "path": "/components/toast",
   "title": "Toast",
   "group": "Components",
   "source": ".agents/skills/design-system/references/components/toast.md"
+ },
+ {
+  "path": "/components/tooltip",
+  "title": "Tooltip",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/tooltip.md"
  },
  {
   "path": "/patterns/forms",

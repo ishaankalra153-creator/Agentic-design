@@ -1,0 +1,27 @@
+import type { ComponentPropsWithoutRef, ReactNode } from 'react';
+import { cx } from '../../utils/cx';
+import { AlertIcon, CheckIcon, InfoIcon, WarningIcon } from '../../utils/icons';
+import './alert.css';
+
+export type AlertProps = Omit<ComponentPropsWithoutRef<'div'>, 'title'> & {
+  variant?: 'info' | 'success' | 'warning' | 'destructive';
+  title: ReactNode;
+  /** One follow-up control, usually a small Button. */
+  action?: ReactNode;
+};
+
+const icons = { info: InfoIcon, success: CheckIcon, warning: WarningIcon, destructive: AlertIcon };
+
+export function Alert({ variant = 'info', title, action, className, children, ...props }: AlertProps) {
+  const Icon = icons[variant];
+  return (
+    <div role={variant === 'destructive' ? 'alert' : 'note'} {...props} data-variant={variant} className={cx('ds-alert ds-text-body', className)}>
+      <span className="ds-alert-icon"><Icon /></span>
+      <div className="ds-alert-body">
+        <div className="ds-text-label">{title}</div>
+        {children && <div className="ds-alert-description">{children}</div>}
+      </div>
+      {action}
+    </div>
+  );
+}

@@ -3,7 +3,8 @@
     "$extensions": {
       "ds": {
         "parts": [
-          "backdrop"
+          "backdrop",
+          "footer"
         ],
         "variants": []
       }
@@ -50,6 +51,18 @@
       },
       "layer": {
         "$value": "{layer.overlay}"
+      }
+    },
+    "footer": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.canvas.rest}"
+        }
+      },
+      "border": {
+        "rest": {
+          "$value": "{color.border.neutral.rest}"
+        }
       }
     }
   }

@@ -1,0 +1,46 @@
+{
+  "textarea": {
+    "$extensions": {
+      "ds": {
+        "parts": [],
+        "variants": []
+      }
+    },
+    "radius": {
+      "$value": "{radius.control}"
+    },
+    "padding-x": {
+      "$value": "{space.inset.sm}"
+    },
+    "padding-y": {
+      "$value": "{space.inset.sm}"
+    },
+    "bg": {
+      "rest": {
+        "$value": "{color.bg.surface.rest}"
+      },
+      "disabled": {
+        "$value": "{color.bg.disabled.rest}"
+      }
+    },
+    "fg": {
+      "rest": {
+        "$value": "{color.fg.neutral.rest}"
+      },
+      "disabled": {
+        "$value": "{color.fg.neutral.disabled}"
+      }
+    },
+    "shadow": {
+      "rest": {
+        "$value": "{shadow.control}"
+      },
+      "focus": {
+        "$value": "{shadow.focus}"
+      },
+      "invalid": {
+        "$value": "{shadow.invalid}"
+      }
+    }
+  }
+}

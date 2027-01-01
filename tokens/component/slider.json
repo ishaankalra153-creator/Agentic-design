@@ -1,0 +1,53 @@
+{
+  "slider": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "fill",
+          "thumb"
+        ],
+        "variants": []
+      }
+    },
+    "height": {
+      "$value": "{size.6}"
+    },
+    "radius": {
+      "$value": "{radius.pill}"
+    },
+    "bg": {
+      "rest": {
+        "$value": "{color.bg.muted.rest}"
+      }
+    },
+    "shadow": {
+      "$value": "{shadow.well}"
+    },
+    "fill": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.primary.rest}"
+        }
+      }
+    },
+    "thumb": {
+      "width": {
+        "$value": "{size.20}"
+      },
+      "height": {
+        "$value": "{size.20}"
+      },
+      "bg": {
+        "rest": {
+          "$value": "{color.fg.primary.on}"
+        }
+      },
+      "shadow": {
+        "$value": "{shadow.knob}"
+      },
+      "gradient": {
+        "$value": "{gradient.knob}"
+      }
+    }
+  }
+}

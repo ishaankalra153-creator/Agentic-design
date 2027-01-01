@@ -1,6 +1,6 @@
 .ds-dialog-backdrop {
   position: fixed; inset: 0; z-index: var(--ds-dialog-backdrop-layer);
-  background: var(--ds-dialog-backdrop-bg-rest);
+  background: var(--ds-dialog-backdrop-bg-rest); backdrop-filter: blur(var(--ds-border-width-focus));
   transition: opacity var(--ds-dialog-duration) var(--ds-dialog-easing);
 }
 .ds-dialog {
@@ -50,3 +50,9 @@
 @media (prefers-reduced-motion: reduce) {
   .ds-dialog[data-starting-style], .ds-dialog[data-ending-style] { transform: none; }
 }
+.ds-dialog-footer {
+  margin: var(--ds-space-inset-xs) calc(-1 * var(--ds-dialog-padding)) calc(-1 * var(--ds-dialog-padding));
+  padding: var(--ds-space-inset-md) var(--ds-dialog-padding);
+  background: var(--ds-dialog-footer-bg-rest); border-top: var(--ds-border-width-default) solid var(--ds-dialog-footer-border-rest);
+}
+@media (max-width: 639px) { .ds-dialog-footer { margin-bottom: calc(-1 * var(--ds-dialog-padding) - env(safe-area-inset-bottom)); padding-bottom: calc(var(--ds-space-inset-md) + env(safe-area-inset-bottom)); } }

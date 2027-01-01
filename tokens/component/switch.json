@@ -54,7 +54,16 @@
         "disabled": {
           "$value": "{color.fg.neutral.disabled}"
         }
+      },
+      "shadow": {
+        "$value": "{shadow.knob}"
+      },
+      "gradient": {
+        "$value": "{gradient.knob}"
       }
+    },
+    "shadow": {
+      "$value": "{shadow.well}"
     }
   }
 }

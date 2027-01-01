@@ -13,10 +13,12 @@ What was read, and what was taken from it. Only public pages and search results 
 ## Differences from Mentha
 - No per-part className contract or custom lint preset; our components expose fewer parts.
 - No installable skill endpoint; the skill is copied from the repository.
-- Fewer components (ten).
+- Fewer components (twenty).
 
 ## Not reviewed
 - The X post in the brief could not be retrieved.
-- The PDF of visual references was not provided.
 - Supabase was read only as a summary of its landing page.
 - Most Mentha component pages were not opened.
+
+## Visual pass
+Drawn from Mentha, a PDF of interface references and [Emil Kowalski's design engineering skill](https://github.com/emilkowalski/skills): a ladder of surfaces with raised panels inside recessed trays, layered shadows with a half-pixel ring in place of solid borders, tactile controls (sheened buttons, a recessed switch with a raised knob, a sliding segmented thumb), tight semibold headings over muted text, and short ease-out motion that starts from the trigger. The colour, mark and drawings are our own.

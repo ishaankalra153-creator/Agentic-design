@@ -11,5 +11,8 @@
 | 7 | Vite single-page site | Small, static, deploys anywhere | No server rendering |
 | 8 | Source is consumed directly; not published to npm | First milestone | Add a library build before publishing |
 
+## Second ten components
+Accordion, Alert, Avatar, Badge, Popover, Radio Group, Segmented Control, Slider, Textarea, Tooltip: selection, disclosure, status and help, which the first set left to one-off code.
+
 ## First ten components
 Button, Input, Checkbox, Switch, Select, Dialog, Menu, Tabs, Card, Toast: the parts most application screens need for actions, forms, overlays, navigation, grouping and feedback.
