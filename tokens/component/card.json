@@ -1,0 +1,40 @@
+{
+  "card": {
+    "$extensions": {
+      "ds": {
+        "parts": [],
+        "variants": []
+      }
+    },
+    "radius": {
+      "$value": "{radius.surface}"
+    },
+    "padding": {
+      "$value": "{space.inset.lg}"
+    },
+    "gap": {
+      "$value": "{space.gap.md}"
+    },
+    "border-width": {
+      "$value": "{border-width.default}"
+    },
+    "bg": {
+      "rest": {
+        "$value": "{color.bg.surface.rest}"
+      }
+    },
+    "fg": {
+      "rest": {
+        "$value": "{color.fg.neutral.rest}"
+      }
+    },
+    "border": {
+      "rest": {
+        "$value": "{color.border.neutral.rest}"
+      }
+    },
+    "shadow": {
+      "$value": "{shadow.raised}"
+    }
+  }
+}

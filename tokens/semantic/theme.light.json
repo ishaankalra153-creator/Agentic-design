@@ -1,0 +1,206 @@
+{
+  "color": {
+    "$type": "color",
+    "bg": {
+      "canvas": {
+        "rest": {
+          "$value": "{color.white}"
+        }
+      },
+      "surface": {
+        "rest": {
+          "$value": "{color.white}"
+        }
+      },
+      "overlay": {
+        "rest": {
+          "$value": "{color.white}"
+        }
+      },
+      "muted": {
+        "rest": {
+          "$value": "{color.neutral.100}"
+        }
+      },
+      "disabled": {
+        "rest": {
+          "$value": "{color.neutral.100}"
+        }
+      },
+      "scrim": {
+        "rest": {
+          "$value": "{color.alpha.black-50}"
+        }
+      },
+      "neutral": {
+        "rest": {
+          "$value": "{color.transparent}"
+        },
+        "hover": {
+          "$value": "{color.neutral.100}"
+        },
+        "active": {
+          "$value": "{color.neutral.200}"
+        }
+      },
+      "primary": {
+        "rest": {
+          "$value": "{color.blue.600}"
+        },
+        "hover": {
+          "$value": "{color.blue.700}"
+        },
+        "active": {
+          "$value": "{color.blue.800}"
+        },
+        "subtle": {
+          "$value": "{color.blue.50}"
+        }
+      },
+      "secondary": {
+        "rest": {
+          "$value": "{color.neutral.100}"
+        },
+        "hover": {
+          "$value": "{color.neutral.200}"
+        },
+        "active": {
+          "$value": "{color.neutral.300}"
+        }
+      },
+      "destructive": {
+        "rest": {
+          "$value": "{color.red.600}"
+        },
+        "hover": {
+          "$value": "{color.red.700}"
+        },
+        "active": {
+          "$value": "{color.red.800}"
+        },
+        "subtle": {
+          "$value": "{color.red.50}"
+        }
+      },
+      "success": {
+        "rest": {
+          "$value": "{color.green.700}"
+        },
+        "subtle": {
+          "$value": "{color.green.50}"
+        }
+      },
+      "warning": {
+        "rest": {
+          "$value": "{color.amber.400}"
+        },
+        "subtle": {
+          "$value": "{color.amber.50}"
+        }
+      },
+      "info": {
+        "rest": {
+          "$value": "{color.blue.600}"
+        },
+        "subtle": {
+          "$value": "{color.blue.50}"
+        }
+      }
+    },
+    "fg": {
+      "neutral": {
+        "rest": {
+          "$value": "{color.neutral.950}"
+        },
+        "muted": {
+          "$value": "{color.neutral.600}"
+        },
+        "disabled": {
+          "$value": "{color.neutral.400}"
+        }
+      },
+      "primary": {
+        "on": {
+          "$value": "{color.white}"
+        },
+        "text": {
+          "$value": "{color.blue.700}"
+        }
+      },
+      "secondary": {
+        "on": {
+          "$value": "{color.neutral.950}"
+        }
+      },
+      "destructive": {
+        "on": {
+          "$value": "{color.white}"
+        },
+        "text": {
+          "$value": "{color.red.700}"
+        }
+      },
+      "success": {
+        "on": {
+          "$value": "{color.white}"
+        },
+        "text": {
+          "$value": "{color.green.800}"
+        }
+      },
+      "warning": {
+        "on": {
+          "$value": "{color.neutral.950}"
+        },
+        "text": {
+          "$value": "{color.amber.800}"
+        }
+      },
+      "info": {
+        "on": {
+          "$value": "{color.white}"
+        },
+        "text": {
+          "$value": "{color.blue.700}"
+        }
+      }
+    },
+    "border": {
+      "neutral": {
+        "rest": {
+          "$value": "{color.neutral.200}"
+        },
+        "strong": {
+          "$value": "{color.neutral.500}"
+        }
+      },
+      "focus": {
+        "rest": {
+          "$value": "{color.blue.600}"
+        }
+      },
+      "primary": {
+        "rest": {
+          "$value": "{color.blue.600}"
+        }
+      },
+      "destructive": {
+        "rest": {
+          "$value": "{color.red.600}"
+        }
+      }
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "raised": {
+      "$value": "{shadow.sm}"
+    },
+    "overlay": {
+      "$value": "{shadow.md}"
+    },
+    "modal": {
+      "$value": "{shadow.lg}"
+    }
+  }
+}

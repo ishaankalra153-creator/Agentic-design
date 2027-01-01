@@ -1,0 +1,56 @@
+{
+  "dialog": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "backdrop"
+        ],
+        "variants": []
+      }
+    },
+    "width": {
+      "$value": "{size.container.dialog}"
+    },
+    "radius": {
+      "$value": "{radius.overlay}"
+    },
+    "padding": {
+      "$value": "{space.inset.lg}"
+    },
+    "gap": {
+      "$value": "{space.gap.lg}"
+    },
+    "bg": {
+      "rest": {
+        "$value": "{color.bg.overlay.rest}"
+      }
+    },
+    "fg": {
+      "rest": {
+        "$value": "{color.fg.neutral.rest}"
+      }
+    },
+    "shadow": {
+      "$value": "{shadow.modal}"
+    },
+    "layer": {
+      "$value": "{layer.modal}"
+    },
+    "duration": {
+      "$value": "{motion.duration.overlay}"
+    },
+    "easing": {
+      "$value": "{motion.easing.enter}"
+    },
+    "backdrop": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.scrim.rest}"
+        }
+      },
+      "layer": {
+        "$value": "{layer.overlay}"
+      }
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "button": {
+    "$extensions": {
+      "ds": {
+        "parts": [],
+        "variants": [
+          "primary",
+          "secondary",
+          "destructive",
+          "ghost"
+        ]
+      }
+    },
+    "radius": {
+      "$value": "{radius.control}"
+    },
+    "gap": {
+      "$value": "{space.gap.sm}"
+    },
+    "padding-x": {
+      "$value": "{space.inset.md}"
+    },
+    "height": {
+      "sm": {
+        "$value": "{size.control.sm}"
+      },
+      "md": {
+        "$value": "{size.control.md}"
+      },
+      "lg": {
+        "$value": "{size.control.lg}"
+      }
+    },
+    "bg": {
+      "disabled": {
+        "$value": "{color.bg.disabled.rest}"
+      }
+    },
+    "fg": {
+      "disabled": {
+        "$value": "{color.fg.neutral.disabled}"
+      }
+    },
+    "primary": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.primary.rest}"
+        },
+        "hover": {
+          "$value": "{color.bg.primary.hover}"
+        },
+        "active": {
+          "$value": "{color.bg.primary.active}"
+        }
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.primary.on}"
+        }
+      }
+    },
+    "secondary": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.secondary.rest}"
+        },
+        "hover": {
+          "$value": "{color.bg.secondary.hover}"
+        },
+        "active": {
+          "$value": "{color.bg.secondary.active}"
+        }
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.secondary.on}"
+        }
+      }
+    },
+    "destructive": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.destructive.rest}"
+        },
+        "hover": {
+          "$value": "{color.bg.destructive.hover}"
+        },
+        "active": {
+          "$value": "{color.bg.destructive.active}"
+        }
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.destructive.on}"
+        }
+      }
+    },
+    "ghost": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.neutral.rest}"
+        },
+        "hover": {
+          "$value": "{color.bg.neutral.hover}"
+        },
+        "active": {
+          "$value": "{color.bg.neutral.active}"
+        }
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.neutral.rest}"
+        }
+      }
+    }
+  }
+}

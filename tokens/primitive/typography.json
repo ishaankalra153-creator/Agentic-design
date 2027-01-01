@@ -1,0 +1,109 @@
+{
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": {
+        "$value": [
+          "Geist",
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif"
+        ]
+      },
+      "mono": {
+        "$value": [
+          "Geist Mono",
+          "ui-monospace",
+          "monospace"
+        ]
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": 400
+      },
+      "medium": {
+        "$value": 500
+      },
+      "semibold": {
+        "$value": 600
+      },
+      "bold": {
+        "$value": 700
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "12": {
+        "$value": "0.75rem"
+      },
+      "13": {
+        "$value": "0.8125rem"
+      },
+      "14": {
+        "$value": "0.875rem"
+      },
+      "16": {
+        "$value": "1rem"
+      },
+      "18": {
+        "$value": "1.125rem"
+      },
+      "20": {
+        "$value": "1.25rem"
+      },
+      "24": {
+        "$value": "1.5rem"
+      },
+      "32": {
+        "$value": "2rem"
+      },
+      "40": {
+        "$value": "2.5rem"
+      },
+      "48": {
+        "$value": "3rem"
+      }
+    },
+    "line-height": {
+      "$type": "dimension",
+      "16": {
+        "$value": "1rem"
+      },
+      "20": {
+        "$value": "1.25rem"
+      },
+      "24": {
+        "$value": "1.5rem"
+      },
+      "28": {
+        "$value": "1.75rem"
+      },
+      "32": {
+        "$value": "2rem"
+      },
+      "40": {
+        "$value": "2.5rem"
+      },
+      "48": {
+        "$value": "3rem"
+      },
+      "56": {
+        "$value": "3.5rem"
+      }
+    },
+    "letter-spacing": {
+      "$type": "dimension",
+      "tighter": {
+        "$value": "-0.04em"
+      },
+      "tight": {
+        "$value": "-0.02em"
+      },
+      "normal": {
+        "$value": "0em"
+      }
+    }
+  }
+}

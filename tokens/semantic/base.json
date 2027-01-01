@@ -1,0 +1,277 @@
+{
+  "space": {
+    "inset": {
+      "$type": "dimension",
+      "xs": {
+        "$value": "{space.1}"
+      },
+      "sm": {
+        "$value": "{space.2}"
+      },
+      "md": {
+        "$value": "{space.4}"
+      },
+      "lg": {
+        "$value": "{space.6}"
+      },
+      "xl": {
+        "$value": "{space.8}"
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "xs": {
+        "$value": "{space.1}"
+      },
+      "sm": {
+        "$value": "{space.2}"
+      },
+      "md": {
+        "$value": "{space.3}"
+      },
+      "lg": {
+        "$value": "{space.4}"
+      },
+      "xl": {
+        "$value": "{space.6}"
+      },
+      "section": {
+        "$value": "{space.16}"
+      }
+    }
+  },
+  "size": {
+    "control": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{size.32}"
+      },
+      "md": {
+        "$value": "{size.36}"
+      },
+      "lg": {
+        "$value": "{size.44}"
+      }
+    },
+    "icon": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{size.12}"
+      },
+      "md": {
+        "$value": "{size.16}"
+      },
+      "lg": {
+        "$value": "{size.20}"
+      }
+    },
+    "container": {
+      "$type": "dimension",
+      "dialog": {
+        "$value": "{size.480}"
+      },
+      "prose": {
+        "$value": "{size.720}"
+      },
+      "page": {
+        "$value": "{size.1200}"
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "control": {
+      "$value": "{radius.md}"
+    },
+    "surface": {
+      "$value": "{radius.lg}"
+    },
+    "overlay": {
+      "$value": "{radius.xl}"
+    },
+    "pill": {
+      "$value": "{radius.full}"
+    }
+  },
+  "border-width": {
+    "$type": "dimension",
+    "default": {
+      "$value": "{border-width.1}"
+    },
+    "focus": {
+      "$value": "{border-width.2}"
+    }
+  },
+  "layer": {
+    "$type": "number",
+    "base": {
+      "$value": "{z.0}"
+    },
+    "sticky": {
+      "$value": "{z.10}"
+    },
+    "dropdown": {
+      "$value": "{z.20}"
+    },
+    "overlay": {
+      "$value": "{z.30}"
+    },
+    "modal": {
+      "$value": "{z.40}"
+    },
+    "toast": {
+      "$value": "{z.50}"
+    },
+    "tooltip": {
+      "$value": "{z.60}"
+    }
+  },
+  "opacity": {
+    "$type": "number",
+    "disabled": {
+      "$value": "{opacity.50}"
+    },
+    "hidden": {
+      "$value": "{opacity.0}"
+    },
+    "visible": {
+      "$value": "{opacity.100}"
+    }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "press": {
+        "$value": "{duration.160}"
+      },
+      "fast": {
+        "$value": "{duration.120}"
+      },
+      "enter": {
+        "$value": "{duration.200}"
+      },
+      "exit": {
+        "$value": "{duration.160}"
+      },
+      "overlay": {
+        "$value": "{duration.250}"
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "enter": {
+        "$value": "{easing.out}"
+      },
+      "exit": {
+        "$value": "{easing.out}"
+      },
+      "move": {
+        "$value": "{easing.in-out}"
+      },
+      "drawer": {
+        "$value": "{easing.drawer}"
+      }
+    },
+    "scale": {
+      "$type": "number",
+      "press": {
+        "$value": "{scale.97}"
+      },
+      "rest": {
+        "$value": "{scale.100}"
+      }
+    }
+  },
+  "typography": {
+    "display": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.48}",
+        "lineHeight": "{font.line-height.56}",
+        "fontWeight": "{font.weight.semibold}",
+        "letterSpacing": "{font.letter-spacing.tighter}"
+      },
+      "$type": "typography"
+    },
+    "heading-lg": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.32}",
+        "lineHeight": "{font.line-height.40}",
+        "fontWeight": "{font.weight.semibold}",
+        "letterSpacing": "{font.letter-spacing.tight}"
+      },
+      "$type": "typography"
+    },
+    "heading-md": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.24}",
+        "lineHeight": "{font.line-height.32}",
+        "fontWeight": "{font.weight.semibold}",
+        "letterSpacing": "{font.letter-spacing.tight}"
+      },
+      "$type": "typography"
+    },
+    "title": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.18}",
+        "lineHeight": "{font.line-height.28}",
+        "fontWeight": "{font.weight.semibold}",
+        "letterSpacing": "{font.letter-spacing.tight}"
+      },
+      "$type": "typography"
+    },
+    "body-lg": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.16}",
+        "lineHeight": "{font.line-height.24}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": "{font.letter-spacing.normal}"
+      },
+      "$type": "typography"
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.14}",
+        "lineHeight": "{font.line-height.20}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": "{font.letter-spacing.normal}"
+      },
+      "$type": "typography"
+    },
+    "label": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.14}",
+        "lineHeight": "{font.line-height.20}",
+        "fontWeight": "{font.weight.medium}",
+        "letterSpacing": "{font.letter-spacing.normal}"
+      },
+      "$type": "typography"
+    },
+    "caption": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.12}",
+        "lineHeight": "{font.line-height.16}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": "{font.letter-spacing.normal}"
+      },
+      "$type": "typography"
+    },
+    "code": {
+      "$value": {
+        "fontFamily": "{font.family.mono}",
+        "fontSize": "{font.size.13}",
+        "lineHeight": "{font.line-height.20}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": "{font.letter-spacing.normal}"
+      },
+      "$type": "typography"
+    }
+  }
+}
