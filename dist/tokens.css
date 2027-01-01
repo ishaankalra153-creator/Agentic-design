@@ -635,6 +635,13 @@
   --ds-combobox-item-fg-disabled: var(--ds-color-fg-neutral-disabled);
   --ds-combobox-chip-bg-rest: var(--ds-color-bg-muted-rest);
   --ds-combobox-chip-radius: var(--ds-radius-indicator);
+  --ds-date-picker-bg-rest: var(--ds-color-bg-overlay-rest);
+  --ds-date-picker-fg-rest: var(--ds-color-fg-neutral-rest);
+  --ds-date-picker-day-bg-hover: var(--ds-color-bg-neutral-hover);
+  --ds-date-picker-day-bg-selected: var(--ds-color-bg-primary-rest);
+  --ds-date-picker-day-fg-selected: var(--ds-color-fg-primary-on);
+  --ds-date-picker-day-border-rest: var(--ds-color-border-primary-rest);
+  --ds-date-picker-day-radius: var(--ds-radius-pill);
   --ds-dialog-width: var(--ds-size-container-dialog);
   --ds-dialog-radius: var(--ds-radius-overlay);
   --ds-dialog-padding: var(--ds-space-inset-lg);
@@ -691,6 +698,15 @@
   --ds-input-shadow-rest: var(--ds-ref-shadow-control);
   --ds-input-shadow-focus: var(--ds-ref-shadow-focus);
   --ds-input-shadow-invalid: var(--ds-ref-shadow-invalid);
+  --ds-list-bg-rest: var(--ds-color-bg-surface-rest);
+  --ds-list-fg-rest: var(--ds-color-fg-neutral-rest);
+  --ds-list-border-rest: var(--ds-color-border-neutral-rest);
+  --ds-list-radius: var(--ds-radius-overlay);
+  --ds-list-row-bg-active: var(--ds-color-bg-neutral-active);
+  --ds-list-action-bg-rest: var(--ds-color-bg-secondary-rest);
+  --ds-list-action-fg-rest: var(--ds-color-fg-secondary-on);
+  --ds-list-ios-height: var(--ds-size-mobile-touch-ios);
+  --ds-list-android-height: var(--ds-size-mobile-touch-android);
   --ds-menu-popup-radius: var(--ds-radius-surface);
   --ds-menu-popup-padding: var(--ds-space-inset-xs);
   --ds-menu-popup-shadow: var(--ds-ref-shadow-overlay);
@@ -770,6 +786,11 @@
   --ds-radio-shadow-rest: var(--ds-ref-shadow-control);
   --ds-radio-shadow-checked: var(--ds-ref-shadow-solid);
   --ds-radio-indicator-bg-rest: var(--ds-color-fg-primary-on);
+  --ds-search-bar-bg-rest: var(--ds-color-bg-muted-rest);
+  --ds-search-bar-fg-rest: var(--ds-color-fg-neutral-rest);
+  --ds-search-bar-radius: var(--ds-radius-pill);
+  --ds-search-bar-ios-height: var(--ds-size-control-md);
+  --ds-search-bar-android-height: var(--ds-size-mobile-fab);
   --ds-segmented-radius: var(--ds-radius-control);
   --ds-segmented-padding: var(--ds-border-width-focus);
   --ds-segmented-height-sm: var(--ds-size-control-sm);
@@ -826,6 +847,15 @@
   --ds-slider-thumb-bg-rest: var(--ds-color-fg-primary-on);
   --ds-slider-thumb-shadow: var(--ds-ref-shadow-knob);
   --ds-slider-thumb-gradient: var(--ds-ref-gradient-knob);
+  --ds-snackbar-bg-rest: var(--ds-color-bg-inverse-rest);
+  --ds-snackbar-fg-rest: var(--ds-color-fg-inverse-on);
+  --ds-snackbar-radius: var(--ds-radius-control);
+  --ds-snackbar-shadow: var(--ds-ref-shadow-modal);
+  --ds-snackbar-layer: var(--ds-layer-toast);
+  --ds-snackbar-duration: var(--ds-motion-duration-overlay);
+  --ds-snackbar-easing: var(--ds-motion-easing-enter);
+  --ds-snackbar-padding: var(--ds-space-inset-md);
+  --ds-snackbar-action-fg-rest: var(--ds-color-fg-inverse-on);
   --ds-switch-width-sm: var(--ds-size-toggle-track-width-sm);
   --ds-switch-width-md: var(--ds-size-toggle-track-width);
   --ds-switch-height-sm: var(--ds-size-toggle-track-height-sm);
@@ -898,6 +928,8 @@
   --ds-textarea-shadow-rest: var(--ds-ref-shadow-control);
   --ds-textarea-shadow-focus: var(--ds-ref-shadow-focus);
   --ds-textarea-shadow-invalid: var(--ds-ref-shadow-invalid);
+  --ds-time-picker-fg-rest: var(--ds-color-fg-neutral-rest);
+  --ds-time-picker-gap: var(--ds-space-gap-md);
   --ds-toast-width: var(--ds-size-container-toast);
   --ds-toast-radius: var(--ds-radius-surface);
   --ds-toast-padding: var(--ds-space-inset-md);
@@ -945,6 +977,12 @@
   --ds-top-bar-border-rest: var(--ds-color-border-neutral-rest);
   --ds-top-bar-ios-height: var(--ds-size-mobile-top-ios);
   --ds-top-bar-android-height: var(--ds-size-mobile-top-android);
+  --ds-wheel-picker-fg-rest: var(--ds-color-fg-neutral-muted);
+  --ds-wheel-picker-fg-selected: var(--ds-color-fg-neutral-rest);
+  --ds-wheel-picker-selection-bg-rest: var(--ds-color-bg-muted-rest);
+  --ds-wheel-picker-selection-radius: var(--ds-radius-control);
+  --ds-wheel-picker-ios-height: var(--ds-size-control-md);
+  --ds-wheel-picker-android-height: var(--ds-size-mobile-touch-android);
 }
 
 @media (pointer: coarse) {

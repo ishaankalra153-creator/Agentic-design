@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import {
   ActionSheet, AlertDialog, BottomSheet, Fab, TabBar, TopBar,
+  DatePicker, ListGroup, ListRow, SearchBar, Snackbar, TimePicker, WheelPicker,
   Breadcrumb, Combobox, Drawer, EmptyState, NumberField, Pagination, Progress, Skeleton, Table, ToggleGroup,
   Accordion, Alert, Avatar, Badge, Button, Card, CardDescription, CardTitle, Checkbox, Dialog, DialogClose, Input, Menu, Popover,
   RadioGroup, SegmentedControl, Select, Slider, Switch, Tabs, Textarea, Tooltip, useToast,
@@ -81,7 +82,51 @@ const Dot = () => <span aria-hidden="true">●</span>;
 const destinations = [{ value: 'home', label: 'Home', icon: <Dot /> }, { value: 'search', label: 'Search', icon: <Dot /> }, { value: 'you', label: 'You', icon: <Dot /> }];
 const twoChoices = [{ label: 'Delete', role: 'destructive' as const }, { label: 'Cancel', role: 'cancel' as const }];
 
+function SnackbarDemo({ v }: { v: Values }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="secondary" onClick={() => setOpen(true)}>Show message</Button>
+      <Snackbar platform={v.platform as 'ios'} open={open} onOpenChange={setOpen} message="Saved" />
+    </>
+  );
+}
+function WheelDemo({ v }: { v: Values }) {
+  const [value, setValue] = useState('3');
+  return <div className="stack"><WheelPicker platform={v.platform as 'ios'} label="Guests" value={value} onValueChange={setValue} options={['1', '2', '3', '4', '5', '6'].map((n) => ({ value: n, label: n }))} /></div>;
+}
+
 const specs: Record<string, Spec> = {
+  list: {
+    controls: sheetSpec,
+    render: (v) => <div className="phone"><ListGroup platform={v.platform as 'ios'} header="Settings"><ListRow title="Profile" onPress={() => {}} /><ListRow title="Language" trailing="English" /></ListGroup></div>,
+    code: (v) => `<ListGroup header="Settings"${attrs(v, sheetSpec)}>\n  <ListRow title="Profile" onPress={open} />\n</ListGroup>`,
+  },
+  'search-bar': {
+    controls: sheetSpec,
+    render: (v) => <div className="stack"><SearchBar label="Preview search" platform={v.platform as 'ios'} /></div>,
+    code: (v) => `<SearchBar onValueChange={setQuery}${attrs(v, sheetSpec)} />`,
+  },
+  snackbar: {
+    controls: sheetSpec,
+    render: (v) => <SnackbarDemo v={v} />,
+    code: (v) => `<Snackbar open={open} onOpenChange={setOpen} message="Saved"${attrs(v, sheetSpec)} />`,
+  },
+  'wheel-picker': {
+    controls: sheetSpec,
+    render: (v) => <WheelDemo v={v} />,
+    code: (v) => `<WheelPicker label="Guests" options={options} value={value} onValueChange={setValue}${attrs(v, sheetSpec)} />`,
+  },
+  'date-picker': {
+    controls: sheetSpec,
+    render: (v) => <div className="stack"><DatePicker label="Date" platform={v.platform as 'ios'} /></div>,
+    code: (v) => `<DatePicker label="Date"${attrs(v, sheetSpec)} />`,
+  },
+  'time-picker': {
+    controls: sheetSpec,
+    render: (v) => <div className="stack"><TimePicker label="Time" platform={v.platform as 'ios'} /></div>,
+    code: (v) => `<TimePicker label="Time"${attrs(v, sheetSpec)} />`,
+  },
   'top-bar': {
     controls: topSpec,
     render: (v) => <div className="phone"><TopBar platform={v.platform as 'ios'} largeTitle={Boolean(v.largeTitle)} title="Inbox" onBack={() => {}} /></div>,

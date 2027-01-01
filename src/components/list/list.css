@@ -1,0 +1,29 @@
+.ds-list { width: 100%; text-align: start; color: var(--ds-list-fg-rest); }
+.ds-list:dir(rtl) { --ds-list-direction: -1; }
+.ds-list-header, .ds-list-footer { padding: var(--ds-space-inset-sm) var(--ds-space-inset-md); color: var(--ds-color-fg-neutral-muted); font-size: 0.8125rem; }
+.ds-list-rows { margin: 0; padding: 0; list-style: none; overflow: hidden; background: var(--ds-list-bg-rest); }
+.ds-list[data-platform="ios"] .ds-list-rows { border: var(--ds-border-width-default) solid var(--ds-list-border-rest); border-radius: var(--ds-list-radius); }
+.ds-list[data-platform="android"] .ds-list-header { color: var(--ds-color-fg-primary-text); font-weight: 600; }
+.ds-list-row { position: relative; overflow: hidden; }
+.ds-list[data-platform="ios"] .ds-list-row + .ds-list-row { border-top: var(--ds-border-width-default) solid var(--ds-list-border-rest); }
+.ds-list-surface { position: relative; display: flex; align-items: center; background: var(--ds-list-bg-rest); transition: transform var(--ds-motion-duration-enter) var(--ds-motion-easing-enter); }
+.ds-list-surface[data-swipeable] { touch-action: pan-y; }
+.ds-list-surface[data-dragging] { transition: none; user-select: none; }
+.ds-list-content { display: flex; flex: 1; align-items: center; gap: var(--ds-space-gap-md); box-sizing: border-box; min-width: 0; min-height: var(--ds-list-ios-height); padding: var(--ds-space-inset-sm) var(--ds-space-inset-md); border: 0; background: none; color: inherit; font: inherit; text-align: start; }
+.ds-list[data-platform="android"] .ds-list-content { min-height: var(--ds-list-android-height); }
+button.ds-list-content { cursor: pointer; }
+button.ds-list-content:active { background: var(--ds-list-row-bg-active); }
+.ds-list-text { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.ds-list-subtitle, .ds-list-trailing { color: var(--ds-color-fg-neutral-muted); }
+.ds-list-subtitle { font-size: 0.875rem; }
+.ds-list-chevron { transform: rotate(-90deg); color: var(--ds-color-fg-neutral-muted); }
+.ds-list-chevron:dir(rtl) { transform: rotate(90deg); }
+.ds-list[data-platform="android"] .ds-list-chevron { display: none; }
+.ds-list-more { flex: none; align-self: stretch; min-width: var(--ds-size-mobile-touch-ios); border: 0; background: none; color: var(--ds-color-fg-neutral-muted); cursor: pointer; }
+.ds-list-actions { position: absolute; inset-block: 0; inset-inline-end: 0; display: flex; }
+.ds-list-action { flex: 1; min-width: 0; border: 0; background: var(--ds-list-action-bg-rest); color: var(--ds-list-action-fg-rest); font: inherit; font-size: 0.875rem; cursor: pointer; }
+.ds-list-action[data-destructive] { background: var(--ds-color-bg-destructive-rest); color: var(--ds-color-fg-destructive-on); }
+@media (prefers-reduced-motion: reduce) { .ds-list-surface { transition: none; } }
+/* Keep the swipe surface above the actions behind it. */
+.ds-list-row { isolation: isolate; }
+.ds-list-surface { z-index: var(--ds-layer-dropdown); }

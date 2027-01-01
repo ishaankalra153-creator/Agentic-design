@@ -1,0 +1,21 @@
+{
+  "time-picker": {
+    "$extensions": {
+      "ds": {
+        "parts": [],
+        "variants": [
+          "ios",
+          "android"
+        ]
+      }
+    },
+    "fg": {
+      "rest": {
+        "$value": "{color.fg.neutral.rest}"
+      }
+    },
+    "gap": {
+      "$value": "{space.gap.md}"
+    }
+  }
+}

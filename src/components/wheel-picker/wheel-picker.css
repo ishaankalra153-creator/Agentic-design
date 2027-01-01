@@ -1,0 +1,6 @@
+.ds-wheel { position: relative; flex: 1 1 auto; width: 100%; min-width: 0; --wheel-row: var(--ds-wheel-picker-ios-height); }
+.ds-wheel[data-platform="android"] { --wheel-row: var(--ds-wheel-picker-android-height); }
+.ds-wheel::before { content: ""; position: absolute; inset-inline: 0; top: calc(var(--wheel-row) * 2); height: var(--wheel-row); border-radius: var(--ds-wheel-picker-selection-radius); background: var(--ds-wheel-picker-selection-bg-rest); }
+.ds-wheel-list { position: relative; box-sizing: border-box; height: calc(var(--wheel-row) * 5); padding-block: calc(var(--wheel-row) * 2); overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; scrollbar-width: none; mask-image: linear-gradient(transparent, black 30%, black 70%, transparent); }
+.ds-wheel-option { display: flex; align-items: center; justify-content: center; height: var(--wheel-row); scroll-snap-align: center; color: var(--ds-wheel-picker-fg-rest); white-space: nowrap; cursor: pointer; }
+.ds-wheel-option[aria-selected="true"] { color: var(--ds-wheel-picker-fg-selected); font-size: 1.125rem; }

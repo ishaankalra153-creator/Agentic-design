@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { root } from './lib.mjs';
 
-const names = ['button', 'input', 'checkbox', 'switch', 'select', 'dialog', 'menu', 'tabs', 'card', 'toast', 'badge', 'avatar', 'tooltip', 'popover', 'accordion', 'radio-group', 'segmented-control', 'slider', 'textarea', 'alert', 'combobox', 'number-field', 'toggle-group', 'progress', 'skeleton', 'empty-state', 'table', 'pagination', 'breadcrumb', 'drawer', 'top-bar', 'tab-bar', 'bottom-sheet', 'action-sheet', 'alert-dialog', 'fab'];
+const names = ['button', 'input', 'checkbox', 'switch', 'select', 'dialog', 'menu', 'tabs', 'card', 'toast', 'badge', 'avatar', 'tooltip', 'popover', 'accordion', 'radio-group', 'segmented-control', 'slider', 'textarea', 'alert', 'combobox', 'number-field', 'toggle-group', 'progress', 'skeleton', 'empty-state', 'table', 'pagination', 'breadcrumb', 'drawer', 'top-bar', 'tab-bar', 'bottom-sheet', 'action-sheet', 'alert-dialog', 'fab', 'list', 'search-bar', 'snackbar', 'wheel-picker', 'date-picker', 'time-picker'];
 const errors = [];
 for (const name of names) {
   const code = readFileSync(join(root, `src/components/${name}/${name}.tsx`), 'utf8');

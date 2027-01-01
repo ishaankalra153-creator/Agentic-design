@@ -1,0 +1,43 @@
+{
+  "wheel-picker": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "selection"
+        ],
+        "variants": [
+          "ios",
+          "android"
+        ]
+      }
+    },
+    "fg": {
+      "rest": {
+        "$value": "{color.fg.neutral.muted}"
+      },
+      "selected": {
+        "$value": "{color.fg.neutral.rest}"
+      }
+    },
+    "selection": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.muted.rest}"
+        }
+      },
+      "radius": {
+        "$value": "{radius.control}"
+      }
+    },
+    "ios": {
+      "height": {
+        "$value": "{size.control.md}"
+      }
+    },
+    "android": {
+      "height": {
+        "$value": "{size.mobile.touch-android}"
+      }
+    }
+  }
+}
