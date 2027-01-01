@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { Button, Dialog, Input, Tooltip } from '../src';
+import { ChevronIcon } from '../src/utils/icons';
 import { Blueprint, cardArt } from './art';
 import { useCopy } from './Code';
 import { ArrowIcon, CodeIcon, CopyIcon, FileIcon, Logo, MenuIcon, MoonIcon, SearchIcon, SunIcon } from './icons';
@@ -176,6 +177,44 @@ function Search({ open, setOpen }: { open: boolean; setOpen: (open: boolean) => 
   );
 }
 
+/** One collapsible group of links. It opens by itself when it holds the current page. */
+function NavGroup({ title, items, pathname }: { title: string; items: Page[]; pathname: string }) {
+  const current = items.some((p) => p.path === pathname);
+  const [open, setOpen] = useState(current);
+  useEffect(() => { if (current) setOpen(true); }, [current]);
+  const id = `nav-${slugOf(title)}`;
+  return (
+    <li>
+      <button type="button" className="nav-group ds-focusable" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
+        <ChevronIcon />{title}<span className="nav-count" aria-hidden="true">{items.length}</span>
+      </button>
+      <ul className="nav-children" id={id} hidden={!open}>
+        {items.map((p) => <li key={p.path}><NavLink to={p.path} end className="ds-focusable">{p.title}</NavLink></li>)}
+      </ul>
+    </li>
+  );
+}
+
+function SidebarNav({ pathname }: { pathname: string }) {
+  return [...new Set(pages.map((p) => p.group))].map((group) => {
+    const inGroup = pages.filter((p) => p.group === group);
+    const link = (p: Page) => <li key={p.path}><NavLink to={p.path} end className="ds-focusable">{p.title}</NavLink></li>;
+    return (
+      <div className="nav-section" key={group}>
+        <p className="nav-label">{group === 'Reference' ? 'More' : group}</p>
+        <ul>
+          {group === 'Reference'
+            ? <NavGroup title="Reference" items={inGroup} pathname={pathname} />
+            : inGroup.filter((p) => !p.category).map(link)}
+          {categoriesOf(group).map((category) => (
+            <NavGroup key={`${group}-${category}`} title={category} items={inGroup.filter((p) => p.category === category)} pathname={pathname} />
+          ))}
+        </ul>
+      </div>
+    );
+  });
+}
+
 export function App() {
   const [theme, setTheme] = useTheme();
   const [menu, setMenu] = useState(false);
@@ -202,7 +241,6 @@ export function App() {
     return () => removeEventListener('keydown', onKey);
   }, []);
 
-  const groups = [...new Set(pages.map((p) => p.group))];
   const dark = theme === 'dark';
 
   return (
@@ -221,31 +259,7 @@ export function App() {
         </Tooltip>
       </header>
       <nav className="sidebar" data-open={menu || undefined} aria-label="Documentation">
-        {groups.map((group) => {
-          const inGroup = pages.filter((p) => p.group === group);
-          const link = (p: Page) => <NavLink key={p.path} to={p.path} end className="ds-focusable">{p.title}</NavLink>;
-          // Reference material is folded away until it is wanted.
-          if (group === 'Reference') {
-            return (
-              <details key={`${group}-${inGroup.some((p) => p.path === pathname)}`} open={inGroup.some((p) => p.path === pathname)}>
-                <summary className="ds-focusable">{group}<ArrowIcon /></summary>
-                {inGroup.map(link)}
-              </details>
-            );
-          }
-          return (
-            <div key={group}>
-              <h2>{group}</h2>
-              {inGroup.filter((p) => !p.category).map(link)}
-              {categoriesOf(group).map((category) => (
-                <div key={category} className="sub">
-                  <h3>{category}</h3>
-                  {inGroup.filter((p) => p.category === category).map(link)}
-                </div>
-              ))}
-            </div>
-          );
-        })}
+        <SidebarNav pathname={pathname} />
       </nav>
       <main>
         <Routes>

@@ -100,7 +100,8 @@ label
 | Switch | `className` | `string \| (state) => string` | On the track |
 | Switch | `...props` | Base UI `Switch.Root` props |  |
 | Switch | `description` | `ReactNode` | Detail under the label |
-| Switch | `size` | `'sm' \| 'md'` (`'md'`) | 28×16 or 34×20 track |
+| Switch | `size` | `'sm' \| 'md'` (`'md'`) | 24×14 or 28×18 track |
+| Switch | `loading` | `boolean` (`false`) | Saving: shows a spinner in the thumb and ignores presses |
 | Switch | `side` | `'start' \| 'end'` (`'start'`) | `end` puts the control at the far edge of the row |
 
 ## Keyboard

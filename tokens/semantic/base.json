@@ -88,22 +88,25 @@
         "$value": "{size.16}"
       },
       "track-width": {
-        "$value": "{size.34}"
-      },
-      "track-height": {
-        "$value": "{size.20}"
-      },
-      "thumb": {
-        "$value": "{size.16}"
-      },
-      "track-width-sm": {
         "$value": "{size.28}"
       },
+      "track-height": {
+        "$value": "{size.18}"
+      },
+      "thumb": {
+        "$value": "{size.14}"
+      },
+      "track-width-sm": {
+        "$value": "{size.24}"
+      },
       "track-height-sm": {
-        "$value": "{size.16}"
+        "$value": "{size.14}"
       },
       "thumb-sm": {
         "$value": "{size.12}"
+      },
+      "thumb-height": {
+        "$value": "{size.16}"
       }
     },
     "avatar": {

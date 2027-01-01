@@ -5,7 +5,9 @@
         "parts": [
           "thumb"
         ],
-        "variants": []
+        "variants": [
+          "checked"
+        ]
       }
     },
     "width": {
@@ -28,7 +30,7 @@
       "$value": "{radius.track}"
     },
     "padding": {
-      "$value": "{border-width.focus}"
+      "$value": "{border-width.default}"
     },
     "gap": {
       "$value": "{space.gap.sm}"
@@ -42,6 +44,9 @@
       },
       "disabled": {
         "$value": "{color.bg.disabled.rest}"
+      },
+      "hover": {
+        "$value": "{color.border.neutral.strong}"
       }
     },
     "duration": {
@@ -64,7 +69,7 @@
           "$value": "{size.toggle.thumb-sm}"
         },
         "md": {
-          "$value": "{size.toggle.thumb}"
+          "$value": "{size.toggle.thumb-height}"
         }
       },
       "bg": {
@@ -84,6 +89,13 @@
     },
     "shadow": {
       "$value": "{shadow.well}"
+    },
+    "checked": {
+      "bg": {
+        "hover": {
+          "$value": "{color.bg.primary.hover}"
+        }
+      }
     }
   }
 }
