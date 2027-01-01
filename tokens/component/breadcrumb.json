@@ -1,0 +1,31 @@
+{
+  "breadcrumb": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "item"
+        ],
+        "variants": []
+      }
+    },
+    "gap": {
+      "$value": "{space.gap.xs}"
+    },
+    "item": {
+      "radius": {
+        "$value": "{radius.indicator}"
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.neutral.muted}"
+        },
+        "hover": {
+          "$value": "{color.fg.neutral.rest}"
+        },
+        "selected": {
+          "$value": "{color.fg.neutral.rest}"
+        }
+      }
+    }
+  }
+}

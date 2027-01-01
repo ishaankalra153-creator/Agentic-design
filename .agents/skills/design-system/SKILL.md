@@ -11,26 +11,36 @@ description: Use whenever building or reviewing UI with this design system - cho
 4. Finish with `npm run check`.
 
 ## Components
-- [accordion](references/components/accordion.md): Stacked headings that show and hide their content.
-- [alert](references/components/alert.md): A message that stays on the page next to what it is about.
-- [avatar](references/components/avatar.md): A picture of a person or team, with initials when there is no picture.
-- [badge](references/components/badge.md): A small label for the status or category of one thing.
-- [button](references/components/button.md): Starts an action.
-- [card](references/components/card.md): A container for one subject and its actions.
-- [checkbox](references/components/checkbox.md): Selects zero or more options, or confirms a statement.
-- [dialog](references/components/dialog.md): A modal task or decision. A bottom sheet on narrow screens.
-- [input](references/components/input.md): A single-line text field with its label, help and error.
-- [menu](references/components/menu.md): A list of actions opened from a trigger.
-- [popover](references/components/popover.md): A small panel anchored to a control, for a quick task that keeps the page in view.
-- [radio-group](references/components/radio-group.md): One choice from a short list where every option stays visible.
-- [segmented-control](references/components/segmented-control.md): A compact set of exclusive choices with a thumb that slides to the selected one.
-- [select](references/components/select.md): Picks one value from a list.
-- [slider](references/components/slider.md): Picks a number from a range by dragging or with the arrow keys.
-- [switch](references/components/switch.md): Turns a setting on or off, effective immediately.
-- [tabs](references/components/tabs.md): Switches between related views in the same place.
-- [textarea](references/components/textarea.md): A multi-line text field with a label, help and error.
-- [toast](references/components/toast.md): A short message that does not interrupt.
-- [tooltip](references/components/tooltip.md): A short hint that appears when a control is hovered or focused.
+- [accordion](references/components/accordion.md): Shows headings and reveals their content on demand, in place.
+- [alert](references/components/alert.md): A message that stays in the page next to what it is about.
+- [avatar](references/components/avatar.md): A person or team, shown as a picture or initials.
+- [badge](references/components/badge.md): A small static label for status or category.
+- [breadcrumb](references/components/breadcrumb.md): Shows where the current page sits and lets people go back up.
+- [button](references/components/button.md): Starts an action: saving, sending, creating or deleting.
+- [card](references/components/card.md): Groups related content and its actions on one surface.
+- [checkbox](references/components/checkbox.md): Includes or excludes an option.
+- [combobox](references/components/combobox.md): A text field that filters a list, for picking one or several values from many.
+- [dialog](references/components/dialog.md): A modal task or decision.
+- [drawer](references/components/drawer.md): A panel that slides from an edge for a task or detail that keeps the page in view.
+- [empty-state](references/components/empty-state.md): Explains why an area is empty and offers the next step.
+- [input](references/components/input.md): A single line of text with its label, help text and error message wired together.
+- [menu](references/components/menu.md): A list of actions that opens from a button.
+- [number-field](references/components/number-field.md): A numeric input with buttons to step the value, and locale-aware formatting.
+- [pagination](references/components/pagination.md): Moves through a list that is split into pages.
+- [popover](references/components/popover.md): A small non-modal panel anchored to the control that opened it.
+- [progress](references/components/progress.md): Shows how far a task has got, or that it is still running.
+- [radio-group](references/components/radio-group.md): Exactly one choice from a short list, with every option visible.
+- [segmented-control](references/components/segmented-control.md): Picks one of a few options that change how the same content is shown.
+- [select](references/components/select.md): Picks one value from a list that is too long to show in full.
+- [skeleton](references/components/skeleton.md): A placeholder in the shape of content that has not arrived yet.
+- [slider](references/components/slider.md): Picks a number from a range by dragging or with the keyboard.
+- [switch](references/components/switch.md): Turns one setting on or off, effective immediately.
+- [table](references/components/table.md): Rows of records with shared columns, with sorting, selection, loading and empty states.
+- [tabs](references/components/tabs.md): Switches between sibling panels of content without leaving the page.
+- [textarea](references/components/textarea.md): Several lines of text, with the same label, help and error model as Input.
+- [toast](references/components/toast.md): A short report on something that just happened, shown briefly in a corner.
+- [toggle-group](references/components/toggle-group.md): A row of buttons that stay pressed, for switching options on and off.
+- [tooltip](references/components/tooltip.md): A short label for a control, shown on hover and keyboard focus.
 
 ## Foundations
 - [color](references/foundations/color.md)
@@ -48,6 +58,10 @@ description: Use whenever building or reviewing UI with this design system - cho
 - [feedback](references/patterns/feedback.md)
 - [forms](references/patterns/forms.md)
 - [overlays](references/patterns/overlays.md)
+- [records-list](references/patterns/records-list.md)
+- [invite-people](references/patterns/invite-people.md)
+- [plan-and-usage](references/patterns/plan-and-usage.md)
+- [loading-empty-error](references/patterns/loading-empty-error.md)
 
 ## Tokens
 Read [naming](../../../docs/tokens/naming.md) and [extending](../../../docs/tokens/extending.md). Token categories are covered by the foundation files above.

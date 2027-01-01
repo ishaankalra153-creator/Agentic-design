@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import {
+  Breadcrumb, Combobox, Drawer, EmptyState, NumberField, Pagination, Progress, Skeleton, Table, ToggleGroup,
   Accordion, Alert, Avatar, Badge, Button, Card, CardDescription, CardTitle, Checkbox, Dialog, DialogClose, Input, Menu, Popover,
   RadioGroup, SegmentedControl, Select, Slider, Switch, Tabs, Textarea, Tooltip, useToast,
 } from '../src';
@@ -53,7 +54,81 @@ function ToastDemo({ v }: { v: Values }) {
   return <Button variant="secondary" onClick={() => show({ title: 'Changes saved', variant: v.variant as 'success' })}>Show toast</Button>;
 }
 
+function PaginationDemo({ v }: { v: Values }) {
+  const [page, setPage] = useState(3);
+  return <Pagination label="Preview pages" page={page} pageCount={12} onPageChange={setPage} size={v.size as 'md'} />;
+}
+const cityOptions = [{ value: 'del', label: 'Delhi' }, { value: 'mum', label: 'Mumbai' }, { value: 'pun', label: 'Pune' }];
+const styles = [{ value: 'b', label: 'Bold' }, { value: 'i', label: 'Italic' }];
+const crumbs = [{ label: 'Home', href: '#' }, { label: 'Projects', href: '#' }, { label: 'Design', href: '#' }, { label: 'Icons' }];
+const multiple = { multiple: false, disabled: false };
+const numberSpec = { size: ['md', 'sm'], disabled: false };
+const toggles = { size: ['md', 'sm'], multiple: false, disabled: false };
+const progressSpec = { tone: ['default', 'success', 'destructive'], size: ['md', 'sm'] };
+const skeletonSpec = { shape: ['text', 'block', 'circle'] };
+const emptySpec = { size: ['md', 'sm'] };
+const tableSpec = { density: ['comfortable', 'compact'], selectable: false, loading: false };
+const pageSpec = { size: ['md', 'sm'] };
+const drawerSpec = { side: ['right', 'left', 'bottom'], size: ['md', 'sm', 'lg'] };
+
 const specs: Record<string, Spec> = {
+  combobox: {
+    controls: multiple,
+    render: (v) => <div className="stack"><Combobox key={String(v.multiple)} label="City" options={cityOptions} multiple={Boolean(v.multiple)} disabled={Boolean(v.disabled)} placeholder="Search" /></div>,
+    code: (v) => `<Combobox label="City" options={cities}${attrs(v, multiple)} />`,
+  },
+  'number-field': {
+    controls: numberSpec,
+    render: (v) => <div className="stack"><NumberField label="Seats" defaultValue={5} min={1} size={v.size as 'md'} disabled={Boolean(v.disabled)} /></div>,
+    code: (v) => `<NumberField label="Seats" defaultValue={5} min={1}${attrs(v, numberSpec)} />`,
+  },
+  'toggle-group': {
+    controls: toggles,
+    render: (v) => <ToggleGroup key={String(v.multiple)} aria-label="Text style" options={styles} size={v.size as 'md'} multiple={Boolean(v.multiple)} disabled={Boolean(v.disabled)} />,
+    code: (v) => `<ToggleGroup aria-label="Text style" options={styles}${attrs(v, toggles)} />`,
+  },
+  progress: {
+    controls: progressSpec,
+    render: (v) => <div className="stack"><Progress label="Uploading" value={64} tone={v.tone as 'default'} size={v.size as 'md'} /></div>,
+    code: (v) => `<Progress label="Uploading" value={64}${attrs(v, progressSpec)} />`,
+  },
+  skeleton: {
+    controls: skeletonSpec,
+    render: (v) => <div className="stack"><Skeleton shape={v.shape as 'text'} lines={v.shape === 'text' ? 3 : 1} /></div>,
+    code: (v) => `<Skeleton${attrs(v, skeletonSpec)}${v.shape === 'text' ? ' lines={3}' : ''} />`,
+  },
+  'empty-state': {
+    controls: emptySpec,
+    render: (v) => <EmptyState headingLevel={2} size={v.size as 'md'} title="No projects yet" description="Create one to start tracking work." actions={<Button size="sm">New project</Button>} />,
+    code: (v) => `<EmptyState${attrs(v, emptySpec)}\n  title="No projects yet"\n  description="Create one to start tracking work."\n  actions={<Button size="sm">New project</Button>}\n/>`,
+  },
+  table: {
+    controls: tableSpec,
+    render: (v) => (
+      <Table
+        caption="Files" density={v.density as 'compact'} selectable={Boolean(v.selectable)} loading={Boolean(v.loading)}
+        rows={[{ id: '1', name: 'Brief.pdf', size: '220 KB' }, { id: '2', name: 'Logo.svg', size: '12 KB' }]} rowKey={(r) => r.id}
+        columns={[{ key: 'name', header: 'Name', sortValue: (r) => r.name }, { key: 'size', header: 'Size', align: 'end' }]}
+      />
+    ),
+    code: (v) => `<Table caption="Files" columns={columns} rows={rows} rowKey={(r) => r.id}${attrs(v, tableSpec)} />`,
+  },
+  pagination: {
+    controls: pageSpec,
+    render: (v) => <PaginationDemo v={v} />,
+    code: (v) => `<Pagination page={page} pageCount={12} onPageChange={setPage}${attrs(v, pageSpec)} />`,
+  },
+  breadcrumb: {
+    controls: { collapse: false },
+    render: (v) => <Breadcrumb label="Preview breadcrumb" items={crumbs} maxItems={v.collapse ? 3 : 4} onNavigate={() => {}} />,
+    code: (v) => `<Breadcrumb items={items}${v.collapse ? ' maxItems={3}' : ''} />`,
+  },
+  drawer: {
+    controls: drawerSpec,
+    render: (v) => <Drawer side={v.side as 'right'} size={v.size as 'md'} title="Filters" description="Narrow the list." trigger={<Button variant="secondary">Open drawer</Button>} />,
+    code: (v) => `<Drawer title="Filters" trigger={<Button>Open drawer</Button>}${attrs(v, drawerSpec)}>\n  …\n</Drawer>`,
+  },
+
   button: {
     controls: button,
     render: (v) => <Button {...(v as object)}>Create project</Button>,

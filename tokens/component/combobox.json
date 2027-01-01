@@ -1,0 +1,118 @@
+{
+  "combobox": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "popup",
+          "item",
+          "chip"
+        ],
+        "variants": []
+      }
+    },
+    "height": {
+      "md": {
+        "$value": "{size.control.md}"
+      }
+    },
+    "radius": {
+      "$value": "{radius.control}"
+    },
+    "padding-x": {
+      "$value": "{space.inset.sm}"
+    },
+    "gap": {
+      "$value": "{space.gap.xs}"
+    },
+    "bg": {
+      "rest": {
+        "$value": "{color.bg.surface.rest}"
+      },
+      "disabled": {
+        "$value": "{color.bg.disabled.rest}"
+      }
+    },
+    "fg": {
+      "rest": {
+        "$value": "{color.fg.neutral.rest}"
+      },
+      "disabled": {
+        "$value": "{color.fg.neutral.disabled}"
+      }
+    },
+    "shadow": {
+      "rest": {
+        "$value": "{shadow.control}"
+      },
+      "focus": {
+        "$value": "{shadow.focus}"
+      },
+      "invalid": {
+        "$value": "{shadow.invalid}"
+      }
+    },
+    "popup": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.overlay.rest}"
+        }
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.neutral.rest}"
+        }
+      },
+      "radius": {
+        "$value": "{radius.surface}"
+      },
+      "padding": {
+        "$value": "{space.inset.xs}"
+      },
+      "shadow": {
+        "$value": "{shadow.overlay}"
+      },
+      "layer": {
+        "$value": "{layer.dropdown}"
+      },
+      "duration": {
+        "$value": "{motion.duration.enter}"
+      },
+      "easing": {
+        "$value": "{motion.easing.enter}"
+      }
+    },
+    "item": {
+      "height": {
+        "md": {
+          "$value": "{size.control.md}"
+        }
+      },
+      "padding-x": {
+        "$value": "{space.inset.sm}"
+      },
+      "radius": {
+        "$value": "{radius.control}"
+      },
+      "bg": {
+        "highlighted": {
+          "$value": "{color.bg.neutral.hover}"
+        }
+      },
+      "fg": {
+        "disabled": {
+          "$value": "{color.fg.neutral.disabled}"
+        }
+      }
+    },
+    "chip": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.muted.rest}"
+        }
+      },
+      "radius": {
+        "$value": "{radius.indicator}"
+      }
+    }
+  }
+}

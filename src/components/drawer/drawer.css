@@ -1,0 +1,31 @@
+.ds-drawer-backdrop {
+  position: fixed; inset: 0; z-index: var(--ds-drawer-backdrop-layer); background: var(--ds-drawer-backdrop-bg-rest);
+  opacity: calc(1 - var(--drawer-swipe-progress, 0)); transition: opacity var(--ds-drawer-duration) var(--ds-drawer-easing);
+}
+.ds-drawer-viewport { position: fixed; inset: 0; z-index: var(--ds-drawer-layer); display: flex; justify-content: flex-end; align-items: stretch; }
+.ds-drawer-viewport[data-side="left"] { justify-content: flex-start; }
+.ds-drawer-viewport[data-side="bottom"] { justify-content: center; align-items: flex-end; }
+.ds-drawer {
+  display: flex; flex-direction: column; box-sizing: border-box; width: min(var(--ds-drawer-width-md), calc(100vw - var(--ds-size-control-lg))); height: 100%; outline: 0;
+  background: var(--ds-drawer-bg-rest); color: var(--ds-drawer-fg-rest); box-shadow: var(--ds-drawer-shadow);
+  transform: translateX(var(--drawer-swipe-movement-x, 0)); transition: transform var(--ds-drawer-duration) var(--ds-drawer-easing);
+}
+.ds-drawer[data-size="sm"] { width: min(var(--ds-drawer-width-sm), calc(100vw - var(--ds-size-control-lg))); }
+.ds-drawer[data-size="lg"] { width: min(var(--ds-drawer-width-lg), calc(100vw - var(--ds-size-control-lg))); }
+.ds-drawer[data-side="right"] { border-start-start-radius: var(--ds-drawer-radius); border-end-start-radius: var(--ds-drawer-radius); }
+.ds-drawer[data-side="left"] { border-start-end-radius: var(--ds-drawer-radius); border-end-end-radius: var(--ds-drawer-radius); }
+.ds-drawer[data-side="bottom"] { width: min(var(--ds-drawer-width-lg), 100vw); height: auto; max-height: 90dvh; border-start-start-radius: var(--ds-drawer-radius); border-start-end-radius: var(--ds-drawer-radius); transform: translateY(var(--drawer-swipe-movement-y, 0)); }
+.ds-drawer[data-swiping] { transition: none; user-select: none; }
+.ds-drawer[data-side="right"]:is([data-starting-style], [data-ending-style]) { transform: translateX(100%); }
+.ds-drawer[data-side="left"]:is([data-starting-style], [data-ending-style]) { transform: translateX(-100%); }
+.ds-drawer[data-side="bottom"]:is([data-starting-style], [data-ending-style]) { transform: translateY(100%); }
+.ds-drawer-backdrop:is([data-starting-style], [data-ending-style]) { opacity: var(--ds-opacity-hidden); }
+.ds-drawer-handle { align-self: center; flex: none; width: var(--ds-size-control-sm); height: var(--ds-space-inset-xs); margin-top: var(--ds-space-inset-sm); border-radius: var(--ds-radius-pill); background: var(--ds-drawer-handle-bg-rest); }
+.ds-drawer-header { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: var(--ds-space-gap-xs) var(--ds-space-gap-md); padding: var(--ds-drawer-padding) var(--ds-drawer-padding) 0; }
+.ds-drawer-title { margin: 0; font-size: var(--ds-typography-title-font-size); line-height: var(--ds-typography-title-line-height); font-weight: var(--ds-typography-title-font-weight); }
+.ds-drawer-description { grid-column: 1 / -1; margin: 0; color: var(--ds-color-fg-neutral-muted); }
+.ds-drawer-x { display: inline-flex; align-items: center; justify-content: center; width: var(--ds-size-control-sm); height: var(--ds-size-control-sm); padding: 0; border: 0; border-radius: var(--ds-radius-control); background: var(--ds-color-bg-neutral-rest); color: var(--ds-color-fg-neutral-muted); cursor: pointer; }
+@media (hover: hover) { .ds-drawer-x:hover { background: var(--ds-color-bg-neutral-hover); } }
+.ds-drawer-body { display: flex; flex: 1; flex-direction: column; gap: var(--ds-drawer-gap); min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--ds-drawer-padding); }
+.ds-drawer-footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--ds-space-gap-sm); padding: var(--ds-space-inset-md) var(--ds-drawer-padding) calc(var(--ds-space-inset-md) + env(safe-area-inset-bottom)); border-top: var(--ds-border-width-default) solid var(--ds-drawer-footer-border-rest); }
+@media (prefers-reduced-motion: reduce) { .ds-drawer { transition: opacity var(--ds-drawer-duration) var(--ds-drawer-easing); } .ds-drawer:is([data-starting-style], [data-ending-style]) { opacity: var(--ds-opacity-hidden); } .ds-drawer[data-side]:is([data-starting-style], [data-ending-style]) { transform: none; } }

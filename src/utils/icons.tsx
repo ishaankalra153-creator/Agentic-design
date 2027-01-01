@@ -17,3 +17,4 @@ export const CloseIcon = icon('M4 4l8 8M12 4l-8 8');
 export const AlertIcon = icon('M8 5v3.5M8 11h.01M8 2a6 6 0 100 12A6 6 0 008 2z');
 export const InfoIcon = icon('M8 7.5V11M8 5h.01M8 2a6 6 0 100 12A6 6 0 008 2z');
 export const WarningIcon = icon('M8 6.5V9M8 11h.01M7 2.9L1.9 11.7a1.1 1.1 0 001 1.7h10.2a1.1 1.1 0 001-1.7L9 2.9a1.1 1.1 0 00-2 0z');
+export const PlusIcon = icon('M3.5 8h9M8 3.5v9');

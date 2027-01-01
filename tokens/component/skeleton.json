@@ -1,0 +1,24 @@
+{
+  "skeleton": {
+    "$extensions": {
+      "ds": {
+        "parts": [],
+        "variants": []
+      }
+    },
+    "bg": {
+      "rest": {
+        "$value": "{color.bg.muted.rest}"
+      },
+      "highlighted": {
+        "$value": "{color.bg.neutral.strong}"
+      }
+    },
+    "radius": {
+      "$value": "{radius.indicator}"
+    },
+    "gap": {
+      "$value": "{space.gap.sm}"
+    }
+  }
+}

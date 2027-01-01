@@ -301,3 +301,25 @@ button.token-name { cursor: pointer; }
 .prose .canvas :is(h2, h3, h4, p) { margin: 0; }
 .tiles figcaption { align-items: flex-start; }
 @media (max-width: 767px) { .control .ds-segmented-item { padding-inline: var(--ds-space-inset-sm); } }
+
+.mini-drawer { align-self: stretch; margin: calc(-1 * var(--ds-space-inset-md)) calc(-1 * var(--ds-space-inset-md)) calc(-1 * var(--ds-space-inset-md)) auto; width: 9rem; padding: var(--ds-space-inset-md); background: var(--ds-color-bg-overlay-rest); box-shadow: var(--ds-shadow-modal); }
+.mini-drawer span { height: 0.75rem; border-radius: var(--ds-radius-indicator); background: var(--ds-color-bg-muted-rest); }
+.mini-skeleton { width: 11rem; }
+.mini-table > span { display: flex; justify-content: space-between; gap: 2rem; color: inherit; border-bottom: 1px solid var(--line); }
+.mini-table i { font-style: normal; color: var(--muted); }
+.stack.wide { max-width: none; align-items: stretch; }
+.canvas > .ds-table-scroll, .canvas > .stack.wide { align-self: stretch; }
+.canvas > .ds-progress { max-width: 24rem; }
+.canvas .ds-table-scroll { text-align: start; }
+
+/* Composed patterns */
+.pattern { display: flex; flex-direction: column; gap: var(--ds-space-gap-lg); width: 100%; min-width: 0; text-align: start; }
+.canvas > .pattern { align-self: stretch; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--ds-space-gap-md); }
+.toolbar > .ds-field { flex: 1; min-width: 12rem; max-width: 20rem; }
+.bulk { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-gap-md); }
+.pattern-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-space-gap-md); color: var(--muted); font-size: 0.8125rem; }
+.person { display: inline-flex; align-items: center; gap: var(--ds-space-gap-sm); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--ds-space-gap-md); min-height: 11rem; align-content: start; }
+.cards > .ds-empty { grid-column: 1 / -1; }
+.pattern > .ds-card, .pattern > .ds-alert { width: 100%; max-width: none; align-self: stretch; }

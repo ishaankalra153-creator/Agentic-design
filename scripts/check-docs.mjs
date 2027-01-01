@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { root } from './lib.mjs';
 
-const names = ['button', 'input', 'checkbox', 'switch', 'select', 'dialog', 'menu', 'tabs', 'card', 'toast', 'badge', 'avatar', 'tooltip', 'popover', 'accordion', 'radio-group', 'segmented-control', 'slider', 'textarea', 'alert'];
+const names = ['button', 'input', 'checkbox', 'switch', 'select', 'dialog', 'menu', 'tabs', 'card', 'toast', 'badge', 'avatar', 'tooltip', 'popover', 'accordion', 'radio-group', 'segmented-control', 'slider', 'textarea', 'alert', 'combobox', 'number-field', 'toggle-group', 'progress', 'skeleton', 'empty-state', 'table', 'pagination', 'breadcrumb', 'drawer'];
 const errors = [];
 for (const name of names) {
   const code = readFileSync(join(root, `src/components/${name}/${name}.tsx`), 'utf8');
@@ -12,7 +12,7 @@ for (const name of names) {
     if (!existsSync(join(root, `site/examples/${id}.tsx`))) errors.push(`${name}: example "${id}" is missing`);
   for (const heading of ['Examples', 'Import', 'Anatomy', 'Props', 'Keyboard', 'Accessibility', 'Styling hooks', 'Gotchas', 'When to use', 'Rules'])
     if (!doc.includes(`## ${heading}\n`)) errors.push(`${name}: section "${heading}" is missing`);
-  for (const [, body] of code.matchAll(/export type \w+(?:Props|Options) = [^{;]*\{\n([\s\S]*?)\n\};/g))
+  for (const [, body] of code.matchAll(/export type \w+(?:Props|Options)(?:<\w+>)? = [^{;]*\{\n([\s\S]*?)\n\};/g))
     for (const [, prop] of body.matchAll(/^ {2}'?([\w-]+)'?\??:/gm))
       if (!doc.includes(`| \`${prop}\` |`)) errors.push(`${name}: prop "${prop}" is not documented`);
 }

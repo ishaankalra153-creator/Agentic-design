@@ -1,0 +1,16 @@
+.ds-toggle-group {
+  display: inline-flex; flex-wrap: wrap; gap: var(--ds-toggle-group-gap); max-width: 100%; padding: var(--ds-toggle-group-padding);
+  border-radius: var(--ds-toggle-group-radius); background: var(--ds-toggle-group-bg-rest); box-shadow: var(--ds-toggle-group-shadow);
+}
+.ds-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-gap-xs);
+  height: var(--ds-toggle-group-item-height-md); min-width: var(--ds-toggle-group-item-height-md); padding-inline: var(--ds-toggle-group-item-padding-x);
+  border: 0; border-radius: var(--ds-toggle-group-item-radius); background: var(--ds-color-bg-neutral-rest); color: var(--ds-toggle-group-item-fg-rest);
+  cursor: pointer; user-select: none; touch-action: manipulation;
+  transition: background-color var(--ds-motion-duration-hover) var(--ds-motion-easing-color), color var(--ds-motion-duration-hover) var(--ds-motion-easing-color), transform var(--ds-motion-duration-press) var(--ds-motion-easing-enter);
+}
+.ds-toggle-group[data-size="sm"] .ds-toggle { height: var(--ds-toggle-group-item-height-sm); min-width: var(--ds-toggle-group-item-height-sm); }
+@media (hover: hover) { .ds-toggle:hover:not([data-disabled], [data-pressed]) { background: var(--ds-toggle-group-item-bg-hover); } }
+.ds-toggle[data-pressed] { background: var(--ds-toggle-group-item-bg-selected); color: var(--ds-toggle-group-item-fg-selected); }
+.ds-toggle:active:not([data-disabled]) { transform: scale(var(--ds-motion-scale-press)); }
+.ds-toggle[data-disabled] { color: var(--ds-toggle-group-item-fg-disabled); cursor: not-allowed; }

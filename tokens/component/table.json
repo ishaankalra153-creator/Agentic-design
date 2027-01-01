@@ -1,0 +1,65 @@
+{
+  "table": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "header",
+          "row",
+          "cell"
+        ],
+        "variants": []
+      }
+    },
+    "radius": {
+      "$value": "{radius.surface}"
+    },
+    "bg": {
+      "rest": {
+        "$value": "{color.bg.surface.rest}"
+      }
+    },
+    "shadow": {
+      "$value": "{shadow.control}"
+    },
+    "header": {
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.neutral.muted}"
+        }
+      },
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.canvas.rest}"
+        }
+      }
+    },
+    "row": {
+      "border": {
+        "rest": {
+          "$value": "{color.border.neutral.rest}"
+        }
+      },
+      "bg": {
+        "hover": {
+          "$value": "{color.bg.neutral.hover}"
+        },
+        "selected": {
+          "$value": "{color.bg.primary.subtle}"
+        }
+      }
+    },
+    "cell": {
+      "height": {
+        "md": {
+          "$value": "{size.control.lg}"
+        },
+        "sm": {
+          "$value": "{size.control.sm}"
+        }
+      },
+      "padding-x": {
+        "$value": "{space.inset.sm}"
+      }
+    }
+  }
+}

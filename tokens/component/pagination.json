@@ -1,0 +1,53 @@
+{
+  "pagination": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "item"
+        ],
+        "variants": []
+      }
+    },
+    "gap": {
+      "$value": "{space.gap.xs}"
+    },
+    "item": {
+      "height": {
+        "sm": {
+          "$value": "{size.control.sm}"
+        },
+        "md": {
+          "$value": "{size.control.md}"
+        }
+      },
+      "radius": {
+        "$value": "{radius.control}"
+      },
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.neutral.rest}"
+        },
+        "hover": {
+          "$value": "{color.bg.neutral.hover}"
+        },
+        "selected": {
+          "$value": "{color.bg.secondary.rest}"
+        }
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.neutral.muted}"
+        },
+        "selected": {
+          "$value": "{color.fg.neutral.rest}"
+        },
+        "disabled": {
+          "$value": "{color.fg.neutral.disabled}"
+        }
+      },
+      "shadow": {
+        "$value": "{shadow.control}"
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+.ds-empty { display: flex; flex-direction: column; align-items: center; gap: var(--ds-empty-state-gap); width: 100%; box-sizing: border-box; padding: var(--ds-empty-state-padding-md); text-align: center; }
+.ds-empty[data-size="sm"] { padding: var(--ds-empty-state-padding-sm); }
+.ds-empty-icon { display: inline-flex; padding: var(--ds-space-inset-sm); margin-bottom: var(--ds-space-gap-xs); border-radius: var(--ds-empty-state-icon-radius); background: var(--ds-empty-state-icon-bg-rest); color: var(--ds-empty-state-icon-fg-rest); box-shadow: var(--ds-empty-state-icon-shadow); }
+.ds-empty-title { margin: 0; }
+.ds-empty-description { max-width: 34ch; margin: 0; color: var(--ds-color-fg-neutral-muted); text-wrap: balance; }
+.ds-empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ds-space-gap-sm); margin-top: var(--ds-space-gap-sm); }
