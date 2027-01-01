@@ -36,12 +36,6 @@
   "source": ".agents/skills/design-system/references/foundations/typography.md"
  },
  {
-  "path": "/foundations/radius-border-elevation",
-  "title": "Radius and elevation",
-  "group": "Foundations",
-  "source": ".agents/skills/design-system/references/foundations/radius-border-elevation.md"
- },
- {
   "path": "/foundations/spacing-and-sizing",
   "title": "Spacing and sizing",
   "group": "Foundations",
@@ -54,16 +48,22 @@
   "source": ".agents/skills/design-system/references/foundations/layout.md"
  },
  {
-  "path": "/foundations/interaction",
-  "title": "Hover and cursor",
+  "path": "/foundations/radius-border-elevation",
+  "title": "Radius and elevation",
   "group": "Foundations",
-  "source": ".agents/skills/design-system/references/foundations/interaction.md"
+  "source": ".agents/skills/design-system/references/foundations/radius-border-elevation.md"
  },
  {
   "path": "/foundations/motion",
   "title": "Motion",
   "group": "Foundations",
   "source": ".agents/skills/design-system/references/foundations/motion.md"
+ },
+ {
+  "path": "/foundations/interaction",
+  "title": "Hover and cursor",
+  "group": "Foundations",
+  "source": ".agents/skills/design-system/references/foundations/interaction.md"
  },
  {
   "path": "/foundations/focus",
@@ -84,148 +84,150 @@
   "source": ".agents/skills/design-system/references/patterns/accessibility.md"
  },
  {
-  "path": "/tokens/architecture",
-  "title": "Architecture",
-  "group": "Tokens",
-  "source": "docs/tokens/architecture.md"
- },
- {
-  "path": "/tokens/naming",
-  "title": "Naming",
-  "group": "Tokens",
-  "source": "docs/tokens/naming.md"
- },
- {
-  "path": "/tokens/extending",
-  "title": "Using and extending",
-  "group": "Tokens",
-  "source": "docs/tokens/extending.md"
- },
- {
-  "path": "/tokens/reference",
-  "title": "Reference",
-  "group": "Tokens",
-  "source": "docs/tokens/reference.md"
- },
- {
-  "path": "/components/accordion",
-  "title": "Accordion",
+  "path": "/components",
+  "title": "Overview",
   "group": "Components",
-  "source": ".agents/skills/design-system/references/components/accordion.md"
- },
- {
-  "path": "/components/alert",
-  "title": "Alert",
-  "group": "Components",
-  "source": ".agents/skills/design-system/references/components/alert.md"
- },
- {
-  "path": "/components/avatar",
-  "title": "Avatar",
-  "group": "Components",
-  "source": ".agents/skills/design-system/references/components/avatar.md"
- },
- {
-  "path": "/components/badge",
-  "title": "Badge",
-  "group": "Components",
-  "source": ".agents/skills/design-system/references/components/badge.md"
+  "source": "docs/components.md"
  },
  {
   "path": "/components/button",
   "title": "Button",
   "group": "Components",
-  "source": ".agents/skills/design-system/references/components/button.md"
- },
- {
-  "path": "/components/card",
-  "title": "Card",
-  "group": "Components",
-  "source": ".agents/skills/design-system/references/components/card.md"
- },
- {
-  "path": "/components/checkbox",
-  "title": "Checkbox",
-  "group": "Components",
-  "source": ".agents/skills/design-system/references/components/checkbox.md"
- },
- {
-  "path": "/components/dialog",
-  "title": "Dialog",
-  "group": "Components",
-  "source": ".agents/skills/design-system/references/components/dialog.md"
- },
- {
-  "path": "/components/input",
-  "title": "Input",
-  "group": "Components",
-  "source": ".agents/skills/design-system/references/components/input.md"
+  "source": ".agents/skills/design-system/references/components/button.md",
+  "category": "Actions"
  },
  {
   "path": "/components/menu",
   "title": "Menu",
   "group": "Components",
-  "source": ".agents/skills/design-system/references/components/menu.md"
+  "source": ".agents/skills/design-system/references/components/menu.md",
+  "category": "Actions"
  },
  {
-  "path": "/components/popover",
-  "title": "Popover",
+  "path": "/components/input",
+  "title": "Input",
   "group": "Components",
-  "source": ".agents/skills/design-system/references/components/popover.md"
- },
- {
-  "path": "/components/radio-group",
-  "title": "Radio Group",
-  "group": "Components",
-  "source": ".agents/skills/design-system/references/components/radio-group.md"
- },
- {
-  "path": "/components/segmented-control",
-  "title": "Segmented Control",
-  "group": "Components",
-  "source": ".agents/skills/design-system/references/components/segmented-control.md"
- },
- {
-  "path": "/components/select",
-  "title": "Select",
-  "group": "Components",
-  "source": ".agents/skills/design-system/references/components/select.md"
- },
- {
-  "path": "/components/slider",
-  "title": "Slider",
-  "group": "Components",
-  "source": ".agents/skills/design-system/references/components/slider.md"
- },
- {
-  "path": "/components/switch",
-  "title": "Switch",
-  "group": "Components",
-  "source": ".agents/skills/design-system/references/components/switch.md"
- },
- {
-  "path": "/components/tabs",
-  "title": "Tabs",
-  "group": "Components",
-  "source": ".agents/skills/design-system/references/components/tabs.md"
+  "source": ".agents/skills/design-system/references/components/input.md",
+  "category": "Forms"
  },
  {
   "path": "/components/textarea",
   "title": "Textarea",
   "group": "Components",
-  "source": ".agents/skills/design-system/references/components/textarea.md"
+  "source": ".agents/skills/design-system/references/components/textarea.md",
+  "category": "Forms"
  },
  {
-  "path": "/components/toast",
-  "title": "Toast",
+  "path": "/components/select",
+  "title": "Select",
   "group": "Components",
-  "source": ".agents/skills/design-system/references/components/toast.md"
+  "source": ".agents/skills/design-system/references/components/select.md",
+  "category": "Forms"
+ },
+ {
+  "path": "/components/checkbox",
+  "title": "Checkbox",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/checkbox.md",
+  "category": "Forms"
+ },
+ {
+  "path": "/components/radio-group",
+  "title": "Radio Group",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/radio-group.md",
+  "category": "Forms"
+ },
+ {
+  "path": "/components/switch",
+  "title": "Switch",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/switch.md",
+  "category": "Forms"
+ },
+ {
+  "path": "/components/slider",
+  "title": "Slider",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/slider.md",
+  "category": "Forms"
+ },
+ {
+  "path": "/components/segmented-control",
+  "title": "Segmented Control",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/segmented-control.md",
+  "category": "Forms"
+ },
+ {
+  "path": "/components/dialog",
+  "title": "Dialog",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/dialog.md",
+  "category": "Overlays"
+ },
+ {
+  "path": "/components/popover",
+  "title": "Popover",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/popover.md",
+  "category": "Overlays"
  },
  {
   "path": "/components/tooltip",
   "title": "Tooltip",
   "group": "Components",
-  "source": ".agents/skills/design-system/references/components/tooltip.md"
+  "source": ".agents/skills/design-system/references/components/tooltip.md",
+  "category": "Overlays"
+ },
+ {
+  "path": "/components/alert",
+  "title": "Alert",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/alert.md",
+  "category": "Feedback"
+ },
+ {
+  "path": "/components/toast",
+  "title": "Toast",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/toast.md",
+  "category": "Feedback"
+ },
+ {
+  "path": "/components/badge",
+  "title": "Badge",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/badge.md",
+  "category": "Feedback"
+ },
+ {
+  "path": "/components/tabs",
+  "title": "Tabs",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/tabs.md",
+  "category": "Layout and navigation"
+ },
+ {
+  "path": "/components/accordion",
+  "title": "Accordion",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/accordion.md",
+  "category": "Layout and navigation"
+ },
+ {
+  "path": "/components/card",
+  "title": "Card",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/card.md",
+  "category": "Layout and navigation"
+ },
+ {
+  "path": "/components/avatar",
+  "title": "Avatar",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/avatar.md",
+  "category": "Layout and navigation"
  },
  {
   "path": "/patterns/forms",
@@ -246,15 +248,39 @@
   "source": ".agents/skills/design-system/references/patterns/feedback.md"
  },
  {
+  "path": "/tokens/architecture",
+  "title": "Architecture",
+  "group": "Reference",
+  "source": "docs/tokens/architecture.md"
+ },
+ {
+  "path": "/tokens/naming",
+  "title": "Naming",
+  "group": "Reference",
+  "source": "docs/tokens/naming.md"
+ },
+ {
+  "path": "/tokens/extending",
+  "title": "Using and extending",
+  "group": "Reference",
+  "source": "docs/tokens/extending.md"
+ },
+ {
+  "path": "/tokens/reference",
+  "title": "Reference",
+  "group": "Reference",
+  "source": "docs/tokens/reference.md"
+ },
+ {
   "path": "/project/decisions",
   "title": "Architecture decisions",
-  "group": "Project",
+  "group": "Reference",
   "source": "docs/decisions/architecture.md"
  },
  {
   "path": "/project/research",
   "title": "Research notes",
-  "group": "Project",
+  "group": "Reference",
   "source": "docs/research.md"
  }
 ]

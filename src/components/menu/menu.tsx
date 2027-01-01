@@ -1,9 +1,13 @@
 import { Menu as BaseMenu } from '@base-ui/react/menu';
-import type { ReactElement } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import './menu.css';
 
 export type MenuAction = {
   label: string;
+  /** 16px decorative icon. */
+  icon?: ReactNode;
+  /** Shown at the end. Visual only: bind the key yourself. */
+  shortcut?: string;
   onSelect?: () => void;
   variant?: 'default' | 'destructive';
   disabled?: boolean;
@@ -35,7 +39,11 @@ export function Menu({ trigger, groups, align = 'start' }: MenuProps) {
                     disabled={action.disabled}
                     onClick={action.onSelect}
                   >
-                    {action.label}
+                    <span className="ds-menu-label">
+                      {action.icon}
+                      {action.label}
+                    </span>
+                    {action.shortcut && <kbd className="ds-menu-shortcut" aria-hidden="true">{action.shortcut}</kbd>}
                   </BaseMenu.Item>
                 ))}
               </BaseMenu.Group>

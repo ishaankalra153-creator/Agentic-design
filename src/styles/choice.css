@@ -5,3 +5,10 @@
   color: var(--ds-color-fg-neutral-rest); cursor: pointer;
 }
 .ds-choice:has([data-disabled]) { color: var(--ds-color-fg-neutral-disabled); cursor: not-allowed; }
+
+/* Label with a description underneath; the control aligns to the first line. */
+.ds-choice:has(.ds-choice-description) { align-items: flex-start; }
+.ds-choice:has(.ds-choice-description) > :not(.ds-choice-text) { margin-top: var(--ds-border-width-focus); }
+.ds-choice-text { display: flex; flex-direction: column; min-width: 0; }
+.ds-choice-description { color: var(--ds-color-fg-neutral-muted); }
+.ds-choice[data-side="end"] { display: flex; flex-direction: row-reverse; justify-content: space-between; width: 100%; }

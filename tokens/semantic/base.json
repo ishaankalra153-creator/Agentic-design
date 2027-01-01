@@ -85,16 +85,25 @@
     },
     "toggle": {
       "box": {
-        "$value": "{size.18}"
+        "$value": "{size.16}"
       },
       "track-width": {
-        "$value": "{size.38}"
+        "$value": "{size.34}"
       },
       "track-height": {
-        "$value": "{size.22}"
+        "$value": "{size.20}"
       },
       "thumb": {
-        "$value": "{size.18}"
+        "$value": "{size.16}"
+      },
+      "track-width-sm": {
+        "$value": "{size.28}"
+      },
+      "track-height-sm": {
+        "$value": "{size.16}"
+      },
+      "thumb-sm": {
+        "$value": "{size.12}"
       }
     },
     "avatar": {
@@ -126,6 +135,12 @@
     },
     "indicator": {
       "$value": "{radius.md}"
+    },
+    "track": {
+      "$value": "{radius.md}"
+    },
+    "thumb": {
+      "$value": "{radius.sm}"
     }
   },
   "border-width": {

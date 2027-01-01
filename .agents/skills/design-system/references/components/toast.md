@@ -1,8 +1,18 @@
 # Toast
 
-A short, non-blocking message. Mount `ToastProvider` once, then call `toast()` from `useToast`.
+A short report on something that just happened, shown briefly in a corner.
 
 <!-- playground: toast -->
+
+## When to use
+
+- Confirming a save, send or delete
+- Offering Undo
+
+## When not to use
+
+- Errors tied to a field: show them on the field
+- Messages that must be read: use Alert or Dialog
 
 ## Examples
 
@@ -17,6 +27,29 @@ Default, success and destructive.
 Offer Undo or Retry, and keep it open with `timeout: 0` if it matters.
 
 <!-- example: toast/action -->
+
+## Guidelines
+
+| Do | Don't |
+| --- | --- |
+| Keep the title to one line | Put paragraphs in a toast |
+| Offer Undo for reversible actions | Ask for confirmation first |
+
+```tsx
+// Don't
+toast({ title: 'Invoice ready', action: { label: 'Download', onClick } });
+
+// Do
+toast({ title: 'Invoice ready. Find it in Billing.' });
+```
+
+## Interaction
+
+| State | What happens |
+| --- | --- |
+| Enter | Slides up from below over 400ms and reverses on exit |
+| Swipe | Drag right or down to dismiss |
+| Stack | At most three; hovering pauses the timer |
 
 ## Import
 
@@ -74,28 +107,6 @@ Classes `ds-toast-viewport`, `ds-toast`, `ds-toast-title`, `ds-toast-description
 - `useToast` works only inside `ToastProvider`.
 - At most three show; older ones are hidden.
 - Position is fixed at the bottom end.
-
-## Patterns
-
-Do not put the only route in a toast that expires.
-
-```tsx
-// Don't
-toast({ title: 'Invoice ready', action: { label: 'Download', onClick } });
-
-// Do
-toast({ title: 'Invoice ready. Find it in Billing.' });
-```
-
-## When to use
-
-- Confirming a finished action
-- Reporting a background failure
-
-## When not to use
-
-- Form errors: show them on the field
-- Decisions: use Dialog
 
 ## Rules
 

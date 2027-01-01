@@ -1,8 +1,19 @@
 # Input
 
-A single-line text field with its label, help text and error wired together. Use it for short free text.
+A single line of text with its label, help text and error message wired together.
 
 <!-- playground: input -->
+
+## When to use
+
+- Short free text such as a name, email or search term
+- Values the person knows and can type
+
+## When not to use
+
+- More than one line: use Textarea
+- Picking from known options: use Select or Radio Group
+- A number in a bounded range where feel matters: use Slider
 
 ## Examples
 
@@ -29,6 +40,31 @@ Use `readOnly` when the value should still be selectable.
 Read each change with `onValueChange`.
 
 <!-- example: input/controlled -->
+
+## Guidelines
+
+| Do | Don't |
+| --- | --- |
+| Keep the label visible | Use the placeholder as the label |
+| Say how to fix the error: “Add an @ to the email” | Say only “Invalid input” |
+| Set `type` and `autoComplete` | Make people retype what the browser knows |
+
+```tsx
+// Don't
+<Input label="Email" error="Invalid input" />
+
+// Do
+<Input label="Email" error="Enter an address like name@example.com." />
+```
+
+## Interaction
+
+| State | What happens |
+| --- | --- |
+| Hover | The edge darkens slightly |
+| Focus | The edge turns to the focus colour with a soft outer ring |
+| Invalid | Red edge, and the message below is linked to the field |
+| Disabled | Muted fill, not-allowed cursor |
 
 ## Import
 
@@ -84,28 +120,6 @@ Classes `ds-field`, `ds-input`. Attributes on the input: `data-invalid`, `data-d
 - There is no size or icon prop yet.
 - `error` is what you pass; the component does not validate for you.
 - A placeholder disappears on typing, so never use it as the label.
-
-## Patterns
-
-Say how to fix it.
-
-```tsx
-// Don't
-<Input label="Email" error="Invalid input" />
-
-// Do
-<Input label="Email" error="Enter an address like name@example.com." />
-```
-
-## When to use
-
-- Names, email, search and other short text
-
-## When not to use
-
-- A fixed set of options: use Select
-- Yes or no: use Checkbox or Switch
-- Several lines: not covered yet
 
 ## Rules
 

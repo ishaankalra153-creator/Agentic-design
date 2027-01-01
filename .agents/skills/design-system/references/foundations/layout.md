@@ -1,13 +1,42 @@
-# Layout and responsive behaviour
+# Layout
 
-Breakpoints: sm 640, md 768, lg 1024, xl 1280, 2xl 1536. Containers: dialog 480, prose 720, page 1200.
+Design the narrow screen first, then add columns as width allows.
 
-## Constraints
-- `rule/layout-mobile-first`: design the narrow layout first and add columns as width allows.
-- Use a fluid grid such as `repeat(auto-fit, minmax(16rem, 1fr))`, with `gap` from spacing tokens.
-- Page gutters are `space.inset.md` on phones and `space.inset.xl` on desktop.
-- Respect `env(safe-area-inset-*)` for anything fixed to an edge.
-- `rule/layout-input-method`: adapt to pointer type, not only width.
+## Breakpoints
+
+<!-- demo: breakpoints -->
+
+## Containers
+
+| Token | Width | For |
+| --- | --- | --- |
+| `size.container.menu` | 200px | Menus |
+| `size.container.toast` | 360px | Toasts and small dialogs |
+| `size.container.dialog` | 480px | Dialogs |
+| `size.container.prose` | 720px | Reading columns |
+| `size.container.page` | 1200px | Page content |
+
+## Grids
+
+Let the column count follow the space with a fluid grid, and take gaps from spacing tokens.
+
+```css
+.grid { display: grid; gap: var(--ds-space-gap-lg); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+```
+
+## Edges
+
+| Rule | Value |
+| --- | --- |
+| Page gutter on phones | `space.inset.md` |
+| Page gutter on desktop | `space.inset.xl` |
+| Anything fixed to an edge | Add `env(safe-area-inset-*)` |
 
 ## Scope
-These components are React DOM components. They cover desktop and mobile web, including web views. React Native would reuse the tokens but needs its own components.
+
+These components are React DOM components for desktop and mobile web, including web views. React Native would reuse the tokens but needs its own components.
+
+## Rules
+
+- `rule/layout-mobile-first`: design the narrow layout first.
+- `rule/layout-input-method`: adapt to pointer type, not only width.

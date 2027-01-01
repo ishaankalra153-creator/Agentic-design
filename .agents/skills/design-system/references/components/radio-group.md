@@ -1,8 +1,19 @@
 # Radio Group
 
-One choice from a short list where every option stays visible.
+Exactly one choice from a short list, with every option visible.
 
 <!-- playground: radio-group -->
+
+## When to use
+
+- Two to five options that need comparing
+- Options that need a line of explanation
+
+## When not to use
+
+- Many options: use Select
+- Any number of choices: use Checkbox
+- Switching a view: use Tabs or Segmented Control
 
 ## Examples
 
@@ -11,6 +22,29 @@ One choice from a short list where every option stays visible.
 Help the reader decide.
 
 <!-- example: radio-group/basic -->
+
+## Guidelines
+
+| Do | Don't |
+| --- | --- |
+| Preselect the most common safe option | Leave a required group with no sensible start |
+| List options vertically | Wrap them into an uneven grid |
+
+```tsx
+// Don't
+<RadioGroup label="Visibility" options={options} />
+
+// Do
+<RadioGroup label="Visibility" options={options} defaultValue="private" />
+```
+
+## Interaction
+
+| State | What happens |
+| --- | --- |
+| Keyboard | One tab stop; arrow keys move and select |
+| Select | The dot scales in |
+| Hit area | The whole row selects |
 
 ## Import
 
@@ -66,27 +100,6 @@ Classes `ds-radio-group`, `ds-radio-row`, `ds-radio`. Attributes: `data-checked`
 ## Gotchas
 
 - A radio cannot be unchecked. Offer a "None" option if needed.
-
-## Patterns
-
-Preselect the safe, common choice.
-
-```tsx
-// Don't
-<RadioGroup label="Visibility" options={options} />
-
-// Do
-<RadioGroup label="Visibility" options={options} defaultValue="private" />
-```
-
-## When to use
-
-- Two to five exclusive options worth comparing
-
-## When not to use
-
-- Long lists: use Select
-- Compact view switches: use Segmented Control
 
 ## Rules
 

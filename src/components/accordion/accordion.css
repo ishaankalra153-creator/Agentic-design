@@ -15,3 +15,5 @@
 .ds-accordion-panel[data-starting-style], .ds-accordion-panel[data-ending-style] { height: 0; }
 .ds-accordion-content { padding: 0 var(--ds-accordion-padding-x) var(--ds-space-inset-md); }
 @media (prefers-reduced-motion: reduce) { .ds-accordion-panel, .ds-accordion-icon { transition: none; } }
+.ds-accordion-content { transition: opacity var(--ds-accordion-panel-duration) var(--ds-accordion-panel-easing); }
+.ds-accordion-panel[data-starting-style] .ds-accordion-content, .ds-accordion-panel[data-ending-style] .ds-accordion-content { opacity: var(--ds-opacity-hidden); }

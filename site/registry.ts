@@ -9,10 +9,10 @@ const raw = import.meta.glob<string>(
 export const read = (path: string) =>
   raw[path.startsWith('site/') ? `./${path.slice(5)}` : `../${path}`] ?? `# Missing\n\n${path}`;
 
-export type Page = (typeof list)[number];
+export type Page = { path: string; title: string; group: string; source: string; category?: string };
 export const pages: Page[] = list;
 
-export const pageMarkdown = (page: Page) => expand(read(page.source), read, page.path === '/' ? pages : undefined);
+export const pageMarkdown = (page: Page) => expand(read(page.source), read, page.path === '/' || page.path === '/components' ? pages : undefined);
 
 /** Resolve a relative .md link to a site route. */
 export function routeFor(href: string): string | undefined {

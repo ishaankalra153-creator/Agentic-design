@@ -1,8 +1,19 @@
 # Alert
 
-A message that stays on the page next to what it is about.
+A message that stays in the page next to what it is about.
 
 <!-- playground: alert -->
+
+## When to use
+
+- A condition that lasts, such as a failed payment
+- Context someone needs before acting
+
+## When not to use
+
+- Confirming a finished action: use Toast
+- One field's problem: use that field's `error`
+- A decision: use Dialog
 
 ## Examples
 
@@ -17,6 +28,35 @@ Each has its own icon, so colour is not the only signal.
 One follow-up control.
 
 <!-- example: alert/action -->
+
+### Dismissible
+
+Remove it yourself in `onDismiss`.
+
+<!-- example: alert/dismiss -->
+
+## Guidelines
+
+| Do | Don't |
+| --- | --- |
+| Say what happened and what to do | Show an error code alone |
+| Offer one action | Stack several alerts and buttons |
+
+```tsx
+// Don't
+<Alert variant="destructive" title="Error" />
+
+// Do
+<Alert variant="destructive" title="Deploy failed">Raise the memory limit and retry.</Alert>
+```
+
+## Interaction
+
+| State | What happens |
+| --- | --- |
+| Arrival | Appears without motion; it is part of the page |
+| Dismiss | Optional, with `onDismiss` |
+| Announcement | `destructive` interrupts screen readers; other variants do not |
 
 ## Import
 
@@ -43,6 +83,7 @@ div (role="note" or "alert")
 | Alert | `action` | `ReactNode` | Usually a small Button |
 | Alert | `children` | `ReactNode` | Description |
 | Alert | `...props` | `div` props |  |
+| Alert | `onDismiss` | `() => void` | Adds a dismiss button |
 
 ## Keyboard
 
@@ -61,27 +102,6 @@ Classes `ds-alert`, `ds-alert-icon`, `ds-alert-description`. Attribute: `data-va
 ## Gotchas
 
 - It does not dismiss itself. For passing confirmations use Toast.
-
-## Patterns
-
-Put the fix in the message.
-
-```tsx
-// Don't
-<Alert variant="destructive" title="Error" />
-
-// Do
-<Alert variant="destructive" title="Deploy failed">Raise the memory limit and retry.</Alert>
-```
-
-## When to use
-
-- Persistent conditions the reader should know
-
-## When not to use
-
-- Confirming an action: use Toast
-- Blocking decisions: use Dialog
 
 ## Rules
 

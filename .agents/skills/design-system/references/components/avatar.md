@@ -1,8 +1,18 @@
 # Avatar
 
-A picture of a person or team, with initials when there is no picture.
+A person or team, shown as a picture or initials.
 
 <!-- playground: avatar -->
+
+## When to use
+
+- Identifying who did or owns something
+- Lists of members
+
+## When not to use
+
+- Brand logos or product pictures: use an image
+- Status on its own: use Badge
 
 ## Examples
 
@@ -17,6 +27,28 @@ A picture of a person or team, with initials when there is no picture.
 Pair it with text wherever there is room.
 
 <!-- example: avatar/group -->
+
+## Guidelines
+
+| Do | Don't |
+| --- | --- |
+| Pass the full `name` | Rely on the picture alone to identify |
+| Keep one size within a list | Mix sizes in a row |
+
+```tsx
+// Don't
+<Avatar name="avatar_3.png" src={url} />
+
+// Do
+<Avatar name="Asha Rao" src={url} />
+```
+
+## Interaction
+
+| State | What happens |
+| --- | --- |
+| Loading | Initials show until the picture loads, and stay if it fails |
+| Static | No interaction; wrap it in a button if it opens something |
 
 ## Import
 
@@ -61,26 +93,6 @@ Classes `ds-avatar`, `ds-avatar-image`. Attribute: `data-size`.
 
 - A broken image falls back to initials by itself.
 - Initials use the first two words of the name.
-
-## Patterns
-
-Pass the real name, not a filename.
-
-```tsx
-// Don't
-<Avatar name="avatar_3.png" src={url} />
-
-// Do
-<Avatar name="Asha Rao" src={url} />
-```
-
-## When to use
-
-- Identifying people in lists, comments and headers
-
-## When not to use
-
-- Logos or illustrations: use an image
 
 ## Rules
 

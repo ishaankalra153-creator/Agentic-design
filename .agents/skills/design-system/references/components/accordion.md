@@ -1,8 +1,18 @@
 # Accordion
 
-Stacked headings that show and hide their content.
+Shows headings and reveals their content on demand, in place.
 
 <!-- playground: accordion -->
+
+## When to use
+
+- Questions and answers, or optional detail
+- Long pages where most people need one part
+
+## When not to use
+
+- Content everyone must read: leave it visible
+- Peer views of one object: use Tabs
 
 ## Examples
 
@@ -17,6 +27,29 @@ Opening one closes the other.
 Let readers compare.
 
 <!-- example: accordion/multiple -->
+
+## Guidelines
+
+| Do | Don't |
+| --- | --- |
+| Write headings that answer “is it in here?” | Use vague headings such as “More” |
+| Set `headingLevel` to fit the page outline | Skip heading levels |
+
+```tsx
+// Don't
+{ title: 'Information' }
+
+// Do
+{ title: 'When am I billed?' }
+```
+
+## Interaction
+
+| State | What happens |
+| --- | --- |
+| Open | Height and opacity change together over 200ms |
+| Icon | The chevron rotates to show the state |
+| Keyboard | Enter or Space toggles the focused heading |
 
 ## Import
 
@@ -69,27 +102,6 @@ Classes `ds-accordion`, `ds-accordion-item`, `ds-accordion-trigger`, `ds-accordi
 
 - Closed content is not searchable with find-in-page.
 - Height animates, and stops animating with reduced motion.
-
-## Patterns
-
-Write the heading as the question the reader has.
-
-```tsx
-// Don't
-{ title: 'Information' }
-
-// Do
-{ title: 'When am I billed?' }
-```
-
-## When to use
-
-- Optional detail and FAQs
-
-## When not to use
-
-- Content everyone needs: show it
-- Switching views: use Tabs
 
 ## Rules
 

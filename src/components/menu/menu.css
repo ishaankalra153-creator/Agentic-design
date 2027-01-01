@@ -29,3 +29,7 @@
 .ds-menu-item[data-variant="destructive"][data-highlighted] { background: var(--ds-menu-destructive-bg-highlighted); }
 .ds-menu-separator { height: var(--ds-border-width-default); margin-block: var(--ds-space-gap-xs); background: var(--ds-menu-separator-bg-rest); }
 .ds-menu-separator { margin-inline: calc(-1 * var(--ds-menu-popup-padding)); }
+.ds-menu-label { display: inline-flex; align-items: center; gap: var(--ds-menu-item-gap); }
+.ds-menu-shortcut { font-family: var(--ds-typography-caption-font-family); font-size: var(--ds-typography-caption-font-size); color: var(--ds-color-fg-neutral-muted); }
+/* Highlight follows the pointer at once: it happens too often to animate. */
+.ds-menu-item:active:not([data-disabled]) { transform: scale(var(--ds-motion-scale-press)); }

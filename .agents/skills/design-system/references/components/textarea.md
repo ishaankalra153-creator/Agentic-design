@@ -1,8 +1,17 @@
 # Textarea
 
-A multi-line text field with a label, help and error.
+Several lines of text, with the same label, help and error model as Input.
 
 <!-- playground: textarea -->
+
+## When to use
+
+- Descriptions, comments, messages and notes
+
+## When not to use
+
+- A single short value: use Input
+- Rich formatting: this is plain text only
 
 ## Examples
 
@@ -11,6 +20,29 @@ A multi-line text field with a label, help and error.
 Description, error and disabled.
 
 <!-- example: textarea/basic -->
+
+## Guidelines
+
+| Do | Don't |
+| --- | --- |
+| Size `rows` to the answer you expect | Give a two-line box for a long description |
+| State a length limit before it is reached | Cut text off silently |
+
+```tsx
+// Don't
+<Textarea label="Reason" error="Invalid" />
+
+// Do
+<Textarea label="Reason" error="Write at least one sentence." />
+```
+
+## Interaction
+
+| State | What happens |
+| --- | --- |
+| Focus | Edge and soft ring, as on Input |
+| Resize | Vertical only, so the layout width never changes |
+| Invalid | Red edge with a linked message |
 
 ## Import
 
@@ -59,26 +91,6 @@ Classes `ds-field`, `ds-textarea`. Attributes: `data-invalid`, `data-disabled`.
 
 - It resizes vertically only.
 - On touch screens the text is 16px so iOS does not zoom.
-
-## Patterns
-
-Say how to fix the error.
-
-```tsx
-// Don't
-<Textarea label="Reason" error="Invalid" />
-
-// Do
-<Textarea label="Reason" error="Write at least one sentence." />
-```
-
-## When to use
-
-- Free text longer than one line
-
-## When not to use
-
-- Single-line values: use Input
 
 ## Rules
 

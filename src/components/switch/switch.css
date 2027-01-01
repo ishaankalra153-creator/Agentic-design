@@ -1,18 +1,25 @@
 .ds-switch {
-  position: relative; display: inline-flex; flex: none; box-sizing: border-box;
-  width: var(--ds-switch-width); height: var(--ds-switch-height); padding: var(--ds-switch-padding);
+  --_width: var(--ds-switch-width-md); --_height: var(--ds-switch-height-md); --_thumb: var(--ds-switch-thumb-width-md);
+  position: relative; display: inline-flex; flex: none; align-items: center; box-sizing: border-box;
+  width: var(--_width); height: var(--_height); padding: var(--ds-switch-padding);
   border: 0; border-radius: var(--ds-switch-radius);
   background: var(--ds-switch-bg-rest); box-shadow: var(--ds-switch-shadow); cursor: inherit;
   transition: background-color var(--ds-switch-duration) var(--ds-motion-easing-color);
 }
-.ds-switch[data-checked] { background: var(--ds-switch-bg-checked); }
+.ds-switch[data-size="sm"] { --_width: var(--ds-switch-width-sm); --_height: var(--ds-switch-height-sm); --_thumb: var(--ds-switch-thumb-width-sm); border-radius: var(--ds-switch-thumb-radius); }
+.ds-switch[data-checked] { background: var(--ds-switch-bg-checked); background-image: var(--ds-gradient-sheen); }
 .ds-switch[data-disabled] { background: var(--ds-switch-bg-disabled); }
 .ds-switch-thumb {
-  width: var(--ds-switch-thumb-width); height: var(--ds-switch-thumb-height);
-  border-radius: var(--ds-switch-radius); background: var(--ds-switch-thumb-bg-rest);
-  background-image: var(--ds-switch-thumb-gradient); box-shadow: var(--ds-switch-thumb-shadow);
-  transition: transform var(--ds-switch-duration) var(--ds-switch-easing);
+  width: var(--_thumb); height: var(--_thumb);
+  border-radius: var(--ds-switch-thumb-radius); background: var(--ds-switch-thumb-bg-rest); box-shadow: var(--ds-switch-thumb-shadow);
+  transition: margin-inline-start var(--ds-switch-duration) var(--ds-switch-easing), width var(--ds-switch-duration) var(--ds-switch-easing);
 }
-.ds-switch-thumb[data-checked] { transform: translateX(calc(var(--ds-switch-width) - var(--ds-switch-height))); }
+.ds-switch[data-size="sm"] .ds-switch-thumb { border-radius: var(--ds-radius-indicator); border-radius: calc(var(--ds-switch-thumb-radius) - var(--ds-border-width-default)); }
+.ds-switch-thumb[data-checked] { margin-inline-start: calc(var(--_width) - var(--_thumb) - 2 * var(--ds-switch-padding)); }
 .ds-switch-thumb[data-disabled] { background: var(--ds-switch-thumb-bg-disabled); box-shadow: none; }
+/* Pressing stretches the thumb toward where it will travel. */
+.ds-switch:active:not([data-disabled]) .ds-switch-thumb { width: calc(var(--_thumb) + var(--ds-switch-padding) + var(--ds-switch-padding)); }
+.ds-switch:active:not([data-disabled]) .ds-switch-thumb[data-checked] { margin-inline-start: calc(var(--_width) - var(--_thumb) - 4 * var(--ds-switch-padding)); }
+.ds-choice:active > .ds-switch:not([data-disabled]) .ds-switch-thumb { width: calc(var(--_thumb) + 2 * var(--ds-switch-padding)); }
+.ds-choice:active > .ds-switch:not([data-disabled]) .ds-switch-thumb[data-checked] { margin-inline-start: calc(var(--_width) - var(--_thumb) - 4 * var(--ds-switch-padding)); }
 @media (prefers-reduced-motion: reduce) { .ds-switch-thumb { transition: none; } }

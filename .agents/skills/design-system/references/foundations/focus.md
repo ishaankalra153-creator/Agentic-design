@@ -2,6 +2,8 @@
 
 Keyboard users always see where they are. One treatment, used everywhere.
 
+<!-- demo: focus -->
+
 ## The ring
 
 The class `ds-focusable` draws an outline on `:focus-visible`, using `--ds-border-width-focus` and `--ds-color-border-focus-rest`, offset by the same width. Pointer clicks do not show it.

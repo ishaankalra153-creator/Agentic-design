@@ -1,8 +1,19 @@
 # Select
 
-Picks one value from a list, with label, help text and error like Input.
+Picks one value from a list that is too long to show in full.
 
 <!-- playground: select -->
+
+## When to use
+
+- Five or more known options
+- Space is limited and the current value is what matters
+
+## When not to use
+
+- Two to four options: show them with Radio Group or Segmented Control
+- Running actions: use Menu
+- Very long searchable lists: a combobox is not covered
 
 ## Examples
 
@@ -29,6 +40,30 @@ Hold the value in state.
 The whole field is disabled.
 
 <!-- example: select/disabled -->
+
+## Guidelines
+
+| Do | Don't |
+| --- | --- |
+| Use a placeholder that names the choice | Preselect a costly or risky option |
+| Order options the way people think about them | Order them by internal id |
+
+```tsx
+// Don't
+<Select label="Plan" options={plans} defaultValue="enterprise" />
+
+// Do
+<Select label="Plan" options={plans} placeholder="Choose a plan" />
+```
+
+## Interaction
+
+| State | What happens |
+| --- | --- |
+| Open | Popup scales from the trigger over 200ms and matches its width |
+| Keyboard | Opening with keys does not animate; typing jumps to a match |
+| Highlight | Moves instantly with pointer or arrows |
+| Close | 160ms, faster than opening, and focus returns to the trigger |
 
 ## Import
 
@@ -93,28 +128,6 @@ Classes `ds-select`, `ds-select-popup`, `ds-select-item`. Attributes: `data-popu
 - Only single selection. Multi-select and search are not covered.
 - There is no `className` prop.
 - Define `options` outside render, or memoise it, for long lists.
-
-## Patterns
-
-Do not preselect a risky default.
-
-```tsx
-// Don't
-<Select label="Plan" options={plans} defaultValue="enterprise" />
-
-// Do
-<Select label="Plan" options={plans} placeholder="Choose a plan" />
-```
-
-## When to use
-
-- Five or more known options
-
-## When not to use
-
-- Two to four options: show them all
-- Running actions: use Menu
-- Very long searchable lists: a combobox is not covered yet
 
 ## Rules
 

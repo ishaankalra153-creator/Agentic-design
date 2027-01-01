@@ -1,13 +1,40 @@
 # Typography
 
-Geist for interface text, Geist Mono for code. Nine styles: display, heading-lg, heading-md, title, body-lg, body, label, caption, code.
+Nine styles, each a complete set of family, size, line height and weight. Use a whole style, never a mix.
 
-## When to use
-- Use a whole style (family, size, line height, weight).
+<!-- demo: type-play -->
 
-## When not to use
+## Headings
+
+For page and section structure. Tight tracking, used sparingly.
+
+<!-- demo: type-headings -->
+
+## Body and interface
+
+For reading and for controls. Body is the default; label names controls.
+
+<!-- demo: type-body -->
+
+## Code
+
+Geist Mono for code, token names and values.
+
+<!-- demo: type-code -->
+
+## Choosing a style
+
+| Content | Style |
+| --- | --- |
+| A page title | heading-lg |
+| A section title | heading-md |
+| A card or dialog title | title |
+| Paragraphs | body, or body-lg for an introduction |
+| Buttons, field labels, tabs | label |
+| Help text and metadata | caption |
+
+## Rules
+
 - Do not mix a size from one style with a weight from another.
-
-## Constraints
 - `rule/type-input-16`: text inputs are 16px on touch devices.
-- The consuming app must load Geist; this repository's site uses `@fontsource-variable/geist`.
+- The consuming app must load Geist; this site uses `@fontsource-variable/geist`.

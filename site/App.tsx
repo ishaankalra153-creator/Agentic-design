@@ -5,7 +5,6 @@ import { Blueprint, cardArt } from './art';
 import { useCopy } from './Code';
 import { ArrowIcon, CodeIcon, CopyIcon, FileIcon, Logo, MenuIcon, MoonIcon, SearchIcon, SunIcon } from './icons';
 import { Markdown } from './Markdown';
-import { foundationViews } from './pages/Foundations';
 import { previews } from './Previews';
 import { pageMarkdown, pages, read, type Page } from './registry';
 import { Toc } from './Toc';
@@ -25,7 +24,9 @@ function useTheme() {
   return [theme, setTheme] as const;
 }
 
-const componentPages = pages.filter((p) => p.group === 'Components');
+const componentPages = pages.filter((p) => p.category);
+const categories = [...new Set(componentPages.map((p) => p.category!))];
+const slugOf = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 /** The first paragraph of a page, used as its description. */
 const summary = (page: Page) =>
@@ -39,14 +40,38 @@ const destinations = [
   { to: '/foundations/color', title: 'Foundations', text: 'The rules behind colour, type, space and motion.', art: cardArt.color },
 ];
 
+/** Component cards, grouped by the job they do. */
+function Gallery() {
+  return (
+    <>
+      {categories.map((category) => (
+        <section key={category}>
+          <div className="prose"><h2 id={slugOf(category)}>{category}</h2></div>
+          <div className="gallery">
+            {componentPages.filter((p) => p.category === category).map((p) => (
+              <div key={p.path} className="tile-card">
+                <div className="preview" aria-hidden="true" inert>{previews[p.path.split('/').pop()!]}</div>
+                <div className="destination-text">
+                  <Link to={p.path} className="stretched ds-focusable">{p.title}</Link>
+                  <span>{summary(p)}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+    </>
+  );
+}
+
 function Home() {
   return (
     <>
       <div className="prose"><h2 id="where-to-go">Where to go</h2></div>
       <div className="destinations">
         {destinations.map((d) => (
-          <div key={d.to} className="tray destination">
-            <div className="paper art" aria-hidden="true">{d.art}</div>
+          <div key={d.to} className="tile-card destination">
+            <div className="art" aria-hidden="true">{d.art}</div>
             <div className="destination-text">
               <Link to={d.to} className="stretched ds-focusable">{d.title}</Link>
               <span>{d.text}</span>
@@ -54,15 +79,12 @@ function Home() {
           </div>
         ))}
       </div>
-      <div className="prose"><h2 id="components">Components</h2></div>
-      <div className="gallery">
-        {componentPages.map((p) => (
-          <div key={p.path} className="tray tile-card">
-            <div className="paper preview" aria-hidden="true" inert>{previews[p.path.split('/').pop()!]}</div>
-            <div className="destination-text">
-              <Link to={p.path} className="stretched ds-focusable">{p.title}</Link>
-              <span>{summary(p)}</span>
-            </div>
+      <div className="prose"><h2 id="components">Components by job</h2></div>
+      <div className="index">
+        {categories.map((category) => (
+          <div key={category}>
+            <h3>{category}</h3>
+            {componentPages.filter((p) => p.category === category).map((p) => <Link key={p.path} to={p.path} className="ds-focusable">{p.title}</Link>)}
           </div>
         ))}
       </div>
@@ -81,7 +103,6 @@ function PageView({ page, theme }: { page: Page; theme: string }) {
   const home = page.path === '/';
   // The introduction draws its own link cards in place of the Markdown list.
   if (home) body = body.split('## Where to go')[0]!;
-  const View = page.path.startsWith('/foundations/') ? foundationViews[page.path.split('/')[2]!] : undefined;
   const index = pages.indexOf(page);
   const previous = pages[index - 1];
   const next = pages[index + 1];
@@ -89,20 +110,18 @@ function PageView({ page, theme }: { page: Page; theme: string }) {
   return (
     <article>
       <header className="page-header">
-        <p className="eyebrow">{page.group}</p>
-        <div className="title-row">
-          <h1>{title!.replace(/^#\s*/, '')}</h1>
-          <div className="page-actions">
-            <Button variant="secondary" size="sm" onClick={() => copy(pageMarkdown(page), 'Page')}><CopyIcon />Copy page</Button>
-            <Tooltip content="View as Markdown">
-              <Button variant="secondary" size="sm" className="icon-button" aria-label="View as Markdown" nativeButton={false} render={<a href={md} />}><FileIcon /></Button>
-            </Tooltip>
-          </div>
-        </div>
+        <p className="eyebrow">{page.category ?? page.group}</p>
+        <h1>{title!.replace(/^#\s*/, '')}</h1>
         {lead && <div className="lead"><Markdown theme={theme} text={lead} /></div>}
+        <div className="page-actions">
+          <Button variant="secondary" size="sm" iconStart={<CopyIcon />} onClick={() => copy(pageMarkdown(page), 'Page')}>Copy page</Button>
+          <Tooltip content="View as Markdown">
+            <Button variant="secondary" size="sm" className="icon-button" aria-label="View as Markdown" nativeButton={false} render={<a href={md} />}><FileIcon /></Button>
+          </Tooltip>
+        </div>
       </header>
       {body.trim() && <Markdown theme={theme} text={body} />}
-      {View && <div className="prose"><View /></div>}
+      {page.path === '/components' && <Gallery />}
       {home && <Home />}
       <nav className="pager" aria-label="Pages">
         {previous && (
@@ -146,7 +165,7 @@ function Search({ open, setOpen }: { open: boolean; setOpen: (open: boolean) => 
       <ul className="results">
         {matches.map((p) => (
           <li key={p.path}>
-            <button type="button" className="ds-focusable" onClick={() => go(p.path)}><span>{p.title}</span><small>{p.group}</small></button>
+            <button type="button" className="ds-focusable" onClick={() => go(p.path)}><span>{p.title}</span><small>{p.category ?? p.group}</small></button>
           </li>
         ))}
         {matches.length === 0 && <li className="empty">No pages match “{query}”.</li>}
@@ -200,14 +219,31 @@ export function App() {
         </Tooltip>
       </header>
       <nav className="sidebar" data-open={menu || undefined} aria-label="Documentation">
-        {groups.map((group) => (
-          <div key={group}>
-            <h2>{group}</h2>
-            {pages.filter((p) => p.group === group).map((p) => (
-              <NavLink key={p.path} to={p.path} end className="ds-focusable">{p.title}</NavLink>
-            ))}
-          </div>
-        ))}
+        {groups.map((group) => {
+          const inGroup = pages.filter((p) => p.group === group);
+          const link = (p: Page) => <NavLink key={p.path} to={p.path} end className="ds-focusable">{p.title}</NavLink>;
+          // Reference material is folded away until it is wanted.
+          if (group === 'Reference') {
+            return (
+              <details key={`${group}-${inGroup.some((p) => p.path === pathname)}`} open={inGroup.some((p) => p.path === pathname)}>
+                <summary className="ds-focusable">{group}<ArrowIcon /></summary>
+                {inGroup.map(link)}
+              </details>
+            );
+          }
+          return (
+            <div key={group}>
+              <h2>{group}</h2>
+              {inGroup.filter((p) => !p.category).map(link)}
+              {group === 'Components' && categories.map((category) => (
+                <div key={category} className="sub">
+                  <h3>{category}</h3>
+                  {inGroup.filter((p) => p.category === category).map(link)}
+                </div>
+              ))}
+            </div>
+          );
+        })}
       </nav>
       <main>
         <Routes>

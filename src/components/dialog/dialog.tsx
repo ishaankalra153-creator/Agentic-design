@@ -13,6 +13,8 @@ export type DialogProps = {
   footer?: ReactNode;
   /** Element to focus on open. Defaults to the first focusable one. */
   initialFocus?: RefObject<HTMLElement | null>;
+  /** Width on wide screens. Small screens always use a full-width sheet. */
+  size?: 'sm' | 'md' | 'lg';
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 };
@@ -20,13 +22,13 @@ export type DialogProps = {
 export const DialogClose = BaseDialog.Close;
 
 /** Centered on wide screens, a bottom sheet below 640px. */
-export function Dialog({ trigger, title, description, children, footer, initialFocus, open, onOpenChange }: DialogProps) {
+export function Dialog({ trigger, title, description, children, footer, initialFocus, size = 'md', open, onOpenChange }: DialogProps) {
   return (
     <BaseDialog.Root open={open} onOpenChange={onOpenChange}>
       {trigger && <BaseDialog.Trigger render={trigger} />}
       <BaseDialog.Portal>
         <BaseDialog.Backdrop className="ds-dialog-backdrop" />
-        <BaseDialog.Popup className="ds-dialog ds-text-body" initialFocus={initialFocus}>
+        <BaseDialog.Popup className="ds-dialog ds-text-body" initialFocus={initialFocus} data-size={size}>
           <div className="ds-dialog-header">
             <BaseDialog.Title className="ds-dialog-title">{title}</BaseDialog.Title>
             <BaseDialog.Close className="ds-dialog-x ds-focusable" aria-label="Close">

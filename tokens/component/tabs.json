@@ -7,7 +7,9 @@
           "tab",
           "indicator"
         ],
-        "variants": []
+        "variants": [
+          "segmented"
+        ]
       }
     },
     "list": {
@@ -45,6 +47,14 @@
         "disabled": {
           "$value": "{color.fg.neutral.disabled}"
         }
+      },
+      "bg": {
+        "hover": {
+          "$value": "{color.bg.neutral.hover}"
+        }
+      },
+      "radius": {
+        "$value": "{radius.indicator}"
       }
     },
     "indicator": {
@@ -53,7 +63,7 @@
       },
       "bg": {
         "rest": {
-          "$value": "{color.bg.primary.rest}"
+          "$value": "{color.fg.neutral.rest}"
         }
       },
       "duration": {
@@ -61,6 +71,35 @@
       },
       "easing": {
         "$value": "{motion.easing.move}"
+      }
+    },
+    "segmented": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.muted.rest}"
+        }
+      },
+      "radius": {
+        "$value": "{radius.control}"
+      },
+      "padding": {
+        "$value": "{border-width.focus}"
+      },
+      "shadow": {
+        "$value": "{shadow.well}"
+      },
+      "indicator": {
+        "bg": {
+          "rest": {
+            "$value": "{color.bg.secondary.rest}"
+          }
+        },
+        "shadow": {
+          "$value": "{shadow.control}"
+        },
+        "radius": {
+          "$value": "{radius.indicator}"
+        }
       }
     }
   }

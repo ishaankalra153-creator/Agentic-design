@@ -12,6 +12,9 @@ export type TooltipProps = {
   children: ReactElement<Record<string, unknown>>;
 };
 
+/** Optional. Wrap a toolbar or the app so that after one tooltip, its neighbours open at once. */
+export const TooltipProvider = BaseTooltip.Provider;
+
 export function Tooltip({ content, shortcut, side = 'top', children }: TooltipProps) {
   return (
     <BaseTooltip.Root>

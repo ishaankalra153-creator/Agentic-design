@@ -1,8 +1,19 @@
 # Popover
 
-A small panel anchored to a control, for a quick task that keeps the page in view.
+A small non-modal panel anchored to the control that opened it.
 
 <!-- playground: popover -->
+
+## When to use
+
+- Extra detail or a few related settings
+- Content people can dismiss and lose nothing
+
+## When not to use
+
+- A decision that blocks progress: use Dialog
+- A list of actions: use Menu
+- A one-line hint: use Tooltip
 
 ## Examples
 
@@ -11,6 +22,29 @@ A small panel anchored to a control, for a quick task that keeps the page in vie
 One field and one action.
 
 <!-- example: popover/basic -->
+
+## Guidelines
+
+| Do | Don't |
+| --- | --- |
+| Keep it to a glance of content | Put a long form inside |
+| Open it on click | Open important content on hover only |
+
+```tsx
+// Don't put a long form in a popover
+<Popover title="Account settings">{tenFields}</Popover>
+
+// Do
+<Dialog title="Account settings">{tenFields}</Dialog>
+```
+
+## Interaction
+
+| State | What happens |
+| --- | --- |
+| Open | Grows from the trigger side over 200ms |
+| Dismiss | Escape or a click outside; focus returns to the trigger |
+| Position | Flips and shifts to stay on screen |
 
 ## Import
 
@@ -68,27 +102,6 @@ Classes `ds-popover`, `ds-popover-title`, `ds-popover-description`. Attributes: 
 
 - It does not block the page. For decisions that must be made, use Dialog.
 - It grows from the trigger, unlike Dialog which grows from the centre.
-
-## Patterns
-
-Keep it to one task.
-
-```tsx
-// Don't put a long form in a popover
-<Popover title="Account settings">{tenFields}</Popover>
-
-// Do
-<Dialog title="Account settings">{tenFields}</Dialog>
-```
-
-## When to use
-
-- Filters, quick edits, extra detail
-
-## When not to use
-
-- A list of commands: use Menu
-- A short hint: use Tooltip
 
 ## Rules
 

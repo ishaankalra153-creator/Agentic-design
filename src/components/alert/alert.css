@@ -9,3 +9,10 @@
 .ds-alert[data-variant="destructive"] .ds-alert-icon { background: var(--ds-alert-destructive-icon-bg-rest); color: var(--ds-alert-destructive-icon-fg-rest); }
 .ds-alert-body { display: flex; flex: 1; flex-direction: column; gap: var(--ds-space-gap-xs); min-width: 12ch; }
 .ds-alert-description { color: var(--ds-alert-description-fg-rest); }
+.ds-alert-dismiss {
+  display: inline-flex; flex: none; align-items: center; justify-content: center; width: var(--ds-size-control-sm); height: var(--ds-size-control-sm); padding: 0;
+  border: 0; border-radius: var(--ds-radius-control); background: var(--ds-color-bg-neutral-rest); color: var(--ds-color-fg-neutral-muted); cursor: pointer;
+  transition: background-color var(--ds-motion-duration-hover) var(--ds-motion-easing-color), transform var(--ds-motion-duration-press) var(--ds-motion-easing-enter);
+}
+@media (hover: hover) { .ds-alert-dismiss:hover { background: var(--ds-color-bg-neutral-hover); } }
+.ds-alert-dismiss:active { transform: scale(var(--ds-motion-scale-press)); }

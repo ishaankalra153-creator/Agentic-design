@@ -1,21 +1,37 @@
 import { Switch as BaseSwitch } from '@base-ui/react/switch';
-import type { ReactNode } from 'react';
-import { mergeClass } from '../../utils/cx';
+import { useId, type ReactNode } from 'react';
+import { cx, mergeClass } from '../../utils/cx';
 import '../../styles/choice.css';
 import './switch.css';
 
 export type SwitchProps = BaseSwitch.Root.Props & {
   /** Names the setting, not the action. It must not change when toggled. */
   label: ReactNode;
+  /** Says what being on does. Read out with the control. */
+  description?: ReactNode;
+  /** `sm` for dense settings lists and toolbars. */
+  size?: 'sm' | 'md';
+  /** Which side of the label the control sits on. `end` spreads them across the row. */
+  side?: 'start' | 'end';
 };
 
-export function Switch({ label, className, ...props }: SwitchProps) {
+export function Switch({ label, description, size = 'md', side = 'start', className, ...props }: SwitchProps) {
+  const id = useId();
   return (
-    <label className="ds-choice ds-text-body">
-      <BaseSwitch.Root {...props} className={mergeClass('ds-switch ds-focusable', className)}>
+    <label className={cx('ds-choice ds-text-body')} data-side={side} data-disabled={props.disabled || undefined}>
+      <BaseSwitch.Root
+        {...props}
+        aria-labelledby={`${id}-label`}
+        aria-describedby={description ? `${id}-description` : undefined}
+        data-size={size}
+        className={mergeClass('ds-switch ds-focusable', className)}
+      >
         <BaseSwitch.Thumb className="ds-switch-thumb" />
       </BaseSwitch.Root>
-      <span>{label}</span>
+      <span className="ds-choice-text">
+        <span id={`${id}-label`}>{label}</span>
+        {description && <span id={`${id}-description`} className="ds-choice-description">{description}</span>}
+      </span>
     </label>
   );
 }

@@ -1,8 +1,18 @@
 # Badge
 
-A small label for the status or category of one thing.
+A small static label for status or category.
 
 <!-- playground: badge -->
+
+## When to use
+
+- Status of an item, such as Active or Failed
+- A short count or category
+
+## When not to use
+
+- Something clickable: use Button
+- A message with an action: use Alert
 
 ## Examples
 
@@ -17,6 +27,28 @@ Five tones. The word carries the meaning; colour supports it.
 For live status.
 
 <!-- example: badge/dot -->
+
+## Guidelines
+
+| Do | Don't |
+| --- | --- |
+| Use one or two words | Write a sentence in a badge |
+| Use status colours for status only | Colour badges for decoration |
+
+```tsx
+// Don't
+<Badge variant="success">Green</Badge>
+
+// Do
+<Badge variant="success">Published</Badge>
+```
+
+## Interaction
+
+| State | What happens |
+| --- | --- |
+| Static | No hover, focus or press |
+| Meaning | The text carries it; colour only reinforces |
 
 ## Import
 
@@ -60,27 +92,6 @@ Classes `ds-badge`, `ds-badge-dot`. Attribute: `data-variant`.
 
 - A badge is not a button. Do not attach `onClick`.
 - Keep it to one or two words; it does not wrap.
-
-## Patterns
-
-Say the state, not the colour.
-
-```tsx
-// Don't
-<Badge variant="success">Green</Badge>
-
-// Do
-<Badge variant="success">Published</Badge>
-```
-
-## When to use
-
-- Status in a table row or card header
-
-## When not to use
-
-- Actions: use Button
-- Messages that need a sentence: use Alert
 
 ## Rules
 

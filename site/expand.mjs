@@ -14,7 +14,7 @@ export function tokenRows(json) {
 
 export function expand(text, read, pages) {
   let out = text
-    .replace(/<!-- playground: [\w-]+ -->\n*/g, '')
+    .replace(/<!-- (?:playground|demo): [\w-]+ -->\n*/g, '')
     .replace(/<!-- example: ([\w/-]+) -->/g, (_, id) => {
       const code = read(`site/examples/${id}.tsx`).replace(/'\.\.\/\.\.\/\.\.\/src'/g, "'agentic-design'");
       return '```tsx\n' + code.trimEnd() + '\n```';
@@ -23,6 +23,6 @@ export function expand(text, read, pages) {
       const rows = tokenRows(JSON.parse(read(`tokens/component/${name}.json`)));
       return '| Variable | Points to |\n| --- | --- |\n' + rows.map(([n, v]) => `| \`${n}\` | \`${v}\` |`).join('\n');
     });
-  if (pages) out += '\n## Components\n\n' + pages.filter((p) => p.group === 'Components').map((p) => `- [${p.title}](${p.path}.md)`).join('\n') + '\n';
+  if (pages) out += '\n## Components\n\n' + pages.filter((p) => p.category).map((p) => `- [${p.title}](${p.path}.md)`).join('\n') + '\n';
   return out;
 }

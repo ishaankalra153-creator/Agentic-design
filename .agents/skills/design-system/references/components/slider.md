@@ -1,8 +1,18 @@
 # Slider
 
-Picks a number from a range by dragging or with the arrow keys.
+Picks a number from a range by dragging or with the keyboard.
 
 <!-- playground: slider -->
+
+## When to use
+
+- Values where the relative position matters, such as volume or opacity
+- Settings that preview as they change
+
+## When not to use
+
+- An exact figure: use Input with a numeric type
+- A handful of fixed options: use Segmented Control
 
 ## Examples
 
@@ -11,6 +21,29 @@ Picks a number from a range by dragging or with the arrow keys.
 The value uses tabular figures so it does not jitter.
 
 <!-- example: slider/basic -->
+
+## Guidelines
+
+| Do | Don't |
+| --- | --- |
+| Show the current value with its unit | Make people guess from the thumb position |
+| Choose a `step` people care about | Offer 1000 indistinguishable positions |
+
+```tsx
+// Don't
+<Slider label="Size" />
+
+// Do
+<Slider label="Size" format={{ style: 'unit', unit: 'megabyte' }} />
+```
+
+## Interaction
+
+| State | What happens |
+| --- | --- |
+| Drag | Follows the pointer with no easing, so it feels attached |
+| Keyboard | Arrows step, Page keys jump, Home and End go to the limits |
+| Value | Shown beside the label with tabular figures |
 
 ## Import
 
@@ -69,26 +102,6 @@ Classes `ds-slider`, `ds-slider-track`, `ds-slider-fill`, `ds-slider-thumb`. Att
 
 - Only a single thumb is supported.
 - For exact values, pair it with an Input.
-
-## Patterns
-
-Give the number a unit.
-
-```tsx
-// Don't
-<Slider label="Size" />
-
-// Do
-<Slider label="Size" format={{ style: 'unit', unit: 'megabyte' }} />
-```
-
-## When to use
-
-- Approximate values where the range matters
-
-## When not to use
-
-- Exact values: use Input
 
 ## Rules
 

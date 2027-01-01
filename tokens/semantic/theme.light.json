@@ -113,6 +113,17 @@
         "rest": {
           "$value": "{color.neutral.900}"
         }
+      },
+      "solid": {
+        "rest": {
+          "$value": "{color.neutral.900}"
+        },
+        "hover": {
+          "$value": "{color.neutral.800}"
+        },
+        "active": {
+          "$value": "{color.neutral.700}"
+        }
       }
     },
     "fg": {
@@ -178,6 +189,11 @@
         },
         "muted": {
           "$value": "{color.neutral.300}"
+        }
+      },
+      "solid": {
+        "on": {
+          "$value": "{color.neutral.50}"
         }
       }
     },

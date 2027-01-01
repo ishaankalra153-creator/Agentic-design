@@ -7,7 +7,7 @@ const semantic = new Map([...base, ...themes.light]);
 const SEGMENT = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const CATEGORIES = new Set([...primitive.keys(), ...semantic.keys()].map((k) => k.split('.')[0]));
 const COLOR_PROPS = ['color', 'bg', 'fg', 'border'];
-const ROLES = ['canvas', 'surface', 'overlay', 'muted', 'disabled', 'scrim', 'inverse', 'neutral', 'focus', 'primary', 'secondary', 'destructive', 'success', 'warning', 'info'];
+const ROLES = ['canvas', 'surface', 'overlay', 'muted', 'disabled', 'scrim', 'inverse', 'solid', 'neutral', 'focus', 'primary', 'secondary', 'destructive', 'success', 'warning', 'info'];
 const MODIFIERS = ['rest', 'hover', 'active', 'subtle', 'muted', 'strong', 'disabled', 'on', 'text'];
 const PROPS = ['bg', 'fg', 'border', 'border-width', 'radius', 'height', 'width', 'padding', 'padding-x', 'padding-y', 'gap', 'shadow', 'gradient', 'layer', 'duration', 'easing'];
 const STATES = ['rest', 'hover', 'active', 'focus', 'disabled', 'invalid', 'checked', 'selected', 'highlighted'];
@@ -94,6 +94,7 @@ for (const r of ['primary', 'destructive', 'success', 'warning', 'info']) {
 }
 pairs.push(['fg.primary.on', 'bg.neutral.strong', 3]);
 for (const f of ['on', 'muted']) pairs.push([`fg.inverse.${f}`, 'bg.inverse.rest', 4.5]);
+for (const s of ['rest', 'hover', 'active']) pairs.push(['fg.solid.on', `bg.solid.${s}`, 4.5]);
 for (const b of ['focus.rest', 'neutral.strong', 'destructive.rest']) pairs.push([`border.${b}`, 'bg.canvas.rest', 3], [`border.${b}`, 'bg.surface.rest', 3]);
 
 let checked = 0;

@@ -44,18 +44,18 @@
     "primary": {
       "bg": {
         "rest": {
-          "$value": "{color.bg.primary.rest}"
+          "$value": "{color.bg.solid.rest}"
         },
         "hover": {
-          "$value": "{color.bg.primary.hover}"
+          "$value": "{color.bg.solid.hover}"
         },
         "active": {
-          "$value": "{color.bg.primary.active}"
+          "$value": "{color.bg.solid.active}"
         }
       },
       "fg": {
         "rest": {
-          "$value": "{color.fg.primary.on}"
+          "$value": "{color.fg.solid.on}"
         }
       },
       "shadow": {

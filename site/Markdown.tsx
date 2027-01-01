@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import remarkGfm from 'remark-gfm';
 import { Example, TokenTable } from './blocks';
 import { Code } from './Code';
+import { demos } from './pages/Foundations';
 import { Playground } from './playgrounds';
 import { routeFor } from './registry';
 
@@ -66,20 +67,30 @@ function Text({ text, theme }: { text: string; theme: string }) {
   );
 }
 
-const MARKER = /<!-- (playground|example|tokens): ([\w/-]+) -->/g;
+const MARKER = /<!-- (playground|example|tokens|demo): ([\w/-]+) -->/g;
 
 /** Markdown with live blocks where the source has markers. */
 export function Markdown({ text, theme }: { text: string; theme: string }) {
   const parts = text.replace(/^---[\s\S]*?\n---\n/, '').split(MARKER);
   const out: ReactNode[] = [];
+  let usage: ReactNode[] | undefined;
   for (let i = 0; i < parts.length; i += 3) {
     // Numbered steps are grouped so each one can carry its own rail.
     for (const [n, chunk] of parts[i]!.split(/^(?=## )/m).entries()) {
       const text = <Text key={`${i}-${n}`} text={chunk} theme={theme} />;
-      out.push(/^## Step \d/.test(chunk) ? <section key={`s${i}-${n}`} className="step-section">{text}</section> : text);
+      // These sections get their own presentation: paired cards and do / don't tables.
+      const kind = /^## When to use/.test(chunk) ? 'use' : /^## When not to use/.test(chunk) ? 'avoid' : /\| Do \| Don't \|/.test(chunk) ? 'dodont' : undefined;
+      const node = /^## Step \d/.test(chunk)
+        ? <section key={`s${i}-${n}`} className="step-section">{text}</section>
+        : kind ? <section key={`g${i}-${n}`} className={`guide ${kind}`}>{text}</section> : text;
+      if (kind === 'use') usage = [node];
+      else if (kind === 'avoid' && usage) { out.push(<div key={`u${i}-${n}`} className="usage">{usage}{node}</div>); usage = undefined; }
+      else out.push(node);
     }
     const kind = parts[i + 1];
     const id = parts[i + 2]!;
+    const Demo = kind === 'demo' ? demos[id] : undefined;
+    if (Demo) out.push(<Demo key={id} />);
     if (kind === 'playground') out.push(<Playground key={id} name={id} />);
     if (kind === 'example') out.push(<Example key={id} id={id} />);
     if (kind === 'tokens') out.push(<TokenTable key={`t-${id}`} name={id} />);

@@ -1,8 +1,18 @@
 # Card
 
-A container for one subject and its actions.
+Groups related content and its actions on one surface.
 
 <!-- playground: card -->
+
+## When to use
+
+- One object or topic, such as a plan or a project
+- A group of settings with a footer action
+
+## When not to use
+
+- Wrapping a whole page or every paragraph
+- Cards inside cards: use spacing or dividers
 
 ## Examples
 
@@ -23,6 +33,29 @@ Any content can sit between the title and footer.
 The footer sits on its own band, set apart from the content.
 
 <!-- example: card/footer -->
+
+## Guidelines
+
+| Do | Don't |
+| --- | --- |
+| Give each card one subject | Mix unrelated settings |
+| Put actions in `CardFooter` | Scatter buttons through the body |
+
+```tsx
+// Don't
+<Card><Card>Details</Card></Card>
+
+// Do
+<Card><CardTitle>Details</CardTitle></Card>
+```
+
+## Interaction
+
+| State | What happens |
+| --- | --- |
+| Edge | Drawn by a shadow ring, with no border on top |
+| Footer | A tinted strip that holds the actions |
+| Interaction | The card itself is static; its buttons and links respond |
 
 ## Import
 
@@ -72,27 +105,6 @@ Classes `ds-card`, `ds-card-title`, `ds-card-description`, `ds-card-footer`. Att
 
 - There is no clickable-card prop.
 - Card fills its grid column; set the layout on the parent.
-
-## Patterns
-
-Do not nest cards.
-
-```tsx
-// Don't
-<Card><Card>Details</Card></Card>
-
-// Do
-<Card><CardTitle>Details</CardTitle></Card>
-```
-
-## When to use
-
-- Grouping related content in a grid or list
-
-## When not to use
-
-- Wrapping a whole page
-- When spacing alone groups well
 
 ## Rules
 

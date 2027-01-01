@@ -1,8 +1,19 @@
 # Tabs
 
-Switches between related views in the same place, with a sliding underline.
+Switches between sibling panels of content without leaving the page.
 
 <!-- playground: tabs -->
+
+## When to use
+
+- Peer sections people move between, such as Overview and Activity
+- `underline` for page sections; `segmented` for a view inside a card
+
+## When not to use
+
+- Going to another page: use links
+- Steps that happen in order: use a numbered flow
+- Several sections that should be open together: use Accordion
 
 ## Examples
 
@@ -17,6 +28,36 @@ The first item is selected by default.
 Drive the selection from state.
 
 <!-- example: tabs/controlled -->
+
+### Segmented
+
+A view switch inside a panel, with icons.
+
+<!-- example: tabs/segmented -->
+
+## Guidelines
+
+| Do | Don't |
+| --- | --- |
+| Order tabs by how often they are used | Use more than five or six tabs |
+| Use short nouns as labels | Nest tabs inside tabs |
+
+```tsx
+// Don't
+<Tabs items={[step1, step2, step3]} />
+
+// Do
+<Tabs items={[overview, activity, settings]} />
+```
+
+## Interaction
+
+| State | What happens |
+| --- | --- |
+| Hover | A soft wash behind the tab |
+| Switch | The indicator slides and resizes over 200ms; the panel changes at once |
+| Keyboard | One tab stop; arrows move between tabs |
+| Overflow | The list scrolls sideways on narrow screens |
 
 ## Import
 
@@ -47,6 +88,8 @@ Tabs.Root
 | TabItem | `label` | `string` **required** |  |
 | TabItem | `content` | `ReactNode` **required** | Panel body |
 | TabItem | `disabled` | `boolean` (`false`) |  |
+| Tabs | `variant` | `'underline' \| 'segmented'` (`'underline'`) | Page sections or a view switch |
+| TabItem | `icon` | `ReactNode` | 16px decorative icon |
 
 ## Keyboard
 
@@ -71,27 +114,6 @@ Classes `ds-tabs-list`, `ds-tab`, `ds-tabs-indicator`, `ds-tabs-panel`. Attribut
 
 - Inactive panels are unmounted, so keep form state above the tabs.
 - The list scrolls sideways on narrow screens.
-
-## Patterns
-
-Tabs are for sibling views, not steps.
-
-```tsx
-// Don't
-<Tabs items={[step1, step2, step3]} />
-
-// Do
-<Tabs items={[overview, activity, settings]} />
-```
-
-## When to use
-
-- Two to six related views
-
-## When not to use
-
-- Ordered steps
-- Navigation between unrelated pages
 
 ## Rules
 

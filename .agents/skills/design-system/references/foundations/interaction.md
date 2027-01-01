@@ -2,6 +2,8 @@
 
 Hover confirms that something is interactive. It never reveals the only way to do something.
 
+<!-- demo: states -->
+
 ## Hover
 
 Hover styles sit inside `@media (hover: hover)`, so touch screens do not keep a stuck hover. The style lint enforces this.

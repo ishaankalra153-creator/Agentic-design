@@ -20,3 +20,5 @@
 .ds-segmented-item[data-checked] { color: var(--ds-segmented-item-fg-checked); }
 .ds-segmented-item[data-disabled] { color: var(--ds-segmented-item-fg-disabled); cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .ds-segmented-thumb { transition: none; } }
+.ds-segmented-item { transition: color var(--ds-motion-duration-hover) var(--ds-motion-easing-color), transform var(--ds-motion-duration-press) var(--ds-motion-easing-enter); }
+.ds-segmented-item:active:not([data-disabled], [data-checked]) { transform: scale(var(--ds-motion-scale-press)); }

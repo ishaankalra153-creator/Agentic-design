@@ -1,8 +1,19 @@
 # Menu
 
-A list of actions opened from a trigger button.
+A list of actions that opens from a button.
 
 <!-- playground: menu -->
+
+## When to use
+
+- Several actions on one object
+- Secondary actions that do not deserve a button each
+
+## When not to use
+
+- Picking a form value: use Select
+- Site navigation: use links
+- One or two actions: show Buttons
 
 ## Examples
 
@@ -23,6 +34,35 @@ Groups are separated; destructive actions go last.
 Align to the end for triggers at the right edge.
 
 <!-- example: menu/align -->
+
+### Icons and shortcuts
+
+Help people scan and learn the keys.
+
+<!-- example: menu/icons -->
+
+## Guidelines
+
+| Do | Don't |
+| --- | --- |
+| Start each label with a verb | Use labels that only name a thing |
+| Group, and put destructive actions last | Mix delete among everyday actions |
+
+```tsx
+// Don't
+<div onMouseEnter={openMenu}>Row</div>
+
+// Do
+<Menu trigger={<Button variant="ghost">Row actions</Button>} groups={groups} />
+```
+
+## Interaction
+
+| State | What happens |
+| --- | --- |
+| Open | Grows from the trigger over 200ms; keyboard opening is instant |
+| Highlight | Follows pointer and arrows with no delay |
+| Keyboard | Arrows move, typing jumps, Escape closes and restores focus |
 
 ## Import
 
@@ -50,6 +90,8 @@ Menu.Root
 | MenuAction | `onSelect` | `() => void` |  |
 | MenuAction | `variant` | `default` \| `destructive` (`'default'`) |  |
 | MenuAction | `disabled` | `boolean` (`false`) |  |
+| MenuAction | `icon` | `ReactNode` | 16px decorative icon |
+| MenuAction | `shortcut` | `string` | Displayed only; bind the key yourself |
 
 ## Keyboard
 
@@ -76,27 +118,6 @@ Classes `ds-menu-popup`, `ds-menu-item`, `ds-menu-separator`. Attributes: `data-
 
 - No submenus, icons, checkbox or radio items yet.
 - Items are actions; for links, navigate in `onSelect` or use a nav list.
-
-## Patterns
-
-Never hide the only route behind hover.
-
-```tsx
-// Don't
-<div onMouseEnter={openMenu}>Row</div>
-
-// Do
-<Menu trigger={<Button variant="ghost">Row actions</Button>} groups={groups} />
-```
-
-## When to use
-
-- Secondary actions on an item
-
-## When not to use
-
-- Choosing a form value: use Select
-- The main action: show a Button
 
 ## Rules
 

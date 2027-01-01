@@ -1,8 +1,19 @@
 # Tooltip
 
-A short hint that appears when a control is hovered or focused.
+A short label for a control, shown on hover and keyboard focus.
 
 <!-- playground: tooltip -->
+
+## When to use
+
+- Naming an icon-only button
+- Showing a keyboard shortcut
+
+## When not to use
+
+- Information needed to finish a task: put it on the page
+- Interactive content: use Popover
+- Touch-only layouts, where hover does not exist
 
 ## Examples
 
@@ -11,6 +22,29 @@ A short hint that appears when a control is hovered or focused.
 Keycaps teach the keyboard route.
 
 <!-- example: tooltip/basic -->
+
+## Guidelines
+
+| Do | Don't |
+| --- | --- |
+| Keep it to a few words | Write sentences with links |
+| Still give icon buttons an `aria-label` | Rely on the tooltip as the only name |
+
+```tsx
+// Don't
+<Tooltip content="Delete"><Button><TrashIcon /></Button></Tooltip>
+
+// Do
+<Tooltip content="Delete"><Button aria-label="Delete"><TrashIcon /></Button></Tooltip>
+```
+
+## Interaction
+
+| State | What happens |
+| --- | --- |
+| Delay | Waits before the first one; wrap a toolbar in `TooltipProvider` so the next opens at once |
+| Motion | 125ms from 0.97, and none for neighbouring tooltips |
+| Dismiss | Escape, or moving away |
 
 ## Import
 
@@ -60,27 +94,6 @@ Classes `ds-tooltip`, `ds-tooltip-kbd`. Attributes: `data-starting-style`, `data
 
 - Wrap the app in nothing extra: each tooltip carries its own 300 ms delay.
 - A disabled button gets no pointer events, so its tooltip will not show.
-
-## Patterns
-
-Name the icon button itself.
-
-```tsx
-// Don't
-<Tooltip content="Delete"><Button><TrashIcon /></Button></Tooltip>
-
-// Do
-<Tooltip content="Delete"><Button aria-label="Delete"><TrashIcon /></Button></Tooltip>
-```
-
-## When to use
-
-- Naming or explaining a compact control
-
-## When not to use
-
-- Content with links or buttons: use Popover
-- Anything the user must read
 
 ## Rules
 

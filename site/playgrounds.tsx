@@ -27,7 +27,8 @@ const items = [{ value: 'a', label: 'Overview', content: 'Summary.' }, { value: 
 const button = { variant: ['primary', 'secondary', 'ghost', 'destructive'], size: ['md', 'sm', 'lg'], loading: false, disabled: false };
 const input = { disabled: false, readOnly: false };
 const checkbox = { indeterminate: false, disabled: false };
-const toggle = { disabled: false, readOnly: false };
+const toggle = { size: ['md', 'sm'], side: ['start', 'end'], description: false, disabled: false };
+const tabs = { variant: ['underline', 'segmented'], disabledSecondTab: false };
 const select = { disabled: false };
 const menu = { align: ['start', 'center', 'end'] };
 const card = { variant: ['outlined', 'raised'] };
@@ -70,8 +71,12 @@ const specs: Record<string, Spec> = {
   },
   switch: {
     controls: toggle,
-    render: (v) => <Switch label="Notifications" {...(v as object)} />,
-    code: (v) => `<Switch label="Notifications"${attrs(v, toggle)} />`,
+    render: (v) => (
+      <div className="stack">
+        <Switch label="Notifications" size={v.size as 'md'} side={v.side as 'start'} disabled={Boolean(v.disabled)} description={v.description ? 'Mentions and replies.' : undefined} defaultChecked />
+      </div>
+    ),
+    code: (v) => `<Switch label="Notifications"${attrs(v, { size: toggle.size, side: toggle.side, disabled: false })}${v.description ? ' description="Mentions and replies."' : ''} />`,
   },
   select: {
     controls: { ...select, error: false },
@@ -96,9 +101,9 @@ const specs: Record<string, Spec> = {
     code: (v) => `<Menu\n  trigger={<Button variant="secondary">Actions</Button>}\n  groups={groups}${attrs(v, menu)}\n/>`,
   },
   tabs: {
-    controls: { disabledSecondTab: false },
-    render: (v) => <Tabs aria-label="Sections" items={items.map((item, i) => ({ ...item, disabled: i === 1 && Boolean(v.disabledSecondTab) }))} />,
-    code: (v) => `<Tabs\n  aria-label="Sections"\n  items={[\n    { value: 'a', label: 'Overview', content: 'Summary.' },\n    { value: 'b', label: 'Activity', content: 'Changes.'${v.disabledSecondTab ? ', disabled: true' : ''} },\n  ]}\n/>`,
+    controls: tabs,
+    render: (v) => <Tabs aria-label="Sections" variant={v.variant as 'underline'} items={items.map((item, i) => ({ ...item, disabled: i === 1 && Boolean(v.disabledSecondTab) }))} />,
+    code: (v) => `<Tabs${attrs(v, { variant: tabs.variant })}\n  aria-label="Sections"\n  items={[\n    { value: 'a', label: 'Overview', content: 'Summary.' },\n    { value: 'b', label: 'Activity', content: 'Changes.'${v.disabledSecondTab ? ', disabled: true' : ''} },\n  ]}\n/>`,
   },
   card: {
     controls: card,

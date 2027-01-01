@@ -1,8 +1,19 @@
 # Dialog
 
-A modal task or decision with a title, optional body and actions. Centred on wide screens, a bottom sheet below 640px.
+A modal task or decision. Centred on wide screens, a bottom sheet below 640px.
 
 <!-- playground: dialog -->
+
+## When to use
+
+- Confirming something destructive
+- A short form that has to finish before continuing
+
+## When not to use
+
+- Passing feedback: use Toast
+- Extra detail or light settings: use Popover
+- Long or multi-step work: use a page
 
 ## Examples
 
@@ -17,6 +28,35 @@ State the consequence; put the action last.
 Control `open` to close after saving.
 
 <!-- example: dialog/form -->
+
+### Sizes
+
+Narrow for a confirmation, wide for a form.
+
+<!-- example: dialog/sizes -->
+
+## Guidelines
+
+| Do | Don't |
+| --- | --- |
+| Title it with the action: “Delete project?” | Title it “Are you sure?” |
+| Put the main action last | Open a dialog from a dialog |
+
+```tsx
+// Don't
+<Dialog title="Settings"><Dialog title="Confirm" /></Dialog>
+
+// Do
+<Dialog title="Delete project?" />
+```
+
+## Interaction
+
+| State | What happens |
+| --- | --- |
+| Open | Scales from 0.96 and fades over 250ms; on phones it slides up with a drawer curve |
+| Focus | Moves inside, is trapped, and returns to the trigger |
+| Dismiss | Escape, the close button or the backdrop |
 
 ## Import
 
@@ -52,6 +92,7 @@ Dialog.Root
 | Dialog | `open` | `boolean` | Controlled |
 | Dialog | `onOpenChange` | `(open: boolean) => void` | Fires for Escape, backdrop, close and trigger |
 | DialogClose | `render` | `ReactElement` | Usually a `Button` |
+| Dialog | `size` | `'sm' \| 'md' \| 'lg'` (`'md'`) | Width on wide screens |
 
 ## Keyboard
 
@@ -75,30 +116,7 @@ Classes `ds-dialog`, `ds-dialog-backdrop`, `ds-dialog-footer`. Attributes: `data
 ## Gotchas
 
 - On phones the footer is reversed visually, so the last action appears on top.
-- There is no size prop; width comes from `--ds-dialog-width`.
 - Reset form state yourself when it closes.
-
-## Patterns
-
-Do not nest dialogs.
-
-```tsx
-// Don't
-<Dialog title="Settings"><Dialog title="Confirm" /></Dialog>
-
-// Do
-<Dialog title="Delete project?" />
-```
-
-## When to use
-
-- Confirming destructive actions
-- A short form that must finish first
-
-## When not to use
-
-- Passing feedback: use Toast
-- Long flows: use a page
 
 ## Rules
 

@@ -3,10 +3,12 @@ import type { ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import './tabs.css';
 
-export type TabItem = { value: string; label: string; content: ReactNode; disabled?: boolean };
+export type TabItem = { value: string; label: string; content: ReactNode; icon?: ReactNode; disabled?: boolean };
 
 export type TabsProps = {
   items: TabItem[];
+  /** `underline` for page sections, `segmented` for switching a view inside a panel. */
+  variant?: 'underline' | 'segmented';
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
@@ -15,21 +17,24 @@ export type TabsProps = {
   'aria-label': string;
 };
 
-export function Tabs({ items, value, defaultValue = items[0]?.value, onValueChange, className, 'aria-label': ariaLabel }: TabsProps) {
+export function Tabs({ items, variant = 'underline', value, defaultValue = items[0]?.value, onValueChange, className, 'aria-label': ariaLabel }: TabsProps) {
   return (
     <BaseTabs.Root
       className={cx('ds-tabs', className)}
+      data-variant={variant}
       value={value}
       defaultValue={value === undefined ? defaultValue : undefined}
       onValueChange={(next) => onValueChange?.(String(next))}
     >
       <BaseTabs.List className="ds-tabs-list" aria-label={ariaLabel}>
+        {/* First in the DOM so the tabs paint above it without z-index. */}
+        <BaseTabs.Indicator className="ds-tabs-indicator" />
         {items.map((item) => (
           <BaseTabs.Tab key={item.value} value={item.value} disabled={item.disabled} className="ds-tab ds-focusable ds-text-label">
+            {item.icon}
             {item.label}
           </BaseTabs.Tab>
         ))}
-        <BaseTabs.Indicator className="ds-tabs-indicator" />
       </BaseTabs.List>
       {items.map((item) => (
         <BaseTabs.Panel key={item.value} value={item.value} className="ds-tabs-panel ds-focusable ds-text-body">

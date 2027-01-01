@@ -9,13 +9,23 @@
       }
     },
     "width": {
-      "$value": "{size.toggle.track-width}"
+      "sm": {
+        "$value": "{size.toggle.track-width-sm}"
+      },
+      "md": {
+        "$value": "{size.toggle.track-width}"
+      }
     },
     "height": {
-      "$value": "{size.toggle.track-height}"
+      "sm": {
+        "$value": "{size.toggle.track-height-sm}"
+      },
+      "md": {
+        "$value": "{size.toggle.track-height}"
+      }
     },
     "radius": {
-      "$value": "{radius.pill}"
+      "$value": "{radius.track}"
     },
     "padding": {
       "$value": "{border-width.focus}"
@@ -25,7 +35,7 @@
     },
     "bg": {
       "rest": {
-        "$value": "{color.bg.neutral.strong}"
+        "$value": "{color.bg.neutral.active}"
       },
       "checked": {
         "$value": "{color.bg.primary.rest}"
@@ -35,17 +45,27 @@
       }
     },
     "duration": {
-      "$value": "{motion.duration.fast}"
+      "$value": "{motion.duration.press}"
     },
     "easing": {
-      "$value": "{motion.easing.move}"
+      "$value": "{motion.easing.enter}"
     },
     "thumb": {
       "width": {
-        "$value": "{size.toggle.thumb}"
+        "sm": {
+          "$value": "{size.toggle.thumb-sm}"
+        },
+        "md": {
+          "$value": "{size.toggle.thumb}"
+        }
       },
       "height": {
-        "$value": "{size.toggle.thumb}"
+        "sm": {
+          "$value": "{size.toggle.thumb-sm}"
+        },
+        "md": {
+          "$value": "{size.toggle.thumb}"
+        }
       },
       "bg": {
         "rest": {
@@ -56,10 +76,10 @@
         }
       },
       "shadow": {
-        "$value": "{shadow.knob}"
+        "$value": "{shadow.control}"
       },
-      "gradient": {
-        "$value": "{gradient.knob}"
+      "radius": {
+        "$value": "{radius.thumb}"
       }
     },
     "shadow": {
