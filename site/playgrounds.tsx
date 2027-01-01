@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import {
+  ActionSheet, AlertDialog, BottomSheet, Fab, TabBar, TopBar,
   Breadcrumb, Combobox, Drawer, EmptyState, NumberField, Pagination, Progress, Skeleton, Table, ToggleGroup,
   Accordion, Alert, Avatar, Badge, Button, Card, CardDescription, CardTitle, Checkbox, Dialog, DialogClose, Input, Menu, Popover,
   RadioGroup, SegmentedControl, Select, Slider, Switch, Tabs, Textarea, Tooltip, useToast,
@@ -71,7 +72,47 @@ const tableSpec = { density: ['comfortable', 'compact'], selectable: false, load
 const pageSpec = { size: ['md', 'sm'] };
 const drawerSpec = { side: ['right', 'left', 'bottom'], size: ['md', 'sm', 'lg'] };
 
+const os = ['ios', 'android'];
+const topSpec = { platform: os, largeTitle: false };
+const tabSpec = { platform: os };
+const sheetSpec = { platform: os };
+const fabSpec = { size: ['md', 'lg'], extended: false };
+const Dot = () => <span aria-hidden="true">●</span>;
+const destinations = [{ value: 'home', label: 'Home', icon: <Dot /> }, { value: 'search', label: 'Search', icon: <Dot /> }, { value: 'you', label: 'You', icon: <Dot /> }];
+const twoChoices = [{ label: 'Delete', role: 'destructive' as const }, { label: 'Cancel', role: 'cancel' as const }];
+
 const specs: Record<string, Spec> = {
+  'top-bar': {
+    controls: topSpec,
+    render: (v) => <div className="phone"><TopBar platform={v.platform as 'ios'} largeTitle={Boolean(v.largeTitle)} title="Inbox" onBack={() => {}} /></div>,
+    code: (v) => `<TopBar title="Inbox" onBack={back}${attrs(v, topSpec)} />`,
+  },
+  'tab-bar': {
+    controls: tabSpec,
+    render: (v) => <div className="phone"><TabBar label="Preview sections" platform={v.platform as 'ios'} items={destinations} /></div>,
+    code: (v) => `<TabBar items={items}${attrs(v, tabSpec)} />`,
+  },
+  'bottom-sheet': {
+    controls: sheetSpec,
+    render: (v) => <BottomSheet platform={v.platform as 'ios'} title="Filters" description="Narrow the list." trigger={<Button variant="secondary">Open sheet</Button>} />,
+    code: (v) => `<BottomSheet title="Filters" trigger={<Button>Open sheet</Button>}${attrs(v, sheetSpec)} />`,
+  },
+  'action-sheet': {
+    controls: sheetSpec,
+    render: (v) => <ActionSheet platform={v.platform as 'ios'} title="Photo" actions={[{ label: 'Share' }, { label: 'Delete', destructive: true }]} trigger={<Button variant="secondary">Open actions</Button>} />,
+    code: (v) => `<ActionSheet title="Photo" actions={actions}${attrs(v, sheetSpec)} />`,
+  },
+  'alert-dialog': {
+    controls: sheetSpec,
+    render: (v) => <AlertDialog platform={v.platform as 'ios'} title="Delete draft?" actions={twoChoices} trigger={<Button variant="secondary">Open alert</Button>} />,
+    code: (v) => `<AlertDialog title="Delete draft?" actions={actions}${attrs(v, sheetSpec)} />`,
+  },
+  fab: {
+    controls: fabSpec,
+    render: (v) => <Fab label="Compose" icon={<Dot />} size={v.size as 'md'} extended={Boolean(v.extended)} />,
+    code: (v) => `<Fab label="Compose" icon={<Plus />}${attrs(v, fabSpec)} />`,
+  },
+
   combobox: {
     controls: multiple,
     render: (v) => <div className="stack"><Combobox key={String(v.multiple)} label="City" options={cityOptions} multiple={Boolean(v.multiple)} disabled={Boolean(v.disabled)} placeholder="Search" /></div>,

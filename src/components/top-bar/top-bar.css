@@ -1,0 +1,17 @@
+.ds-top-bar { box-sizing: border-box; width: 100%; padding-top: env(safe-area-inset-top); background: var(--ds-top-bar-bg-rest); color: var(--ds-top-bar-fg-rest); border-bottom: var(--ds-border-width-default) solid var(--ds-top-bar-border-rest); text-align: start; }
+.ds-top-bar-row { display: flex; align-items: center; gap: var(--ds-space-gap-xs); min-height: var(--ds-top-bar-ios-height); padding-inline: var(--ds-space-inset-sm); }
+.ds-top-bar[data-platform="android"] .ds-top-bar-row { min-height: var(--ds-top-bar-android-height); }
+.ds-top-bar-leading, .ds-top-bar-actions { display: flex; align-items: center; gap: var(--ds-space-gap-xs); }
+.ds-top-bar-actions { justify-content: flex-end; margin-inline-start: auto; }
+.ds-top-bar-heading { min-width: 0; }
+.ds-top-bar-title, .ds-top-bar-subtitle { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-top-bar-title { font-size: var(--ds-typography-title-font-size); line-height: var(--ds-typography-title-line-height); font-weight: var(--ds-typography-title-font-weight); }
+.ds-top-bar-subtitle { color: var(--ds-color-fg-neutral-muted); }
+/* iOS centres the title between equal sides. */
+.ds-top-bar[data-platform="ios"]:not([data-large]) .ds-top-bar-row { display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; }
+.ds-top-bar[data-platform="ios"]:not([data-large]) .ds-top-bar-heading { text-align: center; }
+.ds-top-bar[data-large] > .ds-top-bar-heading { padding: var(--ds-space-inset-sm) var(--ds-space-inset-md) var(--ds-space-inset-md); }
+.ds-top-bar[data-large] .ds-top-bar-title { font-size: 2em; line-height: 1.2; }
+.ds-top-bar-back { display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-gap-xs); min-width: var(--ds-size-mobile-touch-ios); min-height: var(--ds-size-mobile-touch-ios); padding: 0; border: 0; border-radius: var(--ds-radius-pill); background: var(--ds-color-bg-neutral-rest); color: var(--ds-color-fg-primary-text); font: inherit; cursor: pointer; }
+.ds-top-bar[data-platform="android"] .ds-top-bar-back { min-width: var(--ds-size-mobile-touch-android); min-height: var(--ds-size-mobile-touch-android); color: inherit; }
+.ds-top-bar-back:active { background: var(--ds-color-bg-neutral-active); }

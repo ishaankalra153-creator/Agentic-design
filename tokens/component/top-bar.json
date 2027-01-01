@@ -1,0 +1,40 @@
+{
+  "top-bar": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "title"
+        ],
+        "variants": [
+          "ios",
+          "android"
+        ]
+      }
+    },
+    "bg": {
+      "rest": {
+        "$value": "{color.bg.surface.rest}"
+      }
+    },
+    "fg": {
+      "rest": {
+        "$value": "{color.fg.neutral.rest}"
+      }
+    },
+    "border": {
+      "rest": {
+        "$value": "{color.border.neutral.rest}"
+      }
+    },
+    "ios": {
+      "height": {
+        "$value": "{size.mobile.top-ios}"
+      }
+    },
+    "android": {
+      "height": {
+        "$value": "{size.mobile.top-android}"
+      }
+    }
+  }
+}

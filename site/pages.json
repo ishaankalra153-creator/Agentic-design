@@ -300,6 +300,54 @@
   "category": "Data display"
  },
  {
+  "path": "/mobile",
+  "title": "Overview",
+  "group": "Mobile",
+  "source": "docs/mobile.md"
+ },
+ {
+  "path": "/mobile/top-bar",
+  "title": "Top Bar",
+  "group": "Mobile",
+  "source": ".agents/skills/design-system/references/components/top-bar.md",
+  "category": "Navigation"
+ },
+ {
+  "path": "/mobile/tab-bar",
+  "title": "Tab Bar",
+  "group": "Mobile",
+  "source": ".agents/skills/design-system/references/components/tab-bar.md",
+  "category": "Navigation"
+ },
+ {
+  "path": "/mobile/bottom-sheet",
+  "title": "Bottom Sheet",
+  "group": "Mobile",
+  "source": ".agents/skills/design-system/references/components/bottom-sheet.md",
+  "category": "Sheets and dialogs"
+ },
+ {
+  "path": "/mobile/action-sheet",
+  "title": "Action Sheet",
+  "group": "Mobile",
+  "source": ".agents/skills/design-system/references/components/action-sheet.md",
+  "category": "Sheets and dialogs"
+ },
+ {
+  "path": "/mobile/alert-dialog",
+  "title": "Alert Dialog",
+  "group": "Mobile",
+  "source": ".agents/skills/design-system/references/components/alert-dialog.md",
+  "category": "Sheets and dialogs"
+ },
+ {
+  "path": "/mobile/fab",
+  "title": "Floating Action Button",
+  "group": "Mobile",
+  "source": ".agents/skills/design-system/references/components/fab.md",
+  "category": "Buttons"
+ },
+ {
   "path": "/patterns/records-list",
   "title": "Records list",
   "group": "Patterns",

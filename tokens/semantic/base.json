@@ -117,6 +117,32 @@
       "lg": {
         "$value": "{size.40}"
       }
+    },
+    "mobile": {
+      "touch-ios": {
+        "$value": "{size.44}"
+      },
+      "touch-android": {
+        "$value": "{size.48}"
+      },
+      "top-ios": {
+        "$value": "{size.44}"
+      },
+      "top-android": {
+        "$value": "{size.64}"
+      },
+      "tab-ios": {
+        "$value": "{size.49}"
+      },
+      "tab-android": {
+        "$value": "{size.80}"
+      },
+      "fab": {
+        "$value": "{size.56}"
+      },
+      "fab-lg": {
+        "$value": "{size.80}"
+      }
     }
   },
   "radius": {

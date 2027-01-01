@@ -1,0 +1,43 @@
+{
+  "fab": {
+    "$extensions": {
+      "ds": {
+        "parts": [],
+        "variants": [
+          "ios",
+          "android"
+        ]
+      }
+    },
+    "bg": {
+      "rest": {
+        "$value": "{color.bg.primary.rest}"
+      },
+      "hover": {
+        "$value": "{color.bg.primary.hover}"
+      },
+      "active": {
+        "$value": "{color.bg.primary.active}"
+      }
+    },
+    "fg": {
+      "rest": {
+        "$value": "{color.fg.primary.on}"
+      }
+    },
+    "shadow": {
+      "$value": "{shadow.modal}"
+    },
+    "radius": {
+      "$value": "{radius.overlay}"
+    },
+    "height": {
+      "md": {
+        "$value": "{size.mobile.fab}"
+      },
+      "lg": {
+        "$value": "{size.mobile.fab-lg}"
+      }
+    }
+  }
+}
