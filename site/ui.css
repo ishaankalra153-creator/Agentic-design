@@ -49,3 +49,4 @@
 .fab-dock { display: flex; justify-content: flex-end; padding-block-start: var(--ds-space-gap-md); }
 .canvas > .pattern { width: 100%; }
 .pattern > .cards { width: 100%; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); display: grid; }
+.code-note { margin: 0; padding: var(--ds-space-inset-sm) var(--ds-space-inset-md); color: var(--ds-color-fg-neutral-muted); font-size: var(--ds-typography-caption-font-size); }

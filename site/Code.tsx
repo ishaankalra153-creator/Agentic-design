@@ -42,6 +42,9 @@ export function Code({ code, label, language }: { code: string; label?: string; 
         </Tooltip>
       </div>
       <div className="code-body" id={id} hidden={!open}>
+        {/className="(app|narrow|items|item|cols|col|cluster|spread|phone)[ "]/.test(text) && (
+          <p className="code-note">Layout class names such as <code>app</code> and <code>item</code> belong to this docs site. Use your own layout styles.</p>
+        )}
         <pre tabIndex={0} data-numbers={lines > 2 || undefined}>
           {/* sugar-high escapes the source before wrapping tokens in spans. */}
           <code dangerouslySetInnerHTML={{ __html: highlight(text) }} />
