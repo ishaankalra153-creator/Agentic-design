@@ -1,0 +1,64 @@
+{
+  "toggle-group": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "item"
+        ],
+        "variants": []
+      }
+    },
+    "radius": {
+      "$value": "{radius.control}"
+    },
+    "gap": {
+      "$value": "{space.gap.xs}"
+    },
+    "padding": {
+      "$value": "{border-width.focus}"
+    },
+    "bg": {
+      "rest": {
+        "$value": "{color.bg.surface.rest}"
+      }
+    },
+    "shadow": {
+      "$value": "{shadow.control}"
+    },
+    "item": {
+      "height": {
+        "sm": {
+          "$value": "{size.control.sm}"
+        },
+        "md": {
+          "$value": "{size.control.md}"
+        }
+      },
+      "padding-x": {
+        "$value": "{space.inset.sm}"
+      },
+      "radius": {
+        "$value": "{radius.indicator}"
+      },
+      "bg": {
+        "hover": {
+          "$value": "{color.bg.neutral.hover}"
+        },
+        "selected": {
+          "$value": "{color.bg.neutral.active}"
+        }
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.neutral.muted}"
+        },
+        "selected": {
+          "$value": "{color.fg.neutral.rest}"
+        },
+        "disabled": {
+          "$value": "{color.fg.neutral.disabled}"
+        }
+      }
+    }
+  }
+}

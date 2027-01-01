@@ -1,0 +1,41 @@
+{
+  "empty-state": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "icon"
+        ],
+        "variants": []
+      }
+    },
+    "gap": {
+      "$value": "{space.gap.sm}"
+    },
+    "padding": {
+      "md": {
+        "$value": "{space.inset.xl}"
+      },
+      "sm": {
+        "$value": "{space.inset.md}"
+      }
+    },
+    "icon": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.surface.rest}"
+        }
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.neutral.muted}"
+        }
+      },
+      "radius": {
+        "$value": "{radius.surface}"
+      },
+      "shadow": {
+        "$value": "{shadow.raised}"
+      }
+    }
+  }
+}

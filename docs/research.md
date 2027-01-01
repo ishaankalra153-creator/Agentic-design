@@ -13,7 +13,7 @@ What was read, and what was taken from it. Only public pages and search results 
 ## Differences from Mentha
 - No per-part className contract or custom lint preset; our components expose fewer parts.
 - No installable skill endpoint; the skill is copied from the repository.
-- Fewer components (twenty).
+- Fewer components (thirty).
 
 ## Not reviewed
 - The X post in the brief could not be retrieved.

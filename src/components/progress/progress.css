@@ -1,0 +1,14 @@
+.ds-progress { display: flex; flex-direction: column; gap: var(--ds-progress-gap); width: 100%; }
+.ds-progress-head { display: flex; justify-content: space-between; gap: var(--ds-space-gap-md); }
+.ds-progress-value { color: var(--ds-color-fg-neutral-muted); font-variant-numeric: tabular-nums; }
+.ds-progress-track {
+  position: relative; overflow: hidden; height: calc(var(--ds-progress-track-height-md) / 2);
+  border-radius: var(--ds-progress-track-radius); background: var(--ds-progress-track-bg-rest); box-shadow: var(--ds-progress-track-shadow);
+}
+.ds-progress[data-size="sm"] .ds-progress-track { height: calc(var(--ds-progress-track-height-sm) / 3); }
+.ds-progress-indicator { background: var(--ds-progress-indicator-bg-rest); border-radius: var(--ds-progress-track-radius); transition: width var(--ds-progress-indicator-duration) var(--ds-progress-indicator-easing); }
+.ds-progress[data-tone="success"] .ds-progress-indicator { background: var(--ds-progress-success-indicator-bg-rest); }
+.ds-progress[data-tone="destructive"] .ds-progress-indicator { background: var(--ds-progress-destructive-indicator-bg-rest); }
+.ds-progress-indicator[data-indeterminate] { position: absolute; inset-block: 0; width: 40%; animation: ds-progress-slide 1.4s var(--ds-motion-easing-move) infinite; }
+@keyframes ds-progress-slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@media (prefers-reduced-motion: reduce) { .ds-progress-indicator[data-indeterminate] { animation: none; width: 100%; opacity: var(--ds-opacity-disabled); } .ds-progress-indicator { transition: none; } }

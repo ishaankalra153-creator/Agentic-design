@@ -1,0 +1,73 @@
+{
+  "number-field": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "button"
+        ],
+        "variants": []
+      }
+    },
+    "height": {
+      "sm": {
+        "$value": "{size.control.sm}"
+      },
+      "md": {
+        "$value": "{size.control.md}"
+      }
+    },
+    "radius": {
+      "$value": "{radius.control}"
+    },
+    "bg": {
+      "rest": {
+        "$value": "{color.bg.surface.rest}"
+      },
+      "disabled": {
+        "$value": "{color.bg.disabled.rest}"
+      }
+    },
+    "fg": {
+      "rest": {
+        "$value": "{color.fg.neutral.rest}"
+      },
+      "disabled": {
+        "$value": "{color.fg.neutral.disabled}"
+      }
+    },
+    "border": {
+      "rest": {
+        "$value": "{color.border.neutral.rest}"
+      }
+    },
+    "shadow": {
+      "rest": {
+        "$value": "{shadow.control}"
+      },
+      "focus": {
+        "$value": "{shadow.focus}"
+      },
+      "invalid": {
+        "$value": "{shadow.invalid}"
+      }
+    },
+    "button": {
+      "bg": {
+        "hover": {
+          "$value": "{color.bg.neutral.hover}"
+        },
+        "active": {
+          "$value": "{color.bg.neutral.active}"
+        }
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.neutral.muted}"
+        },
+        "disabled": {
+          "$value": "{color.fg.neutral.disabled}"
+        }
+      }
+    }
+  }
+}

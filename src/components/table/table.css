@@ -1,0 +1,23 @@
+.ds-table-scroll { width: 100%; overflow-x: auto; border-radius: var(--ds-table-radius); background: var(--ds-table-bg-rest); box-shadow: var(--ds-table-shadow); }
+.ds-table { width: 100%; border-collapse: collapse; text-align: start; }
+.ds-table-caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ds-table th { height: var(--ds-table-cell-height-sm); padding-inline: var(--ds-table-cell-padding-x); background: var(--ds-table-header-bg-rest); color: var(--ds-table-header-fg-rest); font-weight: var(--ds-typography-label-font-weight); text-align: start; white-space: nowrap; }
+.ds-table td { height: var(--ds-table-cell-height-md); padding-inline: var(--ds-table-cell-padding-x); border-top: var(--ds-border-width-default) solid var(--ds-table-row-border-rest); white-space: nowrap; }
+.ds-table[data-density="compact"] td { height: var(--ds-table-cell-height-sm); }
+.ds-table [data-align="end"] { text-align: end; font-variant-numeric: tabular-nums; }
+.ds-table .ds-table-check { width: 1%; padding-inline-end: 0; }
+.ds-table tbody tr { transition: background-color var(--ds-motion-duration-hover) var(--ds-motion-easing-color); }
+@media (hover: hover) { .ds-table tbody tr:hover:not([data-empty], [data-selected]) { background: var(--ds-table-row-bg-hover); } }
+.ds-table tbody tr[data-selected] { background: var(--ds-table-row-bg-selected); }
+.ds-table tr[data-empty] td { text-align: center; white-space: normal; color: var(--ds-color-fg-neutral-muted); padding-block: var(--ds-space-inset-md); }
+.ds-table-sort { display: inline-flex; align-items: center; gap: var(--ds-space-gap-xs); padding: 0; border: 0; border-radius: var(--ds-radius-indicator); background: none; color: inherit; font: inherit; cursor: pointer; }
+.ds-table-sort svg { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); opacity: var(--ds-opacity-hidden); transition: transform var(--ds-motion-duration-press) var(--ds-motion-easing-enter), opacity var(--ds-motion-duration-hover) var(--ds-motion-easing-color); }
+@media (hover: hover) { .ds-table-sort:hover svg { opacity: var(--ds-opacity-disabled); } }
+.ds-table-sort[data-direction] { color: var(--ds-color-fg-neutral-rest); }
+.ds-table-sort[data-direction] svg { opacity: var(--ds-opacity-visible); }
+.ds-table-sort[data-direction="asc"] svg { transform: rotate(180deg); }
+
+.ds-table-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Contain the hidden header label, and centre cells beside avatars and buttons. */
+.ds-table th { position: relative; }
+.ds-table th, .ds-table td { vertical-align: middle; }

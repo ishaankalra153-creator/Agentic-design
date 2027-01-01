@@ -104,6 +104,13 @@
   "category": "Actions"
  },
  {
+  "path": "/components/toggle-group",
+  "title": "Toggle Group",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/toggle-group.md",
+  "category": "Actions"
+ },
+ {
   "path": "/components/input",
   "title": "Input",
   "group": "Components",
@@ -160,6 +167,20 @@
   "category": "Forms"
  },
  {
+  "path": "/components/combobox",
+  "title": "Combobox",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/combobox.md",
+  "category": "Forms"
+ },
+ {
+  "path": "/components/number-field",
+  "title": "Number Field",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/number-field.md",
+  "category": "Forms"
+ },
+ {
   "path": "/components/dialog",
   "title": "Dialog",
   "group": "Components",
@@ -181,6 +202,13 @@
   "category": "Overlays"
  },
  {
+  "path": "/components/drawer",
+  "title": "Drawer",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/drawer.md",
+  "category": "Overlays"
+ },
+ {
   "path": "/components/alert",
   "title": "Alert",
   "group": "Components",
@@ -199,6 +227,27 @@
   "title": "Badge",
   "group": "Components",
   "source": ".agents/skills/design-system/references/components/badge.md",
+  "category": "Feedback"
+ },
+ {
+  "path": "/components/progress",
+  "title": "Progress",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/progress.md",
+  "category": "Feedback"
+ },
+ {
+  "path": "/components/skeleton",
+  "title": "Skeleton",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/skeleton.md",
+  "category": "Feedback"
+ },
+ {
+  "path": "/components/empty-state",
+  "title": "Empty State",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/empty-state.md",
   "category": "Feedback"
  },
  {
@@ -228,6 +277,51 @@
   "group": "Components",
   "source": ".agents/skills/design-system/references/components/avatar.md",
   "category": "Layout and navigation"
+ },
+ {
+  "path": "/components/pagination",
+  "title": "Pagination",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/pagination.md",
+  "category": "Layout and navigation"
+ },
+ {
+  "path": "/components/breadcrumb",
+  "title": "Breadcrumb",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/breadcrumb.md",
+  "category": "Layout and navigation"
+ },
+ {
+  "path": "/components/table",
+  "title": "Table",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/table.md",
+  "category": "Data display"
+ },
+ {
+  "path": "/patterns/records-list",
+  "title": "Records list",
+  "group": "Patterns",
+  "source": ".agents/skills/design-system/references/patterns/records-list.md"
+ },
+ {
+  "path": "/patterns/invite-people",
+  "title": "Invite people",
+  "group": "Patterns",
+  "source": ".agents/skills/design-system/references/patterns/invite-people.md"
+ },
+ {
+  "path": "/patterns/plan-and-usage",
+  "title": "Plan and usage",
+  "group": "Patterns",
+  "source": ".agents/skills/design-system/references/patterns/plan-and-usage.md"
+ },
+ {
+  "path": "/patterns/loading-empty-error",
+  "title": "Loading, empty and error",
+  "group": "Patterns",
+  "source": ".agents/skills/design-system/references/patterns/loading-empty-error.md"
  },
  {
   "path": "/patterns/forms",
@@ -282,5 +376,11 @@
   "title": "Research notes",
   "group": "Reference",
   "source": "docs/research.md"
+ },
+ {
+  "path": "/project/component-design",
+  "title": "Component design notes",
+  "group": "Reference",
+  "source": "docs/component-design.md"
  }
 ]

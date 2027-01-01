@@ -1,0 +1,71 @@
+{
+  "progress": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "track",
+          "indicator"
+        ],
+        "variants": [
+          "success",
+          "destructive"
+        ]
+      }
+    },
+    "gap": {
+      "$value": "{space.gap.xs}"
+    },
+    "track": {
+      "height": {
+        "sm": {
+          "$value": "{size.toggle.thumb-sm}"
+        },
+        "md": {
+          "$value": "{size.toggle.thumb-sm}"
+        }
+      },
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.muted.rest}"
+        }
+      },
+      "radius": {
+        "$value": "{radius.pill}"
+      },
+      "shadow": {
+        "$value": "{shadow.well}"
+      }
+    },
+    "indicator": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.primary.rest}"
+        }
+      },
+      "duration": {
+        "$value": "{motion.duration.overlay}"
+      },
+      "easing": {
+        "$value": "{motion.easing.move}"
+      }
+    },
+    "success": {
+      "indicator": {
+        "bg": {
+          "rest": {
+            "$value": "{color.bg.success.rest}"
+          }
+        }
+      }
+    },
+    "destructive": {
+      "indicator": {
+        "bg": {
+          "rest": {
+            "$value": "{color.bg.destructive.rest}"
+          }
+        }
+      }
+    }
+  }
+}

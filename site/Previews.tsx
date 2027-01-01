@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react';
-import { Accordion, Alert, Avatar, Badge, Button, Checkbox, Input, RadioGroup, SegmentedControl, Slider, Switch, Textarea } from '../src';
+import {
+  Accordion, Alert, Avatar, Badge, Breadcrumb, Button, Checkbox, Combobox, EmptyState, Input, NumberField, Pagination, Progress, RadioGroup,
+  SegmentedControl, Skeleton, Slider, Switch, Textarea, ToggleGroup,
+} from '../src';
 
 const noop = () => {};
 
@@ -25,4 +28,14 @@ export const previews: Record<string, ReactNode> = {
   textarea: <Textarea label="Feedback" rows={2} placeholder="Tell us more" />,
   toast: <div className="mini mini-panel"><strong>Changes saved</strong><span>Just now</span></div>,
   tooltip: <div className="mini mini-tip">Search <kbd>⌘</kbd><kbd>K</kbd></div>,
+  breadcrumb: <Breadcrumb items={[{ label: 'Home', href: '#' }, { label: 'Docs', href: '#' }, { label: 'Icons' }]} />,
+  combobox: <Combobox label="City" options={[{ value: 'a', label: 'Delhi' }]} placeholder="Search" />,
+  drawer: <div className="mini mini-drawer"><strong>Edit profile</strong><span /><span /><span /></div>,
+  'empty-state': <EmptyState size="sm" title="No projects yet" />,
+  'number-field': <NumberField label="Seats" defaultValue={5} />,
+  pagination: <Pagination size="sm" page={1} pageCount={3} onPageChange={noop} />,
+  progress: <Progress label="Uploading" value={64} />,
+  skeleton: <div className="mini mini-skeleton"><Skeleton lines={3} /></div>,
+  table: <div className="mini mini-card mini-table"><span><b>Name</b><b>Tasks</b></span><span><i>Asha</i><i>12</i></span><span><i>Dev</i><i>7</i></span></div>,
+  'toggle-group': <ToggleGroup aria-label="Style" multiple defaultValue={['b']} options={[{ value: 'b', label: 'Bold' }, { value: 'i', label: 'Italic' }]} />,
 };
