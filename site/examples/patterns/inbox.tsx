@@ -4,7 +4,7 @@
  * Phone: swipeable rows, then a screen per conversation with actions in reach.
  */
 import { useEffect, useState } from 'react';
-import { ActionSheet, ArchiveIcon, Avatar, Button, CheckIcon, ClockIcon, EmptyState, InboxIcon, Kbd, ListGroup, ListRow, Menu, SegmentedControl, TopBar, useCompact, useToast } from '../../../src';
+import { ActionSheet, ArchiveIcon, Avatar, Button, CheckIcon, ClockIcon, EmptyState, FileIcon, GridIcon, InboxIcon, Kbd, ListGroup, ListRow, Menu, SegmentedControl, TopBar, useCompact, useToast } from '../../../src';
 import './inbox.css';
 
 type Message = { from: string; text: string; at: string };
@@ -86,9 +86,9 @@ export default function Inbox() {
             <button type="button" className="ib-item ds-focusable" aria-current={t.id === openId || undefined} data-unread={t.unread || undefined} onClick={() => show(t.id)}>
               <Avatar name={t.from} />
               <span className="ib-item-title">{t.unread && <span className="ib-sr">Unread: </span>}{t.subject}</span>
-              <span className="ib-item-at">{t.at}</span>
-              <span className="ib-item-preview">{t.from}: {t.messages[t.messages.length - 1]!.text}</span>
               {t.unread && <span className="ib-dot" aria-hidden="true" />}
+              <span className="ib-item-preview">{t.from}: {t.messages[t.messages.length - 1]!.text}</span>
+              <span className="ib-item-at">{t.at}</span>
             </button>
           </li>
         ))}
@@ -149,6 +149,15 @@ export default function Inbox() {
         )
       ) : (
         <div className="ib-page">
+          <nav className="ib-nav" aria-label="Workspace">
+            <p className="ib-workspace"><Avatar name="Wayfare Labs" shape="square" size="sm" />Wayfare Labs</p>
+            <ul>
+              <li><a className="ib-link ds-focusable" href="#inbox" aria-current="page"><InboxIcon variant="outline" />Inbox{unread > 0 && <span className="ib-count">{unread}</span>}</a></li>
+              <li><a className="ib-link ds-focusable" href="#issues"><FileIcon variant="outline" />Issues</a></li>
+              <li><a className="ib-link ds-focusable" href="#projects"><GridIcon variant="outline" />Projects</a></li>
+            </ul>
+          </nav>
+          <div className="ib-panel">
           <section className="ib-side" aria-label="Inbox list"><div className="ib-bar"><h1>Inbox</h1>{unread > 0 && <span className="ib-muted">{unread} unread</span>}</div>{toolbar}<div className="ib-side-scroll">{rows}</div><p className="ib-keys"><Kbd>J</Kbd><Kbd>K</Kbd> move <Kbd>E</Kbd> archive</p></section>
           <main className="ib-main">
             {open && (
@@ -158,8 +167,9 @@ export default function Inbox() {
                 <Button variant="ghost" size="sm" iconStart={<ArchiveIcon />} onClick={() => clear(open.id, 'Archived')}>Archive</Button>
               </div>
             )}
-            <div className="ib-scroll">{conversation ?? <EmptyState headingLevel={2} icon={<InboxIcon variant="outline" />} title="Choose a notification" description={`${unread} unread`} />}</div>
+            <div className="ib-scroll">{conversation ?? <EmptyState headingLevel={2} icon={<InboxIcon variant="outline" />} title="No notification selected" />}</div>
           </main>
+          </div>
         </div>
       )}
     </div>

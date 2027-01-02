@@ -130,12 +130,9 @@ export default function Explore({ onOpenStay, onOpenTrips }: Props) {
               <li key={s.id}>
                 <Card interactive className="ex-card">
                   <div className="ex-photo" data-tone={s.tone} aria-hidden="true"><HomeIcon /></div>
-                  <div className="ex-title">
-                    <h2><a href={`#stay-${s.id}`} onClick={(e) => { if (onOpenStay) { e.preventDefault(); onOpenStay(s); } }}>{s.title}</a></h2>
-                    <span><StarIcon />{s.rating.toFixed(2)}</span>
-                  </div>
+                  <h2><a href={`#stay-${s.id}`} onClick={(e) => { if (onOpenStay) { e.preventDefault(); onOpenStay(s); } }}>{s.title}</a></h2>
                   <p className="ex-muted">{s.place}</p>
-                  <p className="ex-price"><strong>€{s.price}</strong> a night</p>
+                  <p className="ex-muted ex-meta">€{s.price} a night · <StarIcon />{s.rating.toFixed(2)}</p>
                 </Card>
                 {s.rating >= 4.9 && <Badge className="ex-badge">Guest favourite</Badge>}
                 <Button variant="ghost" size="sm" iconOnly round className="ex-heart" aria-pressed={saved.includes(s.id)} aria-label={`Save ${s.title}`} iconStart={<HeartIcon variant="outline" />} onClick={() => save(s)} />
