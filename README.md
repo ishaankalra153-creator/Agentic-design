@@ -4,12 +4,12 @@ Foundation-first design system: design tokens first, Base UI components second.
 
 Seventy components on Base UI, a documentation site that renders them, and guidance files for coding agents.
 
-Accordion, Alert, Avatar, Badge, Button, Card, Checkbox, Dialog, Input, Menu, Popover, Radio Group, Segmented Control, Select, Slider, Switch, Tabs, Textarea, Toast, Tooltip.
+The full list, with when to use each, is in [choosing a component](.agents/skills/design-system/references/guidelines/choosing-components.md).
 
 ```bash
 npm install
 npm run dev      # documentation site
-npm run check    # token rules, contrast, style lint, prop docs, types
+npm run check    # token rules, contrast, style and geometry lint, prop docs, manifest, types
 npm run build    # check, then build the site into site-dist/
 ```
 
@@ -34,6 +34,10 @@ import { Button, ToastProvider } from './src';
 | `.agents/skills/design-system/` | Guidance for agents, also rendered by the site |
 | `scripts/` | Token build and checks |
 | `docs/` | Token docs, decisions, research notes |
+
+## Use with an agent
+
+Agents start at [AGENTS.md](AGENTS.md), which leads to the skill in `.agents/skills/design-system/`. To use the system in another project, follow [integration](.agents/skills/design-system/references/guidelines/integration.md).
 
 ## Use the tokens
 

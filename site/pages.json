@@ -48,6 +48,12 @@
   "source": ".agents/skills/design-system/references/foundations/spacing-and-sizing.md"
  },
  {
+  "path": "/foundations/geometry",
+  "title": "Geometry",
+  "group": "Foundations",
+  "source": ".agents/skills/design-system/references/foundations/geometry.md"
+ },
+ {
   "path": "/foundations/layout",
   "title": "Layout",
   "group": "Foundations",
@@ -112,6 +118,24 @@
   "title": "Loading, empty and error",
   "group": "Foundations",
   "source": ".agents/skills/design-system/references/guidelines/loading-empty-error.md"
+ },
+ {
+  "path": "/foundations/choosing-components",
+  "title": "Choosing a component",
+  "group": "Foundations",
+  "source": ".agents/skills/design-system/references/guidelines/choosing-components.md"
+ },
+ {
+  "path": "/foundations/integration",
+  "title": "Integration",
+  "group": "Foundations",
+  "source": ".agents/skills/design-system/references/guidelines/integration.md"
+ },
+ {
+  "path": "/foundations/extending",
+  "title": "Extending",
+  "group": "Foundations",
+  "source": ".agents/skills/design-system/references/guidelines/extending.md"
  },
  {
   "path": "/components",

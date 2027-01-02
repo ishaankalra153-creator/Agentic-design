@@ -965,7 +965,7 @@
   --ds-menu-popup-width: var(--ds-size-container-menu);
   --ds-menu-item-height-md: var(--ds-size-control-md);
   --ds-menu-item-padding-x: var(--ds-space-inset-sm);
-  --ds-menu-item-radius: var(--ds-radius-indicator);
+  --ds-menu-item-radius: var(--ds-radius-control);
   --ds-menu-item-gap: var(--ds-space-gap-sm);
   --ds-menu-item-bg-rest: var(--ds-color-bg-neutral-rest);
   --ds-menu-item-bg-highlighted: var(--ds-color-bg-neutral-hover);

@@ -1,13 +1,17 @@
 .ds-tag-input { display: flex; flex-direction: column; gap: var(--ds-space-gap-xs); width: 100%; }
-.ds-tag-input-box { display: flex; flex-wrap: wrap; gap: var(--ds-space-gap-xs); min-height: var(--ds-input-height-md); padding: var(--ds-space-gap-xs); border: var(--ds-border-width-default) solid var(--ds-input-border-rest); border-radius: var(--ds-input-radius); background: var(--ds-input-bg-rest); }
+.ds-tag-input-box { display: flex; flex-wrap: wrap; gap: var(--ds-space-gap-xs); min-height: var(--ds-input-height-md); padding: calc(var(--ds-space-gap-xs) - var(--ds-border-width-default)); border: var(--ds-border-width-default) solid var(--ds-input-border-rest); border-radius: var(--ds-input-radius); background: var(--ds-input-bg-rest); }
 @media (hover: hover) { .ds-tag-input-box:hover:not(:focus-within, [data-invalid]) { border-color: var(--ds-input-border-hover); } }
 .ds-tag-input-box:focus-within { border-color: var(--ds-input-border-focus); box-shadow: var(--ds-input-shadow-focus); }
 .ds-tag-input-box[data-invalid] { border-color: var(--ds-input-border-invalid); }
-.ds-tag-input-box input { flex: 1; min-width: 7rem; border: 0; outline: 0; padding-inline: var(--ds-space-inset-xs); background: none; color: var(--ds-input-fg-rest); font-family: var(--ds-typography-body-font-family); font-size: var(--ds-typography-body-font-size); }
-.ds-tag-input-tag { display: inline-flex; align-items: center; gap: var(--ds-space-gap-xs); max-width: 100%; padding-inline-start: var(--ds-space-inset-xs); border-radius: var(--ds-radius-control); background: var(--ds-color-bg-muted-rest); overflow-wrap: anywhere; }
-.ds-tag-input-tag button { display: grid; flex: none; place-items: center; width: var(--ds-size-control-sm); height: var(--ds-size-control-sm); padding: 0; border: 0; border-radius: var(--ds-radius-control); background: none; color: var(--ds-color-fg-neutral-muted); cursor: pointer; }
+.ds-tag-input-box input { flex: 1; min-width: 7rem; /* allow: room to type an address */ border: 0; outline: 0; padding-inline: var(--ds-space-inset-xs); background: none; color: var(--ds-input-fg-rest); font-family: var(--ds-typography-body-font-family); font-size: var(--ds-typography-body-font-size); }
+.ds-tag-input-tag { display: inline-flex; align-items: center; gap: var(--ds-space-gap-xs); max-width: 100%; min-height: var(--ds-size-icon-xl); padding-inline-start: var(--ds-space-inset-xs); border-radius: var(--ds-radius-thumb); background: var(--ds-color-bg-muted-rest); overflow-wrap: anywhere; }
+.ds-tag-input-tag button { display: grid; flex: none; place-items: center; width: var(--ds-size-icon-xl); height: var(--ds-size-icon-xl); padding: 0; border: 0; border-radius: var(--ds-radius-thumb); background: none; color: var(--ds-color-fg-neutral-muted); cursor: pointer; }
 .ds-tag-input-tag svg { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); }
 .ds-tag-input-note { margin: 0; color: var(--ds-color-fg-neutral-muted); }
 .ds-tag-input-note[data-error] { color: var(--ds-color-fg-destructive-text); }
 .ds-tag-input[data-disabled] { opacity: var(--ds-opacity-disabled); }
-@media (pointer: coarse) { .ds-tag-input-box input { min-height: 2.75rem; font-size: max(1rem, var(--ds-typography-body-font-size)); } }
+@media (pointer: coarse) {
+  .ds-tag-input-box { min-height: var(--ds-size-mobile-touch-ios); align-items: center; }
+  .ds-tag-input-tag { min-height: var(--ds-size-control-md); }
+  .ds-tag-input-box input { min-height: var(--ds-size-control-md); font-size: var(--ds-typography-body-lg-font-size); }
+}

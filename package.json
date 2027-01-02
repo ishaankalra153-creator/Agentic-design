@@ -7,8 +7,9 @@
     "dev": "vite",
     "tokens": "node scripts/validate.mjs && node scripts/build.mjs",
     "validate": "node scripts/validate.mjs",
+    "manifest": "node scripts/build-manifest.mjs",
     "typecheck": "tsc -p .",
-    "lint": "node scripts/check-styles.mjs && node scripts/check-docs.mjs",
+    "lint": "node scripts/check-styles.mjs && node scripts/check-docs.mjs && node scripts/build-manifest.mjs --check",
     "check": "npm run tokens && npm run lint && npm run typecheck",
     "build": "npm run check && vite build",
     "preview": "vite preview"

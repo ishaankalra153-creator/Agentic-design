@@ -13,3 +13,4 @@
 .ds-otp-slot[readonly] { background: var(--ds-color-bg-muted-rest); }
 .ds-otp-separator { flex: none; width: var(--ds-space-gap-sm); height: var(--ds-border-width-focus); border-radius: var(--ds-radius-pill); background: var(--ds-color-border-neutral-strong); opacity: var(--ds-opacity-disabled); }
 @media (max-width: 22rem) { .ds-otp-group { gap: var(--ds-space-gap-xs); } }
+.ds-otp { max-width: 100%; }

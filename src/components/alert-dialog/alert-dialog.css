@@ -21,7 +21,7 @@
 @media (prefers-reduced-motion: reduce) { .ds-alertdialog:is([data-starting-style], [data-ending-style]) { transform: translate(-50%, -50%); } }
 /* The iOS alert is a narrow fixed column, even on a wide phone. */
 @media (max-width: 39.99rem) {
-  .ds-alertdialog[data-platform="ios"] { width: min(17rem, calc(100vw - 3rem)); border-radius: 0.875rem; }
+  .ds-alertdialog[data-platform="ios"] { width: min(17rem, calc(100vw - 3rem)); border-radius: 0.875rem; } /* allow: iOS alert shape */
   .ds-alertdialog[data-platform="ios"] .ds-alertdialog-text { padding: var(--ds-space-inset-lg) var(--ds-space-inset-md); }
   .ds-alertdialog[data-platform="ios"] .ds-alertdialog-message { margin-top: var(--ds-space-gap-xs); font-size: var(--ds-typography-meta-font-size); line-height: var(--ds-typography-meta-line-height); }
 }

@@ -24,7 +24,7 @@
 .ds-filter-chip[data-pressed] .ds-filter-chip-icon { opacity: var(--ds-opacity-hidden); }
 .ds-filter-chip[data-applied] { padding-inline-end: var(--ds-space-inset-xs); border-style: solid; cursor: default; }
 .ds-filter-chip-field { color: var(--ds-color-fg-neutral-muted); font-weight: var(--ds-typography-body-font-weight); }
-.ds-filter-chip-remove { display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; padding: 0; border: 0; border-radius: var(--ds-radius-pill); background: none; color: var(--ds-color-fg-neutral-muted); cursor: pointer; }
+.ds-filter-chip-remove { display: inline-grid; place-items: center; width: var(--ds-size-icon-lg); height: var(--ds-size-icon-lg); padding: 0; border: 0; border-radius: var(--ds-radius-pill); background: none; color: var(--ds-color-fg-neutral-muted); cursor: pointer; }
 @media (hover: hover) { .ds-filter-chip-remove:hover { background: var(--ds-color-bg-neutral-hover); color: var(--ds-color-fg-neutral-rest); } }
 @media (pointer: coarse) {
   .ds-filter-chip, .ds-filter-chip[data-size="sm"] { height: var(--ds-size-control-lg); }

@@ -26,7 +26,7 @@ button.ds-list-content:active { background: var(--ds-list-row-bg-active); }
 .ds-list[data-platform="android"] .ds-list-chevron { display: none; }
 .ds-list-more { flex: none; align-self: stretch; min-width: var(--ds-size-mobile-touch-ios); border: 0; background: none; color: var(--ds-color-fg-neutral-muted); cursor: pointer; }
 .ds-list-actions { position: absolute; inset-block: 0; inset-inline-end: 0; display: flex; }
-.ds-list-action { flex: 1; min-width: 0; border: 0; background: var(--ds-list-action-bg-rest); color: var(--ds-list-action-fg-rest); font: inherit; font-size: 0.875rem; cursor: pointer; }
+.ds-list-action { flex: 1; min-width: 0; border: 0; background: var(--ds-list-action-bg-rest); color: var(--ds-list-action-fg-rest); font: inherit; font-size: 0.875rem; cursor: pointer; } /* allow: platform list action type */
 .ds-list-action[data-destructive] { background: var(--ds-color-bg-destructive-rest); color: var(--ds-color-fg-destructive-on); }
 @media (prefers-reduced-motion: reduce) { .ds-list-surface { transition: none; } }
 /* Keep the swipe surface above the actions behind it. */

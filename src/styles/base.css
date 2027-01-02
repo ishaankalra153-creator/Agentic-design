@@ -72,3 +72,13 @@
   font-weight: var(--ds-typography-title-font-weight);
   letter-spacing: var(--ds-typography-title-letter-spacing);
 }
+
+/* Touch: small controls keep their drawn size and get a 44px target.
+   Add .ds-hit to any new control smaller than 44px that stands on its own. */
+@media (pointer: coarse) {
+  :is(.ds-hit, .ds-badge-remove, .ds-combobox-button, .ds-table-sort, .ds-table-expand, .ds-tag-input-tag button, button.ds-step-head) { position: relative; }
+  :is(.ds-hit, .ds-badge-remove, .ds-combobox-button, .ds-table-sort, .ds-table-expand, .ds-tag-input-tag button, button.ds-step-head)::after {
+    content: ""; position: absolute; top: 50%; left: 50%; translate: -50% -50%;
+    width: max(100%, var(--ds-size-mobile-touch-ios)); height: max(100%, var(--ds-size-mobile-touch-ios));
+  }
+}

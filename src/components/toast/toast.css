@@ -45,12 +45,12 @@
 @media (max-width: 39.99rem) {
   .ds-toast-viewport { top: calc(env(safe-area-inset-top) + var(--ds-space-gap-sm)); right: var(--ds-space-inset-md); bottom: auto; left: var(--ds-space-inset-md); flex-direction: column; align-items: center; width: auto; pointer-events: none; }
   .ds-toast {
-    pointer-events: auto; align-items: center; width: fit-content; min-width: min(14rem, 100%); max-width: min(22rem, 100%); min-height: 3rem;
-    padding: var(--ds-space-gap-sm) var(--ds-space-inset-md); border-color: var(--ds-color-border-neutral-subtle); border-radius: 1.5rem;
+    pointer-events: auto; align-items: center; width: fit-content; min-width: min(14rem, 100%); max-width: min(22rem, 100%); min-height: var(--ds-size-mobile-touch-android);
+    padding: var(--ds-space-gap-sm) var(--ds-space-inset-md); border-color: var(--ds-color-border-neutral-subtle); border-radius: 1.5rem; /* allow: mobile capsule: half the 48px height */
     background: color-mix(in oklab, var(--ds-toast-bg-rest) 97%, transparent); backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6);
   }
   .ds-toast-icon { margin: 0; width: var(--ds-size-icon-lg); height: var(--ds-size-icon-lg); }
-  .ds-toast-action { min-height: 2.75rem; margin-block: calc(-1 * var(--ds-space-gap-xs)); margin-inline: var(--ds-space-gap-xs) calc(-1 * var(--ds-space-gap-sm)); border: 0; background: none; color: var(--ds-color-fg-primary-text); }
+  .ds-toast-action { min-height: var(--ds-size-mobile-touch-ios); margin-block: calc(-1 * var(--ds-space-gap-xs)); margin-inline: var(--ds-space-gap-xs) calc(-1 * var(--ds-space-gap-sm)); border: 0; background: none; color: var(--ds-color-fg-primary-text); }
   /* Swiping is the gesture. The button stays for screen readers and keyboards, and shows on toasts that never leave. */
   .ds-toast:not([data-sticky]) .ds-toast-close:not(:focus-visible) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .ds-toast[data-starting-style], .ds-toast[data-ending-style] { transform: translateY(-150%); }
