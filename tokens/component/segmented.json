@@ -17,10 +17,10 @@
     },
     "height": {
       "sm": {
-        "$value": "{size.control.sm}"
+        "$value": "{size.28}"
       },
       "md": {
-        "$value": "{size.control.md}"
+        "$value": "{size.32}"
       }
     },
     "bg": {
@@ -41,7 +41,7 @@
         }
       },
       "padding-x": {
-        "$value": "{space.inset.md}"
+        "$value": "{space.inset.sm}"
       }
     },
     "thumb": {
@@ -61,6 +61,16 @@
       },
       "easing": {
         "$value": "{motion.easing.move}"
+      },
+      "border": {
+        "rest": {
+          "$value": "{color.border.neutral.rest}"
+        }
+      }
+    },
+    "border": {
+      "rest": {
+        "$value": "{color.border.neutral.subtle}"
       }
     }
   }

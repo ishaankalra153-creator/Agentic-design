@@ -29,7 +29,7 @@ export function RadioGroup({ label, options, value, defaultValue, onValueChange,
   const id = useId();
   return (
     <Field.Root className="ds-field" invalid={Boolean(error)} disabled={disabled} name={name}>
-      <span id={id} className="ds-field-label ds-text-label">{label}</span>
+      <span id={id} className="ds-field-label ds-text-label-sm">{label}</span>
       <BaseRadioGroup
         className="ds-radio-group"
         data-variant={variant}
@@ -54,8 +54,8 @@ export function RadioGroup({ label, options, value, defaultValue, onValueChange,
           </Field.Item>
         ))}
       </BaseRadioGroup>
-      {description && <Field.Description className="ds-field-description ds-text-body">{description}</Field.Description>}
-      {error && <Field.Error match className="ds-field-error ds-text-body">{error}</Field.Error>}
+      {description && <Field.Description className="ds-field-description ds-text-meta">{description}</Field.Description>}
+      {error && <Field.Error match className="ds-field-error ds-text-meta">{error}</Field.Error>}
     </Field.Root>
   );
 }

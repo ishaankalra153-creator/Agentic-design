@@ -49,14 +49,25 @@
       }
     },
     "shadow": {
-      "rest": {
-        "$value": "{shadow.control}"
-      },
       "focus": {
         "$value": "{shadow.focus}"
       },
       "invalid": {
         "$value": "{shadow.invalid}"
+      }
+    },
+    "border": {
+      "rest": {
+        "$value": "{color.border.neutral.rest}"
+      },
+      "hover": {
+        "$value": "{color.border.neutral.strong}"
+      },
+      "focus": {
+        "$value": "{color.border.primary.rest}"
+      },
+      "invalid": {
+        "$value": "{color.border.destructive.rest}"
       }
     }
   }

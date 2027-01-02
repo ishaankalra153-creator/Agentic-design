@@ -20,6 +20,9 @@
       "muted": {
         "rest": {
           "$value": "{color.neutral.75}"
+        },
+        "subtle": {
+          "$value": "{color.neutral.25}"
         }
       },
       "disabled": {
@@ -176,6 +179,9 @@
         },
         "disabled": {
           "$value": "{color.neutral.400}"
+        },
+        "subtle": {
+          "$value": "{color.neutral.700}"
         }
       },
       "primary": {
@@ -269,6 +275,9 @@
         },
         "strong": {
           "$value": "{color.neutral.450}"
+        },
+        "subtle": {
+          "$value": "{color.neutral.75}"
         }
       },
       "focus": {
@@ -316,6 +325,9 @@
     },
     "invalid": {
       "$value": "{shadow.invalid}"
+    },
+    "field": {
+      "$value": "{shadow.field-soft}"
     }
   },
   "gradient": {

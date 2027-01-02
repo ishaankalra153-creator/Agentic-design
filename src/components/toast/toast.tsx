@@ -1,9 +1,9 @@
 import { Toast as BaseToast } from '@base-ui/react/toast';
 import type { ReactNode } from 'react';
-import { AlertIcon, WarningIcon, CheckIcon, CloseIcon } from '../../utils/icons';
+import { CloseIcon, ErrorFilledIcon, InfoFilledIcon, SuccessFilledIcon, WarningFilledIcon } from '../../utils/icons';
 import './toast.css';
 
-export type ToastVariant = 'default' | 'success' | 'warning' | 'destructive' | 'loading';
+export type ToastVariant = 'default' | 'info' | 'success' | 'warning' | 'destructive' | 'loading';
 
 export type ToastOptions = {
   title: string;
@@ -55,14 +55,15 @@ function ToastList() {
   return toasts.map((toast) => (
     <BaseToast.Root key={toast.id} toast={toast} className="ds-toast ds-text-body" swipeDirection={['right', 'down', 'up']}>
       {toast.type === 'loading' && <span className="ds-toast-spinner" aria-hidden="true" />}
-      {toast.type === 'warning' && <WarningIcon className="ds-icon ds-toast-icon" />}
-      {toast.type === 'success' && <CheckIcon className="ds-icon ds-toast-icon" />}
-      {toast.type === 'destructive' && <AlertIcon className="ds-icon ds-toast-icon" />}
+      {toast.type === 'info' && <InfoFilledIcon className="ds-toast-icon" />}
+      {toast.type === 'success' && <SuccessFilledIcon className="ds-toast-icon" />}
+      {toast.type === 'warning' && <WarningFilledIcon className="ds-toast-icon" />}
+      {toast.type === 'destructive' && <ErrorFilledIcon className="ds-toast-icon" />}
       <BaseToast.Content className="ds-toast-content">
-        <BaseToast.Title className="ds-toast-title ds-text-label" />
-        <BaseToast.Description className="ds-toast-description" />
-        <BaseToast.Action className="ds-toast-action ds-focusable ds-text-label" />
+        <BaseToast.Title className="ds-toast-title ds-text-label-sm" />
+        <BaseToast.Description className="ds-toast-description ds-text-meta" />
       </BaseToast.Content>
+      <BaseToast.Action className="ds-toast-action ds-focusable ds-text-label-sm" />
       <BaseToast.Close className="ds-toast-close ds-focusable" aria-label="Dismiss">
         <CloseIcon />
       </BaseToast.Close>

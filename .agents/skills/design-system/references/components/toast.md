@@ -102,7 +102,7 @@ Viewport → Toast → icon + Title + Description + Action + Close
 | ToastProvider | `children` | `ReactNode` **required** | Your app |
 | toast() | `title` | `string` **required** |  |
 | toast() | `description` | `string` |  |
-| toast() | `variant` | `default` \| `success` \| `warning` \| `destructive` (`'default'`) |  |
+| toast() | `variant` | `default` \| `success` \| `warning` \| `destructive` \| `info` (`'default'`) |  |
 | toast() | `timeout` | `number` (`5000`) | Milliseconds; `0` stays open |
 | toast() | `action` | `{ label: string; onClick: () => void }` |  |
 | useToast() | `toast` | `(options: ToastOptions) => string` | Returns the id |

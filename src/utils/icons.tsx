@@ -1,5 +1,9 @@
 // Every icon is from Heroicons (https://heroicons.com), MIT, by Tailwind Labs.
 import type { ComponentType, SVGProps } from 'react';
+import CheckCircleFilled from '@heroicons/react/20/solid/CheckCircleIcon';
+import ExclamationCircleFilled from '@heroicons/react/20/solid/ExclamationCircleIcon';
+import ExclamationTriangleFilled from '@heroicons/react/20/solid/ExclamationTriangleIcon';
+import InformationCircleFilled from '@heroicons/react/20/solid/InformationCircleIcon';
 import CheckMicro from '@heroicons/react/16/solid/CheckIcon';
 import CheckLine from '@heroicons/react/24/outline/CheckIcon';
 import MinusMicro from '@heroicons/react/16/solid/MinusIcon';
@@ -148,3 +152,9 @@ export const SuccessSolidIcon = icon(CheckCircleMicro);
 export const WarningSolidIcon = icon(ExclamationTriangleMicro);
 export const ErrorSolidIcon = icon(XCircleMicro);
 export const NeutralSolidIcon = icon(MinusCircleMicro);
+
+/* Filled 20px marks for messages that arrive on their own, such as toasts. */
+export const SuccessFilledIcon = (props: SVGProps<SVGSVGElement>) => <CheckCircleFilled aria-hidden="true" {...props} />;
+export const ErrorFilledIcon = (props: SVGProps<SVGSVGElement>) => <ExclamationCircleFilled aria-hidden="true" {...props} />;
+export const WarningFilledIcon = (props: SVGProps<SVGSVGElement>) => <ExclamationTriangleFilled aria-hidden="true" {...props} />;
+export const InfoFilledIcon = (props: SVGProps<SVGSVGElement>) => <InformationCircleFilled aria-hidden="true" {...props} />;

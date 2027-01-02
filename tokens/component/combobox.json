@@ -42,7 +42,7 @@
     },
     "shadow": {
       "rest": {
-        "$value": "{shadow.control}"
+        "$value": "{shadow.field}"
       },
       "focus": {
         "$value": "{shadow.focus}"

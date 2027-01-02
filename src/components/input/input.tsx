@@ -1,6 +1,7 @@
 import { Field } from '@base-ui/react/field';
 import type { ReactNode } from 'react';
 import { mergeClass } from '../../utils/cx';
+import { AlertIcon } from '../../utils/icons';
 import './input.css';
 
 export type InputProps = Omit<Field.Control.Props, 'size' | 'prefix'> & {
@@ -26,8 +27,8 @@ export function Input({ label, description, error, size = 'md', iconStart, prefi
   return (
     <Field.Root className="ds-field" invalid={Boolean(error)} disabled={disabled}>
       <span className="ds-field-head">
-        <Field.Label className="ds-field-label ds-text-label">{label}</Field.Label>
-        {optional && <span className="ds-field-optional ds-text-body">Optional</span>}
+        <Field.Label className="ds-field-label ds-text-label-sm">{label}</Field.Label>
+        {optional && <span className="ds-field-optional ds-text-meta">Optional</span>}
       </span>
       {grouped ? (
         <div className="ds-input ds-input-group" data-size={size} data-invalid={error ? '' : undefined} data-disabled={disabled || undefined}>
@@ -37,10 +38,11 @@ export function Input({ label, description, error, size = 'md', iconStart, prefi
           {suffix && <span className="ds-input-adornment">{suffix}</span>}
         </div>
       ) : control}
-      {description && <Field.Description className="ds-field-description ds-text-body">{description}</Field.Description>}
+      {description && <Field.Description className="ds-field-description ds-text-meta">{description}</Field.Description>}
       {error && (
-        <Field.Error match className="ds-field-error ds-text-body">
-          {error}
+        <Field.Error match className="ds-field-error ds-text-meta">
+          <AlertIcon />
+          <span>{error}</span>
         </Field.Error>
       )}
     </Field.Root>

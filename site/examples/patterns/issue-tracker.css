@@ -26,13 +26,13 @@
 .it-chip { min-height: var(--ds-size-control-sm); padding: 0 var(--ds-space-inset-sm); border: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); border-radius: var(--ds-radius-control); background: var(--ds-color-bg-surface-rest); color: inherit; font: inherit; font-size: var(--ds-typography-caption-font-size); cursor: pointer; }
 .it-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 5rem; }
 .it-empty { display: grid; place-items: center; min-height: 20rem; }
-.it-group { position: sticky; top: 0; z-index: var(--ds-layer-sticky); display: flex; justify-content: space-between; align-items: center; padding: var(--ds-space-inset-xs) var(--ds-space-inset-md); background: var(--ds-color-bg-muted-rest); }
+.it-group { position: sticky; top: 0; z-index: var(--ds-layer-sticky); display: flex; justify-content: space-between; align-items: center; padding: var(--ds-space-inset-xs) var(--ds-space-inset-md); border-bottom: var(--ds-border-width-default) solid var(--ds-color-border-neutral-subtle); background: var(--ds-color-bg-muted-subtle); }
 .it-group-toggle { display: flex; align-items: center; gap: var(--ds-space-gap-sm); min-height: var(--ds-size-control-sm); padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 .it-group h2 { margin: 0; font-size: inherit; font-weight: var(--ds-typography-label-font-weight); }
 .it-caret { display: inline-flex; color: var(--ds-color-fg-neutral-muted); }
 .it-group-toggle[aria-expanded="false"] .it-caret { transform: rotate(-90deg); }
 .it-rows { margin: 0; padding: 0; list-style: none; }
-.it-row { display: grid; grid-template-columns: auto auto 4.5rem auto minmax(0, 1fr) auto 3.5rem auto; align-items: center; gap: var(--ds-space-gap-sm); min-height: 2.75rem; padding: 0 var(--ds-space-inset-md); border-bottom: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); }
+.it-row { display: grid; grid-template-columns: auto auto 4.5rem auto minmax(0, 1fr) auto 3.5rem auto; align-items: center; gap: var(--ds-space-gap-sm); min-height: 2.75rem; padding: 0 var(--ds-space-inset-md); border-bottom: var(--ds-border-width-default) solid var(--ds-color-border-neutral-subtle); }
 @media (hover: hover) { .it-row:hover { background: var(--ds-color-bg-neutral-hover); } }
 .it-row[data-selected] { background: var(--ds-color-bg-primary-subtle); }
 .it-check { display: flex; }

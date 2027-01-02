@@ -79,11 +79,11 @@ export default function CycleDashboard({ status = 'ready' }: { status?: 'loading
 
   return (
     <div className="cd">
+      <header className="cd-head">
+        <div><h1>Cycle 24</h1><p className="cd-muted">Mobile team · Dec 21 to Jan 3 · 1 day left</p></div>
+        <Button variant="secondary" size="sm" onClick={reload} loading={state === 'loading'}>Refresh</Button>
+      </header>
       <main className="cd-page">
-        <header className="cd-head">
-          <div><h1>Cycle 24</h1><p className="cd-muted">Mobile team · Dec 21 to Jan 3 · 1 day left</p></div>
-          <Button variant="secondary" size="sm" onClick={reload} loading={state === 'loading'}>Refresh</Button>
-        </header>
 
         {state === 'error' && (
           <Alert variant="destructive" title="Could not load this cycle" action={<Button size="sm" variant="secondary" onClick={reload}>Try again</Button>}>

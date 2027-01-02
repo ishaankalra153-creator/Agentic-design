@@ -13,10 +13,62 @@
   font-size: var(--ds-typography-label-font-size);
   line-height: var(--ds-typography-label-line-height);
   font-weight: var(--ds-typography-label-font-weight);
+  letter-spacing: var(--ds-typography-label-letter-spacing);
 }
 .ds-text-body {
   font-family: var(--ds-typography-body-font-family);
   font-size: var(--ds-typography-body-font-size);
   line-height: var(--ds-typography-body-line-height);
   font-weight: var(--ds-typography-body-font-weight);
+  letter-spacing: var(--ds-typography-body-letter-spacing);
+}
+
+/* Supporting roles: field labels and group headings, then hints and metadata. */
+.ds-text-label-sm {
+  font-family: var(--ds-typography-label-sm-font-family);
+  font-size: var(--ds-typography-label-sm-font-size);
+  line-height: var(--ds-typography-label-sm-line-height);
+  font-weight: var(--ds-typography-label-sm-font-weight);
+  letter-spacing: var(--ds-typography-label-sm-letter-spacing);
+}
+.ds-text-meta {
+  font-family: var(--ds-typography-meta-font-family);
+  font-size: var(--ds-typography-meta-font-size);
+  line-height: var(--ds-typography-meta-line-height);
+  font-weight: var(--ds-typography-meta-font-weight);
+  letter-spacing: var(--ds-typography-meta-letter-spacing);
+}
+
+/* Page-level type steps down on a phone. Text sizes stay put. */
+@media (max-width: 47.99rem) {
+  :root {
+    --ds-typography-display-font-size: var(--ds-typography-display-compact-font-size);
+    --ds-typography-display-line-height: var(--ds-typography-display-compact-line-height);
+    --ds-typography-heading-lg-font-size: var(--ds-typography-heading-lg-compact-font-size);
+    --ds-typography-heading-lg-line-height: var(--ds-typography-heading-lg-compact-line-height);
+  }
+}
+
+.ds-text-heading-lg {
+  font-family: var(--ds-typography-heading-lg-font-family);
+  font-size: var(--ds-typography-heading-lg-font-size);
+  line-height: var(--ds-typography-heading-lg-line-height);
+  font-weight: var(--ds-typography-heading-lg-font-weight);
+  letter-spacing: var(--ds-typography-heading-lg-letter-spacing);
+}
+
+.ds-text-heading-md {
+  font-family: var(--ds-typography-heading-md-font-family);
+  font-size: var(--ds-typography-heading-md-font-size);
+  line-height: var(--ds-typography-heading-md-line-height);
+  font-weight: var(--ds-typography-heading-md-font-weight);
+  letter-spacing: var(--ds-typography-heading-md-letter-spacing);
+}
+
+.ds-text-title {
+  font-family: var(--ds-typography-title-font-family);
+  font-size: var(--ds-typography-title-font-size);
+  line-height: var(--ds-typography-title-line-height);
+  font-weight: var(--ds-typography-title-font-weight);
+  letter-spacing: var(--ds-typography-title-letter-spacing);
 }

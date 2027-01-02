@@ -3,12 +3,18 @@ import { join } from 'node:path';
 import { load, isRef, cssName, root } from './lib.mjs';
 
 const { primitive, base, themes, component } = load();
-const tierOf = (p) => (primitive.has(p) ? 'primitive' : 'semantic');
-const ref = (v) => { const p = v.slice(1, -1); return `var(${cssName(tierOf(p), p)})`; };
+const semantic = new Map([...base, ...themes.light]);
+// Semantic tokens point at primitives. Component tokens prefer the semantic token of the same
+// name (`shadow.control` is both), or dark mode would silently keep the light value.
+const ref = (v, from) => {
+  const p = v.slice(1, -1);
+  const tier = from === 'component' ? (semantic.has(p) ? 'semantic' : 'primitive') : primitive.has(p) ? 'primitive' : 'semantic';
+  return `var(${cssName(tier, p)})`;
+};
 const kebab = (s) => s.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase());
 
-function css(value, type) {
-  if (isRef(value)) return ref(value);
+function css(value, type, tier) {
+  if (isRef(value)) return ref(value, tier);
   if (type === 'fontFamily') return value.map((f) => (f.includes(' ') || f === 'Geist' ? `"${f}"` : f)).join(', ');
   if (type === 'cubicBezier') return `cubic-bezier(${value.join(', ')})`;
   return String(value);
@@ -17,7 +23,7 @@ function decls(tier, map) {
   return [...map].flatMap(([path, t]) => {
     const name = cssName(tier, path);
     if (t.type === 'typography') return Object.entries(t.value).map(([k, v]) => `  ${name}-${kebab(k)}: ${ref(v)};`);
-    return [`  ${name}: ${css(t.value, t.type)};`];
+    return [`  ${name}: ${css(t.value, t.type, tier)};`];
   }).join('\n');
 }
 const block = (sel, body) => `${sel} {\n${body}\n}\n`;

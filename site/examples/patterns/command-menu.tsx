@@ -3,12 +3,11 @@
  * Desktop: ⌘K opens commands for the highlighted document; right-click a row.
  * Phone: the row button opens an action sheet; a floating button opens commands.
  */
-import { useEffect, useState, type KeyboardEvent } from 'react';
-import { ActionSheet, AlertDialog, Button, ContextMenu, CopyIcon, Dialog, EditIcon, EmptyState, Fab, FileIcon, Input, LinkIcon, ListGroup, ListRow, Menu, MoreIcon, PlusIcon, SearchIcon, StarIcon, TrashIcon, useCompact, useToast } from '../../../src';
+import { useEffect, useState } from 'react';
+import { ActionSheet, AlertDialog, Button, Command, ContextMenu, CopyIcon, Dialog, EditIcon, EmptyState, Fab, FileIcon, Input, LinkIcon, ListGroup, ListRow, Menu, MoreIcon, PlusIcon, SearchIcon, StarIcon, TrashIcon, useCompact, useToast } from '../../../src';
 import './command-menu.css';
 
 type Doc = { id: string; title: string; owner: string; edited: string; starred: boolean };
-type Command = { group: string; label: string; shortcut?: string; run: () => void };
 
 const initial: Doc[] = [
   { id: 'd1', title: 'Q1 mobile roadmap', owner: 'Priya Raman', edited: '2 hours ago', starred: true },
@@ -23,8 +22,6 @@ export default function CommandMenu() {
   const [docs, setDocs] = useState(initial);
   const [current, setCurrent] = useState('d1');
   const [palette, setPalette] = useState(false);
-  const [query, setQuery] = useState('');
-  const [at, setAt] = useState(0);
   const [renaming, setRenaming] = useState<Doc | null>(null);
   const [title, setTitle] = useState('');
   const [doomed, setDoomed] = useState<Doc | null>(null);
@@ -65,23 +62,13 @@ export default function CommandMenu() {
     return [all.slice(0, 4), all.slice(4)];
   };
 
-  const commands: Command[] = [
-    ...(selected ? actions(selected).map((a) => ({ group: selected.title, label: a.label, run: a.onSelect })) : []),
-    { group: 'Workspace', label: 'New document', run: create },
-    ...docs.map((d) => ({ group: 'Go to', label: d.title, run: () => setCurrent(d.id) })),
+  // The palette acts on the highlighted document first, then the workspace.
+  const commands = [
+    ...(selected ? [{ label: 'This document', items: actions(selected).map((a) => ({ id: `act-${a.label}`, label: a.label, icon: a.icon, onSelect: a.onSelect })) }] : []),
+    { label: 'Workspace', items: [{ id: 'new', label: 'New document', icon: <PlusIcon />, keywords: 'create write', onSelect: create }] },
+    { label: 'Go to', items: docs.map((d) => ({ id: d.id, label: d.title, icon: <FileIcon />, path: d.owner, onSelect: () => setCurrent(d.id) })) },
   ];
-  const matches = commands.filter((c) => c.label.toLowerCase().includes(query.trim().toLowerCase()));
-  const openPalette = () => { setQuery(''); setAt(0); setPalette(true); };
-  const run = (c: Command) => { setPalette(false); c.run(); };
-  const onKeys = (e: KeyboardEvent) => {
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      e.preventDefault();
-      const next = (at + (e.key === 'ArrowDown' ? 1 : -1) + matches.length) % matches.length;
-      setAt(next);
-      document.getElementById(`cm-${next}`)?.scrollIntoView({ block: 'nearest' });
-    }
-    if (e.key === 'Enter' && matches[at]) { e.preventDefault(); run(matches[at]); }
-  };
+  const openPalette = () => setPalette(true);
 
   useEffect(() => {
     const onKey = (e: globalThis.KeyboardEvent) => {
@@ -93,14 +80,14 @@ export default function CommandMenu() {
 
   return (
     <div className="cm">
-      <main className="cm-page">
-        <header className="cm-head">
-          <div><h1>Documents</h1><p className="cm-muted">Mobile team · {docs.length}</p></div>
+      <header className="cm-head">
+          <div><h1 className="ds-text-title">Documents</h1><span className="cm-muted">{docs.length}</span></div>
           {!compact && <>
             <Button variant="secondary" size="sm" iconStart={<SearchIcon />} onClick={openPalette}>Commands <kbd>⌘K</kbd></Button>
             <Button size="sm" iconStart={<PlusIcon />} onClick={create}>New document</Button>
           </>}
-        </header>
+      </header>
+      <main className="cm-page">
         {docs.length === 0 ? (
           <EmptyState icon={<FileIcon variant="outline" />} title="No documents" description="Write the first one for your team." actions={<Button onClick={create}>New document</Button>} />
         ) : compact ? (
@@ -116,7 +103,7 @@ export default function CommandMenu() {
             ))}
           </ListGroup>
         ) : (
-          <ul className="cm-rows">
+          <ul className="cm-rows" aria-label="Documents">
             {docs.map((d) => (
               <ContextMenu key={d.id} groups={groups(d)}>
                 <li data-current={d.id === selected?.id || undefined} onContextMenu={() => setCurrent(d.id)} onPointerEnter={() => setCurrent(d.id)} onFocus={() => setCurrent(d.id)}>
@@ -135,20 +122,7 @@ export default function CommandMenu() {
       </main>
       {compact && <Fab className="cm-fab" label="Commands" icon={<SearchIcon />} onClick={openPalette} />}
 
-      <Dialog open={palette} onOpenChange={setPalette} title="Commands">
-        <div className="cm-palette">
-          <Input label="Type a command or document" role="combobox" aria-expanded="true" aria-controls="cm-list" aria-activedescendant={matches[at] ? `cm-${at}` : undefined} autoComplete="off" autoFocus={!compact} value={query} onValueChange={(v) => { setQuery(v); setAt(0); }} onKeyDown={onKeys} />
-          <ul id="cm-list" role="listbox" aria-label="Commands">
-            {matches.map((c, i) => (
-              <li key={`${c.group}-${c.label}`} role="presentation">
-                {c.group !== matches[i - 1]?.group && <p className="cm-group" aria-hidden="true">{c.group}</p>}
-                <div id={`cm-${i}`} role="option" aria-selected={i === at} onPointerMove={() => setAt(i)} onClick={() => run(c)}>{c.label}</div>
-              </li>
-            ))}
-          </ul>
-          {matches.length === 0 && <p className="cm-muted" role="status">No command matches “{query}”.</p>}
-        </div>
-      </Dialog>
+      <Command title="Commands" placeholder="Type a command or search documents" context={selected?.title} open={palette} onOpenChange={setPalette} groups={commands} />
       <Dialog size="sm" open={renaming !== null} onOpenChange={(o) => !o && setRenaming(null)} title="Rename document">
         <form className="cm-palette" onSubmit={(e) => { e.preventDefault(); if (!title.trim()) return; setDocs(docs.map((d) => (d.id === renaming!.id ? { ...d, title: title.trim(), edited: 'Just now' } : d))); setRenaming(null); }}>
           <Input label="Title" autoFocus value={title} onValueChange={setTitle} error={title.trim() ? undefined : 'A document needs a title.'} />

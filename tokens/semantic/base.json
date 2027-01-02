@@ -91,7 +91,7 @@
         "$value": "{size.16}"
       },
       "track-width": {
-        "$value": "{size.28}"
+        "$value": "{size.32}"
       },
       "track-height": {
         "$value": "{size.18}"
@@ -100,16 +100,16 @@
         "$value": "{size.14}"
       },
       "track-width-sm": {
-        "$value": "{size.24}"
+        "$value": "{size.28}"
       },
       "track-height-sm": {
-        "$value": "{size.14}"
+        "$value": "{size.16}"
       },
       "thumb-sm": {
         "$value": "{size.12}"
       },
       "thumb-height": {
-        "$value": "{size.16}"
+        "$value": "{size.14}"
       }
     },
     "avatar": {
@@ -298,24 +298,24 @@
     "display": {
       "$value": {
         "fontFamily": "{font.family.sans}",
-        "fontSize": "{font.size.48}",
-        "lineHeight": "{font.line-height.56}",
+        "fontSize": "{font.size.40}",
+        "lineHeight": "{font.line-height.48}",
+        "fontWeight": "{font.weight.semibold}",
+        "letterSpacing": "{font.letter-spacing.tighter}"
+      },
+      "$type": "typography"
+    },
+    "display-compact": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.32}",
+        "lineHeight": "{font.line-height.40}",
         "fontWeight": "{font.weight.semibold}",
         "letterSpacing": "{font.letter-spacing.tighter}"
       },
       "$type": "typography"
     },
     "heading-lg": {
-      "$value": {
-        "fontFamily": "{font.family.sans}",
-        "fontSize": "{font.size.32}",
-        "lineHeight": "{font.line-height.40}",
-        "fontWeight": "{font.weight.semibold}",
-        "letterSpacing": "{font.letter-spacing.tight}"
-      },
-      "$type": "typography"
-    },
-    "heading-md": {
       "$value": {
         "fontFamily": "{font.family.sans}",
         "fontSize": "{font.size.24}",
@@ -325,13 +325,33 @@
       },
       "$type": "typography"
     },
-    "title": {
+    "heading-lg-compact": {
       "$value": {
         "fontFamily": "{font.family.sans}",
-        "fontSize": "{font.size.18}",
+        "fontSize": "{font.size.22}",
         "lineHeight": "{font.line-height.28}",
         "fontWeight": "{font.weight.semibold}",
         "letterSpacing": "{font.letter-spacing.tight}"
+      },
+      "$type": "typography"
+    },
+    "heading-md": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.18}",
+        "lineHeight": "{font.line-height.26}",
+        "fontWeight": "{font.weight.semibold}",
+        "letterSpacing": "{font.letter-spacing.snug}"
+      },
+      "$type": "typography"
+    },
+    "title": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.15}",
+        "lineHeight": "{font.line-height.22}",
+        "fontWeight": "{font.weight.semibold}",
+        "letterSpacing": "{font.letter-spacing.snug}"
       },
       "$type": "typography"
     },
@@ -361,6 +381,26 @@
         "fontSize": "{font.size.14}",
         "lineHeight": "{font.line-height.20}",
         "fontWeight": "{font.weight.medium}",
+        "letterSpacing": "{font.letter-spacing.normal}"
+      },
+      "$type": "typography"
+    },
+    "label-sm": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.13}",
+        "lineHeight": "{font.line-height.18}",
+        "fontWeight": "{font.weight.medium}",
+        "letterSpacing": "{font.letter-spacing.normal}"
+      },
+      "$type": "typography"
+    },
+    "meta": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.13}",
+        "lineHeight": "{font.line-height.18}",
+        "fontWeight": "{font.weight.regular}",
         "letterSpacing": "{font.letter-spacing.normal}"
       },
       "$type": "typography"

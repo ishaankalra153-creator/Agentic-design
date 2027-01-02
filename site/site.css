@@ -366,6 +366,9 @@ main > article[data-wide] > .prose > :is(p, ul, ol, h2, h3) { max-width: 46rem; 
 .screen-frame figcaption { margin-top: var(--ds-space-gap-sm); color: var(--muted); font-size: 0.75rem; text-align: center; }
 .screen iframe { display: block; border: 0; transform-origin: top left; background: var(--ds-color-bg-canvas-rest); }
 .gallery.patterns { grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); }
+.patterns .destination-text { gap: var(--ds-space-gap-xs); }
+.patterns .destination-text a { font-size: var(--ds-typography-title-font-size); line-height: var(--ds-typography-title-line-height); font-weight: var(--ds-typography-title-font-weight); }
+.patterns .destination-text span { font-size: var(--ds-typography-meta-font-size); line-height: var(--ds-typography-meta-line-height); }
 .thumb { position: relative; aspect-ratio: 11 / 7; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--ds-color-bg-muted-rest); pointer-events: none; }
 .thumb iframe { position: absolute; top: 0; border: 0; transform-origin: top left; background: var(--ds-color-bg-canvas-rest); }
 .thumb[data-phone] iframe { top: 1rem; border: 1px solid var(--line); border-radius: 1.5rem; }

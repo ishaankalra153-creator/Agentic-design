@@ -87,19 +87,28 @@ export default function ProjectDetail() {
   return (
     <div className="pj">
       {compact && <TopBar title="Offline trips" backLabel="Projects" onBack={() => toast({ title: 'Back to projects' })} />}
+      {!compact && (
+        <header className="pj-top">
+          <Breadcrumb items={[{ label: 'Mobile', href: '#mobile' }, { label: 'Projects', href: '#projects' }, { label: 'Offline trips' }]} />
+          <span className="pj-grow" />
+          <Button size="sm" onClick={() => setPosting(true)}>Post update</Button>
+        </header>
+      )}
       <div className="pj-layout">
         <main className="pj-main" tabIndex={0}>
           <div className="pj-inner">
-            {!compact && <Breadcrumb items={[{ label: 'Mobile', href: '#mobile' }, { label: 'Projects', href: '#projects' }, { label: 'Offline trips' }]} />}
             <header className="pj-head">
               <div><h1>Offline trips</h1><p className="pj-muted">Your trip, even with no signal.</p></div>
-              {!compact && <Button onClick={() => setPosting(true)}>Post update</Button>}
             </header>
+            <dl className="pj-facts">
+              <div><dt>Health</dt><dd><Badge size="sm" dot variant={health[latest.health].variant}>{health[latest.health].label}</Badge></dd></div>
+              <div><dt>Progress</dt><dd>{Math.round((done / all) * 100)}%</dd></div>
+              <div><dt>Target</dt><dd>{date}</dd></div>
+            </dl>
             {compact && (
               <ListGroup>
                 <ListRow title="Status" trailing={properties.status} />
                 <ListRow title="Lead" trailing={properties.lead} />
-                <ListRow title="Target" trailing={date} />
                 <ListRow title="Edit properties" onPress={() => setEditing(true)} />
               </ListGroup>
             )}

@@ -11,15 +11,12 @@
       }
     },
     "radius": {
-      "$value": "{radius.container}"
+      "$value": "{radius.surface}"
     },
     "bg": {
       "rest": {
-        "$value": "{color.bg.muted.rest}"
+        "$value": "{color.bg.muted.subtle}"
       }
-    },
-    "shadow": {
-      "$value": "{shadow.control}"
     },
     "header": {
       "fg": {
@@ -29,19 +26,22 @@
       },
       "bg": {
         "rest": {
-          "$value": "{color.bg.muted.rest}"
+          "$value": "{color.bg.muted.subtle}"
         }
       }
     },
     "row": {
       "border": {
         "rest": {
-          "$value": "{color.border.neutral.rest}"
+          "$value": "{color.border.neutral.subtle}"
         }
       },
       "bg": {
+        "rest": {
+          "$value": "{color.bg.surface.rest}"
+        },
         "hover": {
-          "$value": "{color.bg.neutral.hover}"
+          "$value": "{color.bg.muted.subtle}"
         },
         "selected": {
           "$value": "{color.bg.primary.subtle}"
@@ -51,14 +51,19 @@
     "cell": {
       "height": {
         "md": {
-          "$value": "{size.control.lg}"
+          "$value": "{size.44}"
         },
         "sm": {
-          "$value": "{size.control.sm}"
+          "$value": "{size.36}"
         }
       },
       "padding-x": {
         "$value": "{space.inset.sm}"
+      }
+    },
+    "border": {
+      "rest": {
+        "$value": "{color.border.neutral.rest}"
       }
     }
   }

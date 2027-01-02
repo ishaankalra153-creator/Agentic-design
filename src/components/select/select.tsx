@@ -27,7 +27,7 @@ export function Select({ label, options, placeholder = 'Select…', value, defau
   return (
     <Field.Root className="ds-field" invalid={Boolean(error)} disabled={disabled} name={name}>
       <BaseSelect.Root items={options} value={value} defaultValue={defaultValue} onValueChange={onValueChange} required={required}>
-        <BaseSelect.Label className="ds-field-label ds-text-label">{label}</BaseSelect.Label>
+        <BaseSelect.Label className="ds-field-label ds-text-label-sm">{label}</BaseSelect.Label>
         <BaseSelect.Trigger className="ds-select ds-focusable ds-text-body" data-size={size}>
           <BaseSelect.Value className="ds-select-value" placeholder={placeholder} />
           <BaseSelect.Icon className="ds-select-icon"><ChevronIcon /></BaseSelect.Icon>
@@ -53,8 +53,8 @@ export function Select({ label, options, placeholder = 'Select…', value, defau
           </BaseSelect.Positioner>
         </BaseSelect.Portal>
       </BaseSelect.Root>
-      {description && <Field.Description className="ds-field-description ds-text-body">{description}</Field.Description>}
-      {error && <Field.Error match className="ds-field-error ds-text-body">{error}</Field.Error>}
+      {description && <Field.Description className="ds-field-description ds-text-meta">{description}</Field.Description>}
+      {error && <Field.Error match className="ds-field-error ds-text-meta">{error}</Field.Error>}
     </Field.Root>
   );
 }

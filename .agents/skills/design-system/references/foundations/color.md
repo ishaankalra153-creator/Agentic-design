@@ -10,6 +10,8 @@ Surfaces stack from the canvas upward. Muted recedes; surface and overlay come f
 
 <!-- demo: colour-surfaces -->
 
+Dark mode uses a neutral gray ladder (canvas, surface, overlay), with pink kept for actions and selection, and low, tinted fills for status.
+
 ## Text
 
 Default for content, muted for support. The `on` colours belong to their own solid fill.
@@ -18,7 +20,7 @@ Default for content, muted for support. The `on` colours belong to their own sol
 
 ## Lines
 
-Dividers are quiet. Control edges and the focus ring reach 3:1.
+Dividers and resting field edges are quiet. The focus ring, and the strong edge used for unchecked controls, reach 3:1. If you must meet WCAG 1.4.11 for field boundaries, point the input border token at `border.neutral.strong`.
 
 <!-- demo: colour-lines -->
 

@@ -30,14 +30,14 @@
       "$value": "{radius.track}"
     },
     "padding": {
-      "$value": "{border-width.default}"
+      "$value": "{border-width.focus}"
     },
     "gap": {
       "$value": "{space.gap.sm}"
     },
     "bg": {
       "rest": {
-        "$value": "{color.bg.neutral.active}"
+        "$value": "{color.border.neutral.strong}"
       },
       "checked": {
         "$value": "{color.bg.primary.rest}"
@@ -46,7 +46,7 @@
         "$value": "{color.bg.disabled.rest}"
       },
       "hover": {
-        "$value": "{color.border.neutral.strong}"
+        "$value": "{color.fg.neutral.muted}"
       }
     },
     "duration": {
@@ -86,9 +86,6 @@
       "radius": {
         "$value": "{radius.thumb}"
       }
-    },
-    "shadow": {
-      "$value": "{shadow.well}"
     },
     "checked": {
       "bg": {

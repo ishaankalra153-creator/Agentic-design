@@ -106,7 +106,7 @@ export function DateRangePicker({ label, value, defaultValue = null, onValueChan
 
   return (
     <div className={cx('ds-range ds-field ds-text-body', className)}>
-      <span className="ds-field-label ds-text-label" id={`${id}-label`}>{label}</span>
+      <span className="ds-field-label ds-text-label-sm" id={`${id}-label`}>{label}</span>
       <Popover.Root open={open} onOpenChange={(next, details) => {
         // Escape first drops a half-made range, then closes.
         if (!next && anchor && details.reason === 'escape-key') { details.cancel(); setAnchor(null); return; }

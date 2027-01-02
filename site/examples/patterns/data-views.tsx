@@ -80,8 +80,9 @@ export default function DataViews() {
 
   return (
     <div className="dv">
+      <header className="dv-head"><h1>Requests</h1><p className="dv-muted" aria-live="polite">{found.length} of {rows.length}</p></header>
       <main className="dv-page" tabIndex={0}>
-        <header className="dv-head"><h1>Requests</h1><p className="dv-muted" aria-live="polite">{found.length} of {rows.length}</p></header>
+        <div className="dv-bar">
         <div className="dv-views">
           <ToggleGroup aria-label="Saved views" value={view ? [view.name] : []} options={views.map((v) => ({ value: v.name, label: v.name }))} onValueChange={(v) => v[0] && change(views.find((x) => x.name === v[0])!.filters)} />
           {!view && <Button variant="ghost" size="sm" onClick={() => { setName(''); setNaming(true); }}>Save view</Button>}
@@ -95,6 +96,7 @@ export default function DataViews() {
             <Popover title="Filter requests" align="end" trigger={<Button variant="secondary" size="sm" iconStart={<FilterIcon />}>Filter{active.length > 0 && ` (${active.length})`}</Button>}>{checks(filters, change)}</Popover>
           )}
         </div>
+        </div>
         {active.length > 0 && (
           <div className="dv-chips">
             {(['status', 'plan'] as const).flatMap((key) => filters[key].map((v) => <Button key={v} variant="secondary" size="sm" aria-label={`Remove filter: ${v}`} onClick={() => change(toggle(filters, key, v))} iconEnd={<CloseIcon />}>{v}</Button>))}
@@ -105,7 +107,7 @@ export default function DataViews() {
           shown.length ? (
             <ul className="dv-cards">
               {shown.map((r) => (
-                <li key={r.id}><Card className="dv-card"><div><span className="dv-muted">{r.id}</span>{badge(r.status)}</div><strong>{r.title}</strong><div><span className="dv-muted">{r.customer} · {r.plan}</span><span>{r.votes} votes</span></div></Card></li>
+                <li key={r.id}><Card className="dv-card"><div><span className="dv-muted">{r.id}</span>{badge(r.status)}</div><span className="dv-title">{r.title}</span><div><span className="dv-muted">{r.customer} · {r.plan}</span><span>{r.votes} votes</span></div></Card></li>
               ))}
             </ul>
           ) : nothing
@@ -118,8 +120,8 @@ export default function DataViews() {
             onSortChange={(s) => { setSort(s); setPage(1); }}
             empty={nothing}
             columns={[
-              { key: 'id', header: 'ID' },
-              { key: 'title', header: 'Request', render: (r) => <strong>{r.title}</strong> },
+              { key: 'id', header: 'ID', render: (r) => <span className="dv-id">{r.id}</span> },
+              { key: 'title', header: 'Request', render: (r) => <span className="dv-title">{r.title}</span> },
               { key: 'customer', header: 'Customer', sortValue: (r) => r.customer },
               { key: 'plan', header: 'Plan' },
               { key: 'status', header: 'Status', render: (r) => badge(r.status) },

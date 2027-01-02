@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { AlertDialog, Avatar, Badge, Button, Checkbox, Dialog, DialogClose, EmptyState, Input, Menu, Progress, RadioGroup, Select, Tabs, Textarea, useToast, MoreIcon } from '../../../src';
+import { AlertDialog, Avatar, Badge, Button, Dialog, DialogClose, EmptyState, Input, LinkIcon, Menu, Progress, RadioGroup, Select, Tabs, useToast, CheckIcon, CloseIcon, MoreIcon, PlusIcon, SearchIcon } from '../../../src';
 import './members.css';
 
 export type Role = 'admin' | 'member' | 'guest';
@@ -37,7 +37,8 @@ export default function Members({ seats = 10 }: { seats?: number }) {
   const [removing, setRemoving] = useState<Member | null>(null);
   const [confirming, setConfirming] = useState(false); // separate, so the wording holds while closing
   const [inviting, setInviting] = useState(false);
-  const [emails, setEmails] = useState('');
+  const [chips, setChips] = useState<string[]>([]);
+  const [entry, setEntry] = useState('');
   const [inviteRole, setInviteRole] = useState<Role>('member');
   const [inviteTeams, setInviteTeams] = useState(['Mobile']);
   const [tried, setTried] = useState(false);
@@ -49,21 +50,25 @@ export default function Members({ seats = 10 }: { seats?: number }) {
   const shown = members.filter((m) => (role === 'all' || m.role === role) && `${m.name} ${m.email}`.toLowerCase().includes(q));
   const pending = invites.filter((i) => (role === 'all' || i.role === role) && i.email.toLowerCase().includes(q));
 
-  // Validate every address before anything is sent.
-  const typed = [...new Set(emails.split(/[\s,;]+/).map((e) => e.trim().toLowerCase()).filter(Boolean))];
-  const invalid = typed.filter((e) => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e));
-  const existing = typed.filter((e) => members.some((m) => m.email === e) || invites.some((i) => i.email === e && !i.expired));
-  const error = invalid.length ? `Check these addresses: ${invalid.join(', ')}`
-    : existing.length ? `Already in the workspace or invited: ${existing.join(', ')}`
+  // Addresses become chips as they are typed; each one is checked on its own.
+  const split = (text: string) => text.split(/[\s,;]+/).map((e) => e.trim().toLowerCase()).filter(Boolean);
+  const typed = [...new Set([...chips, ...split(entry)])];
+  const problem = (e: string) => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) ? 'Not an email address'
+    : members.some((m) => m.email === e) ? 'Already a member'
+    : invites.some((i) => i.email === e && !i.expired) ? 'Already invited' : null;
+  const bad = typed.filter(problem);
+  const error = bad.length ? `${problem(bad[0]!)}: ${bad[0]}`
     : typed.length > left ? `${typed.length} invitations need ${typed.length} seats. ${left} left.`
     : !typed.length ? 'Enter at least one email address.' : undefined;
+  const commit = (text: string) => { setChips([...new Set([...chips, ...split(text)])]); setEntry(''); };
+  const closeInvite = () => { setInviting(false); setChips([]); setEntry(''); setTried(false); };
 
   const send = (e: FormEvent) => {
     e.preventDefault();
     setTried(true);
     if (error) return;
     setInvites([...typed.map((email) => ({ email, role: inviteRole, sent: 'just now' })), ...invites.filter((i) => !typed.includes(i.email))]);
-    setInviting(false); setEmails(''); setTried(false); setTab('pending'); setQuery(''); setRole('all');
+    closeInvite(); setTab('pending'); setQuery(''); setRole('all');
     toast({ title: typed.length === 1 ? `Invitation sent to ${typed[0]}` : `${typed.length} invitations sent`, variant: 'success' });
   };
   const copyLink = () => { navigator.clipboard?.writeText('https://app.wayfare.dev/join/q7hd2k'); toast({ title: 'Invite link copied', description: 'Anyone with this link can join. Share it only inside your company.' }); };
@@ -71,19 +76,20 @@ export default function Members({ seats = 10 }: { seats?: number }) {
 
   return (
     <div className="mb">
-      <main className="mb-page">
-        <header className="mb-head">
-          <div><h1>Members</h1><p className="mb-muted">Manage who can access Wayfare Labs and what they can do.</p></div>
-          <Button onClick={() => setInviting(true)}>Invite people</Button>
-        </header>
+      <header className="mb-head">
+        <h1 className="ds-text-title">Members</h1>
+        <span className="mb-grow" />
         <div className="mb-seats">
-          <Progress label={`${used} of ${seats} seats used`} showValue={false} value={used} max={seats} tone={left === 0 ? 'warning' : 'default'} size="sm" />
-          <p className="mb-muted">{left === 0 ? 'All seats are taken. Add seats or remove someone to invite more.' : `${left} of ${seats} seats left. Pending invitations hold a seat.`}</p>
+          <Progress label={`${used} of ${seats} seats`} showValue={false} value={used} max={seats} tone={left === 0 ? 'warning' : 'default'} size="sm" />
         </div>
+        <Button size="sm" iconStart={<PlusIcon />} onClick={() => setInviting(true)}>Invite people</Button>
+      </header>
+      <main className="mb-page">
         <div className="mb-toolbar">
-          <div className="mb-search"><Input label="Search" type="search" placeholder="Name or email" value={query} onValueChange={setQuery} /></div>
-          <Select label="Role" value={role} onValueChange={(v) => setRole(v ?? 'all')} options={[{ value: 'all', label: 'All roles' }, ...roles.map(({ value, label }) => ({ value, label }))]} />
+          <div className="mb-search"><Input size="sm" label={<span className="mb-sr">Search members</span>} type="search" iconStart={<SearchIcon />} placeholder="Search by name or email" value={query} onValueChange={setQuery} /></div>
+          <div className="mb-filter"><Select size="sm" label={<span className="mb-sr">Filter by role</span>} value={role} onValueChange={(v) => setRole(v ?? 'all')} options={[{ value: 'all', label: 'All roles' }, ...roles.map(({ value, label }) => ({ value, label }))]} /></div>
         </div>
+        {left === 0 && <p className="mb-full" role="status">All seats are taken. Add seats or remove someone to invite more.</p>}
         <Tabs
           aria-label="Members and invitations"
           value={tab}
@@ -91,12 +97,13 @@ export default function Members({ seats = 10 }: { seats?: number }) {
           items={[
             { value: 'members', label: 'Members', count: members.length, content: shown.length ? (
               <ul className="mb-list">
+                <li className="mb-row mb-cols" aria-hidden="true"><span className="mb-who">Name</span><span className="mb-when">Last active</span><span className="mb-role">Role</span><span className="mb-end" /></li>
                 {shown.map((m) => {
                   const onlyAdmin = m.role === 'admin' && admins === 1;
                   return (
                     <li key={m.email} className="mb-row">
-                      <Avatar name={m.name} />
-                      <div className="mb-who"><strong>{m.name}{m.email === you && <span className="mb-muted"> (you)</span>}</strong><span className="mb-muted">{m.email}</span></div>
+                      <Avatar name={m.name} size="sm" />
+                      <div className="mb-who"><strong>{m.name}{m.email === you && <span className="mb-you">You</span>}</strong><span className="mb-muted">{m.email}</span></div>
                       <span className="mb-when mb-muted"><span className="mb-sr">Last active </span>{m.lastActive}</span>
                       <div className="mb-role">
                         <Select size="sm" label={<span className="mb-sr">Role of {m.name}</span>} value={m.role} disabled={onlyAdmin} options={roles.map(({ value, label }) => ({ value, label }))}
@@ -118,7 +125,7 @@ export default function Members({ seats = 10 }: { seats?: number }) {
               <ul className="mb-list">
                 {pending.map((i) => (
                   <li key={i.email} className="mb-row">
-                    <Avatar name={i.email} />
+                    <Avatar name={i.email} size="sm" />
                     <div className="mb-who"><strong>{i.email}</strong><span className="mb-muted">{roles.find((r) => r.value === i.role)!.label}, sent {i.sent}</span></div>
                     {i.expired ? <Badge variant="warning" size="sm">Expired</Badge> : <Badge size="sm">Invited</Badge>}
                     <Button variant="secondary" size="sm" onClick={() => { setInvites(invites.map((x) => (x.email === i.email ? { ...x, sent: 'just now', expired: false } : x))); toast({ title: `Invitation resent to ${i.email}` }); }}>Resend</Button>
@@ -131,19 +138,48 @@ export default function Members({ seats = 10 }: { seats?: number }) {
         />
       </main>
 
-      <Dialog title="Invite people" description="They get an email with a link to join. Invitations expire after 7 days." open={inviting} onOpenChange={(o) => { setInviting(o); if (!o) setTried(false); }}>
+      <Dialog title="Invite people" description="They get an email with a link to join. It expires after 7 days." open={inviting} onOpenChange={(o) => (o ? setInviting(true) : closeInvite())}>
         <form className="mb-form" onSubmit={send} noValidate>
-          <Textarea label="Email addresses" rows={3} placeholder="name@company.com, another@company.com" value={emails} onChange={(e) => setEmails(e.target.value)} error={tried ? error : undefined} description={typed.length ? `${typed.length} ${typed.length === 1 ? 'person' : 'people'}` : 'Separate several with commas or new lines.'} />
-          <RadioGroup label="Role" options={roles} value={inviteRole} onValueChange={(v) => setInviteRole(v as Role)} />
+          <div className="mb-field">
+            <label className="ds-text-label-sm" htmlFor="mb-emails">Email addresses</label>
+            <div className="mb-chips" data-invalid={(tried && error) || bad.some((e) => chips.includes(e)) || undefined}>
+              {chips.map((e) => (
+                <span key={e} className="mb-chip" data-bad={problem(e) ? true : undefined} title={problem(e) ?? undefined}>
+                  {e}
+                  <button type="button" className="ds-focusable" aria-label={`Remove ${e}`} onClick={() => setChips(chips.filter((x) => x !== e))}><CloseIcon /></button>
+                </span>
+              ))}
+              <input
+                id="mb-emails" type="email" autoComplete="off" autoFocus
+                placeholder={chips.length ? 'Add another' : 'name@company.com'}
+                aria-describedby="mb-emails-note"
+                value={entry}
+                onChange={(e) => (/[\s,;]/.test(e.target.value) ? commit(e.target.value) : setEntry(e.target.value))}
+                onPaste={(e) => { e.preventDefault(); commit(entry + e.clipboardData.getData('text')); }}
+                onBlur={() => entry && commit(entry)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && entry.trim()) { e.preventDefault(); commit(entry); }
+                  if (e.key === 'Backspace' && !entry && chips.length) setChips(chips.slice(0, -1));
+                }}
+              />
+            </div>
+            <p id="mb-emails-note" className="mb-note" data-error={(tried && error) || bad.some((e) => chips.includes(e)) ? true : undefined} aria-live="polite">
+              {(tried && error) || bad.some((e) => chips.includes(e)) ? error : typed.length ? `${typed.length} ${typed.length === 1 ? 'person' : 'people'}, ${left} ${left === 1 ? 'seat' : 'seats'} available` : 'Press Enter or comma to add another. You can paste a list.'}
+            </p>
+          </div>
+          <RadioGroup label="Role" variant="card" options={roles} value={inviteRole} onValueChange={(v) => setInviteRole(v as Role)} />
           <fieldset className="mb-teams">
-            <legend>Add to teams</legend>
-            {teams.map((t) => <Checkbox key={t} label={t} checked={inviteTeams.includes(t)} onCheckedChange={(on) => setInviteTeams(on ? [...inviteTeams, t] : inviteTeams.filter((x) => x !== t))} />)}
+            <legend className="ds-text-label-sm">Add to teams</legend>
+            {teams.map((t) => {
+              const on = inviteTeams.includes(t);
+              return <button key={t} type="button" className="mb-team ds-focusable" aria-pressed={on} onClick={() => setInviteTeams(on ? inviteTeams.filter((x) => x !== t) : [...inviteTeams, t])}>{on && <CheckIcon />}{t}</button>;
+            })}
           </fieldset>
           <div className="mb-actions">
-            <Button variant="ghost" onClick={copyLink}>Copy invite link</Button>
-            <span />
-            <DialogClose render={<Button variant="secondary">Cancel</Button>} />
-            <Button type="submit">Send invitations</Button>
+            <Button variant="ghost" size="sm" iconStart={<LinkIcon />} onClick={copyLink}>Copy invite link</Button>
+            <span className="mb-grow" />
+            <DialogClose render={<Button variant="secondary" size="sm">Cancel</Button>} />
+            <Button type="submit" size="sm">{typed.length > 1 ? `Send ${typed.length} invitations` : 'Send invitation'}</Button>
           </div>
         </form>
       </Dialog>

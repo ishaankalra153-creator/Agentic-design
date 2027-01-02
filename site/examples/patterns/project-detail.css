@@ -6,11 +6,24 @@
 .pj-muted { color: var(--ds-color-fg-neutral-muted); }
 .pj-layout { display: flex; flex: 1; min-height: 0; }
 .pj-main { flex: 1; min-width: 0; overflow-y: auto; }
-.pj-inner { display: flex; flex-direction: column; gap: var(--ds-space-gap-lg); max-width: 46rem; margin: 0 auto; padding: var(--ds-space-inset-xl) var(--ds-space-inset-lg); }
+.pj-top { display: flex; flex: none; align-items: center; gap: var(--ds-space-gap-md); height: 3.25rem; padding-inline: var(--ds-space-inset-lg); border-bottom: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); }
+.pj-grow { flex: 1; }
+.pj-inner { display: flex; flex-direction: column; gap: var(--ds-space-gap-lg); max-width: 44rem; margin: 0 auto; padding: var(--ds-space-inset-xl) var(--ds-space-inset-lg); }
 .pj-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--ds-space-gap-md); }
-.pj-side { display: flex; flex-direction: column; gap: var(--ds-space-gap-lg); width: 17rem; overflow-y: auto; padding: var(--ds-space-inset-lg); border-inline-start: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); background: var(--ds-color-bg-canvas-rest); }
+.pj-head p { margin-top: var(--ds-space-gap-xs); }
+.pj-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); border-radius: var(--ds-radius-surface); }
+.pj-facts > div { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ds-space-gap-xs); padding: var(--ds-space-inset-sm) var(--ds-space-inset-md); }
+.pj-facts > div + div { border-inline-start: var(--ds-border-width-default) solid var(--ds-color-border-neutral-subtle); }
+.pj-facts dt { color: var(--ds-color-fg-neutral-muted); font-size: var(--ds-typography-caption-font-size); }
+.pj-facts dd { margin: 0; font-weight: var(--ds-typography-label-font-weight); }
+.pj-side { display: flex; flex-direction: column; gap: var(--ds-space-gap-md); width: 18rem; overflow-y: auto; padding: var(--ds-space-inset-lg) var(--ds-space-inset-md); border-inline-start: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); }
+.pj-side h2 { color: var(--ds-color-fg-neutral-muted); font-size: var(--ds-typography-label-sm-font-size); font-weight: var(--ds-typography-label-sm-font-weight); }
 .pj-fields { display: flex; flex-direction: column; gap: var(--ds-space-gap-lg); }
 .pj-fields > div:last-child > span { display: block; margin-bottom: var(--ds-space-gap-xs); }
+/* In the side column a property is one row: name on the left, value on the right. */
+.pj-side .pj-fields { gap: var(--ds-space-gap-sm); }
+.pj-side .pj-fields > * { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: center; gap: var(--ds-space-gap-sm); min-height: var(--ds-size-control-md); }
+.pj-side .pj-fields .ds-field-label, .pj-side .pj-fields > div:last-child > span { margin: 0; color: var(--ds-color-fg-neutral-muted); font-weight: 400; }
 .pj-panel { display: flex; flex-direction: column; gap: var(--ds-space-gap-xl); padding-top: var(--ds-space-inset-lg); }
 .pj-panel section { display: flex; flex-direction: column; gap: var(--ds-space-gap-md); }
 .pj .pj-update { display: flex; flex-direction: column; gap: var(--ds-space-gap-sm); }
@@ -20,4 +33,8 @@
 .pj-tasks span { display: grid; flex: none; place-items: center; width: 1.25rem; height: 1.25rem; border: var(--ds-border-width-default) solid var(--ds-color-border-neutral-strong); border-radius: var(--ds-radius-pill); }
 .pj-tasks button[aria-pressed="true"] span { border-color: var(--ds-color-bg-primary-rest); background: var(--ds-color-bg-primary-rest); color: var(--ds-color-fg-primary-on); }
 .pj-bar { padding: var(--ds-space-inset-sm) var(--ds-space-inset-md) max(var(--ds-space-inset-sm), env(safe-area-inset-bottom)); border-top: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); }
+/* The date trigger carries its own label, so it lines up as a row too. */
+.pj-side .pj-fields > .ds-picker-trigger { padding: 0; border: 0; background: none; text-align: start; }
+.pj-side .ds-picker-trigger > span:first-child { color: var(--ds-color-fg-neutral-muted); }
+.pj-side .ds-picker-trigger > .ds-picker-value { display: flex; align-items: center; min-height: var(--ds-size-control-sm); padding-inline: var(--ds-space-inset-sm); border: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); border-radius: var(--ds-radius-control); color: var(--ds-color-fg-neutral-rest); }
 @media (max-width: 47.99rem) { .pj-inner { padding: var(--ds-space-inset-md); } }

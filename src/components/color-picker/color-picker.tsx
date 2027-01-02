@@ -92,7 +92,7 @@ export function ColorPicker({ label, value, defaultValue = '#000000', onValueCha
 
   return (
     <div className={cx('ds-color ds-field ds-text-body', className)}>
-      <label className="ds-field-label ds-text-label" htmlFor={id}>{label}</label>
+      <label className="ds-field-label ds-text-label-sm" htmlFor={id}>{label}</label>
       <Popover.Root>
         <div className="ds-color-field" data-invalid={invalid ? '' : undefined} data-disabled={disabled ? '' : undefined}>
           <Popover.Trigger className="ds-color-trigger ds-focusable" disabled={disabled} aria-label={`Open ${label} picker`}>

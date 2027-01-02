@@ -32,6 +32,8 @@ export type CommandProps = {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   placeholder?: string;
+  /** What the commands act on, such as the selected issue. Shown above the search. */
+  context?: ReactNode;
   /** Shows a spinner while results are fetched. */
   loading?: boolean;
   /** Shown when nothing matches. */
@@ -45,7 +47,7 @@ function Match({ text, query }: { text: string; query: string }) {
   return <>{text.slice(0, at)}<mark className="ds-command-mark">{text.slice(at, at + query.length)}</mark>{text.slice(at + query.length)}</>;
 }
 
-export function Command({ title, groups, trigger, open, onOpenChange, placeholder = 'Type a command or search', loading, empty = 'No results' }: CommandProps) {
+export function Command({ title, groups, trigger, open, onOpenChange, placeholder = 'Type a command or search', context, loading, empty = 'No results' }: CommandProps) {
   return (
     <Dialog.Root open={open} onOpenChange={(next) => onOpenChange?.(next)}>
       {trigger && <Dialog.Trigger render={trigger} />}
@@ -53,6 +55,7 @@ export function Command({ title, groups, trigger, open, onOpenChange, placeholde
         <Dialog.Backdrop className="ds-command-backdrop" />
         <Dialog.Popup className="ds-command ds-text-body">
           <Dialog.Title className="ds-command-title">{title}</Dialog.Title>
+          {context && <div className="ds-command-context">{context}</div>}
           <Body groups={groups} placeholder={placeholder} loading={loading} empty={empty} />
         </Dialog.Popup>
       </Dialog.Portal>
