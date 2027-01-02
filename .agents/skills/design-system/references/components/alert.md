@@ -35,6 +35,12 @@ Only `destructive` interrupts a screen reader.
 
 <!-- example: alert/variants -->
 
+### Actions, progress and banners
+
+Actions sit under the message. Work in progress swaps the icon for a spinner. A banner runs across the top of a page or panel.
+
+<!-- example: alert/treatments -->
+
 ## Choosing a variant
 
 | Option | Use it when |
@@ -105,10 +111,13 @@ div (role="note" or "alert")
 | --- | --- | --- | --- |
 | Alert | `variant` | `neutral` \| `info` \| `success` \| `warning` \| `destructive` (`info`) |  |
 | Alert | `title` | `ReactNode` **required** |  |
-| Alert | `action` | `ReactNode` | Usually a small Button |
+| Alert | `action` | `ReactNode` | One or two small Buttons |
 | Alert | `children` | `ReactNode` | Description |
 | Alert | `...props` | `div` props |  |
 | Alert | `onDismiss` | `() => void` | Adds a dismiss button |
+| Alert | `layout` | `'default' \| 'banner'` (`'default'`) | `banner` spans a page or panel |
+| Alert | `icon` | `ReactNode` | `null` removes it |
+| Alert | `loading` | `boolean` | Spinner in the icon slot |
 
 ## Keyboard
 

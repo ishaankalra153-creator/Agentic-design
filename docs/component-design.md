@@ -9,7 +9,7 @@ How each of the ten components added in this round was decided before it was bui
 | Behaviour | Base UI provides roles, focus and keyboard where it has the primitive |
 | API shape | Data in as props (`options`, `columns`, `items`); slots only where content is free-form |
 | State | Every stateful prop works controlled (`value`) and uncontrolled (`defaultValue`) |
-| Sizes | Added only where density really changes; `sm` is 32px, `md` is 36px, touch grows to 44px |
+| Sizes | Added only where density really changes; `sm` is 28px, `md` is 32px, `lg` is 40px, touch grows to 44px |
 | Variants | Added only for a difference in meaning or job, never for decoration |
 | Tokens | Each component has its own file that points at semantic tokens |
 | Motion | Press 160ms, overlays 200 to 250ms ease-out, nothing on keyboard-repeated actions |

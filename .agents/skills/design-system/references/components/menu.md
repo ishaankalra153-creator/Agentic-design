@@ -29,6 +29,12 @@ Checkable items keep view settings in one place, under headings.
 
 <!-- example: menu/display -->
 
+### Settings, submenus and sheets
+
+A menu can hold a pick-one setting and a submenu. Below 640px it opens as a sheet from the bottom edge.
+
+<!-- example: menu/settings -->
+
 ## Choosing a variant
 
 | Option | Use it when |

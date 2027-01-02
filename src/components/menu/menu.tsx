@@ -1,7 +1,8 @@
-import { CheckIcon } from '../../utils/icons';
+import { CheckIcon, ChevronIcon } from '../../utils/icons';
 import { ContextMenu as BaseContextMenu } from '@base-ui/react/context-menu';
 import { Menu as BaseMenu } from '@base-ui/react/menu';
 import type { ReactElement, ReactNode } from 'react';
+import { useCompact } from '../../utils/use-media-query';
 import './menu.css';
 
 export type MenuAction = {
@@ -17,54 +18,95 @@ export type MenuAction = {
   /** Makes the item a toggle that shows a check mark. */
   checked?: boolean;
   disabled?: boolean;
+  /** Opens a submenu with these actions. */
+  items?: MenuAction[];
+};
+
+export type MenuChoice = {
+  label: string;
+  value: string;
+  onValueChange: (value: string) => void;
+  choices: { value: string; label: string; description?: string }[];
 };
 
 export type MenuProps = {
   /** The element that opens the menu, usually a Button. */
   trigger: ReactElement<Record<string, unknown>>;
-  /** Groups of actions. A separator is drawn between groups; a group may carry a heading. */
-  groups: (MenuAction[] | { label: string; items: MenuAction[] })[];
+  /** Groups of actions, or a pick-one setting. A separator is drawn between groups; a group may carry a heading. */
+  groups: (MenuAction[] | { label: string; items: MenuAction[] } | MenuChoice)[];
   align?: 'start' | 'center' | 'end';
 };
 
-/** The popup shared by both menus. Base UI's context menu reuses the menu parts. */
-function Popup({ groups, align }: Required<Pick<MenuProps, 'groups'>> & { align?: MenuProps['align'] }) {
+function Content({ action }: { action: MenuAction }) {
+  return (
+    <span className="ds-menu-label">
+      {action.icon}
+      <span className="ds-option-text">
+        {action.label}
+        {action.description && <span className="ds-option-description">{action.description}</span>}
+      </span>
+    </span>
+  );
+}
+
+function Action({ action }: { action: MenuAction }) {
+  const compact = useCompact();
+  const shared = { className: 'ds-menu-item', 'data-variant': action.variant ?? 'default', disabled: action.disabled };
+  // A sheet has no room beside it for a flyout, so on phones the submenu's actions sit in place.
+  if (action.items && compact) {
+    return (
+      <BaseMenu.Group>
+        <BaseMenu.GroupLabel className="ds-menu-heading">{action.label}</BaseMenu.GroupLabel>
+        {action.items.map((child) => <Action key={child.label} action={child} />)}
+      </BaseMenu.Group>
+    );
+  }
+  if (action.items) {
+    return (
+      <BaseMenu.SubmenuRoot>
+        <BaseMenu.SubmenuTrigger {...shared}>
+          <Content action={action} />
+          <ChevronIcon className="ds-icon ds-menu-more" />
+        </BaseMenu.SubmenuTrigger>
+        <Popup groups={[action.items]} align="start" sub />
+      </BaseMenu.SubmenuRoot>
+    );
+  }
+  const body = (
+    <>
+      <Content action={action} />
+      {action.shortcut && <kbd className="ds-menu-shortcut" aria-hidden="true">{action.shortcut}</kbd>}
+      {action.checked && <CheckIcon className="ds-icon" />}
+    </>
+  );
+  return action.checked === undefined
+    ? <BaseMenu.Item {...shared} onClick={action.onSelect}>{body}</BaseMenu.Item>
+    : <BaseMenu.CheckboxItem {...shared} checked={action.checked} onClick={action.onSelect}>{body}</BaseMenu.CheckboxItem>;
+}
+
+/** The popup shared by both menus and their submenus. Base UI's context menu reuses the menu parts. */
+function Popup({ groups, align, sub }: Required<Pick<MenuProps, 'groups'>> & { align?: MenuProps['align']; sub?: boolean }) {
   return (
     <BaseMenu.Portal>
-      <BaseMenu.Positioner className="ds-menu-positioner" sideOffset={4} align={align}>
+      {!sub && <BaseMenu.Backdrop className="ds-menu-backdrop" />}
+      <BaseMenu.Positioner className="ds-menu-positioner" sideOffset={sub ? 0 : 4} align={align}>
         <BaseMenu.Popup className="ds-menu-popup ds-text-body">
-            {groups.map((group, index) => {
-              const items = Array.isArray(group) ? group : group.items;
-              return (
-                <BaseMenu.Group key={index}>
-                  {index > 0 && <BaseMenu.Separator className="ds-menu-separator" />}
-                  {!Array.isArray(group) && <BaseMenu.GroupLabel className="ds-menu-heading">{group.label}</BaseMenu.GroupLabel>}
-                  {items.map((action) => {
-                    const Item = action.checked === undefined ? BaseMenu.Item : BaseMenu.CheckboxItem;
-                    return (
-                      <Item
-                        key={action.label}
-                        className="ds-menu-item"
-                        data-variant={action.variant ?? 'default'}
-                        disabled={action.disabled}
-                        onClick={action.onSelect}
-                        {...(action.checked === undefined ? null : { checked: action.checked })}
-                      >
-                        <span className="ds-menu-label">
-                          {action.icon}
-                          <span className="ds-option-text">
-                            {action.label}
-                            {action.description && <span className="ds-option-description">{action.description}</span>}
-                          </span>
-                        </span>
-                        {action.shortcut && <kbd className="ds-menu-shortcut" aria-hidden="true">{action.shortcut}</kbd>}
-                        {action.checked && <CheckIcon className="ds-icon" />}
-                      </Item>
-                    );
-                  })}
-                </BaseMenu.Group>
-              );
-            })}
+          {groups.map((group, index) => (
+            <BaseMenu.Group key={index}>
+              {index > 0 && <BaseMenu.Separator className="ds-menu-separator" />}
+              {!Array.isArray(group) && <BaseMenu.GroupLabel className="ds-menu-heading">{group.label}</BaseMenu.GroupLabel>}
+              {!Array.isArray(group) && 'choices' in group ? (
+                <BaseMenu.RadioGroup value={group.value} onValueChange={(value) => group.onValueChange(String(value))}>
+                  {group.choices.map((choice) => (
+                    <BaseMenu.RadioItem key={choice.value} value={choice.value} className="ds-menu-item" data-variant="default" closeOnClick>
+                      <Content action={choice} />
+                      <BaseMenu.RadioItemIndicator><CheckIcon className="ds-icon" /></BaseMenu.RadioItemIndicator>
+                    </BaseMenu.RadioItem>
+                  ))}
+                </BaseMenu.RadioGroup>
+              ) : (Array.isArray(group) ? group : group.items).map((action) => <Action key={action.label} action={action} />)}
+            </BaseMenu.Group>
+          ))}
         </BaseMenu.Popup>
       </BaseMenu.Positioner>
     </BaseMenu.Portal>

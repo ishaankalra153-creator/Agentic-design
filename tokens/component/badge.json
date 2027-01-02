@@ -10,22 +10,30 @@
           "primary",
           "solid",
           "success",
-          "warning"
+          "warning",
+          "info",
+          "surface",
+          "dashed",
+          "violet",
+          "sky",
+          "teal",
+          "plum",
+          "crimson"
         ]
       }
     },
     "radius": {
-      "$value": "{radius.pill}"
+      "$value": "{radius.indicator}"
     },
     "padding-x": {
-      "$value": "{space.inset.sm}"
+      "$value": "{space.1-5}"
     },
     "height": {
       "sm": {
-        "$value": "{size.icon.md}"
+        "$value": "{size.20}"
       },
       "md": {
-        "$value": "{size.icon.lg}"
+        "$value": "{size.24}"
       }
     },
     "gap": {
@@ -157,6 +165,78 @@
       "border": {
         "rest": {
           "$value": "{color.border.neutral.rest}"
+        }
+      }
+    },
+    "info": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.info.subtle}"
+        }
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.info.text}"
+        }
+      }
+    },
+    "violet": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.violet.subtle}"
+        }
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.violet.text}"
+        }
+      }
+    },
+    "sky": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.sky.subtle}"
+        }
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.sky.text}"
+        }
+      }
+    },
+    "teal": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.teal.subtle}"
+        }
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.teal.text}"
+        }
+      }
+    },
+    "plum": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.plum.subtle}"
+        }
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.plum.text}"
+        }
+      }
+    },
+    "crimson": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.crimson.subtle}"
+        }
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.crimson.text}"
         }
       }
     }

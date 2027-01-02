@@ -12,3 +12,7 @@
 .ds-choice-text { display: flex; flex-direction: column; min-width: 0; }
 .ds-choice-description { color: var(--ds-color-fg-neutral-muted); }
 .ds-choice[data-side="end"] { display: flex; flex-direction: row-reverse; justify-content: space-between; width: 100%; }
+.ds-choice[data-side="end"] { flex-direction: row-reverse; justify-content: space-between; }
+.ds-choice[data-side="end"] .ds-choice-text { flex: 1; }
+.ds-choice-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--ds-space-gap-sm); }
+.ds-choice-hint { flex: none; color: var(--ds-color-fg-neutral-muted); font-size: var(--ds-typography-caption-font-size); }

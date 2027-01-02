@@ -18,7 +18,7 @@ Groups related content and its actions on one surface.
 
 ### Choosing a plan
 
-Cards hold comparable objects. The chosen one is outlined in brand blue and says so in text.
+Cards hold comparable objects. The chosen one is outlined in brand pink and says so in text.
 
 <!-- example: card/plans -->
 
@@ -33,6 +33,12 @@ With `interactive`, the title link covers the whole card, so there is one target
 Related controls share one card, and the footer holds the action that saves them.
 
 <!-- example: card/settings -->
+
+### Groups, icons and joined cards
+
+A group folds by its own width. `joined` makes one object out of several cards.
+
+<!-- example: card/groups -->
 
 ## Choosing a variant
 
@@ -96,7 +102,7 @@ Card (article)
 
 | Part | Prop | Values (default) | Note |
 | --- | --- | --- | --- |
-| Card | `variant` | `outlined` \| `raised` (`'outlined'`) |  |
+| Card | `variant` | `'outlined' \| 'raised' \| 'plain'` (`'outlined'`) |  |
 | Card | `...props` | `article` attributes |  |
 | CardTitle | `as` | `h2` \| `h3` \| `h4` (`'h3'`) | Match the page outline |
 | CardDescription | `...props` | `p` attributes |  |
@@ -104,6 +110,11 @@ Card (article)
 | Card | `interactive` | `boolean` (`false`) | The title link or button covers the card |
 | Card | `selected` | `boolean` (`false`) | Chosen card in a set |
 | CardHeader | `action` | `ReactNode` | Badge, menu or button at the end |
+| Card | `orientation` | `'vertical' \| 'horizontal'` (`'vertical'`) |  |
+| CardGroup | `columns` | `1`–`4` (`2`) | Folds by the group width |
+| CardGroup | `joined` | `boolean` | One surface with hairlines |
+| CardIcon | `...props` | `span` props | Decorative |
+| CardMedia | `...props` | `div` props | Bleeds to the edges |
 
 ## Keyboard
 

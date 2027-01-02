@@ -5,6 +5,8 @@ import {
   Breadcrumb, Combobox, Drawer, EmptyState, NumberField, Pagination, Progress, Skeleton, Table, ToggleGroup,
   Accordion, Alert, Avatar, Badge, Button, Card, CardDescription, CardTitle, Checkbox, Dialog, DialogClose, Input, Menu, Popover,
   RadioGroup, SegmentedControl, Select, Slider, Switch, Tabs, Textarea, Tooltip, useToast,
+  ButtonGroup, CodeBlock, Command, Kbd, OTPInput, Spinner, Steps,
+  BackIcon, PlusIcon, SearchIcon,
 } from '../src';
 import { Code } from './Code';
 
@@ -27,26 +29,40 @@ const groups = [[{ label: 'Copy link' }, { label: 'Duplicate' }], [{ label: 'Del
 const items = [{ value: 'a', label: 'Overview', content: 'Cut checkout from five steps to two.' }, { value: 'b', label: 'Issues', count: 18, content: '12 done, 4 in progress, 2 blocked.' }];
 
 /* The first value of each list is the component's default. */
-const button = { variant: ['primary', 'secondary', 'ghost', 'destructive'], size: ['md', 'sm', 'lg'], fullWidth: false, loading: false, disabled: false };
+const button = { variant: ['primary', 'secondary', 'tertiary', 'ghost', 'destructive'], size: ['md', 'sm', 'lg'], fullWidth: false, loading: false, disabled: false };
 const input = { size: ['md', 'sm', 'lg'], disabled: false, readOnly: false, optional: false };
 const checkbox = { variant: ['default', 'card'], indeterminate: false, disabled: false };
 const toggle = { size: ['md', 'sm'], side: ['start', 'end'], description: false, loading: false, disabled: false };
 const tabs = { variant: ['underline', 'segmented'], disabledSecondTab: false };
 const select = { disabled: false };
 const menu = { align: ['start', 'center', 'end'] };
-const card = { variant: ['outlined', 'raised'], selected: false };
+const card = { variant: ['outlined', 'raised', 'plain'], selected: false };
 const toast = { variant: ['default', 'success', 'warning', 'destructive'] };
 
-const badge = { variant: ['neutral', 'primary', 'success', 'warning', 'destructive'], appearance: ['subtle', 'outline', 'solid'], size: ['md', 'sm'], dot: false };
+const badge = { variant: ['neutral', 'primary', 'success', 'warning', 'destructive', 'info', 'violet', 'sky', 'teal', 'plum', 'crimson'], appearance: ['subtle', 'surface', 'outline', 'dashed', 'solid'], size: ['md', 'sm', 'inline'], dot: false, loading: false };
 const avatar = { size: ['md', 'xs', 'sm', 'lg', 'xl'], shape: ['circle', 'square'], status: ['none', 'online', 'away', 'busy', 'offline'] };
 const tooltip = { side: ['top', 'bottom', 'left', 'right'], shortcut: false };
 const popover = { side: ['bottom', 'top', 'left', 'right'], align: ['center', 'start', 'end'] };
-const accordion = { multiple: false };
+const accordion = { variant: ['joined', 'separate', 'plain'], size: ['md', 'sm'], side: ['end', 'start'], indicator: ['chevron', 'plus'], multiple: false };
 const radio = { variant: ['default', 'card'], orientation: ['vertical', 'horizontal'], disabled: false, error: false };
 const segmented = { size: ['md', 'sm'] };
 const slider = { showValue: true, disabled: false };
 const textarea = { disabled: false, error: false };
-const alert = { variant: ['info', 'neutral', 'success', 'warning', 'destructive'] };
+const alert = { variant: ['info', 'neutral', 'success', 'warning', 'destructive'], layout: ['default', 'banner'], loading: false };
+const group = { variant: ['secondary', 'primary', 'tertiary'], size: ['md', 'sm'] };
+const kbd = { command: true };
+const spinner = { size: ['sm', 'md', 'lg'] };
+const otp = { size: ['md', 'sm'], mask: false, disabled: false, error: false };
+const command = { loading: false };
+const codeBlock = { lineNumbers: false };
+const steps = { variant: ['timeline', 'cards'], orientation: ['vertical', 'horizontal'] };
+const commands = [{ label: 'Actions', items: [{ id: 'new', label: 'Create issue', icon: <PlusIcon />, shortcut: ['C'] }, { id: 'find', label: 'Search issues', icon: <SearchIcon /> }] }];
+const stepItems = [{ title: 'Trip', description: 'Dates and fare' }, { title: 'Travellers', description: 'Names and seats' }, { title: 'Payment', description: 'Card or transfer' }];
+
+function CommandDemo({ v }: { v: Values }) {
+  const [open, setOpen] = useState(false);
+  return <Command title="Command menu" groups={commands} loading={Boolean(v.loading)} open={open} onOpenChange={setOpen} trigger={<Button variant="secondary">Open command menu</Button>} />;
+}
 const radios = [{ value: 'saver', label: 'Saver', description: 'Cabin bag only', meta: '$612' }, { value: 'flex', label: 'Flex', description: 'Checked bag, one change', meta: '$742' }];
 const views = [{ value: 'list', label: 'List' }, { value: 'board', label: 'Board' }];
 const faqs = [{ value: 'a', title: 'Baggage', content: 'One cabin bag and one checked bag.' }, { value: 'b', title: 'Changes and refunds', content: 'One free change up to 24 hours before.' }];
@@ -271,6 +287,41 @@ const specs: Record<string, Spec> = {
     render: (v) => <Card variant={v.variant as 'outlined'} selected={Boolean(v.selected)}><CardTitle as="h2">Flex · $742</CardTitle><CardDescription>Direct, 11 h 05 m, one free change.</CardDescription></Card>,
     code: (v) => `<Card${attrs(v, card)}>\n  <CardTitle>Flex · $742</CardTitle>\n  <CardDescription>Direct, 11 h 05 m.</CardDescription>\n</Card>`,
   },
+  'button-group': {
+    controls: group,
+    render: (v) => <ButtonGroup label="Pages"><Button variant={v.variant as 'secondary'} size={v.size as 'md'} iconOnly aria-label="Previous page" iconStart={<BackIcon />} /><Button variant={v.variant as 'secondary'} size={v.size as 'md'}>Page 2</Button></ButtonGroup>,
+    code: (v) => `<ButtonGroup label="Pages">\n  <Button${attrs(v, group)}>Previous</Button>\n  <Button${attrs(v, group)}>Next</Button>\n</ButtonGroup>`,
+  },
+  kbd: {
+    controls: kbd,
+    render: (v) => <Kbd keys={v.command ? ['⌘', 'K'] : ['Esc']} />,
+    code: (v) => (v.command ? "<Kbd keys={['⌘', 'K']} />" : '<Kbd>Esc</Kbd>'),
+  },
+  spinner: {
+    controls: spinner,
+    render: (v) => <Spinner size={v.size as 'sm'} label="Loading" />,
+    code: (v) => `<Spinner label="Loading"${attrs(v, spinner)} />`,
+  },
+  'otp-input': {
+    controls: otp,
+    render: (v) => <OTPInput label="Verification code" size={v.size as 'md'} mask={Boolean(v.mask)} disabled={Boolean(v.disabled)} error={v.error ? 'That code did not match.' : undefined} />,
+    code: (v) => `<OTPInput label="Verification code"${v.size === 'sm' ? ' size="sm"' : ''}${v.mask ? ' mask' : ''}${v.disabled ? ' disabled' : ''}${v.error ? ' error="That code did not match."' : ''} />`,
+  },
+  command: {
+    controls: command,
+    render: (v) => <CommandDemo v={v} />,
+    code: (v) => `<Command title="Command menu" groups={groups} open={open} onOpenChange={setOpen}${attrs(v, command)} />`,
+  },
+  'code-block': {
+    controls: codeBlock,
+    render: (v) => <CodeBlock title="install.sh" code={'npm install agentic-design\nnpm run dev'} lineNumbers={Boolean(v.lineNumbers)} />,
+    code: (v) => `<CodeBlock title="install.sh" code={code}${attrs(v, codeBlock)} />`,
+  },
+  steps: {
+    controls: steps,
+    render: (v) => <Steps items={stepItems} current={1} variant={v.variant as 'timeline'} orientation={v.orientation as 'vertical'} />,
+    code: (v) => `<Steps items={items} current={1}${attrs(v, steps)} />`,
+  },
   badge: {
     controls: badge,
     render: (v) => <Badge {...(v as object)}>In review</Badge>,
@@ -293,7 +344,7 @@ const specs: Record<string, Spec> = {
   },
   accordion: {
     controls: accordion,
-    render: (v) => <Accordion key={String(v.multiple)} headingLevel="h2" multiple={Boolean(v.multiple)} items={faqs} />,
+    render: (v) => <Accordion key={String(v.multiple)} headingLevel="h2" {...(v as object)} items={faqs} />,
     code: (v) => `<Accordion${attrs(v, accordion)} items={items} />`,
   },
   'radio-group': {

@@ -1,0 +1,10 @@
+/* A faint full track under a solid arc, so the shape holds while it turns. */
+.ds-spinner {
+  display: inline-block; flex: none; box-sizing: border-box; width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm);
+  border: var(--ds-border-width-focus) solid color-mix(in oklab, currentColor 22%, transparent); border-top-color: currentColor;
+  border-radius: var(--ds-radius-pill); animation: ds-spin 0.7s linear infinite;
+}
+.ds-spinner[data-size="md"] { width: var(--ds-size-icon-md); height: var(--ds-size-icon-md); }
+.ds-spinner[data-size="lg"] { width: var(--ds-size-icon-lg); height: var(--ds-size-icon-lg); }
+@keyframes ds-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ds-spinner { animation-duration: 3s; } }

@@ -17,7 +17,7 @@
         "$value": "{radius.surface}"
       },
       "padding": {
-        "$value": "{space.inset.xs}"
+        "$value": "{space.1}"
       },
       "shadow": {
         "$value": "{shadow.overlay}"
@@ -55,7 +55,7 @@
         "$value": "{space.inset.sm}"
       },
       "radius": {
-        "$value": "{radius.control}"
+        "$value": "{radius.indicator}"
       },
       "gap": {
         "$value": "{space.gap.sm}"

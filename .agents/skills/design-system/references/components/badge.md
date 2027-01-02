@@ -34,6 +34,12 @@ Every tone in every appearance, both sizes, with dot and icon.
 
 <!-- example: badge/all-variants -->
 
+### Statuses, drafts and categories
+
+Status tones bring their own icon. Drafts are dashed because they do not exist yet. Named hues mark categories and carry no judgement. `inline` sits inside a sentence.
+
+<!-- example: badge/treatments -->
+
 ## Choosing a variant
 
 | Option | Use it when |
@@ -102,12 +108,13 @@ span
 
 | Part | Prop | Values (default) | Note |
 | --- | --- | --- | --- |
-| Badge | `variant` | `neutral` \| `primary` \| `success` \| `warning` \| `destructive` (`neutral`) | Tone |
+| Badge | `variant` | `neutral` \| `primary` \| `success` \| `warning` \| `destructive` \| `info` \| `violet` \| `sky` \| `teal` \| `plum` \| `crimson` (`neutral`) | Status tones bring an icon |
 | Badge | `dot` | `boolean` (`false`) | Status dot |
 | Badge | `...props` | `span` props |  |
-| Badge | `appearance` | `'subtle' \| 'outline' \| 'solid'` (`'subtle'`) | Emphasis |
-| Badge | `size` | `'sm' \| 'md'` (`'md'`) | `sm` for dense rows |
-| Badge | `icon` | `ReactNode` | Replaces the dot |
+| Badge | `appearance` | `'subtle' \| 'surface' \| 'outline' \| 'dashed' \| 'solid'` (`'subtle'`) | Emphasis |
+| Badge | `size` | `'inline' \| 'sm' \| 'md'` (`'md'`) | `inline` sits in a sentence |
+| Badge | `icon` | `ReactNode` | `null` removes the status icon |
+| Badge | `loading` | `boolean` | Spinner in the icon slot |
 
 ## Keyboard
 

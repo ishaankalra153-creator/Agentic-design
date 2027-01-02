@@ -44,13 +44,13 @@
     "control": {
       "$type": "dimension",
       "sm": {
-        "$value": "{size.32}"
+        "$value": "{size.28}"
       },
       "md": {
-        "$value": "{size.36}"
+        "$value": "{size.32}"
       },
       "lg": {
-        "$value": "{size.44}"
+        "$value": "{size.40}"
       }
     },
     "icon": {
@@ -157,10 +157,10 @@
   "radius": {
     "$type": "dimension",
     "control": {
-      "$value": "{radius.lg}"
+      "$value": "{radius.md}"
     },
     "surface": {
-      "$value": "{radius.xl}"
+      "$value": "{radius.lg}"
     },
     "overlay": {
       "$value": "{radius.2xl}"
@@ -169,13 +169,16 @@
       "$value": "{radius.full}"
     },
     "indicator": {
-      "$value": "{radius.md}"
+      "$value": "{radius.sm}"
     },
     "track": {
       "$value": "{radius.md}"
     },
     "thumb": {
       "$value": "{radius.sm}"
+    },
+    "container": {
+      "$value": "{radius.xl}"
     }
   },
   "border-width": {

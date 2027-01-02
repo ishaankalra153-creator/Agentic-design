@@ -20,7 +20,7 @@ Starts an action: saving, sending, creating or deleting. Use a link, not a Butto
 
 ### Page header actions
 
-One primary action per view. Filters and overflow stay quiet beside it, and the primary button is the only blue on the surface.
+One primary action per view. Filters and overflow stay quiet beside it, and the primary button is the only filled colour on the surface.
 
 <!-- example: button/page-header -->
 
@@ -41,6 +41,12 @@ Red is reserved for what cannot be undone. The consequence sits next to the butt
 A reference sheet for design review.
 
 <!-- example: button/all-variants -->
+
+### Variants and shortcuts
+
+Tertiary is a tinted button for repeated actions on a surface. Destructive stays quiet until pressed. Shortcuts sit inside the button.
+
+<!-- example: button/shortcuts -->
 
 ## Choosing a variant
 
@@ -114,8 +120,8 @@ A single element. While loading, an `aria-hidden` spinner is added before the la
 
 | Part | Prop | Values (default) | Note |
 | --- | --- | --- | --- |
-| Button | `variant` | `primary` \| `secondary` \| `ghost` \| `destructive` (`'primary'`) | Visual weight |
-| Button | `size` | `sm` \| `md` \| `lg` (`'md'`) | 32, 36 or 44px tall |
+| Button | `variant` | `'primary' \| 'secondary' \| 'tertiary' \| 'ghost' \| 'destructive'` (`'primary'`) | `destructive` is a quiet button with red text |
+| Button | `size` | `sm` \| `md` \| `lg` (`'md'`) | 28, 32 or 40px tall (44px on touch) |
 | Button | `loading` | `boolean` (`false`) | Sets `aria-busy`, blocks presses, keeps focus |
 | Button | `disabled` | `boolean` (`false`) | Removes it from the tab order unless loading |
 | Button | `focusableWhenDisabled` | `boolean` | Overridden by `loading`; do not set it |
@@ -127,6 +133,7 @@ A single element. While loading, an `aria-hidden` spinner is added before the la
 | Button | `iconEnd` | `ReactNode` | After the label |
 | Button | `iconOnly` | `boolean` (`false`) | Square, icon from `iconStart`; needs `aria-label` |
 | Button | `fullWidth` | `boolean` (`false`) | Fills the container |
+| Button | `shortcut` | `string[]` | Keys after the label; hidden on touch |
 
 ## Keyboard
 

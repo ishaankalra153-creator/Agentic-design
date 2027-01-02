@@ -35,6 +35,12 @@ The error sits with the box and is read with it.
 
 <!-- example: checkbox/consent -->
 
+### Settings rows
+
+With the box at the end, labels line up and read as a list of settings.
+
+<!-- example: checkbox/settings -->
+
 ## Choosing a variant
 
 | Option | Use it when |
@@ -117,6 +123,8 @@ label
 | Checkbox | `description` | `ReactNode` | Detail under the label |
 | Checkbox | `variant` | `'default' \| 'card'` (`'default'`) | Bordered selectable row |
 | Checkbox | `error` | `ReactNode` | Marks invalid and explains why |
+| Checkbox | `side` | `'start' \| 'end'` (`'start'`) | `end` for settings rows |
+| Checkbox | `hint` | `ReactNode` | Short note at the end of the label |
 
 ## Keyboard
 

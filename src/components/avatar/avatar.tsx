@@ -1,4 +1,5 @@
 import { Avatar as BaseAvatar } from '@base-ui/react/avatar';
+import { useState, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import './avatar.css';
 
@@ -12,17 +13,25 @@ export type AvatarProps = {
   shape?: 'circle' | 'square';
   /** Presence dot. It is added to the accessible name. */
   status?: 'online' | 'away' | 'busy' | 'offline';
+  /** Shown instead of initials, for things without a name to shorten. */
+  icon?: ReactNode;
+  /** Colours the fallback from the name, so each person keeps the same tint everywhere. */
+  tinted?: boolean;
   className?: string;
 };
+
+const hues = ['violet', 'sky', 'teal', 'plum', 'crimson'];
+const hueOf = (name: string) => hues[[...name].reduce((sum, char) => sum + char.charCodeAt(0), 0) % hues.length];
 
 const initials = (name: string) =>
   name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase() ?? '').join('');
 
-export function Avatar({ name, src, size = 'md', shape = 'circle', status, className }: AvatarProps) {
+export function Avatar({ name, src, size = 'md', shape = 'circle', status, icon, tinted, className }: AvatarProps) {
+  const [loading, setLoading] = useState(false);
   return (
-    <BaseAvatar.Root className={cx('ds-avatar', className)} data-size={size} data-shape={shape} role="img" aria-label={status ? `${name}, ${status}` : name}>
-      {src && <BaseAvatar.Image className="ds-avatar-image" src={src} alt="" />}
-      <BaseAvatar.Fallback aria-hidden="true">{initials(name)}</BaseAvatar.Fallback>
+    <BaseAvatar.Root className={cx('ds-avatar', className)} data-size={size} data-shape={shape} data-hue={tinted ? hueOf(name) : undefined} data-loading={loading || undefined} role="img" aria-label={status ? `${name}, ${status}` : name}>
+      {src && <BaseAvatar.Image className="ds-avatar-image" src={src} alt="" onLoadingStatusChange={(next) => setLoading(next === 'loading')} />}
+      <BaseAvatar.Fallback aria-hidden="true">{icon ?? initials(name)}</BaseAvatar.Fallback>
       {status && <span className="ds-avatar-status" data-status={status} aria-hidden="true" />}
     </BaseAvatar.Root>
   );

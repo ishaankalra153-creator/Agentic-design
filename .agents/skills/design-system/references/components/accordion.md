@@ -22,6 +22,12 @@ Titles must let people choose without opening. `meta` answers the question at a 
 
 <!-- example: accordion/policy -->
 
+### Variants, sides and indicators
+
+`separate` gives each question its own block. `plain` with a leading indicator suits long documentation.
+
+<!-- example: accordion/variants -->
+
 ## Choosing a variant
 
 | Option | Use it when |
@@ -95,6 +101,10 @@ Accordion.Root
 | Accordion | `onValueChange` | `(value: string[]) => void` |  |
 | Accordion | `className` | `string` |  |
 | AccordionItem | `meta` | `ReactNode` | Short value at the end of the trigger |
+| Accordion | `variant` | `'joined' \| 'separate' \| 'plain'` (`'joined'`) |  |
+| Accordion | `size` | `'sm' \| 'md'` (`'md'`) |  |
+| Accordion | `side` | `'start' \| 'end'` (`'end'`) | Where the indicator sits |
+| Accordion | `indicator` | `'chevron' \| 'plus'` (`'chevron'`) |  |
 
 ## Keyboard
 

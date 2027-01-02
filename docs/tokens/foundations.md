@@ -4,7 +4,7 @@ Exact values are in the [reference](reference.md).
 
 | Foundation | Scale | Guidance |
 | --- | --- | --- |
-| Colour | neutral, blue, red, green, amber; 50 to 950 | Use semantic roles only |
+| Colour | neutral, pink, blue, red, green, amber, plus five categorical hues (violet, sky, teal, plum, crimson); 50 to 950 | Use semantic roles only |
 | Typeface | Geist; Geist Mono for code | `font.family.sans`, `font.family.mono` |
 | Type styles | display 48, heading-lg 32, heading-md 24, title 18, body-lg 16, body 14, label 14, caption 12, code 13 | Use a whole style, not loose sizes |
 | Weight | 400, 500, 600, 700 | 500 for labels, 600 for headings |

@@ -6,7 +6,7 @@
 flowchart LR
   accTitle: Token tiers
   accDescr: Primitive tokens feed semantic tokens, which feed component tokens, which style components
-  P["Primitive<br/>raw values<br/>color.blue.600"] --> S["Semantic<br/>intent<br/>color.bg.primary.rest"] --> C["Component<br/>usage<br/>button.primary.bg.rest"] --> UI["Component CSS"]
+  P["Primitive<br/>raw values<br/>color.pink.600"] --> S["Semantic<br/>intent<br/>color.bg.primary.rest"] --> C["Component<br/>usage<br/>button.primary.bg.rest"] --> UI["Component CSS"]
 ```
 
 | Tier | Answers | May reference | Lives in |
@@ -31,16 +31,16 @@ Rules 1 to 3 are enforced by `npm run validate`. Rule 4 needs a CSS linter, to b
 ```mermaid
 flowchart TD
   accTitle: One token chain
-  accDescr: The primary button background resolves to a different blue in light and dark
+  accDescr: The primary button background resolves to a different pink in light and dark
   A["button.primary.bg.rest"] --> B["color.bg.primary.rest"]
-  B -->|light| L["color.blue.600"]
-  B -->|dark| D["color.blue.400"]
+  B -->|light| L["color.pink.600"]
+  B -->|dark| D["color.pink.400"]
 ```
 
 ```css
 --ds-button-primary-bg-rest: var(--ds-color-bg-primary-rest);
---ds-color-bg-primary-rest: var(--ds-ref-color-blue-600);
---ds-ref-color-blue-600: oklch(...);
+--ds-color-bg-primary-rest: var(--ds-ref-color-pink-600);
+--ds-ref-color-pink-600: oklch(...);
 ```
 
 The build keeps references as `var()` chains, so a theme swap happens in the browser.
@@ -63,6 +63,6 @@ Custom properties resolve where they are declared. Component tokens are therefor
 
 | Decision | Why | To change |
 | --- | --- | --- |
-| Blue is primary | Clear action colour; no brand colour was specified | Repoint the `primary` tokens |
+| Pink is primary | A recognisable brand hue, kept apart from destructive red | Repoint the `primary` tokens |
 | OKLCH colour | Even perceived lightness across ramps | Needs a modern browser |
 | No dependencies in the build | Small and readable | Adopt Style Dictionary when a second platform appears |

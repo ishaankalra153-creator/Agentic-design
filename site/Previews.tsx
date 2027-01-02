@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import {
   Accordion, Alert, Avatar, Badge, Breadcrumb, Button, Checkbox, Combobox, EmptyState, Input, NumberField, Pagination, Progress, RadioGroup,
   SegmentedControl, Skeleton, Slider, Switch, Textarea, ToggleGroup,
-  Fab,
+  Fab, ButtonGroup, Kbd, OTPInput, Spinner, Steps,
 } from '../src';
 import { PlusIcon } from '../src/utils/icons';
 
@@ -10,10 +10,17 @@ const noop = () => {};
 
 /** Small, inert renderings for the component index. */
 export const previews: Record<string, ReactNode> = {
+  'button-group': <ButtonGroup label="Pages"><Button variant="secondary">Back</Button><Button variant="secondary">2 of 9</Button><Button variant="secondary">Next</Button></ButtonGroup>,
+  kbd: <div className="row"><Kbd keys={['⌘', 'K']} /><Kbd>Esc</Kbd><Kbd>↵</Kbd></div>,
+  spinner: <div className="row"><Spinner size="sm" /><Spinner size="md" /><Spinner size="lg" /></div>,
+  'otp-input': <OTPInput label="Code" length={4} size="sm" defaultValue="48" />,
+  command: <div className="mini mini-panel mini-menu"><span data-on>Create issue</span><span>Go to inbox</span><span>Invite teammate</span></div>,
+  'code-block': <div className="mini mini-panel"><code>npm install agentic-design</code></div>,
+  steps: <div className="mini"><Steps items={[{ title: 'Trip' }, { title: 'Payment' }]} current={1} /></div>,
   accordion: <Accordion defaultValue={['a']} items={[{ value: 'a', title: 'Baggage', content: '1 × 23 kg.' }, { value: 'b', title: 'Changes', content: '' }]} />,
   alert: <Alert variant="success" title="All 6 tickets issued" />,
   avatar: <div className="row"><Avatar name="Priya Raman" size="sm" /><Avatar name="Marcus Chen" /><Avatar name="Elena Voss" size="lg" /></div>,
-  badge: <div className="row"><Badge variant="success" dot>Done</Badge><Badge variant="warning" dot>In review</Badge><Badge appearance="outline">Bug</Badge></div>,
+  badge: <div className="row"><Badge variant="success">Passed</Badge><Badge variant="violet">Research</Badge><Badge appearance="dashed">Draft</Badge></div>,
   button: <div className="row"><Button>New issue</Button><Button variant="secondary">Filter</Button></div>,
   card: <div className="mini mini-card"><strong>Flex · $742</strong><span>Direct, one free change.</span></div>,
   checkbox: <div className="mini"><Checkbox label="Taxi · $34" checked onCheckedChange={noop} /><Checkbox label="Dinner · $218" /></div>,

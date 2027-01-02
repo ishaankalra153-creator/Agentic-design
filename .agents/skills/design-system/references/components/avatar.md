@@ -34,6 +34,12 @@ Circles are people. Squares are workspaces and companies. Initials stand in when
 
 <!-- example: avatar/sizes -->
 
+### Tints and icon fallbacks
+
+`tinted` gives each name a stable colour, which helps people scan a list without photos.
+
+<!-- example: avatar/tinted -->
+
 ## Choosing a variant
 
 | Option | Use it when |
@@ -103,6 +109,8 @@ Avatar.Root (role="img")
 | AvatarGroup | `people` | `{ name, src? }[]` **required** | Who is shown |
 | AvatarGroup | `max` | `number` (`4`) | Slots before +N |
 | AvatarGroup | `label` | `string` **required** | Names the group |
+| Avatar | `icon` | `ReactNode` | Replaces initials |
+| Avatar | `tinted` | `boolean` | Colour seeded from the name |
 
 ## Keyboard
 

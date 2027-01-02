@@ -16,9 +16,24 @@
 .ds-badge-icon { display: inline-flex; flex: none; }
 .ds-badge-icon svg { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); }
 .ds-badge-dot { flex: none; }
-.ds-badge[data-appearance="outline"] { background: var(--ds-color-bg-neutral-rest); box-shadow: inset 0 0 0 var(--ds-border-width-default) var(--ds-badge-outline-border-rest); }
+.ds-badge[data-appearance="outline"] { background: transparent; box-shadow: inset 0 0 0 var(--ds-border-width-default) var(--ds-badge-outline-border-rest); }
 .ds-badge[data-appearance="solid"][data-variant="neutral"] { background: var(--ds-badge-solid-neutral-bg-rest); color: var(--ds-badge-solid-neutral-fg-rest); }
 .ds-badge[data-appearance="solid"][data-variant="primary"] { background: var(--ds-badge-solid-primary-bg-rest); color: var(--ds-badge-solid-primary-fg-rest); }
 .ds-badge[data-appearance="solid"][data-variant="success"] { background: var(--ds-badge-solid-success-bg-rest); color: var(--ds-badge-solid-success-fg-rest); }
 .ds-badge[data-appearance="solid"][data-variant="warning"] { background: var(--ds-badge-solid-warning-bg-rest); color: var(--ds-badge-solid-warning-fg-rest); }
 .ds-badge[data-appearance="solid"][data-variant="destructive"] { background: var(--ds-badge-solid-destructive-bg-rest); color: var(--ds-badge-solid-destructive-fg-rest); }
+.ds-badge[data-variant="info"] { background: var(--ds-badge-info-bg-rest); color: var(--ds-badge-info-fg-rest); }
+.ds-badge[data-variant="violet"] { background: var(--ds-badge-violet-bg-rest); color: var(--ds-badge-violet-fg-rest); }
+.ds-badge[data-variant="sky"] { background: var(--ds-badge-sky-bg-rest); color: var(--ds-badge-sky-fg-rest); }
+.ds-badge[data-variant="teal"] { background: var(--ds-badge-teal-bg-rest); color: var(--ds-badge-teal-fg-rest); }
+.ds-badge[data-variant="plum"] { background: var(--ds-badge-plum-bg-rest); color: var(--ds-badge-plum-fg-rest); }
+.ds-badge[data-variant="crimson"] { background: var(--ds-badge-crimson-bg-rest); color: var(--ds-badge-crimson-fg-rest); }
+/* Surface and outline keep the ink neutral and leave the tone to the icon. */
+.ds-badge[data-appearance="surface"] { background: var(--ds-color-bg-surface-rest); box-shadow: var(--ds-shadow-control); }
+.ds-badge[data-appearance="surface"] .ds-badge-label, .ds-badge[data-appearance="outline"] .ds-badge-label { color: var(--ds-color-fg-neutral-rest); }
+.ds-badge[data-appearance="dashed"] { background: transparent; border: var(--ds-border-width-default) dashed color-mix(in oklab, currentColor 45%, transparent); }
+.ds-badge[data-size="inline"] { height: auto; padding: 0 var(--ds-space-inset-xs); font-size: 0.875em; line-height: 1.45; vertical-align: baseline; }
+.ds-badge[data-icon-only] { justify-content: center; width: var(--ds-badge-height-md); padding: 0; }
+.ds-badge[data-icon-only][data-size="sm"] { width: var(--ds-badge-height-sm); }
+.ds-badge[data-size="sm"] .ds-badge-icon svg { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); }
+.ds-badge-icon svg { width: 0.875rem; height: 0.875rem; }

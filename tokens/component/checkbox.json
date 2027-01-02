@@ -15,7 +15,7 @@
       "$value": "{size.toggle.box}"
     },
     "radius": {
-      "$value": "{radius.thumb}"
+      "$value": "{radius.indicator}"
     },
     "border-width": {
       "$value": "{border-width.default}"

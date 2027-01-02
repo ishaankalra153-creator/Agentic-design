@@ -6,7 +6,7 @@ A token is a named design decision. Components read names, never values, so one 
 
 | Tier | Answers | Example | Lives in | Who edits it |
 | --- | --- | --- | --- | --- |
-| Primitive | What values exist? | `color.blue.600` | `tokens/primitive/` | System maintainers, rarely |
+| Primitive | What values exist? | `color.pink.600` | `tokens/primitive/` | System maintainers, rarely |
 | Semantic | What is this value for? | `color.bg.primary.rest` | `tokens/semantic/` | Designers, when meaning or theme changes |
 | Component | Which decision does this part use? | `button.primary.bg.rest` | `tokens/component/` | Whoever builds the component |
 
@@ -30,7 +30,7 @@ A name is read from general to specific, so tokens sort and autocomplete in usef
 | --- | --- |
 | `canvas`, `surface`, `overlay`, `muted` | Depth: the page, what sits on it, what floats, what recedes |
 | `neutral` | Quiet chrome with no meaning of its own |
-| `primary` | The brand blue: the main action, selection, links and focus |
+| `primary` | The brand pink: the main action, selection, links and focus |
 | `secondary` | The action beside the main one |
 | `destructive`, `success`, `warning`, `info` | Status. Never decoration |
 | `inverse`, `solid` | Dark-on-light surfaces such as tooltips |

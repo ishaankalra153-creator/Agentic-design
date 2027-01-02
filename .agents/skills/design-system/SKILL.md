@@ -41,6 +41,13 @@ description: Use whenever building or reviewing UI with this design system - cho
 - [toast](references/components/toast.md): A short report on something that just happened, shown briefly in a corner.
 - [toggle-group](references/components/toggle-group.md): A row of buttons that stay pressed, for switching options on and off.
 - [tooltip](references/components/tooltip.md): A short label for a control, shown on hover and keyboard focus.
+- [button-group](references/components/button-group.md): Joins related buttons into one control.
+- [code-block](references/components/code-block.md): Code with copy, wrap, line marks and expand.
+- [command](references/components/command.md): A searchable list of actions and destinations in a modal.
+- [kbd](references/components/kbd.md): A keyboard key or shortcut.
+- [otp-input](references/components/otp-input.md): One box per character for a one-time code.
+- [spinner](references/components/spinner.md): A turning ring for waits of unknown length.
+- [steps](references/components/steps.md): Ordered steps, with or without progress.
 
 ## Mobile
 Set the platform with `PlatformProvider`. See [mobile overview](../../../docs/mobile.md).

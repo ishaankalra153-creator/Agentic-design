@@ -141,6 +141,20 @@
   "category": "Actions"
  },
  {
+  "path": "/components/button-group",
+  "title": "Button Group",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/button-group.md",
+  "category": "Actions"
+ },
+ {
+  "path": "/components/kbd",
+  "title": "Kbd",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/kbd.md",
+  "category": "Actions"
+ },
+ {
   "path": "/components/input",
   "title": "Input",
   "group": "Components",
@@ -211,6 +225,13 @@
   "category": "Forms"
  },
  {
+  "path": "/components/otp-input",
+  "title": "OTP Input",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/otp-input.md",
+  "category": "Forms"
+ },
+ {
   "path": "/components/dialog",
   "title": "Dialog",
   "group": "Components",
@@ -236,6 +257,13 @@
   "title": "Drawer",
   "group": "Components",
   "source": ".agents/skills/design-system/references/components/drawer.md",
+  "category": "Overlays"
+ },
+ {
+  "path": "/components/command",
+  "title": "Command",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/command.md",
   "category": "Overlays"
  },
  {
@@ -278,6 +306,13 @@
   "title": "Empty State",
   "group": "Components",
   "source": ".agents/skills/design-system/references/components/empty-state.md",
+  "category": "Feedback"
+ },
+ {
+  "path": "/components/spinner",
+  "title": "Spinner",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/spinner.md",
   "category": "Feedback"
  },
  {
@@ -327,6 +362,20 @@
   "title": "Table",
   "group": "Components",
   "source": ".agents/skills/design-system/references/components/table.md",
+  "category": "Data display"
+ },
+ {
+  "path": "/components/code-block",
+  "title": "Code Block",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/code-block.md",
+  "category": "Data display"
+ },
+ {
+  "path": "/components/steps",
+  "title": "Steps",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/steps.md",
   "category": "Data display"
  },
  {

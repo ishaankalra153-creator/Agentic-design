@@ -45,3 +45,21 @@ export const SuitcaseIcon = icon('M2.5 5.5h11V13h-11zM6 5.5V3h4v2.5');
 export const ChatIcon = icon('M2.5 3.5h11v7H8l-3 2.5v-2.5H2.5z');
 export const DownloadIcon = icon('M8 2.5V10M5 7.5L8 10l3-2.5M3 13h10');
 export const CopyIcon = icon('M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3');
+export const WrapIcon = icon('M2.5 3.5h11M2.5 8h9a2.25 2.25 0 010 4.5H8.5M10 11l-1.5 1.5L10 14M2.5 12.5H5');
+
+/** Solid status glyphs: they read at a glance in alerts and badges, where an outline would fade. */
+function solid(path: string) {
+  return function Icon(props: SVGProps<SVGSVGElement>) {
+    return (
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" className="ds-icon" {...props}>
+        <path fillRule="evenodd" clipRule="evenodd" d={path} />
+      </svg>
+    );
+  };
+}
+
+export const InfoSolidIcon = solid('M8 1.5a6.5 6.5 0 110 13 6.5 6.5 0 010-13zM7.25 7v4.25h1.5V7zM8 4.25a.9.9 0 100 1.8.9.9 0 000-1.8z');
+export const SuccessSolidIcon = solid('M8 1.5a6.5 6.5 0 110 13 6.5 6.5 0 010-13zm3.1 4.9L10.04 5.34 7 8.38 5.96 7.34 4.9 8.4 7 10.5z');
+export const WarningSolidIcon = solid('M6.7 2.4a1.5 1.5 0 012.6 0l5.1 9a1.5 1.5 0 01-1.3 2.25H2.9A1.5 1.5 0 011.6 11.4zM7.25 5.75v3.5h1.5v-3.5zM8 10.2a.9.9 0 100 1.8.9.9 0 000-1.8z');
+export const ErrorSolidIcon = solid('M5.3 1.5h5.4l3.8 3.8v5.4l-3.8 3.8H5.3l-3.8-3.8V5.3zM7.25 4.5v4.25h1.5V4.5zM8 9.9a.9.9 0 100 1.8.9.9 0 000-1.8z');
+export const NeutralSolidIcon = solid('M8 1.5a6.5 6.5 0 110 13 6.5 6.5 0 010-13zM5 7.25v1.5h6v-1.5z');

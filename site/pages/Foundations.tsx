@@ -103,7 +103,7 @@ function ColourPlay() {
 
 const ramps = () => (
   <div className="ramps">
-    {['neutral', 'blue', 'red', 'green', 'amber'].map((hue) => (
+    {['neutral', 'pink', 'blue', 'red', 'green', 'amber'].map((hue) => (
       <div className="ramp-row" key={hue}>
         <code>{hue}</code>
         <div className="ramp">

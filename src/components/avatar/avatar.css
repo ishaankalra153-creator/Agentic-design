@@ -18,5 +18,15 @@
 .ds-avatar-status[data-status="offline"] { background: var(--ds-avatar-status-offline-bg-rest); }
 .ds-avatar-group { display: inline-flex; flex: none; }
 .ds-avatar-group .ds-avatar { box-shadow: 0 0 0 var(--ds-border-width-focus) var(--ds-color-bg-surface-rest); }
-.ds-avatar-group .ds-avatar + .ds-avatar { margin-inline-start: calc(-1 * var(--ds-space-gap-xs)); }
+.ds-avatar-group .ds-avatar + .ds-avatar { margin-inline-start: calc(-0.5 * var(--ds-space-gap-xs)); }
 .ds-avatar-group .ds-avatar { background: var(--ds-color-bg-muted-rest); }
+.ds-avatar[data-hue="violet"], .ds-avatar-group .ds-avatar[data-hue="violet"] { background: var(--ds-color-bg-violet-subtle); color: var(--ds-color-fg-violet-text); }
+.ds-avatar[data-hue="sky"], .ds-avatar-group .ds-avatar[data-hue="sky"] { background: var(--ds-color-bg-sky-subtle); color: var(--ds-color-fg-sky-text); }
+.ds-avatar[data-hue="teal"], .ds-avatar-group .ds-avatar[data-hue="teal"] { background: var(--ds-color-bg-teal-subtle); color: var(--ds-color-fg-teal-text); }
+.ds-avatar[data-hue="plum"], .ds-avatar-group .ds-avatar[data-hue="plum"] { background: var(--ds-color-bg-plum-subtle); color: var(--ds-color-fg-plum-text); }
+.ds-avatar[data-hue="crimson"], .ds-avatar-group .ds-avatar[data-hue="crimson"] { background: var(--ds-color-bg-crimson-subtle); color: var(--ds-color-fg-crimson-text); }
+/* A slow sweep while a photo is on its way, so a slow network does not look like a missing person. */
+.ds-avatar[data-loading] { background-image: linear-gradient(100deg, transparent 30%, var(--ds-color-bg-surface-rest) 50%, transparent 70%); background-size: 300% 100%; animation: ds-avatar-shimmer 1.4s linear infinite; }
+.ds-avatar[data-loading] > :not(img, .ds-avatar-status) { visibility: hidden; }
+@keyframes ds-avatar-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .ds-avatar[data-loading] { animation: none; } }

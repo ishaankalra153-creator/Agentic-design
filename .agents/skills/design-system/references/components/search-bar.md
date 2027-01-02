@@ -43,7 +43,7 @@ Results update as people type; Cancel restores the screen.
 
 | Aspect | iOS | Android |
 | --- | --- | --- |
-| Shape | Rounded rectangle, 36px | Pill, 56dp |
+| Shape | Rounded rectangle, 32px | Pill, 56dp |
 | Leaving | Cancel beside the field | Back arrow inside it |
 
 ## Guidelines

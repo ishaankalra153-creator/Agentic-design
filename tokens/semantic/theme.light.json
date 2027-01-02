@@ -48,16 +48,16 @@
       },
       "primary": {
         "rest": {
-          "$value": "{color.blue.600}"
+          "$value": "{color.pink.600}"
         },
         "hover": {
-          "$value": "{color.blue.700}"
+          "$value": "{color.pink.700}"
         },
         "active": {
-          "$value": "{color.blue.800}"
+          "$value": "{color.pink.800}"
         },
         "subtle": {
-          "$value": "{color.blue.50}"
+          "$value": "{color.pink.50}"
         }
       },
       "secondary": {
@@ -124,6 +124,31 @@
         "active": {
           "$value": "{color.neutral.700}"
         }
+      },
+      "violet": {
+        "subtle": {
+          "$value": "{color.violet.50}"
+        }
+      },
+      "sky": {
+        "subtle": {
+          "$value": "{color.sky.50}"
+        }
+      },
+      "teal": {
+        "subtle": {
+          "$value": "{color.teal.50}"
+        }
+      },
+      "plum": {
+        "subtle": {
+          "$value": "{color.plum.50}"
+        }
+      },
+      "crimson": {
+        "subtle": {
+          "$value": "{color.crimson.50}"
+        }
       }
     },
     "fg": {
@@ -143,7 +168,7 @@
           "$value": "{color.white}"
         },
         "text": {
-          "$value": "{color.blue.700}"
+          "$value": "{color.pink.700}"
         }
       },
       "secondary": {
@@ -195,6 +220,31 @@
         "on": {
           "$value": "{color.neutral.50}"
         }
+      },
+      "violet": {
+        "text": {
+          "$value": "{color.violet.700}"
+        }
+      },
+      "sky": {
+        "text": {
+          "$value": "{color.sky.700}"
+        }
+      },
+      "teal": {
+        "text": {
+          "$value": "{color.teal.700}"
+        }
+      },
+      "plum": {
+        "text": {
+          "$value": "{color.plum.700}"
+        }
+      },
+      "crimson": {
+        "text": {
+          "$value": "{color.crimson.700}"
+        }
       }
     },
     "border": {
@@ -208,12 +258,12 @@
       },
       "focus": {
         "rest": {
-          "$value": "{color.blue.600}"
+          "$value": "{color.pink.600}"
         }
       },
       "primary": {
         "rest": {
-          "$value": "{color.blue.600}"
+          "$value": "{color.pink.600}"
         }
       },
       "destructive": {
