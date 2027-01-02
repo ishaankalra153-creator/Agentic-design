@@ -68,7 +68,7 @@ function Action({ action }: { action: MenuAction }) {
           <Content action={action} />
           <ChevronIcon className="ds-icon ds-menu-more" />
         </BaseMenu.SubmenuTrigger>
-        <Popup groups={[action.items]} align="start" sub />
+        <MenuPopup groups={[action.items]} align="start" sub />
       </BaseMenu.SubmenuRoot>
     );
   }
@@ -85,7 +85,7 @@ function Action({ action }: { action: MenuAction }) {
 }
 
 /** The popup shared by both menus and their submenus. Base UI's context menu reuses the menu parts. */
-function Popup({ groups, align, sub }: Required<Pick<MenuProps, 'groups'>> & { align?: MenuProps['align']; sub?: boolean }) {
+export function MenuPopup({ groups, align, sub }: Required<Pick<MenuProps, 'groups'>> & { align?: MenuProps['align']; sub?: boolean }) {
   return (
     <BaseMenu.Portal>
       {!sub && <BaseMenu.Backdrop className="ds-menu-backdrop" />}
@@ -117,7 +117,7 @@ export function Menu({ trigger, groups, align = 'start' }: MenuProps) {
   return (
     <BaseMenu.Root>
       <BaseMenu.Trigger render={trigger} />
-      <Popup groups={groups} align={align} />
+      <MenuPopup groups={groups} align={align} />
     </BaseMenu.Root>
   );
 }
@@ -133,7 +133,7 @@ export function ContextMenu({ children, groups }: ContextMenuProps) {
   return (
     <BaseContextMenu.Root>
       <BaseContextMenu.Trigger render={children} />
-      <Popup groups={groups} />
+      <MenuPopup groups={groups} />
     </BaseContextMenu.Root>
   );
 }

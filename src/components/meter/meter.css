@@ -1,0 +1,7 @@
+.ds-meter { display: flex; flex-direction: column; gap: var(--ds-space-gap-sm); width: 100%; }
+.ds-meter-head { display: flex; justify-content: space-between; gap: var(--ds-space-gap-md); }
+.ds-meter-value { color: var(--ds-color-fg-neutral-muted); font-variant-numeric: tabular-nums; }
+.ds-meter-track { display: block; height: 0.375rem; overflow: hidden; border-radius: var(--ds-radius-pill); background: var(--ds-color-bg-muted-rest); }
+.ds-meter-indicator { display: block; height: 100%; border-radius: var(--ds-radius-pill); background: var(--ds-color-bg-solid-rest); }
+.ds-meter[data-tone="warning"] .ds-meter-indicator { background: var(--ds-color-bg-warning-rest); }
+.ds-meter[data-tone="destructive"] .ds-meter-indicator { background: var(--ds-color-bg-destructive-rest); }

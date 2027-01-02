@@ -73,6 +73,16 @@ Set the platform with `PlatformProvider`. See [mobile overview](../../../docs/mo
 - [wheel-picker](references/components/wheel-picker.md)
 - [date-picker](references/components/date-picker.md)
 - [time-picker](references/components/time-picker.md)
+- [menubar](references/components/menubar.md): A row of menus for an application with many commands, as in a desktop editor.
+- [hover-card](references/components/hover-card.md): A preview of what a link leads to, shown on hover or keyboard focus.
+- [toolbar](references/components/toolbar.md): A set of related controls with one tab stop, moved through with arrow keys.
+- [meter](references/components/meter.md): A reading within a known range, such as storage or quota. Progress is for work under way.
+- [file-upload](references/components/file-upload.md): A drop zone with a real file input, a list of chosen files and clear limits.
+- [tag-input](references/components/tag-input.md): A field for a short list of free-text values, such as labels or email addresses.
+- [rating](references/components/rating.md): A score out of five: pick one, or show an average.
+- [stat](references/components/stat.md): A headline number with its label and how it changed.
+- [timeline](references/components/timeline.md): Events in order, such as an order history or an activity feed.
+- [description-list](references/components/description-list.md): Labelled facts about one thing, such as a booking or an invoice.
 
 ## Foundations
 - [color](references/foundations/color.md)

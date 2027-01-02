@@ -1,3 +1,7 @@
+import ArrowTrendingUpMicro from '@heroicons/react/16/solid/ArrowTrendingUpIcon';
+import ArrowTrendingUpLine from '@heroicons/react/24/outline/ArrowTrendingUpIcon';
+import ArrowTrendingDownMicro from '@heroicons/react/16/solid/ArrowTrendingDownIcon';
+import ArrowTrendingDownLine from '@heroicons/react/24/outline/ArrowTrendingDownIcon';
 import SunMicro from '@heroicons/react/16/solid/SunIcon';
 import SunLine from '@heroicons/react/24/outline/SunIcon';
 import HomeModernMicro from '@heroicons/react/16/solid/HomeModernIcon';
@@ -195,3 +199,6 @@ export const SuccessFilledIcon = (props: SVGProps<SVGSVGElement>) => <CheckCircl
 export const ErrorFilledIcon = (props: SVGProps<SVGSVGElement>) => <ExclamationCircleFilled aria-hidden="true" {...props} />;
 export const WarningFilledIcon = (props: SVGProps<SVGSVGElement>) => <ExclamationTriangleFilled aria-hidden="true" {...props} />;
 export const InfoFilledIcon = (props: SVGProps<SVGSVGElement>) => <InformationCircleFilled aria-hidden="true" {...props} />;
+export const UploadIcon = icon(ArrowUpTrayMicro, ArrowUpTrayLine);
+export const TrendUpIcon = icon(ArrowTrendingUpMicro, ArrowTrendingUpLine);
+export const TrendDownIcon = icon(ArrowTrendingDownMicro, ArrowTrendingDownLine);

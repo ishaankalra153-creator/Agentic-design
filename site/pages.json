@@ -162,6 +162,20 @@
   "category": "Actions"
  },
  {
+  "path": "/components/menubar",
+  "title": "Menubar",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/menubar.md",
+  "category": "Actions"
+ },
+ {
+  "path": "/components/toolbar",
+  "title": "Toolbar",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/toolbar.md",
+  "category": "Actions"
+ },
+ {
   "path": "/components/input",
   "title": "Input",
   "group": "Components",
@@ -271,6 +285,13 @@
   "title": "Command",
   "group": "Components",
   "source": ".agents/skills/design-system/references/components/command.md",
+  "category": "Overlays"
+ },
+ {
+  "path": "/components/hover-card",
+  "title": "Hover Card",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/hover-card.md",
   "category": "Overlays"
  },
  {
@@ -414,6 +435,27 @@
   "category": "Data display"
  },
  {
+  "path": "/components/stat",
+  "title": "Stat",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/stat.md",
+  "category": "Data display"
+ },
+ {
+  "path": "/components/timeline",
+  "title": "Timeline",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/timeline.md",
+  "category": "Data display"
+ },
+ {
+  "path": "/components/description-list",
+  "title": "Description List",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/description-list.md",
+  "category": "Data display"
+ },
+ {
   "path": "/components/collapsible",
   "title": "Collapsible",
   "group": "Components",
@@ -432,6 +474,27 @@
   "title": "Color picker",
   "group": "Components",
   "source": ".agents/skills/design-system/references/components/color-picker.md",
+  "category": "Forms"
+ },
+ {
+  "path": "/components/file-upload",
+  "title": "File Upload",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/file-upload.md",
+  "category": "Forms"
+ },
+ {
+  "path": "/components/tag-input",
+  "title": "Tag Input",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/tag-input.md",
+  "category": "Forms"
+ },
+ {
+  "path": "/components/rating",
+  "title": "Rating",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/rating.md",
   "category": "Forms"
  },
  {
@@ -522,6 +585,13 @@
   "title": "Snackbar",
   "group": "Mobile",
   "source": ".agents/skills/design-system/references/components/snackbar.md",
+  "category": "Feedback"
+ },
+ {
+  "path": "/components/meter",
+  "title": "Meter",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/meter.md",
   "category": "Feedback"
  },
  {

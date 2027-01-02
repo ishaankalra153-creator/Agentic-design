@@ -2,7 +2,7 @@
 
 Foundation-first design system: design tokens first, Base UI components second.
 
-Thirty components on Base UI, a documentation site that renders them, and guidance files for coding agents.
+Seventy components on Base UI, a documentation site that renders them, and guidance files for coding agents.
 
 Accordion, Alert, Avatar, Badge, Button, Card, Checkbox, Dialog, Input, Menu, Popover, Radio Group, Segmented Control, Select, Slider, Switch, Tabs, Textarea, Toast, Tooltip.
 

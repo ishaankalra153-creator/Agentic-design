@@ -1,0 +1,5 @@
+.ds-hover-card-trigger { color: inherit; font-weight: var(--ds-typography-label-font-weight); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-color: var(--ds-color-border-neutral-strong); }
+.ds-hover-card-positioner { z-index: var(--ds-menu-popup-layer); }
+.ds-hover-card { box-sizing: border-box; width: min(18rem, var(--available-width)); padding: var(--ds-space-inset-md); border-radius: var(--ds-radius-surface); background: var(--ds-color-bg-overlay-rest); color: var(--ds-color-fg-neutral-rest); box-shadow: var(--ds-shadow-overlay); transform-origin: var(--transform-origin); transition: opacity var(--ds-motion-duration-enter) var(--ds-motion-easing-enter), transform var(--ds-motion-duration-enter) var(--ds-motion-easing-enter); }
+.ds-hover-card:is([data-starting-style], [data-ending-style]) { opacity: var(--ds-opacity-hidden); transform: scale(var(--ds-motion-scale-enter)); }
+@media (prefers-reduced-motion: reduce) { .ds-hover-card { transform: none; } }
