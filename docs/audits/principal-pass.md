@@ -7,7 +7,7 @@
 | Airbnb | Live mobile site at 375px: home, search sheet, date step, results, filters, listing | Signed out, so wishlists, inbox and booking were not seen |
 | Airbnb, signed in | The desktop home page, view only | Applied to Explore: denser photo grid, title then muted place and price with rating. Wishlists, inbox, trips and booking were not seen |
 | Mintlify | Live site in dark: surfaces, text, strokes, type scale, table, switch, toast | Public pages only |
-| Linear | **Not re-inspected in this pass.** The in-app browser showed its sign-in page | Linear-inspired choices rest on earlier study and general product knowledge |
+| Linear | Signed in, in the owner's browser, view only: the Inbox screen (desktop, dark) | Applied to Inbox: sidebar on the canvas with the work in an inset bordered panel, two-line rows with the time at the end of the preview line, a plain "No notification selected" empty state. Issues, issue detail, Projects and the command menu were not seen, so choices there rest on earlier study and general product knowledge |
 
 ## Findings carried into the system
 
