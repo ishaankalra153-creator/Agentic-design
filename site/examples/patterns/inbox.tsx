@@ -66,7 +66,7 @@ export default function Inbox() {
         <ListRow
             key={t.id}
             leading={<span className="ib-who" data-unread={t.unread || undefined}><Avatar name={t.from} /></span>}
-            title={<span className="ib-title" data-unread={t.unread || undefined}>{t.unread && <span className="ib-sr">Unread: </span>}{t.subject}</span>}
+            title={<span className="ib-title" data-unread={t.unread || undefined} data-current={(!compact && t.id === openId) || undefined}>{t.unread && <span className="ib-sr">Unread: </span>}{t.subject}</span>}
             subtitle={`${t.from} · ${t.at}`}
             onPress={() => show(t.id)}
             actions={compact ? [
