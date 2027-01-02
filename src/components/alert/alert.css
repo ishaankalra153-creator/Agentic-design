@@ -32,7 +32,7 @@
 /* On phones: buttons share the width at a touch height, and the dismiss target is 44px without growing the alert. */
 @media (max-width: 39.99rem) {
   .ds-alert-actions { gap: var(--ds-space-gap-sm); margin-top: var(--ds-space-gap-sm); }
-  .ds-alert-actions > .ds-button { flex: 1; min-height: 2.5rem; }
+  .ds-alert-actions > .ds-button { flex: 1; min-height: var(--ds-size-control-lg); }
   .ds-alert-dismiss { position: relative; }
   .ds-alert-dismiss::after { content: ""; position: absolute; inset: calc((var(--ds-size-control-sm) - 2.75rem) / 2); }
 }

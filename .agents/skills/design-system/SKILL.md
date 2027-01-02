@@ -1,14 +1,55 @@
 ---
 name: design-system
-description: Use whenever building or reviewing UI with this design system - choosing or using a component, styling, adding tokens, or checking accessibility, motion or responsive behaviour.
+description: Use whenever building or reviewing UI with this design system (the agentic-design package) - choosing or using a component, laying out a screen, styling, adding tokens or components, integrating it into another project, or checking accessibility, motion or responsive behaviour.
 ---
 
 # Design system skill
 
-1. Pick the mode: **Implement** (write UI), **Review** (report only, change nothing), **Extend** (add tokens or components).
-2. Load only the references the task touches.
+## How to work
+
+1. Pick the mode: **Implement** (write UI), **Review** (report only, change nothing), **Extend** (add tokens or components), **Integrate** (use it in another project).
+2. Read only what the task needs, using the table below.
 3. Use existing components and tokens. Do not re-create one.
-4. Finish with `npm run check`.
+4. In this repository, finish with `npm run check`.
+
+| Task | Read |
+| --- | --- |
+| Which component? | [choosing](references/guidelines/choosing-components.md) |
+| One component's props, states, keyboard and limits | `references/components/<name>.md` |
+| All components as data | [manifest.json](manifest.json) |
+| Sizes, spacing, corners, alignment | [geometry](references/foundations/geometry.md) |
+| A whole screen | the closest file under Patterns |
+| Change or add a component | [extending](references/guidelines/extending.md) |
+| Another project | [integration](references/guidelines/integration.md) |
+
+## Architecture
+
+```
+tokens/primitive  ->  tokens/semantic  ->  tokens/component   (DTCG JSON)
+                               |
+                        dist/tokens.css                       (generated, never edit)
+                               |
+src/components/<name>/{<name>.tsx, <name>.css, index.ts}      (Base UI behaviour)
+                               |
+src/index.ts                                                  (the only public entry)
+```
+
+Component CSS reads semantic or component tokens, never primitives. Themes switch with `data-theme`.
+
+## Always
+
+- Import from the package entry, not from a component file.
+- Colours, spacing, radii, shadows, type, motion and layers come from tokens.
+- One primary button per view.
+- Every control has an accessible name; state is never shown by colour alone.
+- Check light, dark and a 375px touch screen.
+
+## Never
+
+- Restyle `.ds-*` classes from outside the component.
+- Hand-draw icons or use text characters as icons.
+- Write a z-index number or `transition: all`.
+- Weaken a check to make it pass.
 
 ## Components
 - [accordion](references/components/accordion.md): Shows headings and reveals their content on demand, in place.
@@ -28,6 +69,7 @@ description: Use whenever building or reviewing UI with this design system - cho
 - [number-field](references/components/number-field.md): A numeric input with buttons to step the value, and locale-aware formatting.
 - [pagination](references/components/pagination.md): Moves through a list that is split into pages.
 - [popover](references/components/popover.md): A small non-modal panel anchored to the control that opened it.
+- [filter-chip](references/components/filter-chip.md): A pill that switches a filter on, or shows an applied one with a remove button.
 - [progress](references/components/progress.md): Shows how far a task has got, or that it is still running.
 - [radio-group](references/components/radio-group.md): Exactly one choice from a short list, with every option visible.
 - [segmented-control](references/components/segmented-control.md): Picks one of a few options that change how the same content is shown.
@@ -73,9 +115,20 @@ Set the platform with `PlatformProvider`. See [mobile overview](../../../docs/mo
 - [wheel-picker](references/components/wheel-picker.md)
 - [date-picker](references/components/date-picker.md)
 - [time-picker](references/components/time-picker.md)
+- [menubar](references/components/menubar.md): A row of menus for an application with many commands, as in a desktop editor.
+- [hover-card](references/components/hover-card.md): A preview of what a link leads to, shown on hover or keyboard focus.
+- [toolbar](references/components/toolbar.md): A set of related controls with one tab stop, moved through with arrow keys.
+- [meter](references/components/meter.md): A reading within a known range, such as storage or quota. Progress is for work under way.
+- [file-upload](references/components/file-upload.md): A drop zone with a real file input, a list of chosen files and clear limits.
+- [tag-input](references/components/tag-input.md): A field for a short list of free-text values, such as labels or email addresses.
+- [rating](references/components/rating.md): A score out of five: pick one, or show an average.
+- [stat](references/components/stat.md): A headline number with its label and how it changed.
+- [timeline](references/components/timeline.md): Events in order, such as an order history or an activity feed.
+- [description-list](references/components/description-list.md): Labelled facts about one thing, such as a booking or an invoice.
 
 ## Foundations
 - [color](references/foundations/color.md)
+- [geometry](references/foundations/geometry.md)
 - [icons](references/foundations/icons.md)
 - [interaction](references/foundations/interaction.md)
 - [focus](references/foundations/focus.md)
@@ -109,6 +162,9 @@ Complete screens. Start from one before composing your own.
 - [what earns a place](references/patterns/overview.md)
 
 ## Guidelines
+- [choosing components](references/guidelines/choosing-components.md)
+- [integration](references/guidelines/integration.md)
+- [extending](references/guidelines/extending.md)
 - [accessibility](references/guidelines/accessibility.md)
 - [forms](references/guidelines/forms.md)
 - [overlays](references/guidelines/overlays.md)
@@ -118,6 +174,4 @@ Complete screens. Start from one before composing your own.
 ## Tokens
 Read [naming](../../../docs/tokens/naming.md) and [extending](../../../docs/tokens/extending.md). Token categories are covered by the foundation files above.
 
-## Extending
-- A new component needs: folder in `src/components`, token file, reference file here, examples in `site/examples/<name>`, a playground in `site/playgrounds.tsx`, entry in `site/pages.json`.
-- If no rule covers a case, say so and propose one. Do not turn a single example into a rule without a person agreeing.
+If no rule covers a case, say so and propose one. Do not turn a single example into a rule without a person agreeing.

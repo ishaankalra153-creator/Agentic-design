@@ -1,0 +1,18 @@
+.ds-file-upload { display: flex; flex-direction: column; gap: var(--ds-space-gap-sm); width: 100%; }
+.ds-file-upload-zone { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--ds-space-gap-xs); padding: var(--ds-space-inset-xl) var(--ds-space-inset-md); border: var(--ds-border-width-default) dashed var(--ds-color-border-neutral-strong); border-radius: var(--ds-radius-surface); text-align: center; cursor: pointer; }
+.ds-file-upload-zone > svg { width: var(--ds-size-icon-xl); height: var(--ds-size-icon-xl); color: var(--ds-color-fg-neutral-muted); }
+.ds-file-upload-zone input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: inherit; }
+.ds-file-upload-zone:focus-within { box-shadow: var(--ds-shadow-focus); }
+.ds-file-upload-zone[data-over] { background: var(--ds-color-bg-muted-rest); }
+@media (hover: hover) { .ds-file-upload-zone:hover { background: var(--ds-color-bg-muted-subtle); } }
+.ds-file-upload[data-disabled] .ds-file-upload-zone { opacity: var(--ds-opacity-disabled); cursor: not-allowed; }
+.ds-file-upload-hint { color: var(--ds-color-fg-neutral-muted); }
+.ds-file-upload-error { margin: 0; color: var(--ds-color-fg-destructive-text); }
+.ds-file-upload-list { display: flex; flex-direction: column; gap: var(--ds-space-gap-xs); margin: 0; padding: 0; list-style: none; }
+.ds-file-upload-list li { display: flex; align-items: center; gap: var(--ds-space-gap-sm); box-sizing: border-box; min-height: var(--ds-size-control-lg); padding-inline: var(--ds-space-inset-sm) calc(var(--ds-space-gap-xs) - var(--ds-border-width-default)); border: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); border-radius: var(--ds-radius-control); }
+.ds-file-upload-list li > svg { flex: none; width: var(--ds-size-icon-md); height: var(--ds-size-icon-md); color: var(--ds-color-fg-neutral-muted); }
+.ds-file-upload-list span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-file-upload-list small { color: var(--ds-color-fg-neutral-muted); font-size: var(--ds-typography-meta-font-size); }
+.ds-file-upload-list button { display: grid; place-items: center; width: var(--ds-size-control-md); height: var(--ds-size-control-md); border: 0; border-radius: var(--ds-radius-thumb); background: none; color: var(--ds-color-fg-neutral-muted); cursor: pointer; }
+.ds-file-upload-list button svg { width: var(--ds-size-icon-md); height: var(--ds-size-icon-md); }
+@media (pointer: coarse) { .ds-file-upload-list button { width: var(--ds-size-mobile-touch-ios); height: var(--ds-size-mobile-touch-ios); } }

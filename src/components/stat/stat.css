@@ -1,0 +1,9 @@
+.ds-stat-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--ds-border-width-default); width: 100%; margin: 0; overflow: hidden; border: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); border-radius: var(--ds-radius-surface); background: var(--ds-color-border-neutral-subtle); }
+.ds-stat { display: flex; flex-direction: column; gap: var(--ds-space-gap-xs); min-width: 0; padding: var(--ds-space-inset-md); background: var(--ds-color-bg-surface-rest); }
+.ds-stat dt { color: var(--ds-color-fg-neutral-muted); }
+.ds-stat dd { margin: 0; }
+.ds-stat-value { font-variant-numeric: tabular-nums; }
+.ds-stat-change { display: flex; align-items: center; gap: var(--ds-space-gap-xs); color: var(--ds-color-fg-neutral-muted); }
+.ds-stat-change svg { flex: none; width: var(--ds-size-icon-md); height: var(--ds-size-icon-md); }
+.ds-stat-change[data-tone="good"] { color: var(--ds-color-fg-success-text); }
+.ds-stat-change[data-tone="bad"] { color: var(--ds-color-fg-destructive-text); }

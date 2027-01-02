@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import {
   Accordion, Alert, Avatar, Badge, Breadcrumb, Button, Checkbox, Combobox, EmptyState, Input, NumberField, Pagination, Progress, RadioGroup,
   SegmentedControl, Skeleton, Slider, Switch, Textarea, ToggleGroup,
+  DescriptionList, Menubar, Meter, Rating, Stat, StatGroup, TagInput, Timeline, Toolbar,
   Fab, ButtonGroup, Kbd, OTPInput, Spinner, Steps, Collapsible, Divider, Link, MiddleTruncate, Tree,
 } from '../src';
 import { PlusIcon } from '../src/utils/icons';
@@ -10,6 +11,16 @@ const noop = () => {};
 
 /** Small, inert renderings for the component index. */
 export const previews: Record<string, ReactNode> = {
+  menubar: <Menubar label="Preview" menus={[{ label: 'File', groups: [] }, { label: 'Edit', groups: [] }, { label: 'View', groups: [] }]} />,
+  'hover-card': <div className="mini mini-panel"><strong>Priya Raman</strong><span>Design lead · Mobile</span></div>,
+  toolbar: <Toolbar label="Preview" groups={[[{ label: 'Bold' }, { label: 'Italic' }], [{ label: 'Link' }]]} />,
+  meter: <Meter label="Storage" value={42} />,
+  'file-upload': <div className="mini mini-panel"><strong>Add receipts</strong><span>Drop files here</span></div>,
+  'tag-input': <TagInput label="Labels" defaultValue={['Bug', 'Design']} />,
+  rating: <Rating label="Score" value={4} readOnly />,
+  stat: <StatGroup><Stat label="Bookings" value="1,284" change="12% up" direction="up" tone="good" /></StatGroup>,
+  timeline: <Timeline label="Preview" items={[{ title: 'Requested', time: 'Mon' }, { title: 'Sent', time: 'Now', state: 'current' }]} />,
+  'description-list': <DescriptionList items={[{ term: 'Dates', value: '14–18 Feb' }, { term: 'Total', value: '€568' }]} />,
   tree: <div className="mini"><Tree label="Files" defaultExpanded={['g']} defaultSelected="q" items={[{ id: 'g', label: 'Guides', children: [{ id: 'q', label: 'quickstart.mdx' }] }]} /></div>,
   chart: <div className="mini mini-panel mini-bars"><span /><span /><span /><span /><span /></div>,
   'image-view': <div className="mini mini-panel"><svg className="mini-picture" viewBox="0 0 160 70" aria-hidden="true"><circle cx="118" cy="22" r="12" /><path d="M0 70L48 28l30 32 20-20 62 30z" /></svg></div>,

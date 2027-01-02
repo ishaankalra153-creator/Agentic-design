@@ -1,0 +1,5 @@
+.ds-menubar { display: inline-flex; max-width: 100%; overflow-x: auto; gap: var(--ds-space-gap-xs); padding: calc(var(--ds-space-gap-xs) - var(--ds-border-width-default)); border: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); border-radius: var(--ds-radius-surface); background: var(--ds-color-bg-surface-rest); }
+.ds-menubar-trigger { min-height: var(--ds-size-control-sm); padding-inline: var(--ds-space-inset-sm); border: 0; border-radius: var(--ds-radius-control); background: none; color: var(--ds-color-fg-neutral-rest); font-family: inherit; white-space: nowrap; cursor: pointer; }
+.ds-menubar-trigger[data-popup-open] { background: var(--ds-color-bg-muted-rest); }
+@media (hover: hover) { .ds-menubar-trigger:hover { background: var(--ds-color-bg-neutral-hover); } }
+@media (pointer: coarse) { .ds-menubar-trigger { min-height: var(--ds-size-mobile-touch-ios); } }

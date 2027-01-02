@@ -8,7 +8,7 @@
 .ds-range-popup { display: flex; max-width: var(--available-width); max-height: var(--available-height); overflow: auto; border-radius: var(--ds-date-range-popup-radius); background: var(--ds-color-bg-overlay-rest); color: var(--ds-color-fg-neutral-rest); box-shadow: var(--ds-date-range-popup-shadow); outline: 0; transform-origin: var(--transform-origin); transition: opacity var(--ds-motion-duration-enter) var(--ds-motion-easing-enter), transform var(--ds-motion-duration-enter) var(--ds-motion-easing-enter); }
 .ds-range-popup[data-starting-style], .ds-range-popup[data-ending-style] { opacity: var(--ds-opacity-hidden); transform: scale(var(--ds-motion-scale-enter)); }
 .ds-range-presets { display: flex; flex-direction: column; gap: var(--ds-space-gap-xs); min-width: 8rem; padding: var(--ds-space-inset-sm); border-inline-end: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); }
-.ds-range-preset { min-height: var(--ds-size-control-sm); padding: 0 var(--ds-space-inset-sm); border: 0; border-radius: var(--ds-radius-control); background: none; color: inherit; font-family: inherit; font-size: inherit; text-align: start; white-space: nowrap; cursor: pointer; }
+.ds-range-preset { min-height: var(--ds-size-control-sm); padding: 0 var(--ds-space-inset-sm); border: 0; border-radius: var(--ds-radius-thumb); background: none; color: inherit; font-family: inherit; font-size: inherit; text-align: start; white-space: nowrap; cursor: pointer; }
 @media (hover: hover) { .ds-range-preset:hover { background: var(--ds-color-bg-neutral-hover); } }
 .ds-range-preset[aria-pressed="true"] { background: var(--ds-color-bg-primary-subtle); color: var(--ds-color-fg-primary-text); font-weight: var(--ds-typography-label-font-weight); }
 .ds-range-calendar { padding: var(--ds-space-inset-sm); }
@@ -17,13 +17,13 @@
 @media (hover: hover) { .ds-range-nav:hover:not(:disabled) { background: var(--ds-color-bg-neutral-hover); } }
 .ds-range-nav:disabled { opacity: var(--ds-opacity-disabled); cursor: default; }
 .ds-range-grid { margin-top: var(--ds-space-gap-sm); border-collapse: separate; border-spacing: 0 2px; }
-.ds-range-grid th { height: 1.75rem; color: var(--ds-color-fg-neutral-muted); font-weight: var(--ds-typography-body-font-weight); }
+.ds-range-grid th { height: var(--ds-size-control-sm); color: var(--ds-color-fg-neutral-muted); font-weight: var(--ds-typography-body-font-weight); }
 .ds-range-grid td { padding: 0; text-align: center; }
 .ds-range-grid td[data-range="start"], .ds-range-grid td[data-range="middle"], .ds-range-grid td[data-range="end"] { background: var(--ds-date-range-day-bg-highlighted); }
 .ds-range-grid td[data-range="start"] { border-start-start-radius: var(--ds-date-range-day-radius); border-end-start-radius: var(--ds-date-range-day-radius); }
 .ds-range-grid td[data-range="end"] { border-start-end-radius: var(--ds-date-range-day-radius); border-end-end-radius: var(--ds-date-range-day-radius); }
-.ds-range-day { display: flex; align-items: center; justify-content: center; width: 2.25rem; height: 2rem; padding: 0; border: 0; border-radius: var(--ds-date-range-day-radius); background: none; color: inherit; font-family: inherit; font-size: inherit; font-variant-numeric: tabular-nums; cursor: pointer; }
-@media (pointer: coarse) { .ds-range-day { width: 2.5rem; height: 2.5rem; } }
+.ds-range-day { display: flex; align-items: center; justify-content: center; width: 2.25rem; height: var(--ds-size-control-md); padding: 0; border: 0; border-radius: var(--ds-date-range-day-radius); background: none; color: inherit; font-family: inherit; font-size: inherit; font-variant-numeric: tabular-nums; cursor: pointer; }
+@media (pointer: coarse) { .ds-range-day { width: var(--ds-size-control-lg); height: var(--ds-size-control-lg); } }
 @media (hover: hover) { .ds-range-day:hover:not(:disabled) { background: var(--ds-date-range-day-bg-hover); } }
 .ds-range-day[aria-current="date"] { color: var(--ds-color-fg-primary-text); font-weight: var(--ds-typography-label-font-weight); text-decoration: underline; text-underline-offset: 0.25em; }
 .ds-range-grid td[data-range="start"] .ds-range-day, .ds-range-grid td[data-range="end"] .ds-range-day, .ds-range-grid td[data-range="single"] .ds-range-day { background: var(--ds-date-range-day-bg-selected); color: var(--ds-color-fg-primary-on); }

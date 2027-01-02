@@ -1,0 +1,15 @@
+.ds-rating { display: inline-flex; align-items: center; margin: 0; padding: 0; border: 0; }
+fieldset.ds-rating { display: inline-block; }
+fieldset.ds-rating label { display: inline-grid; }
+.ds-rating legend { padding: 0 0 var(--ds-space-gap-xs); }
+.ds-rating label { position: relative; display: grid; place-items: center; width: var(--ds-size-control-md); height: var(--ds-size-control-md); border-radius: var(--ds-radius-control); cursor: pointer; }
+.ds-rating input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.ds-rating label:focus-within { box-shadow: var(--ds-shadow-focus); }
+.ds-rating-star { display: grid; place-items: center; color: var(--ds-color-border-neutral-strong); }
+.ds-rating-star[data-on] { color: var(--ds-color-fg-neutral-rest); }
+.ds-rating label .ds-rating-star svg { width: var(--ds-size-icon-xl); height: var(--ds-size-icon-xl); }
+.ds-rating[role="img"] svg { width: var(--ds-size-icon-md); height: var(--ds-size-icon-md); }
+@media (pointer: coarse) { .ds-rating label { width: var(--ds-size-mobile-touch-ios); height: var(--ds-size-mobile-touch-ios); } }
+/* The first star lines up with the label above it, not with its own hit box. */
+fieldset.ds-rating label:first-of-type { margin-inline-start: calc((var(--ds-size-icon-xl) - var(--ds-size-control-md)) / 2); }
+@media (pointer: coarse) { fieldset.ds-rating label:first-of-type { margin-inline-start: calc((var(--ds-size-icon-xl) - var(--ds-size-mobile-touch-ios)) / 2); } }

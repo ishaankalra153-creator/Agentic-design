@@ -1,0 +1,8 @@
+.ds-toolbar { display: inline-flex; max-width: 100%; overflow-x: auto; padding: calc(var(--ds-space-gap-xs) - var(--ds-border-width-default)); border: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); border-radius: var(--ds-radius-surface); background: var(--ds-color-bg-surface-rest); }
+.ds-toolbar-group { display: flex; flex: none; align-items: center; gap: var(--ds-space-gap-xs); }
+.ds-toolbar-separator { width: var(--ds-border-width-default); align-self: stretch; margin-inline: var(--ds-space-gap-sm); background: var(--ds-color-border-neutral-rest); }
+.ds-toolbar-button { display: inline-flex; align-items: center; justify-content: center; min-width: var(--ds-size-control-sm); min-height: var(--ds-size-control-sm); padding-inline: var(--ds-space-inset-xs); border: 0; border-radius: var(--ds-radius-control); background: none; color: var(--ds-color-fg-neutral-rest); font-family: inherit; cursor: pointer; }
+.ds-toolbar-button[data-pressed] { background: var(--ds-color-bg-neutral-active); }
+.ds-toolbar-button[data-disabled] { color: var(--ds-color-fg-neutral-disabled); cursor: not-allowed; }
+@media (hover: hover) { .ds-toolbar-button:hover:not([data-disabled], [data-pressed]) { background: var(--ds-color-bg-neutral-hover); } }
+@media (pointer: coarse) { .ds-toolbar-button { min-width: var(--ds-size-mobile-touch-ios); min-height: var(--ds-size-mobile-touch-ios); } }

@@ -18,5 +18,5 @@
 .ds-checkbox-indicator { transition: opacity var(--ds-motion-duration-fast) var(--ds-motion-easing-enter), transform var(--ds-motion-duration-press) var(--ds-motion-easing-enter); }
 .ds-checkbox-indicator[data-starting-style], .ds-checkbox-indicator[data-ending-style] { opacity: var(--ds-opacity-hidden); transform: scale(var(--ds-motion-scale-enter)); }
 .ds-choice[data-variant="card"] { box-sizing: border-box; width: 100%; padding: var(--ds-space-inset-md); border-radius: var(--ds-radius-surface); background: var(--ds-color-bg-surface-rest); box-shadow: var(--ds-shadow-control); }
-.ds-choice[data-variant="card"]:has([data-checked]) { background: color-mix(in oklab, var(--ds-color-bg-primary-rest) 5%, var(--ds-color-bg-surface-rest)); box-shadow: var(--ds-shadow-control), 0 0 0 var(--ds-border-width-default) color-mix(in oklab, var(--ds-color-bg-primary-rest) 45%, transparent); }
+.ds-choice[data-variant="card"]:has([data-checked]) { background: var(--ds-color-bg-muted-subtle); box-shadow: var(--ds-shadow-control), 0 0 0 var(--ds-border-width-default) var(--ds-checkbox-border-checked); }
 .ds-choice[data-variant="card"][data-invalid] { box-shadow: inset 0 0 0 var(--ds-border-width-default) var(--ds-color-border-destructive-rest); }

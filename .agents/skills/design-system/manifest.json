@@ -1,0 +1,4869 @@
+{
+  "package": "agentic-design",
+  "components": [
+    {
+      "name": "accordion",
+      "summary": "Shows headings and reveals their content on demand, in place.",
+      "exports": [
+        "Accordion"
+      ],
+      "useWhen": [
+        "Questions and answers, or optional detail",
+        "Long pages where most people need one part"
+      ],
+      "avoidWhen": [
+        "Content everyone must read: leave it visible",
+        "Peer views of one object: use Tabs"
+      ],
+      "props": [
+        {
+          "part": "Accordion",
+          "prop": "items",
+          "values": "AccordionItem[] required"
+        },
+        {
+          "part": "Accordion",
+          "prop": "multiple",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Accordion",
+          "prop": "headingLevel",
+          "values": "h2 | h3 | h4 (h3)"
+        },
+        {
+          "part": "Accordion",
+          "prop": "value",
+          "values": "string[]"
+        },
+        {
+          "part": "Accordion",
+          "prop": "defaultValue",
+          "values": "string[]"
+        },
+        {
+          "part": "Accordion",
+          "prop": "onValueChange",
+          "values": "(value: string[]) => void"
+        },
+        {
+          "part": "Accordion",
+          "prop": "className",
+          "values": "string"
+        },
+        {
+          "part": "AccordionItem",
+          "prop": "meta",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Accordion",
+          "prop": "variant",
+          "values": "'joined' | 'separate' | 'plain' ('joined')"
+        },
+        {
+          "part": "Accordion",
+          "prop": "size",
+          "values": "'sm' | 'md' ('md')"
+        },
+        {
+          "part": "Accordion",
+          "prop": "side",
+          "values": "'start' | 'end' ('end')"
+        },
+        {
+          "part": "Accordion",
+          "prop": "indicator",
+          "values": "'chevron' | 'plus' ('chevron')"
+        }
+      ],
+      "rules": [
+        "`rule/accordion-optional`: Nothing essential is hidden by default."
+      ],
+      "docs": ".agents/skills/design-system/references/components/accordion.md",
+      "source": "src/components/accordion/accordion.tsx",
+      "styles": "src/components/accordion/accordion.css"
+    },
+    {
+      "name": "action-sheet",
+      "summary": "A short list of actions for something the person just chose.",
+      "exports": [
+        "ActionSheet"
+      ],
+      "useWhen": [
+        "Actions on an item, such as share, duplicate or delete",
+        "Choosing how to do something, such as camera or library"
+      ],
+      "avoidWhen": [
+        "More than about six actions: use a screen",
+        "A yes or no question: use Alert Dialog",
+        "Desktop: use Menu"
+      ],
+      "props": [
+        {
+          "part": "ActionSheet",
+          "prop": "trigger",
+          "values": "ReactElement"
+        },
+        {
+          "part": "ActionSheet",
+          "prop": "title",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "ActionSheet",
+          "prop": "message",
+          "values": "ReactNode"
+        },
+        {
+          "part": "ActionSheet",
+          "prop": "actions",
+          "values": "ActionSheetAction[] required"
+        },
+        {
+          "part": "ActionSheet",
+          "prop": "cancelLabel",
+          "values": "string ('Cancel')"
+        },
+        {
+          "part": "ActionSheet",
+          "prop": "open",
+          "values": "boolean"
+        },
+        {
+          "part": "ActionSheet",
+          "prop": "onOpenChange",
+          "values": "(open) => void"
+        },
+        {
+          "part": "ActionSheet",
+          "prop": "platform",
+          "values": "'ios' | 'android' (from PlatformProvider, else 'ios')"
+        }
+      ],
+      "rules": [
+        "`rule/destructive-marked`: mark and word destructive actions."
+      ],
+      "docs": ".agents/skills/design-system/references/components/action-sheet.md",
+      "source": "src/components/action-sheet/action-sheet.tsx",
+      "styles": "src/components/action-sheet/action-sheet.css"
+    },
+    {
+      "name": "alert",
+      "summary": "A message that stays in the page next to what it is about.",
+      "exports": [
+        "Alert"
+      ],
+      "useWhen": [
+        "A condition that lasts, such as a failed payment",
+        "Context someone needs before acting"
+      ],
+      "avoidWhen": [
+        "Confirming a finished action: use Toast",
+        "One field's problem: use that field's `error`",
+        "A decision: use Dialog"
+      ],
+      "props": [
+        {
+          "part": "Alert",
+          "prop": "variant",
+          "values": "neutral | info | success | warning | destructive (info)"
+        },
+        {
+          "part": "Alert",
+          "prop": "title",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "Alert",
+          "prop": "action",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Alert",
+          "prop": "children",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Alert",
+          "prop": "...props",
+          "values": "div props"
+        },
+        {
+          "part": "Alert",
+          "prop": "onDismiss",
+          "values": "() => void"
+        },
+        {
+          "part": "Alert",
+          "prop": "layout",
+          "values": "'default' | 'banner' ('default')"
+        },
+        {
+          "part": "Alert",
+          "prop": "icon",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Alert",
+          "prop": "loading",
+          "values": "boolean"
+        }
+      ],
+      "rules": [
+        "`rule/alert-persistent`: The condition is still true while it shows."
+      ],
+      "docs": ".agents/skills/design-system/references/components/alert.md",
+      "source": "src/components/alert/alert.tsx",
+      "styles": "src/components/alert/alert.css"
+    },
+    {
+      "name": "alert-dialog",
+      "summary": "Interrupts for something that needs a decision now. It does not close when the backdrop is tapped.",
+      "exports": [
+        "AlertDialog"
+      ],
+      "useWhen": [
+        "Confirming an action that cannot be undone",
+        "A problem that blocks going further"
+      ],
+      "avoidWhen": [
+        "Reporting success: use Snackbar or Toast",
+        "Choosing among several actions: use Action Sheet",
+        "Anything that can wait"
+      ],
+      "props": [
+        {
+          "part": "AlertDialog",
+          "prop": "trigger",
+          "values": "ReactElement"
+        },
+        {
+          "part": "AlertDialog",
+          "prop": "title",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "AlertDialog",
+          "prop": "message",
+          "values": "ReactNode"
+        },
+        {
+          "part": "AlertDialog",
+          "prop": "actions",
+          "values": "AlertDialogAction[] required"
+        },
+        {
+          "part": "AlertDialog",
+          "prop": "open",
+          "values": "boolean"
+        },
+        {
+          "part": "AlertDialog",
+          "prop": "onOpenChange",
+          "values": "(open) => void"
+        },
+        {
+          "part": "AlertDialog",
+          "prop": "platform",
+          "values": "'ios' | 'android' (from PlatformProvider, else 'ios')"
+        }
+      ],
+      "rules": [
+        "`rule/alert-sparingly`: interrupt only when a decision is needed."
+      ],
+      "docs": ".agents/skills/design-system/references/components/alert-dialog.md",
+      "source": "src/components/alert-dialog/alert-dialog.tsx",
+      "styles": "src/components/alert-dialog/alert-dialog.css"
+    },
+    {
+      "name": "avatar",
+      "summary": "A person or team, shown as a picture or initials.",
+      "exports": [
+        "Avatar",
+        "AvatarGroup"
+      ],
+      "useWhen": [
+        "Identifying who did or owns something",
+        "Lists of members"
+      ],
+      "avoidWhen": [
+        "Brand logos or product pictures: use an image",
+        "Status on its own: use Badge"
+      ],
+      "props": [
+        {
+          "part": "Avatar",
+          "prop": "name",
+          "values": "string required"
+        },
+        {
+          "part": "Avatar",
+          "prop": "src",
+          "values": "string"
+        },
+        {
+          "part": "Avatar",
+          "prop": "size",
+          "values": "sm | md | lg (md)"
+        },
+        {
+          "part": "Avatar",
+          "prop": "className",
+          "values": "string"
+        },
+        {
+          "part": "Avatar",
+          "prop": "shape",
+          "values": "'circle' | 'square' ('circle')"
+        },
+        {
+          "part": "Avatar",
+          "prop": "status",
+          "values": "'online' | 'away' | 'busy' | 'offline'"
+        },
+        {
+          "part": "AvatarGroup",
+          "prop": "people",
+          "values": "{ name, src? }[] required"
+        },
+        {
+          "part": "AvatarGroup",
+          "prop": "max",
+          "values": "number (4)"
+        },
+        {
+          "part": "AvatarGroup",
+          "prop": "label",
+          "values": "string required"
+        },
+        {
+          "part": "Avatar",
+          "prop": "icon",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Avatar",
+          "prop": "tinted",
+          "values": "boolean"
+        }
+      ],
+      "rules": [
+        "`rule/avatar-name`: `name` is the person or team shown."
+      ],
+      "docs": ".agents/skills/design-system/references/components/avatar.md",
+      "source": "src/components/avatar/avatar.tsx",
+      "styles": "src/components/avatar/avatar.css"
+    },
+    {
+      "name": "badge",
+      "summary": "A small static label for status or category.",
+      "exports": [
+        "Badge"
+      ],
+      "useWhen": [
+        "Status of an item, such as Active or Failed",
+        "A short count or category"
+      ],
+      "avoidWhen": [
+        "Something clickable: use Button",
+        "A message with an action: use Alert"
+      ],
+      "props": [
+        {
+          "part": "Badge",
+          "prop": "variant",
+          "values": "neutral | primary | success | warning | destructive | info | violet | sky | teal | plum | crimson (neutral)"
+        },
+        {
+          "part": "Badge",
+          "prop": "dot",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Badge",
+          "prop": "...props",
+          "values": "span props"
+        },
+        {
+          "part": "Badge",
+          "prop": "appearance",
+          "values": "'subtle' | 'surface' | 'outline' | 'dashed' | 'solid' ('subtle')"
+        },
+        {
+          "part": "Badge",
+          "prop": "size",
+          "values": "'inline' | 'sm' | 'md' ('md')"
+        },
+        {
+          "part": "Badge",
+          "prop": "icon",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Badge",
+          "prop": "loading",
+          "values": "boolean"
+        },
+        {
+          "part": "Badge",
+          "prop": "onRemove",
+          "values": "() => void"
+        }
+      ],
+      "rules": [
+        "`rule/badge-text`: The label is meaningful without colour.",
+        "`rule/badge-static`: A badge is never interactive."
+      ],
+      "docs": ".agents/skills/design-system/references/components/badge.md",
+      "source": "src/components/badge/badge.tsx",
+      "styles": "src/components/badge/badge.css"
+    },
+    {
+      "name": "bottom-sheet",
+      "summary": "A panel from the bottom edge for a short task or extra detail, dismissed by swiping down.",
+      "exports": [
+        "BottomSheetClose",
+        "BottomSheet"
+      ],
+      "useWhen": [
+        "Creating or editing something small without leaving the screen",
+        "Detail about a selected item, such as a place on a map"
+      ],
+      "avoidWhen": [
+        "A list of commands: use Action Sheet",
+        "A decision that must be made: use Alert Dialog",
+        "A long flow: push a new screen"
+      ],
+      "props": [
+        {
+          "part": "BottomSheet",
+          "prop": "trigger",
+          "values": "ReactElement"
+        },
+        {
+          "part": "BottomSheet",
+          "prop": "title",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "BottomSheet",
+          "prop": "description",
+          "values": "ReactNode"
+        },
+        {
+          "part": "BottomSheet",
+          "prop": "children",
+          "values": "ReactNode"
+        },
+        {
+          "part": "BottomSheet",
+          "prop": "detents",
+          "values": "('medium' | 'large')[]"
+        },
+        {
+          "part": "BottomSheet",
+          "prop": "action",
+          "values": "ReactNode"
+        },
+        {
+          "part": "BottomSheet",
+          "prop": "open",
+          "values": "boolean"
+        },
+        {
+          "part": "BottomSheet",
+          "prop": "onOpenChange",
+          "values": "(open) => void"
+        },
+        {
+          "part": "BottomSheet",
+          "prop": "platform",
+          "values": "'ios' | 'android' (from PlatformProvider, else 'ios')"
+        }
+      ],
+      "rules": [
+        "`rule/overlay-one`: one modal layer at a time."
+      ],
+      "docs": ".agents/skills/design-system/references/components/bottom-sheet.md",
+      "source": "src/components/bottom-sheet/bottom-sheet.tsx",
+      "styles": "src/components/bottom-sheet/bottom-sheet.css"
+    },
+    {
+      "name": "breadcrumb",
+      "summary": "Shows where the current page sits and lets people go back up.",
+      "exports": [
+        "Breadcrumb"
+      ],
+      "useWhen": [
+        "Hierarchies two or more levels deep",
+        "Pages people often reach from search or a shared link"
+      ],
+      "avoidWhen": [
+        "Flat sites",
+        "Progress through steps",
+        "Switching between peers: use Tabs"
+      ],
+      "props": [
+        {
+          "part": "Breadcrumb",
+          "prop": "items",
+          "values": "BreadcrumbItem[] required"
+        },
+        {
+          "part": "Breadcrumb",
+          "prop": "maxItems",
+          "values": "number (4)"
+        },
+        {
+          "part": "Breadcrumb",
+          "prop": "renderLink",
+          "values": "(item, className) => ReactNode"
+        },
+        {
+          "part": "Breadcrumb",
+          "prop": "onNavigate",
+          "values": "(href) => void"
+        },
+        {
+          "part": "Breadcrumb",
+          "prop": "label",
+          "values": "string ('Breadcrumb')"
+        },
+        {
+          "part": "Breadcrumb",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/breadcrumb-current`: the last item is the current page and not a link."
+      ],
+      "docs": ".agents/skills/design-system/references/components/breadcrumb.md",
+      "source": "src/components/breadcrumb/breadcrumb.tsx",
+      "styles": "src/components/breadcrumb/breadcrumb.css"
+    },
+    {
+      "name": "button",
+      "summary": "Starts an action: saving, sending, creating or deleting. Use a link, not a Button, to go to another page.",
+      "exports": [
+        "Button"
+      ],
+      "useWhen": [
+        "Committing a form or a dialog",
+        "Starting something that happens on this page",
+        "One primary action per view, with secondary or ghost actions beside it"
+      ],
+      "avoidWhen": [
+        "Navigating to another page: use a link",
+        "Choosing between values: use Segmented Control or Radio Group",
+        "Turning a setting on or off: use Switch"
+      ],
+      "props": [
+        {
+          "part": "Button",
+          "prop": "variant",
+          "values": "'primary' | 'secondary' | 'tertiary' | 'ghost' | 'destructive' ('primary')"
+        },
+        {
+          "part": "Button",
+          "prop": "size",
+          "values": "sm | md | lg ('md')"
+        },
+        {
+          "part": "Button",
+          "prop": "loading",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Button",
+          "prop": "disabled",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Button",
+          "prop": "focusableWhenDisabled",
+          "values": "boolean"
+        },
+        {
+          "part": "Button",
+          "prop": "render",
+          "values": "ReactElement | function"
+        },
+        {
+          "part": "Button",
+          "prop": "nativeButton",
+          "values": "boolean (true)"
+        },
+        {
+          "part": "Button",
+          "prop": "className",
+          "values": "string | (state) => string"
+        },
+        {
+          "part": "Button",
+          "prop": "...props",
+          "values": "button attributes"
+        },
+        {
+          "part": "Button",
+          "prop": "iconStart",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Button",
+          "prop": "iconEnd",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Button",
+          "prop": "iconOnly",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Button",
+          "prop": "fullWidth",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Button",
+          "prop": "shortcut",
+          "values": "string[]"
+        },
+        {
+          "part": "round",
+          "prop": "boolean",
+          "values": "false"
+        }
+      ],
+      "rules": [
+        "`rule/button-one-primary`: At most one primary button per view or dialog.",
+        "`rule/button-verb-noun`: Label with a verb and a noun, such as Delete project.",
+        "`rule/button-destructive`: `destructive` only for actions that remove or revoke."
+      ],
+      "docs": ".agents/skills/design-system/references/components/button.md",
+      "source": "src/components/button/button.tsx",
+      "styles": "src/components/button/button.css"
+    },
+    {
+      "name": "button-group",
+      "summary": "Joins related buttons into one control with a single ring.",
+      "exports": [
+        "ButtonGroup"
+      ],
+      "useWhen": [
+        "Previous and next",
+        "A primary action with a menu of alternatives"
+      ],
+      "avoidWhen": [
+        "Choosing one option: use Segmented Control",
+        "Unrelated actions: space them apart"
+      ],
+      "props": [
+        {
+          "part": "ButtonGroup",
+          "prop": "label",
+          "values": "string, required"
+        },
+        {
+          "part": "ButtonGroup",
+          "prop": "...props",
+          "values": "div props"
+        }
+      ],
+      "rules": [
+        "`rule/group-one-style`: One variant and size per group."
+      ],
+      "docs": ".agents/skills/design-system/references/components/button-group.md",
+      "source": "src/components/button-group/button-group.tsx",
+      "styles": "src/components/button-group/button-group.css"
+    },
+    {
+      "name": "card",
+      "summary": "Groups related content and its actions on one surface.",
+      "exports": [
+        "Card",
+        "CardTitle",
+        "CardDescription",
+        "CardFooter",
+        "CardHeader",
+        "CardIcon",
+        "CardMedia",
+        "CardGroup"
+      ],
+      "useWhen": [
+        "One object or topic, such as a plan or a project",
+        "A group of settings with a footer action"
+      ],
+      "avoidWhen": [
+        "Wrapping a whole page or every paragraph",
+        "Cards inside cards: use spacing or dividers"
+      ],
+      "props": [
+        {
+          "part": "Card",
+          "prop": "variant",
+          "values": "'outlined' | 'raised' | 'plain' ('outlined')"
+        },
+        {
+          "part": "Card",
+          "prop": "...props",
+          "values": "article attributes"
+        },
+        {
+          "part": "CardTitle",
+          "prop": "as",
+          "values": "h2 | h3 | h4 ('h3')"
+        },
+        {
+          "part": "CardDescription",
+          "prop": "...props",
+          "values": "p attributes"
+        },
+        {
+          "part": "CardFooter",
+          "prop": "...props",
+          "values": "div attributes"
+        },
+        {
+          "part": "Card",
+          "prop": "interactive",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Card",
+          "prop": "selected",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "CardHeader",
+          "prop": "action",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Card",
+          "prop": "orientation",
+          "values": "'vertical' | 'horizontal' ('vertical')"
+        },
+        {
+          "part": "CardGroup",
+          "prop": "columns",
+          "values": "1–4 (2)"
+        },
+        {
+          "part": "CardGroup",
+          "prop": "joined",
+          "values": "boolean"
+        },
+        {
+          "part": "CardIcon",
+          "prop": "...props",
+          "values": "span props"
+        },
+        {
+          "part": "CardMedia",
+          "prop": "...props",
+          "values": "div props"
+        }
+      ],
+      "rules": [
+        "`rule/card-no-nesting`: No cards inside cards."
+      ],
+      "docs": ".agents/skills/design-system/references/components/card.md",
+      "source": "src/components/card/card.tsx",
+      "styles": "src/components/card/card.css"
+    },
+    {
+      "name": "chart",
+      "summary": "Stacked bars or lines with a tooltip, totals and a hidden data table.",
+      "exports": [
+        "Chart"
+      ],
+      "useWhen": [
+        "Volumes over time split into parts",
+        "Comparing two to five trends"
+      ],
+      "avoidWhen": [
+        "One number: show the number",
+        "More than five categories: group the rest as \"Other\""
+      ],
+      "props": [
+        {
+          "part": "Chart",
+          "prop": "title",
+          "values": "string, required"
+        },
+        {
+          "part": "Chart",
+          "prop": "data",
+          "values": "ChartDatum[], required"
+        },
+        {
+          "part": "Chart",
+          "prop": "series",
+          "values": "ChartSeries[], required"
+        },
+        {
+          "part": "Chart",
+          "prop": "type",
+          "values": "'bars' | 'lines' ('bars')"
+        },
+        {
+          "part": "Chart",
+          "prop": "legend",
+          "values": "boolean (true)"
+        },
+        {
+          "part": "Chart",
+          "prop": "format",
+          "values": "(n) => string"
+        },
+        {
+          "part": "Chart",
+          "prop": "height",
+          "values": "number (220)"
+        },
+        {
+          "part": "Chart",
+          "prop": "loading",
+          "values": "boolean"
+        },
+        {
+          "part": "Chart",
+          "prop": "empty",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Chart",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/chart-order`: Keep series in the same order everywhere, so a colour always means the same thing."
+      ],
+      "docs": ".agents/skills/design-system/references/components/chart.md",
+      "source": "src/components/chart/chart.tsx",
+      "styles": "src/components/chart/chart.css"
+    },
+    {
+      "name": "checkbox",
+      "summary": "Includes or excludes an option. The value applies when the form is submitted.",
+      "exports": [
+        "Checkbox"
+      ],
+      "useWhen": [
+        "Selecting any number of items from a list",
+        "A single yes or no inside a form, such as accepting terms",
+        "A parent that selects a group, using `indeterminate`"
+      ],
+      "avoidWhen": [
+        "A setting that applies at once: use Switch",
+        "Exactly one of several: use Radio Group"
+      ],
+      "props": [
+        {
+          "part": "Checkbox",
+          "prop": "label",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "Checkbox",
+          "prop": "checked",
+          "values": "boolean"
+        },
+        {
+          "part": "Checkbox",
+          "prop": "defaultChecked",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Checkbox",
+          "prop": "indeterminate",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Checkbox",
+          "prop": "onCheckedChange",
+          "values": "(checked, eventDetails) => void"
+        },
+        {
+          "part": "Checkbox",
+          "prop": "disabled",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Checkbox",
+          "prop": "readOnly",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Checkbox",
+          "prop": "required",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Checkbox",
+          "prop": "name",
+          "values": "string"
+        },
+        {
+          "part": "Checkbox",
+          "prop": "value",
+          "values": "string"
+        },
+        {
+          "part": "Checkbox",
+          "prop": "uncheckedValue",
+          "values": "string"
+        },
+        {
+          "part": "Checkbox",
+          "prop": "className",
+          "values": "string | (state) => string"
+        },
+        {
+          "part": "Checkbox",
+          "prop": "...props",
+          "values": "Base UI Checkbox.Root props"
+        },
+        {
+          "part": "Checkbox",
+          "prop": "description",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Checkbox",
+          "prop": "variant",
+          "values": "'default' | 'card' ('default')"
+        },
+        {
+          "part": "Checkbox",
+          "prop": "error",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Checkbox",
+          "prop": "side",
+          "values": "'start' | 'end' ('start')"
+        },
+        {
+          "part": "Checkbox",
+          "prop": "hint",
+          "values": "ReactNode"
+        }
+      ],
+      "rules": [
+        "`rule/checkbox-positive-label`: Checked should mean yes."
+      ],
+      "docs": ".agents/skills/design-system/references/components/checkbox.md",
+      "source": "src/components/checkbox/checkbox.tsx",
+      "styles": "src/components/checkbox/checkbox.css"
+    },
+    {
+      "name": "code-block",
+      "summary": "Shows code with copy, wrap, line marks and expand.",
+      "exports": [
+        "CodeBlock"
+      ],
+      "useWhen": [
+        "Install commands, snippets and diffs"
+      ],
+      "avoidWhen": [
+        "A single identifier in a sentence: use inline `code`"
+      ],
+      "props": [
+        {
+          "part": "CodeBlock",
+          "prop": "code",
+          "values": "string, required"
+        },
+        {
+          "part": "CodeBlock",
+          "prop": "title",
+          "values": "string"
+        },
+        {
+          "part": "CodeBlock",
+          "prop": "lineNumbers",
+          "values": "boolean"
+        },
+        {
+          "part": "CodeBlock",
+          "prop": "marks",
+          "values": "{ added, removed, highlighted }"
+        },
+        {
+          "part": "CodeBlock",
+          "prop": "collapsedLines",
+          "values": "number"
+        },
+        {
+          "part": "CodeBlock",
+          "prop": "...props",
+          "values": "figure props"
+        }
+      ],
+      "rules": [
+        "`rule/code-copy`: What is copied must run."
+      ],
+      "docs": ".agents/skills/design-system/references/components/code-block.md",
+      "source": "src/components/code-block/code-block.tsx",
+      "styles": "src/components/code-block/code-block.css"
+    },
+    {
+      "name": "collapsible",
+      "summary": "One region that opens and closes in place.",
+      "exports": [
+        "Collapsible"
+      ],
+      "useWhen": [
+        "Advanced options",
+        "Details most people can skip"
+      ],
+      "avoidWhen": [
+        "Several related sections: use Accordion",
+        "Anything required to finish a task"
+      ],
+      "props": [
+        {
+          "part": "Collapsible",
+          "prop": "label",
+          "values": "ReactNode, required"
+        },
+        {
+          "part": "Collapsible",
+          "prop": "children",
+          "values": "ReactNode, required"
+        },
+        {
+          "part": "Collapsible",
+          "prop": "open",
+          "values": "boolean"
+        },
+        {
+          "part": "Collapsible",
+          "prop": "defaultOpen",
+          "values": "boolean"
+        },
+        {
+          "part": "Collapsible",
+          "prop": "onOpenChange",
+          "values": "(open) => void"
+        },
+        {
+          "part": "Collapsible",
+          "prop": "variant",
+          "values": "'plain' | 'card' ('plain')"
+        },
+        {
+          "part": "Collapsible",
+          "prop": "end",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Collapsible",
+          "prop": "disabled",
+          "values": "boolean"
+        },
+        {
+          "part": "Collapsible",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/collapsible-label`: The label says what is inside, not \"Show more\"."
+      ],
+      "docs": ".agents/skills/design-system/references/components/collapsible.md",
+      "source": "src/components/collapsible/collapsible.tsx",
+      "styles": "src/components/collapsible/collapsible.css"
+    },
+    {
+      "name": "color-picker",
+      "summary": "A hex field with a swatch that opens a picker.",
+      "exports": [
+        "parseColor",
+        "ColorPicker"
+      ],
+      "useWhen": [
+        "A brand, accent or background colour setting"
+      ],
+      "avoidWhen": [
+        "A fixed set of colours: use Radio group"
+      ],
+      "props": [
+        {
+          "part": "ColorPicker",
+          "prop": "label",
+          "values": "string, required"
+        },
+        {
+          "part": "ColorPicker",
+          "prop": "value",
+          "values": "string"
+        },
+        {
+          "part": "ColorPicker",
+          "prop": "defaultValue",
+          "values": "string ('#000000')"
+        },
+        {
+          "part": "ColorPicker",
+          "prop": "onValueChange",
+          "values": "(hex) => void"
+        },
+        {
+          "part": "ColorPicker",
+          "prop": "swatches",
+          "values": "string[]"
+        },
+        {
+          "part": "ColorPicker",
+          "prop": "description",
+          "values": "ReactNode"
+        },
+        {
+          "part": "ColorPicker",
+          "prop": "disabled",
+          "values": "boolean"
+        },
+        {
+          "part": "ColorPicker",
+          "prop": "name",
+          "values": "string"
+        },
+        {
+          "part": "ColorPicker",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/color-contrast`: If people choose a text or button colour, check its contrast and warn them."
+      ],
+      "docs": ".agents/skills/design-system/references/components/color-picker.md",
+      "source": "src/components/color-picker/color-picker.tsx",
+      "styles": "src/components/color-picker/color-picker.css"
+    },
+    {
+      "name": "combobox",
+      "summary": "A text field that filters a list, for picking one or several values from many.",
+      "exports": [
+        "Combobox"
+      ],
+      "useWhen": [
+        "More than about eight options, where typing is faster than scrolling",
+        "Picking several values and seeing them at once",
+        "Names people already know, such as cities, members or tags"
+      ],
+      "avoidWhen": [
+        "Fewer than eight options: use Select or Radio Group",
+        "Running a command: use Menu",
+        "Free text with suggestions: this only accepts listed values"
+      ],
+      "props": [
+        {
+          "part": "Combobox",
+          "prop": "label",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "Combobox",
+          "prop": "options",
+          "values": "ComboboxOption[] required"
+        },
+        {
+          "part": "Combobox",
+          "prop": "multiple",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Combobox",
+          "prop": "value",
+          "values": "string | string[] | null"
+        },
+        {
+          "part": "Combobox",
+          "prop": "defaultValue",
+          "values": "string | string[] | null"
+        },
+        {
+          "part": "Combobox",
+          "prop": "onValueChange",
+          "values": "(value) => void"
+        },
+        {
+          "part": "Combobox",
+          "prop": "placeholder",
+          "values": "string"
+        },
+        {
+          "part": "Combobox",
+          "prop": "emptyText",
+          "values": "ReactNode ('No matches')"
+        },
+        {
+          "part": "Combobox",
+          "prop": "description",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Combobox",
+          "prop": "error",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Combobox",
+          "prop": "disabled",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Combobox",
+          "prop": "required",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Combobox",
+          "prop": "name",
+          "values": "string"
+        },
+        {
+          "part": "ComboboxOption",
+          "prop": "description",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/combobox-threshold`: below eight options, use Select or Radio Group."
+      ],
+      "docs": ".agents/skills/design-system/references/components/combobox.md",
+      "source": "src/components/combobox/combobox.tsx",
+      "styles": "src/components/combobox/combobox.css"
+    },
+    {
+      "name": "command",
+      "summary": "A searchable list of actions and destinations in a modal, opened with a shortcut.",
+      "exports": [
+        "Command"
+      ],
+      "useWhen": [
+        "Jumping anywhere in a large product",
+        "Actions people know by name"
+      ],
+      "avoidWhen": [
+        "Picking a form value: use Combobox",
+        "Actions on one object: use Menu"
+      ],
+      "props": [
+        {
+          "part": "Command",
+          "prop": "title",
+          "values": "string, required"
+        },
+        {
+          "part": "Command",
+          "prop": "groups",
+          "values": "CommandGroup[], required"
+        },
+        {
+          "part": "Command",
+          "prop": "trigger",
+          "values": "element"
+        },
+        {
+          "part": "Command",
+          "prop": "open",
+          "values": "boolean"
+        },
+        {
+          "part": "Command",
+          "prop": "onOpenChange",
+          "values": "(open) => void"
+        },
+        {
+          "part": "Command",
+          "prop": "placeholder",
+          "values": "string"
+        },
+        {
+          "part": "Command",
+          "prop": "context",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Command",
+          "prop": "loading",
+          "values": "boolean"
+        },
+        {
+          "part": "Command",
+          "prop": "empty",
+          "values": "ReactNode"
+        }
+      ],
+      "rules": [
+        "`rule/command-trigger`: A palette is never the only way to do something."
+      ],
+      "docs": ".agents/skills/design-system/references/components/command.md",
+      "source": "src/components/command/command.tsx",
+      "styles": "src/components/command/command.css"
+    },
+    {
+      "name": "date-picker",
+      "summary": "Chooses a calendar date: wheels in a sheet on iOS, a calendar dialog on Android.",
+      "exports": [
+        "DatePicker"
+      ],
+      "useWhen": [
+        "Bookings, deadlines and reminders"
+      ],
+      "avoidWhen": [
+        "A date of birth the person knows by heart: a typed Input is faster",
+        "Date ranges, which are not built in"
+      ],
+      "props": [
+        {
+          "part": "DatePicker",
+          "prop": "label",
+          "values": "string required"
+        },
+        {
+          "part": "DatePicker",
+          "prop": "value",
+          "values": "Date | null"
+        },
+        {
+          "part": "DatePicker",
+          "prop": "defaultValue",
+          "values": "Date | null"
+        },
+        {
+          "part": "DatePicker",
+          "prop": "onValueChange",
+          "values": "(value: Date) => void"
+        },
+        {
+          "part": "DatePicker",
+          "prop": "min",
+          "values": "Date"
+        },
+        {
+          "part": "DatePicker",
+          "prop": "max",
+          "values": "Date"
+        },
+        {
+          "part": "DatePicker",
+          "prop": "locale",
+          "values": "string ('en-GB')"
+        },
+        {
+          "part": "DatePicker",
+          "prop": "disabled",
+          "values": "boolean"
+        },
+        {
+          "part": "DatePicker",
+          "prop": "platform",
+          "values": "'ios' | 'android' (from PlatformProvider, else 'ios')"
+        }
+      ],
+      "rules": [
+        "`rule/date-draft`: nothing changes until confirmed."
+      ],
+      "docs": ".agents/skills/design-system/references/components/date-picker.md",
+      "source": "src/components/date-picker/date-picker.tsx",
+      "styles": "src/components/date-picker/date-picker.css"
+    },
+    {
+      "name": "date-range-picker",
+      "summary": "A field that opens quick ranges beside a calendar.",
+      "exports": [
+        "defaultDatePresets",
+        "DateRangePicker"
+      ],
+      "useWhen": [
+        "Filtering analytics, logs or bookings by period"
+      ],
+      "avoidWhen": [
+        "One day: use Date picker",
+        "A fixed set of durations: use Select"
+      ],
+      "props": [
+        {
+          "part": "DateRangePicker",
+          "prop": "label",
+          "values": "string, required"
+        },
+        {
+          "part": "DateRangePicker",
+          "prop": "value",
+          "values": "DateRange | null"
+        },
+        {
+          "part": "DateRangePicker",
+          "prop": "defaultValue",
+          "values": "DateRange | null"
+        },
+        {
+          "part": "DateRangePicker",
+          "prop": "onValueChange",
+          "values": "(range) => void"
+        },
+        {
+          "part": "DateRangePicker",
+          "prop": "presets",
+          "values": "DatePreset[]"
+        },
+        {
+          "part": "DateRangePicker",
+          "prop": "min",
+          "values": "Date"
+        },
+        {
+          "part": "DateRangePicker",
+          "prop": "max",
+          "values": "Date"
+        },
+        {
+          "part": "DateRangePicker",
+          "prop": "locale",
+          "values": "string ('en-GB')"
+        },
+        {
+          "part": "DateRangePicker",
+          "prop": "weekStartsOn",
+          "values": "0 to 6 (1)"
+        },
+        {
+          "part": "DateRangePicker",
+          "prop": "placeholder",
+          "values": "string"
+        },
+        {
+          "part": "DateRangePicker",
+          "prop": "disabled",
+          "values": "boolean"
+        },
+        {
+          "part": "DateRangePicker",
+          "prop": "name",
+          "values": "string"
+        },
+        {
+          "part": "DateRangePicker",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/range-presets`: Offer the three to five periods people actually use."
+      ],
+      "docs": ".agents/skills/design-system/references/components/date-range-picker.md",
+      "source": "src/components/date-range-picker/date-range-picker.tsx",
+      "styles": "src/components/date-range-picker/date-range-picker.css"
+    },
+    {
+      "name": "description-list",
+      "summary": "Labelled facts about one thing, such as a booking or an invoice.",
+      "exports": [
+        "DescriptionList"
+      ],
+      "useWhen": [
+        "A summary before confirming",
+        "Record details in a panel"
+      ],
+      "avoidWhen": [
+        "The same fields for many records: use Table",
+        "Editable values: use form fields"
+      ],
+      "props": [
+        {
+          "part": "Description List",
+          "prop": "items",
+          "values": "{ term, value }[] required"
+        },
+        {
+          "part": "Description List",
+          "prop": "layout",
+          "values": "'rows' | 'grid' ('rows')"
+        },
+        {
+          "part": "Description List",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/description-list-facts`: use it for one record, not a collection."
+      ],
+      "docs": ".agents/skills/design-system/references/components/description-list.md",
+      "source": "src/components/description-list/description-list.tsx",
+      "styles": "src/components/description-list/description-list.css"
+    },
+    {
+      "name": "dialog",
+      "summary": "A modal task or decision. Centred on wide screens, a bottom sheet below 640px.",
+      "exports": [
+        "DialogClose",
+        "Dialog"
+      ],
+      "useWhen": [
+        "Confirming something destructive",
+        "A short form that has to finish before continuing"
+      ],
+      "avoidWhen": [
+        "Passing feedback: use Toast",
+        "Extra detail or light settings: use Popover",
+        "Long or multi-step work: use a page"
+      ],
+      "props": [
+        {
+          "part": "Dialog",
+          "prop": "title",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "Dialog",
+          "prop": "trigger",
+          "values": "ReactElement"
+        },
+        {
+          "part": "Dialog",
+          "prop": "description",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Dialog",
+          "prop": "children",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Dialog",
+          "prop": "footer",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Dialog",
+          "prop": "initialFocus",
+          "values": "RefObject<HTMLElement | null>"
+        },
+        {
+          "part": "Dialog",
+          "prop": "open",
+          "values": "boolean"
+        },
+        {
+          "part": "Dialog",
+          "prop": "onOpenChange",
+          "values": "(open: boolean) => void"
+        },
+        {
+          "part": "DialogClose",
+          "prop": "render",
+          "values": "ReactElement"
+        },
+        {
+          "part": "Dialog",
+          "prop": "size",
+          "values": "'sm' | 'md' | 'lg' ('md')"
+        }
+      ],
+      "rules": [
+        "`rule/dialog-no-nesting`: Never open a dialog from a dialog.",
+        "`rule/dialog-title-question`: Title a confirmation with the action."
+      ],
+      "docs": ".agents/skills/design-system/references/components/dialog.md",
+      "source": "src/components/dialog/dialog.tsx",
+      "styles": "src/components/dialog/dialog.css"
+    },
+    {
+      "name": "divider",
+      "summary": "A hairline between groups, with an optional label.",
+      "exports": [
+        "Divider"
+      ],
+      "useWhen": [
+        "Separating groups that spacing alone does not",
+        "\"Or\" between two ways to continue"
+      ],
+      "avoidWhen": [
+        "Between every row: let the list or table draw them"
+      ],
+      "props": [
+        {
+          "part": "Divider",
+          "prop": "orientation",
+          "values": "'horizontal' | 'vertical'"
+        },
+        {
+          "part": "Divider",
+          "prop": "label",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Divider",
+          "prop": "align",
+          "values": "'start' | 'center' | 'end'"
+        },
+        {
+          "part": "Divider",
+          "prop": "variant",
+          "values": "'solid' | 'dashed'"
+        },
+        {
+          "part": "Divider",
+          "prop": "...props",
+          "values": "div props"
+        }
+      ],
+      "rules": [
+        "`rule/divider-space`: Try spacing first."
+      ],
+      "docs": ".agents/skills/design-system/references/components/divider.md",
+      "source": "src/components/divider/divider.tsx",
+      "styles": "src/components/divider/divider.css"
+    },
+    {
+      "name": "drawer",
+      "summary": "A panel that slides from an edge for a task or detail that keeps the page in view.",
+      "exports": [
+        "DrawerClose",
+        "Drawer"
+      ],
+      "useWhen": [
+        "Editing a record beside the list it came from",
+        "Filters and longer settings",
+        "Detail that is too big for a Popover"
+      ],
+      "avoidWhen": [
+        "A short confirmation: use Dialog",
+        "A few options: use Popover",
+        "Navigation that is always needed: keep it on the page"
+      ],
+      "props": [
+        {
+          "part": "Drawer",
+          "prop": "trigger",
+          "values": "ReactElement"
+        },
+        {
+          "part": "Drawer",
+          "prop": "title",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "Drawer",
+          "prop": "description",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Drawer",
+          "prop": "children",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Drawer",
+          "prop": "footer",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Drawer",
+          "prop": "side",
+          "values": "'right' | 'left' | 'bottom' ('right')"
+        },
+        {
+          "part": "Drawer",
+          "prop": "size",
+          "values": "'sm' | 'md' | 'lg' ('md')"
+        },
+        {
+          "part": "Drawer",
+          "prop": "open",
+          "values": "boolean"
+        },
+        {
+          "part": "Drawer",
+          "prop": "onOpenChange",
+          "values": "(open) => void"
+        }
+      ],
+      "rules": [
+        "`rule/overlay-one`: one modal layer at a time."
+      ],
+      "docs": ".agents/skills/design-system/references/components/drawer.md",
+      "source": "src/components/drawer/drawer.tsx",
+      "styles": "src/components/drawer/drawer.css"
+    },
+    {
+      "name": "empty-state",
+      "summary": "Explains why an area is empty and offers the next step.",
+      "exports": [
+        "EmptyState"
+      ],
+      "useWhen": [
+        "A new account or project with nothing in it",
+        "A search or filter with no results",
+        "After the last item is removed"
+      ],
+      "avoidWhen": [
+        "While loading: use Skeleton",
+        "A failure that needs attention: use Alert",
+        "Decorating a sparse page"
+      ],
+      "props": [
+        {
+          "part": "EmptyState",
+          "prop": "title",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "EmptyState",
+          "prop": "description",
+          "values": "ReactNode"
+        },
+        {
+          "part": "EmptyState",
+          "prop": "icon",
+          "values": "ReactNode"
+        },
+        {
+          "part": "EmptyState",
+          "prop": "actions",
+          "values": "ReactNode"
+        },
+        {
+          "part": "EmptyState",
+          "prop": "headingLevel",
+          "values": "2 | 3 | 4 (3)"
+        },
+        {
+          "part": "EmptyState",
+          "prop": "size",
+          "values": "'sm' | 'md' ('md')"
+        },
+        {
+          "part": "EmptyState",
+          "prop": "className",
+          "values": "string"
+        },
+        {
+          "part": "tone",
+          "prop": "'neutral' | 'success'",
+          "values": "'neutral'"
+        }
+      ],
+      "rules": [
+        "`rule/empty-next-step`: say what to do when something can be done."
+      ],
+      "docs": ".agents/skills/design-system/references/components/empty-state.md",
+      "source": "src/components/empty-state/empty-state.tsx",
+      "styles": "src/components/empty-state/empty-state.css"
+    },
+    {
+      "name": "fab",
+      "summary": "The one main action of an Android screen, floating above the content. Android only.",
+      "exports": [
+        "Fab"
+      ],
+      "useWhen": [
+        "One clear primary action, such as compose or add"
+      ],
+      "avoidWhen": [
+        "iOS: put the action in the Top Bar",
+        "Destructive or minor actions",
+        "More than one per screen"
+      ],
+      "props": [
+        {
+          "part": "Fab",
+          "prop": "icon",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "Fab",
+          "prop": "label",
+          "values": "string required"
+        },
+        {
+          "part": "Fab",
+          "prop": "extended",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Fab",
+          "prop": "size",
+          "values": "'md' | 'lg' ('md')"
+        },
+        {
+          "part": "Fab",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/fab-one`: one per screen."
+      ],
+      "docs": ".agents/skills/design-system/references/components/fab.md",
+      "source": "src/components/fab/fab.tsx",
+      "styles": "src/components/fab/fab.css"
+    },
+    {
+      "name": "file-upload",
+      "summary": "A drop zone with a real file input, a list of chosen files and clear limits.",
+      "exports": [
+        "FileUpload"
+      ],
+      "useWhen": [
+        "Attaching documents and images",
+        "Anywhere dragging from the desktop is natural"
+      ],
+      "avoidWhen": [
+        "One avatar or logo: a Button that opens the picker is enough"
+      ],
+      "props": [
+        {
+          "part": "File Upload",
+          "prop": "label",
+          "values": "string required"
+        },
+        {
+          "part": "File Upload",
+          "prop": "description",
+          "values": "string"
+        },
+        {
+          "part": "File Upload",
+          "prop": "accept",
+          "values": "string"
+        },
+        {
+          "part": "File Upload",
+          "prop": "multiple",
+          "values": "boolean"
+        },
+        {
+          "part": "File Upload",
+          "prop": "maxSize",
+          "values": "number (bytes)"
+        },
+        {
+          "part": "File Upload",
+          "prop": "onFilesChange",
+          "values": "(files: File[]) => void"
+        },
+        {
+          "part": "File Upload",
+          "prop": "disabled",
+          "values": "boolean"
+        },
+        {
+          "part": "File Upload",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/upload-limits-first`: state types and size before the person picks a file."
+      ],
+      "docs": ".agents/skills/design-system/references/components/file-upload.md",
+      "source": "src/components/file-upload/file-upload.tsx",
+      "styles": "src/components/file-upload/file-upload.css"
+    },
+    {
+      "name": "filter-chip",
+      "summary": "A compact control for turning one filter on, or showing one that is applied.",
+      "exports": [
+        "FilterChip",
+        "FilterChipGroup"
+      ],
+      "useWhen": [
+        "Several independent filters that can be on together",
+        "Listing the filters that are narrowing a result, each removable"
+      ],
+      "avoidWhen": [
+        "Exactly one view must be selected: use Segmented Control or Tabs",
+        "A setting with a sentence of explanation: use Switch",
+        "A label that does nothing: use Badge"
+      ],
+      "props": [
+        {
+          "part": "FilterChip",
+          "prop": "label",
+          "values": "string required"
+        },
+        {
+          "part": "FilterChip",
+          "prop": "field",
+          "values": "string"
+        },
+        {
+          "part": "FilterChip",
+          "prop": "icon",
+          "values": "ReactNode"
+        },
+        {
+          "part": "FilterChip",
+          "prop": "selected",
+          "values": "boolean"
+        },
+        {
+          "part": "FilterChip",
+          "prop": "defaultSelected",
+          "values": "boolean"
+        },
+        {
+          "part": "FilterChip",
+          "prop": "onSelectedChange",
+          "values": "(selected) => void"
+        },
+        {
+          "part": "FilterChip",
+          "prop": "onRemove",
+          "values": "() => void"
+        },
+        {
+          "part": "FilterChip",
+          "prop": "size",
+          "values": "'sm' | 'md' ('md')"
+        },
+        {
+          "part": "FilterChip",
+          "prop": "disabled",
+          "values": "boolean"
+        },
+        {
+          "part": "FilterChip",
+          "prop": "className",
+          "values": "string"
+        },
+        {
+          "part": "FilterChipGroup",
+          "prop": "children",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "FilterChipGroup",
+          "prop": "overflow",
+          "values": "'wrap' | 'scroll' ('wrap')"
+        },
+        {
+          "part": "FilterChipGroup",
+          "prop": "aria-label",
+          "values": "string required"
+        },
+        {
+          "part": "FilterChipGroup",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/filter-chip-visible`: every filter that narrows a result is visible as a chip or a count."
+      ],
+      "docs": ".agents/skills/design-system/references/components/filter-chip.md",
+      "source": "src/components/filter-chip/filter-chip.tsx",
+      "styles": "src/components/filter-chip/filter-chip.css"
+    },
+    {
+      "name": "hover-card",
+      "summary": "A preview of what a link leads to, shown on hover or keyboard focus.",
+      "exports": [
+        "HoverCard"
+      ],
+      "useWhen": [
+        "Previewing a person, issue or document behind a link",
+        "Saving a trip to another page"
+      ],
+      "avoidWhen": [
+        "Anything the reader must see: put it on the page",
+        "Content with buttons: use Popover",
+        "A short label: use Tooltip"
+      ],
+      "props": [
+        {
+          "part": "Hover Card",
+          "prop": "href",
+          "values": "string required"
+        },
+        {
+          "part": "Hover Card",
+          "prop": "children",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "Hover Card",
+          "prop": "content",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "Hover Card",
+          "prop": "side",
+          "values": "'top' | 'bottom' ('bottom')"
+        },
+        {
+          "part": "Hover Card",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/hover-card-optional`: a hover card only previews what is available elsewhere."
+      ],
+      "docs": ".agents/skills/design-system/references/components/hover-card.md",
+      "source": "src/components/hover-card/hover-card.tsx",
+      "styles": "src/components/hover-card/hover-card.css"
+    },
+    {
+      "name": "image-view",
+      "summary": "A picture with reserved space, caption, loading and error states and optional zoom.",
+      "exports": [
+        "ImageView",
+        "ImageGallery"
+      ],
+      "useWhen": [
+        "Screenshots and diagrams in content",
+        "Photos people may want to see larger"
+      ],
+      "avoidWhen": [
+        "Icons and avatars: use their own components"
+      ],
+      "props": [
+        {
+          "part": "ImageView",
+          "prop": "src",
+          "values": "string, required"
+        },
+        {
+          "part": "ImageView",
+          "prop": "alt",
+          "values": "string, required"
+        },
+        {
+          "part": "ImageView",
+          "prop": "caption",
+          "values": "ReactNode"
+        },
+        {
+          "part": "ImageView",
+          "prop": "ratio",
+          "values": "number (16 / 9)"
+        },
+        {
+          "part": "ImageView",
+          "prop": "fit",
+          "values": "'cover' | 'contain'"
+        },
+        {
+          "part": "ImageView",
+          "prop": "framed",
+          "values": "boolean"
+        },
+        {
+          "part": "ImageView",
+          "prop": "zoom",
+          "values": "boolean"
+        },
+        {
+          "part": "ImageView",
+          "prop": "overlay",
+          "values": "ReactNode"
+        },
+        {
+          "part": "ImageView",
+          "prop": "actions",
+          "values": "ReactNode"
+        },
+        {
+          "part": "ImageView",
+          "prop": "className",
+          "values": "string"
+        },
+        {
+          "part": "ImageGallery",
+          "prop": "label",
+          "values": "string, required"
+        },
+        {
+          "part": "ImageGallery",
+          "prop": "images",
+          "values": "{ src, alt, caption? }[], required"
+        },
+        {
+          "part": "ImageGallery",
+          "prop": "layout",
+          "values": "'grid' | 'mosaic' | 'strip' ('grid')"
+        },
+        {
+          "part": "ImageGallery",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/image-alt`: Describe what the picture shows, not that it is a picture."
+      ],
+      "docs": ".agents/skills/design-system/references/components/image-view.md",
+      "source": "src/components/image-view/image-view.tsx",
+      "styles": "src/components/image-view/image-view.css"
+    },
+    {
+      "name": "input",
+      "summary": "A single line of text with its label, help text and error message wired together.",
+      "exports": [
+        "Input"
+      ],
+      "useWhen": [
+        "Short free text such as a name, email or search term",
+        "Values the person knows and can type"
+      ],
+      "avoidWhen": [
+        "More than one line: use Textarea",
+        "Picking from known options: use Select or Radio Group",
+        "A number in a bounded range where feel matters: use Slider"
+      ],
+      "props": [
+        {
+          "part": "Input",
+          "prop": "label",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "Input",
+          "prop": "description",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Input",
+          "prop": "error",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Input",
+          "prop": "disabled",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Input",
+          "prop": "value",
+          "values": "string"
+        },
+        {
+          "part": "Input",
+          "prop": "defaultValue",
+          "values": "string | number"
+        },
+        {
+          "part": "Input",
+          "prop": "onValueChange",
+          "values": "(value, eventDetails) => void"
+        },
+        {
+          "part": "Input",
+          "prop": "type",
+          "values": "string ('text')"
+        },
+        {
+          "part": "Input",
+          "prop": "className",
+          "values": "string | (state) => string"
+        },
+        {
+          "part": "Input",
+          "prop": "...props",
+          "values": "input attributes except size"
+        },
+        {
+          "part": "Input",
+          "prop": "size",
+          "values": "'sm' | 'md' | 'lg' ('md')"
+        },
+        {
+          "part": "Input",
+          "prop": "iconStart",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Input",
+          "prop": "prefix",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Input",
+          "prop": "suffix",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Input",
+          "prop": "optional",
+          "values": "boolean (false)"
+        }
+      ],
+      "rules": [
+        "`rule/input-label-visible`: Always pass a visible `label`.",
+        "`rule/input-error-fix`: Write errors that say how to fix the problem.",
+        "`rule/input-input-type`: Set `type`, `inputMode` and `autoComplete` for phone keyboards."
+      ],
+      "docs": ".agents/skills/design-system/references/components/input.md",
+      "source": "src/components/input/input.tsx",
+      "styles": "src/components/input/input.css"
+    },
+    {
+      "name": "kbd",
+      "summary": "Shows a keyboard key or shortcut.",
+      "exports": [
+        "Kbd"
+      ],
+      "useWhen": [
+        "Naming the shortcut beside the action it triggers",
+        "Key names in help text"
+      ],
+      "avoidWhen": [
+        "A label or status: use Badge",
+        "Devices without a keyboard: hide it"
+      ],
+      "props": [
+        {
+          "part": "Kbd",
+          "prop": "keys",
+          "values": "string[]"
+        },
+        {
+          "part": "Kbd",
+          "prop": "...props",
+          "values": "kbd props"
+        }
+      ],
+      "rules": [
+        "`rule/kbd-truth`: Only show shortcuts that work."
+      ],
+      "docs": ".agents/skills/design-system/references/components/kbd.md",
+      "source": "src/components/kbd/kbd.tsx",
+      "styles": "src/components/kbd/kbd.css"
+    },
+    {
+      "name": "link",
+      "summary": "Navigation to another page or site.",
+      "exports": [
+        "Link"
+      ],
+      "useWhen": [
+        "Going somewhere"
+      ],
+      "avoidWhen": [
+        "Doing something: use Button"
+      ],
+      "props": [
+        {
+          "part": "Link",
+          "prop": "variant",
+          "values": "'inline' | 'standalone' | 'muted'"
+        },
+        {
+          "part": "Link",
+          "prop": "external",
+          "values": "boolean"
+        },
+        {
+          "part": "Link",
+          "prop": "iconStart",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Link",
+          "prop": "iconEnd",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Link",
+          "prop": "render",
+          "values": "element"
+        },
+        {
+          "part": "Link",
+          "prop": "...props",
+          "values": "a props"
+        }
+      ],
+      "rules": [
+        "`rule/link-text`: The words describe the destination."
+      ],
+      "docs": ".agents/skills/design-system/references/components/link.md",
+      "source": "src/components/link/link.tsx",
+      "styles": "src/components/link/link.css"
+    },
+    {
+      "name": "list",
+      "summary": "Rows grouped under a heading: settings, inboxes and menus. Rows can navigate, hold a control or reveal actions with a swipe.",
+      "exports": [
+        "ListGroup",
+        "ListRow"
+      ],
+      "useWhen": [
+        "Settings, accounts and other single-column content",
+        "Items people act on one at a time"
+      ],
+      "avoidWhen": [
+        "Comparing several attributes: use Table",
+        "A few choices to pick from: use Radio Group or Action Sheet"
+      ],
+      "props": [
+        {
+          "part": "ListGroup",
+          "prop": "header",
+          "values": "ReactNode"
+        },
+        {
+          "part": "ListGroup",
+          "prop": "footer",
+          "values": "ReactNode"
+        },
+        {
+          "part": "ListGroup",
+          "prop": "children",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "ListGroup",
+          "prop": "platform",
+          "values": "'ios' | 'android' (from PlatformProvider, else 'ios')"
+        },
+        {
+          "part": "ListGroup",
+          "prop": "className",
+          "values": "string"
+        },
+        {
+          "part": "ListRow",
+          "prop": "title",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "ListRow",
+          "prop": "subtitle",
+          "values": "ReactNode"
+        },
+        {
+          "part": "ListRow",
+          "prop": "leading",
+          "values": "ReactNode"
+        },
+        {
+          "part": "ListRow",
+          "prop": "trailing",
+          "values": "ReactNode"
+        },
+        {
+          "part": "ListRow",
+          "prop": "onPress",
+          "values": "() => void"
+        },
+        {
+          "part": "ListRow",
+          "prop": "actions",
+          "values": "SwipeAction[]"
+        },
+        {
+          "part": "ListRow",
+          "prop": "actionsLabel",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/swipe-alternative`: never require a gesture."
+      ],
+      "docs": ".agents/skills/design-system/references/components/list.md",
+      "source": "src/components/list/list.tsx",
+      "styles": "src/components/list/list.css"
+    },
+    {
+      "name": "menu",
+      "summary": "A list of actions that opens from a button.",
+      "exports": [
+        "MenuPopup",
+        "Menu",
+        "ContextMenu"
+      ],
+      "useWhen": [
+        "Several actions on one object",
+        "Secondary actions that do not deserve a button each"
+      ],
+      "avoidWhen": [
+        "Picking a form value: use Select",
+        "Site navigation: use links",
+        "One or two actions: show Buttons"
+      ],
+      "props": [
+        {
+          "part": "Menu",
+          "prop": "trigger",
+          "values": "ReactElement required"
+        },
+        {
+          "part": "Menu",
+          "prop": "groups",
+          "values": "MenuAction[][] required"
+        },
+        {
+          "part": "Menu",
+          "prop": "align",
+          "values": "start | center | end ('start')"
+        },
+        {
+          "part": "ContextMenu",
+          "prop": "children",
+          "values": "ReactElement required"
+        },
+        {
+          "part": "ContextMenu",
+          "prop": "groups",
+          "values": "MenuAction[][] required"
+        },
+        {
+          "part": "MenuAction",
+          "prop": "label",
+          "values": "string required"
+        },
+        {
+          "part": "MenuAction",
+          "prop": "onSelect",
+          "values": "() => void"
+        },
+        {
+          "part": "MenuAction",
+          "prop": "variant",
+          "values": "default | destructive ('default')"
+        },
+        {
+          "part": "MenuAction",
+          "prop": "disabled",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "MenuAction",
+          "prop": "icon",
+          "values": "ReactNode"
+        },
+        {
+          "part": "MenuAction",
+          "prop": "shortcut",
+          "values": "string"
+        },
+        {
+          "part": "MenuAction",
+          "prop": "description",
+          "values": "string"
+        },
+        {
+          "part": "MenuAction",
+          "prop": "checked",
+          "values": "boolean"
+        }
+      ],
+      "rules": [
+        "`rule/menu-destructive-last`: Destructive actions go in the last group.",
+        "`rule/menu-no-hover-only`: No action is reachable only by hover."
+      ],
+      "docs": ".agents/skills/design-system/references/components/menu.md",
+      "source": "src/components/menu/menu.tsx",
+      "styles": "src/components/menu/menu.css"
+    },
+    {
+      "name": "menubar",
+      "summary": "A row of menus for an application with many commands, as in a desktop editor.",
+      "exports": [
+        "Menubar"
+      ],
+      "useWhen": [
+        "Editors and builders with dozens of commands",
+        "Commands people expect under File, Edit and View"
+      ],
+      "avoidWhen": [
+        "A few actions: use Buttons or one Menu",
+        "Navigation between pages: use Tabs"
+      ],
+      "props": [
+        {
+          "part": "Menubar",
+          "prop": "label",
+          "values": "string required"
+        },
+        {
+          "part": "Menubar",
+          "prop": "menus",
+          "values": "{ label, groups }[] required"
+        },
+        {
+          "part": "Menubar",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/menubar-apps-only`: use a menubar for application commands, not site navigation."
+      ],
+      "docs": ".agents/skills/design-system/references/components/menubar.md",
+      "source": "src/components/menubar/menubar.tsx",
+      "styles": "src/components/menubar/menubar.css"
+    },
+    {
+      "name": "meter",
+      "summary": "A reading within a known range, such as storage or quota. Progress is for work under way.",
+      "exports": [
+        "Meter"
+      ],
+      "useWhen": [
+        "Storage, quota and seat usage",
+        "Any value with a fixed minimum and maximum"
+      ],
+      "avoidWhen": [
+        "A task under way: use Progress",
+        "A value with no limit: use Stat"
+      ],
+      "props": [
+        {
+          "part": "Meter",
+          "prop": "label",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "Meter",
+          "prop": "value",
+          "values": "number required"
+        },
+        {
+          "part": "Meter",
+          "prop": "max",
+          "values": "number (100)"
+        },
+        {
+          "part": "Meter",
+          "prop": "valueText",
+          "values": "string"
+        },
+        {
+          "part": "Meter",
+          "prop": "warnAt",
+          "values": "number"
+        },
+        {
+          "part": "Meter",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/meter-not-progress`: use Meter for a level and Progress for a task."
+      ],
+      "docs": ".agents/skills/design-system/references/components/meter.md",
+      "source": "src/components/meter/meter.tsx",
+      "styles": "src/components/meter/meter.css"
+    },
+    {
+      "name": "middle-truncate",
+      "summary": "One line cut in the middle, keeping the end.",
+      "exports": [
+        "MiddleTruncate"
+      ],
+      "useWhen": [
+        "File names, IDs, keys and paths where the end matters"
+      ],
+      "avoidWhen": [
+        "Sentences: wrap or cut at the end"
+      ],
+      "props": [
+        {
+          "part": "MiddleTruncate",
+          "prop": "text",
+          "values": "string, required"
+        },
+        {
+          "part": "MiddleTruncate",
+          "prop": "tail",
+          "values": "number (8)"
+        },
+        {
+          "part": "MiddleTruncate",
+          "prop": "...props",
+          "values": "span props"
+        }
+      ],
+      "rules": [
+        "`rule/truncate-access`: If people need the whole value, offer to copy it."
+      ],
+      "docs": ".agents/skills/design-system/references/components/middle-truncate.md",
+      "source": "src/components/middle-truncate/middle-truncate.tsx",
+      "styles": "src/components/middle-truncate/middle-truncate.css"
+    },
+    {
+      "name": "number-field",
+      "summary": "A numeric input with buttons to step the value, and locale-aware formatting.",
+      "exports": [
+        "NumberField"
+      ],
+      "useWhen": [
+        "Quantities people nudge, such as seats or copies",
+        "Money, percentages and units that need formatting"
+      ],
+      "avoidWhen": [
+        "Identifiers such as phone numbers, PINs or years: use Input",
+        "A position on a range where exactness does not matter: use Slider"
+      ],
+      "props": [
+        {
+          "part": "NumberField",
+          "prop": "label",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "NumberField",
+          "prop": "value",
+          "values": "number | null"
+        },
+        {
+          "part": "NumberField",
+          "prop": "defaultValue",
+          "values": "number"
+        },
+        {
+          "part": "NumberField",
+          "prop": "onValueChange",
+          "values": "(value: number | null) => void"
+        },
+        {
+          "part": "NumberField",
+          "prop": "min",
+          "values": "number"
+        },
+        {
+          "part": "NumberField",
+          "prop": "max",
+          "values": "number"
+        },
+        {
+          "part": "NumberField",
+          "prop": "step",
+          "values": "number (1)"
+        },
+        {
+          "part": "NumberField",
+          "prop": "format",
+          "values": "Intl.NumberFormatOptions"
+        },
+        {
+          "part": "NumberField",
+          "prop": "size",
+          "values": "'sm' | 'md' ('md')"
+        },
+        {
+          "part": "NumberField",
+          "prop": "description",
+          "values": "ReactNode"
+        },
+        {
+          "part": "NumberField",
+          "prop": "error",
+          "values": "ReactNode"
+        },
+        {
+          "part": "NumberField",
+          "prop": "disabled",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "NumberField",
+          "prop": "readOnly",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "NumberField",
+          "prop": "required",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "NumberField",
+          "prop": "name",
+          "values": "string"
+        },
+        {
+          "part": "layout",
+          "prop": "'stacked' | 'row'",
+          "values": "'stacked'"
+        },
+        {
+          "part": "formatValue",
+          "prop": "(value: number) => string",
+          "values": "—"
+        }
+      ],
+      "rules": [
+        "`rule/number-not-id`: never use for identifiers that only look like numbers."
+      ],
+      "docs": ".agents/skills/design-system/references/components/number-field.md",
+      "source": "src/components/number-field/number-field.tsx",
+      "styles": "src/components/number-field/number-field.css"
+    },
+    {
+      "name": "otp-input",
+      "summary": "One box per character for a one-time code or PIN.",
+      "exports": [
+        "OTPInput"
+      ],
+      "useWhen": [
+        "Codes sent by email or text message",
+        "A short PIN"
+      ],
+      "avoidWhen": [
+        "Passwords: use Input",
+        "Codes longer than eight characters: use Input"
+      ],
+      "props": [
+        {
+          "part": "OTPInput",
+          "prop": "label",
+          "values": "ReactNode, required"
+        },
+        {
+          "part": "OTPInput",
+          "prop": "length",
+          "values": "number (6)"
+        },
+        {
+          "part": "OTPInput",
+          "prop": "separator",
+          "values": "boolean (true when length is 6)"
+        },
+        {
+          "part": "OTPInput",
+          "prop": "type",
+          "values": "'numeric' | 'alphanumeric' ('numeric')"
+        },
+        {
+          "part": "OTPInput",
+          "prop": "size",
+          "values": "'sm' | 'md' ('md')"
+        },
+        {
+          "part": "OTPInput",
+          "prop": "mask",
+          "values": "boolean"
+        },
+        {
+          "part": "OTPInput",
+          "prop": "value",
+          "values": "string"
+        },
+        {
+          "part": "OTPInput",
+          "prop": "defaultValue",
+          "values": "string"
+        },
+        {
+          "part": "OTPInput",
+          "prop": "onValueChange",
+          "values": "(value) => void"
+        },
+        {
+          "part": "OTPInput",
+          "prop": "onComplete",
+          "values": "(value) => void"
+        },
+        {
+          "part": "OTPInput",
+          "prop": "description",
+          "values": "ReactNode"
+        },
+        {
+          "part": "OTPInput",
+          "prop": "error",
+          "values": "ReactNode"
+        },
+        {
+          "part": "OTPInput",
+          "prop": "disabled",
+          "values": "boolean"
+        },
+        {
+          "part": "OTPInput",
+          "prop": "readOnly",
+          "values": "boolean"
+        },
+        {
+          "part": "OTPInput",
+          "prop": "name",
+          "values": "string"
+        },
+        {
+          "part": "OTPInput",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/otp-paste`: Paste and autofill must work."
+      ],
+      "docs": ".agents/skills/design-system/references/components/otp-input.md",
+      "source": "src/components/otp-input/otp-input.tsx",
+      "styles": "src/components/otp-input/otp-input.css"
+    },
+    {
+      "name": "pagination",
+      "summary": "Moves through a list that is split into pages.",
+      "exports": [
+        "Pagination"
+      ],
+      "useWhen": [
+        "Large sets where position matters, such as search results",
+        "Server data fetched a page at a time"
+      ],
+      "avoidWhen": [
+        "A handful of items: show them all",
+        "A feed read in order: load more as people go",
+        "Steps in a flow"
+      ],
+      "props": [
+        {
+          "part": "Pagination",
+          "prop": "page",
+          "values": "number required"
+        },
+        {
+          "part": "Pagination",
+          "prop": "pageCount",
+          "values": "number required"
+        },
+        {
+          "part": "Pagination",
+          "prop": "onPageChange",
+          "values": "(page: number) => void required"
+        },
+        {
+          "part": "Pagination",
+          "prop": "siblings",
+          "values": "number (1)"
+        },
+        {
+          "part": "Pagination",
+          "prop": "size",
+          "values": "'sm' | 'md' ('md')"
+        },
+        {
+          "part": "Pagination",
+          "prop": "label",
+          "values": "string ('Pagination')"
+        },
+        {
+          "part": "Pagination",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/pagination-label`: name each one when a page has more than one."
+      ],
+      "docs": ".agents/skills/design-system/references/components/pagination.md",
+      "source": "src/components/pagination/pagination.tsx",
+      "styles": "src/components/pagination/pagination.css"
+    },
+    {
+      "name": "popover",
+      "summary": "A small non-modal panel anchored to the control that opened it.",
+      "exports": [
+        "PopoverClose",
+        "Popover"
+      ],
+      "useWhen": [
+        "Extra detail or a few related settings",
+        "Content people can dismiss and lose nothing"
+      ],
+      "avoidWhen": [
+        "A decision that blocks progress: use Dialog",
+        "A list of actions: use Menu",
+        "A one-line hint: use Tooltip"
+      ],
+      "props": [
+        {
+          "part": "Popover",
+          "prop": "trigger",
+          "values": "ReactElement required"
+        },
+        {
+          "part": "Popover",
+          "prop": "title",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "Popover",
+          "prop": "description",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Popover",
+          "prop": "children",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Popover",
+          "prop": "side",
+          "values": "top | bottom | left | right (bottom)"
+        },
+        {
+          "part": "Popover",
+          "prop": "align",
+          "values": "start | center | end (center)"
+        },
+        {
+          "part": "Popover",
+          "prop": "open",
+          "values": "boolean"
+        },
+        {
+          "part": "Popover",
+          "prop": "onOpenChange",
+          "values": "(open: boolean) => void"
+        }
+      ],
+      "rules": [
+        "`rule/popover-single-task`: One task per popover."
+      ],
+      "docs": ".agents/skills/design-system/references/components/popover.md",
+      "source": "src/components/popover/popover.tsx",
+      "styles": "src/components/popover/popover.css"
+    },
+    {
+      "name": "progress",
+      "summary": "Shows how far a task has got, or that it is still running.",
+      "exports": [
+        "Progress"
+      ],
+      "useWhen": [
+        "Uploads, imports and exports",
+        "Usage against a quota",
+        "Waits longer than a few seconds"
+      ],
+      "avoidWhen": [
+        "Waiting on one button press: use Button `loading`",
+        "Loading page content: use Skeleton",
+        "Steps in a flow: number the steps"
+      ],
+      "props": [
+        {
+          "part": "Progress",
+          "prop": "label",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "Progress",
+          "prop": "value",
+          "values": "number | null required"
+        },
+        {
+          "part": "Progress",
+          "prop": "max",
+          "values": "number (100)"
+        },
+        {
+          "part": "Progress",
+          "prop": "showValue",
+          "values": "boolean (true)"
+        },
+        {
+          "part": "Progress",
+          "prop": "format",
+          "values": "Intl.NumberFormatOptions"
+        },
+        {
+          "part": "Progress",
+          "prop": "tone",
+          "values": "'default' | 'success' | 'warning' | 'destructive' ('default')"
+        },
+        {
+          "part": "Progress",
+          "prop": "size",
+          "values": "'sm' | 'md' ('md')"
+        },
+        {
+          "part": "Progress",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/progress-honest`: a determinate bar reflects real work."
+      ],
+      "docs": ".agents/skills/design-system/references/components/progress.md",
+      "source": "src/components/progress/progress.tsx",
+      "styles": "src/components/progress/progress.css"
+    },
+    {
+      "name": "radio-group",
+      "summary": "Exactly one choice from a short list, with every option visible.",
+      "exports": [
+        "RadioGroup"
+      ],
+      "useWhen": [
+        "Two to five options that need comparing",
+        "Options that need a line of explanation"
+      ],
+      "avoidWhen": [
+        "Many options: use Select",
+        "Any number of choices: use Checkbox",
+        "Switching a view: use Tabs or Segmented Control"
+      ],
+      "props": [
+        {
+          "part": "RadioGroup",
+          "prop": "label",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "RadioGroup",
+          "prop": "options",
+          "values": "RadioOption[] required"
+        },
+        {
+          "part": "RadioGroup",
+          "prop": "value",
+          "values": "string"
+        },
+        {
+          "part": "RadioGroup",
+          "prop": "defaultValue",
+          "values": "string"
+        },
+        {
+          "part": "RadioGroup",
+          "prop": "onValueChange",
+          "values": "(value: string) => void"
+        },
+        {
+          "part": "RadioGroup",
+          "prop": "error",
+          "values": "ReactNode"
+        },
+        {
+          "part": "RadioGroup",
+          "prop": "disabled",
+          "values": "boolean"
+        },
+        {
+          "part": "RadioGroup",
+          "prop": "required",
+          "values": "boolean"
+        },
+        {
+          "part": "RadioGroup",
+          "prop": "name",
+          "values": "string"
+        },
+        {
+          "part": "RadioGroup",
+          "prop": "variant",
+          "values": "'default' | 'card' ('default')"
+        },
+        {
+          "part": "RadioGroup",
+          "prop": "orientation",
+          "values": "'vertical' | 'horizontal' ('vertical')"
+        },
+        {
+          "part": "RadioGroup",
+          "prop": "description",
+          "values": "ReactNode"
+        },
+        {
+          "part": "RadioOption",
+          "prop": "meta",
+          "values": "ReactNode"
+        }
+      ],
+      "rules": [
+        "`rule/radio-visible`: Five options or fewer."
+      ],
+      "docs": ".agents/skills/design-system/references/components/radio-group.md",
+      "source": "src/components/radio-group/radio-group.tsx",
+      "styles": "src/components/radio-group/radio-group.css"
+    },
+    {
+      "name": "rating",
+      "summary": "A score out of five: pick one, or show an average.",
+      "exports": [
+        "Rating"
+      ],
+      "useWhen": [
+        "Reviews of a stay, product or call",
+        "Showing an average beside its count"
+      ],
+      "avoidWhen": [
+        "Yes or no: use Switch or two Buttons",
+        "A precise number: use Number Field or Slider"
+      ],
+      "props": [
+        {
+          "part": "Rating",
+          "prop": "label",
+          "values": "string required"
+        },
+        {
+          "part": "Rating",
+          "prop": "value",
+          "values": "number"
+        },
+        {
+          "part": "Rating",
+          "prop": "defaultValue",
+          "values": "number (0)"
+        },
+        {
+          "part": "Rating",
+          "prop": "onValueChange",
+          "values": "(value: number) => void"
+        },
+        {
+          "part": "Rating",
+          "prop": "max",
+          "values": "number (5)"
+        },
+        {
+          "part": "Rating",
+          "prop": "readOnly",
+          "values": "boolean"
+        },
+        {
+          "part": "Rating",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/rating-with-count`: an average is shown with how many it came from."
+      ],
+      "docs": ".agents/skills/design-system/references/components/rating.md",
+      "source": "src/components/rating/rating.tsx",
+      "styles": "src/components/rating/rating.css"
+    },
+    {
+      "name": "scroll-area",
+      "summary": "A scrolling region with a thin scrollbar that appears when needed.",
+      "exports": [
+        "ScrollArea"
+      ],
+      "useWhen": [
+        "A long list inside a card or panel",
+        "A wide row of chips"
+      ],
+      "avoidWhen": [
+        "The page itself: let the browser scroll it"
+      ],
+      "props": [
+        {
+          "part": "ScrollArea",
+          "prop": "children",
+          "values": "ReactNode, required"
+        },
+        {
+          "part": "ScrollArea",
+          "prop": "label",
+          "values": "string, required"
+        },
+        {
+          "part": "ScrollArea",
+          "prop": "orientation",
+          "values": "'vertical' | 'horizontal' | 'both'"
+        },
+        {
+          "part": "ScrollArea",
+          "prop": "fade",
+          "values": "boolean"
+        },
+        {
+          "part": "ScrollArea",
+          "prop": "maxHeight",
+          "values": "CSS length"
+        },
+        {
+          "part": "ScrollArea",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/scroll-nest`: Do not nest one scrolling region inside another in the same direction."
+      ],
+      "docs": ".agents/skills/design-system/references/components/scroll-area.md",
+      "source": "src/components/scroll-area/scroll-area.tsx",
+      "styles": "src/components/scroll-area/scroll-area.css"
+    },
+    {
+      "name": "search-bar",
+      "summary": "The one search field in the system, on desktop and phone. Command draws the same field inside its palette.",
+      "exports": [
+        "SearchBar",
+        "SearchTrigger"
+      ],
+      "useWhen": [
+        "Filtering or searching the current screen",
+        "Opening a command palette, with `SearchTrigger`"
+      ],
+      "avoidWhen": [
+        "A form field: use Input",
+        "Picking a value from a list: use Combobox"
+      ],
+      "props": [
+        {
+          "part": "SearchBar",
+          "prop": "label",
+          "values": "string ('Search')"
+        },
+        {
+          "part": "SearchBar",
+          "prop": "placeholder",
+          "values": "string ('Search')"
+        },
+        {
+          "part": "SearchBar",
+          "prop": "value",
+          "values": "string"
+        },
+        {
+          "part": "SearchBar",
+          "prop": "defaultValue",
+          "values": "string"
+        },
+        {
+          "part": "SearchBar",
+          "prop": "onValueChange",
+          "values": "(value) => void"
+        },
+        {
+          "part": "SearchBar",
+          "prop": "onSearch",
+          "values": "(value) => void"
+        },
+        {
+          "part": "SearchBar",
+          "prop": "onCancel",
+          "values": "() => void"
+        },
+        {
+          "part": "SearchBar",
+          "prop": "size",
+          "values": "'md' | 'lg' ('md')"
+        },
+        {
+          "part": "SearchBar",
+          "prop": "platform",
+          "values": "'ios' | 'android' (from PlatformProvider, else 'ios')"
+        },
+        {
+          "part": "SearchBar",
+          "prop": "className",
+          "values": "string"
+        },
+        {
+          "part": "SearchTrigger",
+          "prop": "children",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "SearchTrigger",
+          "prop": "shortcut",
+          "values": "string[]"
+        }
+      ],
+      "rules": [
+        "`rule/search-named`: every search bar has a label."
+      ],
+      "docs": ".agents/skills/design-system/references/components/search-bar.md",
+      "source": "src/components/search-bar/search-bar.tsx",
+      "styles": "src/components/search-bar/search-bar.css"
+    },
+    {
+      "name": "segmented-control",
+      "summary": "Picks one of a few options that change how the same content is shown.",
+      "exports": [
+        "SegmentedControl"
+      ],
+      "useWhen": [
+        "Two to four short options, such as List and Board",
+        "A filter or a unit that applies at once"
+      ],
+      "avoidWhen": [
+        "Separate content panels: use Tabs",
+        "Form answers that are submitted: use Radio Group",
+        "Running actions: use Buttons"
+      ],
+      "props": [
+        {
+          "part": "SegmentedControl",
+          "prop": "options",
+          "values": "SegmentedOption[] required"
+        },
+        {
+          "part": "SegmentedControl",
+          "prop": "value",
+          "values": "string"
+        },
+        {
+          "part": "SegmentedControl",
+          "prop": "defaultValue",
+          "values": "string (first option)"
+        },
+        {
+          "part": "SegmentedControl",
+          "prop": "onValueChange",
+          "values": "(value: string) => void"
+        },
+        {
+          "part": "SegmentedControl",
+          "prop": "size",
+          "values": "sm | md (md)"
+        },
+        {
+          "part": "SegmentedControl",
+          "prop": "className",
+          "values": "string"
+        },
+        {
+          "part": "SegmentedControl",
+          "prop": "aria-label",
+          "values": "string required"
+        },
+        {
+          "part": "SegmentedControl",
+          "prop": "fullWidth",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "SegmentedOption",
+          "prop": "icon",
+          "values": "ReactNode"
+        }
+      ],
+      "rules": [
+        "`rule/segmented-count`: Two to four options."
+      ],
+      "docs": ".agents/skills/design-system/references/components/segmented-control.md",
+      "source": "src/components/segmented-control/segmented-control.tsx",
+      "styles": "src/components/segmented-control/segmented-control.css"
+    },
+    {
+      "name": "select",
+      "summary": "Picks one value from a list that is too long to show in full.",
+      "exports": [
+        "Select"
+      ],
+      "useWhen": [
+        "Five or more known options",
+        "Space is limited and the current value is what matters"
+      ],
+      "avoidWhen": [
+        "Two to four options: show them with Radio Group or Segmented Control",
+        "Running actions: use Menu",
+        "Very long searchable lists: a combobox is not covered"
+      ],
+      "props": [
+        {
+          "part": "Select",
+          "prop": "label",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "Select",
+          "prop": "options",
+          "values": "SelectOption[] required"
+        },
+        {
+          "part": "Select",
+          "prop": "placeholder",
+          "values": "string ('Select…')"
+        },
+        {
+          "part": "Select",
+          "prop": "value",
+          "values": "string | null"
+        },
+        {
+          "part": "Select",
+          "prop": "defaultValue",
+          "values": "string | null"
+        },
+        {
+          "part": "Select",
+          "prop": "onValueChange",
+          "values": "(value: string | null) => void"
+        },
+        {
+          "part": "Select",
+          "prop": "description",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Select",
+          "prop": "error",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Select",
+          "prop": "disabled",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Select",
+          "prop": "required",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Select",
+          "prop": "name",
+          "values": "string"
+        },
+        {
+          "part": "SelectOption",
+          "prop": "value",
+          "values": "string required"
+        },
+        {
+          "part": "SelectOption",
+          "prop": "label",
+          "values": "string required"
+        },
+        {
+          "part": "SelectOption",
+          "prop": "disabled",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Select",
+          "prop": "size",
+          "values": "'sm' | 'md' ('md')"
+        },
+        {
+          "part": "SelectOption",
+          "prop": "description",
+          "values": "string"
+        },
+        {
+          "part": "SelectOption",
+          "prop": "icon",
+          "values": "ReactNode"
+        }
+      ],
+      "rules": [
+        "`rule/select-default`: Preselect only when one value is clearly safe."
+      ],
+      "docs": ".agents/skills/design-system/references/components/select.md",
+      "source": "src/components/select/select.tsx",
+      "styles": "src/components/select/select.css"
+    },
+    {
+      "name": "skeleton",
+      "summary": "A placeholder in the shape of content that has not arrived yet.",
+      "exports": [
+        "Skeleton"
+      ],
+      "useWhen": [
+        "First load of lists, cards and profiles where the layout is known",
+        "Keeping the page from jumping when data arrives"
+      ],
+      "avoidWhen": [
+        "Waits under 300ms: show nothing",
+        "A task with measurable length: use Progress",
+        "A button press: use Button `loading`"
+      ],
+      "props": [
+        {
+          "part": "Skeleton",
+          "prop": "shape",
+          "values": "'text' | 'block' | 'circle' ('text')"
+        },
+        {
+          "part": "Skeleton",
+          "prop": "lines",
+          "values": "number (1)"
+        },
+        {
+          "part": "Skeleton",
+          "prop": "width",
+          "values": "CSS width"
+        },
+        {
+          "part": "Skeleton",
+          "prop": "height",
+          "values": "CSS height"
+        },
+        {
+          "part": "Skeleton",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/skeleton-shape`: a placeholder matches what replaces it."
+      ],
+      "docs": ".agents/skills/design-system/references/components/skeleton.md",
+      "source": "src/components/skeleton/skeleton.tsx",
+      "styles": "src/components/skeleton/skeleton.css"
+    },
+    {
+      "name": "slider",
+      "summary": "Picks a number from a range by dragging or with the keyboard.",
+      "exports": [
+        "Slider"
+      ],
+      "useWhen": [
+        "Values where the relative position matters, such as volume or opacity",
+        "Settings that preview as they change"
+      ],
+      "avoidWhen": [
+        "An exact figure: use Input with a numeric type",
+        "A handful of fixed options: use Segmented Control"
+      ],
+      "props": [
+        {
+          "part": "Slider",
+          "prop": "label",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "Slider",
+          "prop": "value",
+          "values": "number | [number, number]"
+        },
+        {
+          "part": "Slider",
+          "prop": "defaultValue",
+          "values": "number (0)"
+        },
+        {
+          "part": "Slider",
+          "prop": "onValueChange",
+          "values": "(value: number) => void"
+        },
+        {
+          "part": "Slider",
+          "prop": "min",
+          "values": "number (0)"
+        },
+        {
+          "part": "Slider",
+          "prop": "max",
+          "values": "number (100)"
+        },
+        {
+          "part": "Slider",
+          "prop": "step",
+          "values": "number (1)"
+        },
+        {
+          "part": "Slider",
+          "prop": "format",
+          "values": "Intl.NumberFormatOptions"
+        },
+        {
+          "part": "Slider",
+          "prop": "showValue",
+          "values": "boolean (true)"
+        },
+        {
+          "part": "Slider",
+          "prop": "disabled",
+          "values": "boolean"
+        },
+        {
+          "part": "Slider",
+          "prop": "name",
+          "values": "string"
+        },
+        {
+          "part": "Slider",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/slider-approximate`: Precision is not critical."
+      ],
+      "docs": ".agents/skills/design-system/references/components/slider.md",
+      "source": "src/components/slider/slider.tsx",
+      "styles": "src/components/slider/slider.css"
+    },
+    {
+      "name": "snackbar",
+      "summary": "A brief message about something that just happened, with an optional Undo. A snackbar on Android, a top banner on iOS.",
+      "exports": [
+        "Snackbar"
+      ],
+      "useWhen": [
+        "Confirming a completed action",
+        "Offering to undo it"
+      ],
+      "avoidWhen": [
+        "Errors that must be read: use Alert or Alert Dialog",
+        "Web desktop apps: use Toast"
+      ],
+      "props": [
+        {
+          "part": "Snackbar",
+          "prop": "open",
+          "values": "boolean required"
+        },
+        {
+          "part": "Snackbar",
+          "prop": "onOpenChange",
+          "values": "(open) => void required"
+        },
+        {
+          "part": "Snackbar",
+          "prop": "message",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "Snackbar",
+          "prop": "action",
+          "values": "{ label, onSelect }"
+        },
+        {
+          "part": "Snackbar",
+          "prop": "duration",
+          "values": "number (5000)"
+        },
+        {
+          "part": "Snackbar",
+          "prop": "platform",
+          "values": "'ios' | 'android' (from PlatformProvider, else 'ios')"
+        }
+      ],
+      "rules": [
+        "`rule/snackbar-brief`: one line, one action."
+      ],
+      "docs": ".agents/skills/design-system/references/components/snackbar.md",
+      "source": "src/components/snackbar/snackbar.tsx",
+      "styles": "src/components/snackbar/snackbar.css"
+    },
+    {
+      "name": "spinner",
+      "summary": "A small turning ring for work whose length is unknown.",
+      "exports": [
+        "Spinner"
+      ],
+      "useWhen": [
+        "Waits under a few seconds",
+        "Inside a button, badge or alert"
+      ],
+      "avoidWhen": [
+        "Known progress: use Progress",
+        "Content with a known shape: use Skeleton"
+      ],
+      "props": [
+        {
+          "part": "Spinner",
+          "prop": "size",
+          "values": "'sm' | 'md' | 'lg' ('sm')"
+        },
+        {
+          "part": "Spinner",
+          "prop": "label",
+          "values": "string"
+        },
+        {
+          "part": "Spinner",
+          "prop": "...props",
+          "values": "span props"
+        }
+      ],
+      "rules": [
+        "`rule/spinner-name`: A spinner with no text beside it needs `label`."
+      ],
+      "docs": ".agents/skills/design-system/references/components/spinner.md",
+      "source": "src/components/spinner/spinner.tsx",
+      "styles": "src/components/spinner/spinner.css"
+    },
+    {
+      "name": "stat",
+      "summary": "A headline number with its label and how it changed.",
+      "exports": [
+        "StatGroup",
+        "Stat"
+      ],
+      "useWhen": [
+        "Dashboard headlines",
+        "Two to five numbers that answer a question"
+      ],
+      "avoidWhen": [
+        "Many figures to compare: use Table",
+        "A level against a limit: use Meter"
+      ],
+      "props": [
+        {
+          "part": "Stat",
+          "prop": "label",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "Stat",
+          "prop": "value",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "Stat",
+          "prop": "change",
+          "values": "string"
+        },
+        {
+          "part": "Stat",
+          "prop": "direction",
+          "values": "'up' | 'down'"
+        },
+        {
+          "part": "Stat",
+          "prop": "tone",
+          "values": "'neutral' | 'good' | 'bad' ('neutral')"
+        },
+        {
+          "part": "Stat",
+          "prop": "children",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "Stat",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/stat-change-in-words`: write the change, not only an arrow."
+      ],
+      "docs": ".agents/skills/design-system/references/components/stat.md",
+      "source": "src/components/stat/stat.tsx",
+      "styles": "src/components/stat/stat.css"
+    },
+    {
+      "name": "steps",
+      "summary": "An ordered set of steps, with or without progress.",
+      "exports": [
+        "Steps"
+      ],
+      "useWhen": [
+        "A flow with a fixed order, such as checkout",
+        "Written instructions"
+      ],
+      "avoidWhen": [
+        "Views people switch between freely: use Tabs",
+        "A percentage: use Progress"
+      ],
+      "props": [
+        {
+          "part": "Steps",
+          "prop": "items",
+          "values": "StepItem[], required"
+        },
+        {
+          "part": "Steps",
+          "prop": "current",
+          "values": "number"
+        },
+        {
+          "part": "Steps",
+          "prop": "variant",
+          "values": "'timeline' | 'cards' | 'divided' | 'bar' ('timeline')"
+        },
+        {
+          "part": "Steps",
+          "prop": "orientation",
+          "values": "'vertical' | 'horizontal' ('vertical')"
+        },
+        {
+          "part": "Steps",
+          "prop": "onStepSelect",
+          "values": "(index) => void"
+        },
+        {
+          "part": "Steps",
+          "prop": "...props",
+          "values": "ol props"
+        }
+      ],
+      "rules": [
+        "`rule/steps-order`: Use only when order matters."
+      ],
+      "docs": ".agents/skills/design-system/references/components/steps.md",
+      "source": "src/components/steps/steps.tsx",
+      "styles": "src/components/steps/steps.css"
+    },
+    {
+      "name": "switch",
+      "summary": "Turns one setting on or off, effective immediately.",
+      "exports": [
+        "Switch"
+      ],
+      "useWhen": [
+        "Preferences that apply the moment they change",
+        "Rows in a settings list, with `side=\"end\"`"
+      ],
+      "avoidWhen": [
+        "Values applied on Save: use Checkbox",
+        "Two named modes: use Segmented Control",
+        "Starting a one-off task: use Button"
+      ],
+      "props": [
+        {
+          "part": "Switch",
+          "prop": "label",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "Switch",
+          "prop": "checked",
+          "values": "boolean"
+        },
+        {
+          "part": "Switch",
+          "prop": "defaultChecked",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Switch",
+          "prop": "onCheckedChange",
+          "values": "(checked, eventDetails) => void"
+        },
+        {
+          "part": "Switch",
+          "prop": "disabled",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Switch",
+          "prop": "readOnly",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Switch",
+          "prop": "required",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Switch",
+          "prop": "name",
+          "values": "string"
+        },
+        {
+          "part": "Switch",
+          "prop": "value",
+          "values": "string"
+        },
+        {
+          "part": "Switch",
+          "prop": "uncheckedValue",
+          "values": "string"
+        },
+        {
+          "part": "Switch",
+          "prop": "className",
+          "values": "string | (state) => string"
+        },
+        {
+          "part": "Switch",
+          "prop": "...props",
+          "values": "Base UI Switch.Root props"
+        },
+        {
+          "part": "Switch",
+          "prop": "description",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Switch",
+          "prop": "size",
+          "values": "'sm' | 'md' ('md')"
+        },
+        {
+          "part": "Switch",
+          "prop": "loading",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Switch",
+          "prop": "side",
+          "values": "'start' | 'end' ('start')"
+        }
+      ],
+      "rules": [
+        "`rule/switch-immediate`: The change takes effect without a Save button.",
+        "`rule/switch-static-label`: The label is the same in both states."
+      ],
+      "docs": ".agents/skills/design-system/references/components/switch.md",
+      "source": "src/components/switch/switch.tsx",
+      "styles": "src/components/switch/switch.css"
+    },
+    {
+      "name": "tab-bar",
+      "summary": "Moves between the top-level sections of an app. A tab bar on iOS, a navigation bar on Android.",
+      "exports": [
+        "TabBar"
+      ],
+      "useWhen": [
+        "Three to five destinations of equal weight",
+        "Sections people switch between often"
+      ],
+      "avoidWhen": [
+        "Actions such as Create: use a button or Fab",
+        "Views inside one screen: use Tabs or Segmented Control",
+        "More than five destinations: use a Drawer"
+      ],
+      "props": [
+        {
+          "part": "TabBar",
+          "prop": "items",
+          "values": "TabBarItem[] required"
+        },
+        {
+          "part": "TabBar",
+          "prop": "value",
+          "values": "string"
+        },
+        {
+          "part": "TabBar",
+          "prop": "defaultValue",
+          "values": "string (first item)"
+        },
+        {
+          "part": "TabBar",
+          "prop": "onValueChange",
+          "values": "(value) => void"
+        },
+        {
+          "part": "TabBar",
+          "prop": "label",
+          "values": "string ('Main')"
+        },
+        {
+          "part": "TabBar",
+          "prop": "platform",
+          "values": "'ios' | 'android' (from PlatformProvider, else 'ios')"
+        },
+        {
+          "part": "TabBar",
+          "prop": "floating",
+          "values": "boolean"
+        },
+        {
+          "part": "TabBar",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/tabbar-destinations`: destinations only, never actions."
+      ],
+      "docs": ".agents/skills/design-system/references/components/tab-bar.md",
+      "source": "src/components/tab-bar/tab-bar.tsx",
+      "styles": "src/components/tab-bar/tab-bar.css"
+    },
+    {
+      "name": "table",
+      "summary": "Rows of records with shared columns, with sorting, selection, loading and empty states.",
+      "exports": [
+        "Table"
+      ],
+      "useWhen": [
+        "Comparing several attributes across items",
+        "Lists people sort, scan or act on in bulk"
+      ],
+      "avoidWhen": [
+        "One or two attributes per item: use a list",
+        "Laying out a page: use CSS grid",
+        "Editing many cells like a spreadsheet"
+      ],
+      "props": [
+        {
+          "part": "Table",
+          "prop": "caption",
+          "values": "string required"
+        },
+        {
+          "part": "Table",
+          "prop": "columns",
+          "values": "TableColumn[] required"
+        },
+        {
+          "part": "Table",
+          "prop": "rows",
+          "values": "Row[] required"
+        },
+        {
+          "part": "Table",
+          "prop": "rowKey",
+          "values": "(row) => string required"
+        },
+        {
+          "part": "Table",
+          "prop": "sort",
+          "values": "TableSort | null"
+        },
+        {
+          "part": "Table",
+          "prop": "defaultSort",
+          "values": "TableSort | null"
+        },
+        {
+          "part": "Table",
+          "prop": "onSortChange",
+          "values": "(sort) => void"
+        },
+        {
+          "part": "Table",
+          "prop": "selectable",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Table",
+          "prop": "selected",
+          "values": "string[]"
+        },
+        {
+          "part": "Table",
+          "prop": "defaultSelected",
+          "values": "string[]"
+        },
+        {
+          "part": "Table",
+          "prop": "onSelectedChange",
+          "values": "(keys) => void"
+        },
+        {
+          "part": "Table",
+          "prop": "loading",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Table",
+          "prop": "empty",
+          "values": "ReactNode ('Nothing to show')"
+        },
+        {
+          "part": "Table",
+          "prop": "density",
+          "values": "'comfortable' | 'compact' ('comfortable')"
+        },
+        {
+          "part": "Table",
+          "prop": "className",
+          "values": "string"
+        },
+        {
+          "part": "Table",
+          "prop": "pageSize",
+          "values": "number"
+        },
+        {
+          "part": "Table",
+          "prop": "indexColumn",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Table",
+          "prop": "onRowClick",
+          "values": "(row) => void"
+        },
+        {
+          "part": "Table",
+          "prop": "getSubRows",
+          "values": "(row) => Row[] | undefined"
+        },
+        {
+          "part": "Table",
+          "prop": "defaultExpanded",
+          "values": "string[]"
+        },
+        {
+          "part": "Table",
+          "prop": "toolbar",
+          "values": "ReactNode"
+        }
+      ],
+      "rules": [
+        "`rule/table-caption`: every table is named."
+      ],
+      "docs": ".agents/skills/design-system/references/components/table.md",
+      "source": "src/components/table/table.tsx",
+      "styles": "src/components/table/table.css"
+    },
+    {
+      "name": "tabs",
+      "summary": "Switches between sibling panels of content without leaving the page.",
+      "exports": [
+        "Tabs"
+      ],
+      "useWhen": [
+        "Peer sections people move between, such as Overview and Activity",
+        "`underline` for page sections; `segmented` for a view inside a card"
+      ],
+      "avoidWhen": [
+        "Going to another page: use links",
+        "Steps that happen in order: use a numbered flow",
+        "Several sections that should be open together: use Accordion"
+      ],
+      "props": [
+        {
+          "part": "Tabs",
+          "prop": "items",
+          "values": "TabItem[] required"
+        },
+        {
+          "part": "Tabs",
+          "prop": "aria-label",
+          "values": "string required"
+        },
+        {
+          "part": "Tabs",
+          "prop": "stacked",
+          "values": "boolean"
+        },
+        {
+          "part": "Tabs",
+          "prop": "value",
+          "values": "string"
+        },
+        {
+          "part": "Tabs",
+          "prop": "defaultValue",
+          "values": "string (first item)"
+        },
+        {
+          "part": "Tabs",
+          "prop": "onValueChange",
+          "values": "(value: string) => void"
+        },
+        {
+          "part": "Tabs",
+          "prop": "className",
+          "values": "string"
+        },
+        {
+          "part": "TabItem",
+          "prop": "value",
+          "values": "string required"
+        },
+        {
+          "part": "TabItem",
+          "prop": "label",
+          "values": "string required"
+        },
+        {
+          "part": "TabItem",
+          "prop": "content",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "TabItem",
+          "prop": "disabled",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Tabs",
+          "prop": "variant",
+          "values": "'underline' | 'segmented' ('underline')"
+        },
+        {
+          "part": "TabItem",
+          "prop": "icon",
+          "values": "ReactNode"
+        },
+        {
+          "part": "TabItem",
+          "prop": "count",
+          "values": "number"
+        }
+      ],
+      "rules": [
+        "`rule/tabs-short-labels`: One or two words per label."
+      ],
+      "docs": ".agents/skills/design-system/references/components/tabs.md",
+      "source": "src/components/tabs/tabs.tsx",
+      "styles": "src/components/tabs/tabs.css"
+    },
+    {
+      "name": "tag-input",
+      "summary": "A field for a short list of free-text values, such as labels or email addresses.",
+      "exports": [
+        "TagInput"
+      ],
+      "useWhen": [
+        "Several free-text values: emails, labels, keywords"
+      ],
+      "avoidWhen": [
+        "Choosing from a known list: use Combobox",
+        "One value: use Input"
+      ],
+      "props": [
+        {
+          "part": "Tag Input",
+          "prop": "label",
+          "values": "string required"
+        },
+        {
+          "part": "Tag Input",
+          "prop": "description",
+          "values": "string"
+        },
+        {
+          "part": "Tag Input",
+          "prop": "placeholder",
+          "values": "string"
+        },
+        {
+          "part": "Tag Input",
+          "prop": "value",
+          "values": "string[]"
+        },
+        {
+          "part": "Tag Input",
+          "prop": "defaultValue",
+          "values": "string[]"
+        },
+        {
+          "part": "Tag Input",
+          "prop": "onValueChange",
+          "values": "(tags: string[]) => void"
+        },
+        {
+          "part": "Tag Input",
+          "prop": "validate",
+          "values": "(tag: string) => string | undefined"
+        },
+        {
+          "part": "Tag Input",
+          "prop": "disabled",
+          "values": "boolean"
+        },
+        {
+          "part": "Tag Input",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/tag-input-explain-refusal`: say why a tag was refused."
+      ],
+      "docs": ".agents/skills/design-system/references/components/tag-input.md",
+      "source": "src/components/tag-input/tag-input.tsx",
+      "styles": "src/components/tag-input/tag-input.css"
+    },
+    {
+      "name": "textarea",
+      "summary": "Several lines of text, with the same label, help and error model as Input.",
+      "exports": [
+        "Textarea"
+      ],
+      "useWhen": [
+        "Descriptions, comments, messages and notes"
+      ],
+      "avoidWhen": [
+        "A single short value: use Input",
+        "Rich formatting: this is plain text only"
+      ],
+      "props": [
+        {
+          "part": "Textarea",
+          "prop": "label",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "Textarea",
+          "prop": "description",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Textarea",
+          "prop": "error",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Textarea",
+          "prop": "...props",
+          "values": "textarea props"
+        },
+        {
+          "part": "Textarea",
+          "prop": "showCount",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Textarea",
+          "prop": "toolbar",
+          "values": "ReactNode"
+        },
+        {
+          "part": "Textarea",
+          "prop": "autoResize",
+          "values": "boolean (false)"
+        }
+      ],
+      "rules": [
+        "`rule/textarea-label`: A visible label, never only a placeholder."
+      ],
+      "docs": ".agents/skills/design-system/references/components/textarea.md",
+      "source": "src/components/textarea/textarea.tsx",
+      "styles": "src/components/textarea/textarea.css"
+    },
+    {
+      "name": "time-picker",
+      "summary": "Chooses a time on a 24-hour clock with hour and minute wheels.",
+      "exports": [
+        "TimePicker"
+      ],
+      "useWhen": [
+        "Alarms, reminders and meeting times"
+      ],
+      "avoidWhen": [
+        "Durations",
+        "A handful of fixed slots: use Radio Group"
+      ],
+      "props": [
+        {
+          "part": "TimePicker",
+          "prop": "label",
+          "values": "string required"
+        },
+        {
+          "part": "TimePicker",
+          "prop": "value",
+          "values": "string"
+        },
+        {
+          "part": "TimePicker",
+          "prop": "defaultValue",
+          "values": "string"
+        },
+        {
+          "part": "TimePicker",
+          "prop": "onValueChange",
+          "values": "(value) => void"
+        },
+        {
+          "part": "TimePicker",
+          "prop": "minuteStep",
+          "values": "number (1)"
+        },
+        {
+          "part": "TimePicker",
+          "prop": "disabled",
+          "values": "boolean"
+        },
+        {
+          "part": "TimePicker",
+          "prop": "platform",
+          "values": "'ios' | 'android' (from PlatformProvider, else 'ios')"
+        }
+      ],
+      "rules": [
+        "`rule/time-24`: values are always 24-hour `HH:MM`."
+      ],
+      "docs": ".agents/skills/design-system/references/components/time-picker.md",
+      "source": "src/components/time-picker/time-picker.tsx",
+      "styles": "src/components/time-picker/time-picker.css"
+    },
+    {
+      "name": "timeline",
+      "summary": "Events in order, such as an order history or an activity feed.",
+      "exports": [
+        "Timeline"
+      ],
+      "useWhen": [
+        "Order, refund and delivery history",
+        "Activity on a record"
+      ],
+      "avoidWhen": [
+        "A form the person is moving through: use Steps",
+        "Data to sort or filter: use Table"
+      ],
+      "props": [
+        {
+          "part": "Timeline",
+          "prop": "label",
+          "values": "string required"
+        },
+        {
+          "part": "Timeline",
+          "prop": "items",
+          "values": "{ title, time, description?, icon?, state? }[] required"
+        },
+        {
+          "part": "Timeline",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/timeline-one-order`: do not mix orders."
+      ],
+      "docs": ".agents/skills/design-system/references/components/timeline.md",
+      "source": "src/components/timeline/timeline.tsx",
+      "styles": "src/components/timeline/timeline.css"
+    },
+    {
+      "name": "toast",
+      "summary": "A short report on something that just happened, shown briefly in a corner.",
+      "exports": [
+        "ToastProvider",
+        "useToast"
+      ],
+      "useWhen": [
+        "Confirming a save, send or delete",
+        "Offering Undo"
+      ],
+      "avoidWhen": [
+        "Errors tied to a field: show them on the field",
+        "Messages that must be read: use Alert or Dialog"
+      ],
+      "props": [
+        {
+          "part": "ToastProvider",
+          "prop": "children",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "toast()",
+          "prop": "title",
+          "values": "string required"
+        },
+        {
+          "part": "toast()",
+          "prop": "description",
+          "values": "string"
+        },
+        {
+          "part": "toast()",
+          "prop": "variant",
+          "values": "default | success | warning | destructive | info ('default')"
+        },
+        {
+          "part": "toast()",
+          "prop": "timeout",
+          "values": "number (5000)"
+        },
+        {
+          "part": "toast()",
+          "prop": "action",
+          "values": "{ label: string; onClick: () => void }"
+        },
+        {
+          "part": "useToast()",
+          "prop": "toast",
+          "values": "(options: ToastOptions) => string"
+        },
+        {
+          "part": "useToast()",
+          "prop": "dismiss",
+          "values": "(id?: string) => void"
+        }
+      ],
+      "rules": [
+        "`rule/toast-not-only`: Never the only route to an action if it times out.",
+        "`rule/toast-short`: Titles under about six words."
+      ],
+      "docs": ".agents/skills/design-system/references/components/toast.md",
+      "source": "src/components/toast/toast.tsx",
+      "styles": "src/components/toast/toast.css"
+    },
+    {
+      "name": "toggle-group",
+      "summary": "A row of buttons that stay pressed, for switching options on and off.",
+      "exports": [
+        "ToggleGroup"
+      ],
+      "useWhen": [
+        "Formatting controls such as bold and italic",
+        "Quick filters where several can apply",
+        "Compact day or tag pickers"
+      ],
+      "avoidWhen": [
+        "Exactly one view must be selected: use Segmented Control",
+        "A setting with a sentence of explanation: use Switch",
+        "Actions that do not stay pressed: use Button"
+      ],
+      "props": [
+        {
+          "part": "ToggleGroup",
+          "prop": "options",
+          "values": "ToggleOption[] required"
+        },
+        {
+          "part": "ToggleGroup",
+          "prop": "value",
+          "values": "string[]"
+        },
+        {
+          "part": "ToggleGroup",
+          "prop": "defaultValue",
+          "values": "string[]"
+        },
+        {
+          "part": "ToggleGroup",
+          "prop": "onValueChange",
+          "values": "(value: string[]) => void"
+        },
+        {
+          "part": "ToggleGroup",
+          "prop": "multiple",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "ToggleGroup",
+          "prop": "size",
+          "values": "'sm' | 'md' ('md')"
+        },
+        {
+          "part": "ToggleGroup",
+          "prop": "disabled",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "ToggleGroup",
+          "prop": "className",
+          "values": "string"
+        },
+        {
+          "part": "ToggleGroup",
+          "prop": "aria-label",
+          "values": "string required"
+        },
+        {
+          "part": "variant",
+          "prop": "'joined' | 'chips'",
+          "values": "'joined'"
+        }
+      ],
+      "rules": [
+        "`rule/toggle-named`: every group has an accessible name."
+      ],
+      "docs": ".agents/skills/design-system/references/components/toggle-group.md",
+      "source": "src/components/toggle-group/toggle-group.tsx",
+      "styles": "src/components/toggle-group/toggle-group.css"
+    },
+    {
+      "name": "toolbar",
+      "summary": "A set of related controls with one tab stop, moved through with arrow keys.",
+      "exports": [
+        "Toolbar"
+      ],
+      "useWhen": [
+        "Formatting and canvas tools",
+        "Several actions that apply to the same thing"
+      ],
+      "avoidWhen": [
+        "Page-level actions: use Buttons",
+        "Choosing a view: use Segmented Control"
+      ],
+      "props": [
+        {
+          "part": "Toolbar",
+          "prop": "label",
+          "values": "string required"
+        },
+        {
+          "part": "Toolbar",
+          "prop": "groups",
+          "values": "ToolbarItem[][] required"
+        },
+        {
+          "part": "Toolbar",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/toolbar-named-icons`: every icon control has a label."
+      ],
+      "docs": ".agents/skills/design-system/references/components/toolbar.md",
+      "source": "src/components/toolbar/toolbar.tsx",
+      "styles": "src/components/toolbar/toolbar.css"
+    },
+    {
+      "name": "tooltip",
+      "summary": "A short label for a control, shown on hover and keyboard focus.",
+      "exports": [
+        "TooltipProvider",
+        "Tooltip"
+      ],
+      "useWhen": [
+        "Naming an icon-only button",
+        "Showing a keyboard shortcut"
+      ],
+      "avoidWhen": [
+        "Information needed to finish a task: put it on the page",
+        "Interactive content: use Popover",
+        "Touch-only layouts, where hover does not exist"
+      ],
+      "props": [
+        {
+          "part": "Tooltip",
+          "prop": "content",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "Tooltip",
+          "prop": "shortcut",
+          "values": "string[]"
+        },
+        {
+          "part": "Tooltip",
+          "prop": "side",
+          "values": "top | bottom | left | right (top)"
+        },
+        {
+          "part": "Tooltip",
+          "prop": "children",
+          "values": "ReactElement required"
+        }
+      ],
+      "rules": [
+        "`rule/tooltip-optional`: The task can be completed without reading it.",
+        "`rule/tooltip-no-actions`: No interactive content inside."
+      ],
+      "docs": ".agents/skills/design-system/references/components/tooltip.md",
+      "source": "src/components/tooltip/tooltip.tsx",
+      "styles": "src/components/tooltip/tooltip.css"
+    },
+    {
+      "name": "top-bar",
+      "summary": "The bar at the top of a screen: where you are, how to go back and what you can do here. A navigation bar on iOS, a top app bar on Android.",
+      "exports": [
+        "TopBar"
+      ],
+      "useWhen": [
+        "At the top of every screen in a mobile app",
+        "Holding one to three actions for the current screen"
+      ],
+      "avoidWhen": [
+        "Switching between top-level sections: use Tab Bar",
+        "A desktop page header"
+      ],
+      "props": [
+        {
+          "part": "TopBar",
+          "prop": "title",
+          "values": "ReactNode required"
+        },
+        {
+          "part": "TopBar",
+          "prop": "subtitle",
+          "values": "ReactNode"
+        },
+        {
+          "part": "TopBar",
+          "prop": "largeTitle",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "TopBar",
+          "prop": "onBack",
+          "values": "() => void"
+        },
+        {
+          "part": "TopBar",
+          "prop": "backLabel",
+          "values": "string ('Back')"
+        },
+        {
+          "part": "TopBar",
+          "prop": "leading",
+          "values": "ReactNode"
+        },
+        {
+          "part": "TopBar",
+          "prop": "actions",
+          "values": "ReactNode"
+        },
+        {
+          "part": "TopBar",
+          "prop": "accessory",
+          "values": "ReactNode"
+        },
+        {
+          "part": "TopBar",
+          "prop": "variant",
+          "values": "'solid' | 'overlay' ('solid')"
+        },
+        {
+          "part": "TopBar",
+          "prop": "scrolled",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "TopBar",
+          "prop": "platform",
+          "values": "'ios' | 'android' (from PlatformProvider, else 'ios')"
+        },
+        {
+          "part": "TopBar",
+          "prop": "headingLevel",
+          "values": "1 | 2 (2)"
+        },
+        {
+          "part": "TopBar",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/mobile-target`: touch targets are at least 44pt on iOS and 48dp on Android."
+      ],
+      "docs": ".agents/skills/design-system/references/components/top-bar.md",
+      "source": "src/components/top-bar/top-bar.tsx",
+      "styles": "src/components/top-bar/top-bar.css"
+    },
+    {
+      "name": "tree",
+      "summary": "Folders and pages that open in place, with keyboard navigation and optional checkboxes.",
+      "exports": [
+        "Tree"
+      ],
+      "useWhen": [
+        "File and folder structures",
+        "Page hierarchies and nested navigation"
+      ],
+      "avoidWhen": [
+        "One section that opens: use Collapsible",
+        "Rows with several columns: use Table"
+      ],
+      "props": [
+        {
+          "part": "Tree",
+          "prop": "label",
+          "values": "string, required"
+        },
+        {
+          "part": "Tree",
+          "prop": "items",
+          "values": "TreeNode[], required"
+        },
+        {
+          "part": "Tree",
+          "prop": "expanded",
+          "values": "string[]"
+        },
+        {
+          "part": "Tree",
+          "prop": "defaultExpanded",
+          "values": "string[] ([])"
+        },
+        {
+          "part": "Tree",
+          "prop": "onExpandedChange",
+          "values": "(ids) => void"
+        },
+        {
+          "part": "Tree",
+          "prop": "selected",
+          "values": "string | null"
+        },
+        {
+          "part": "Tree",
+          "prop": "defaultSelected",
+          "values": "string | null"
+        },
+        {
+          "part": "Tree",
+          "prop": "onSelectedChange",
+          "values": "(id) => void"
+        },
+        {
+          "part": "Tree",
+          "prop": "checkable",
+          "values": "boolean"
+        },
+        {
+          "part": "Tree",
+          "prop": "checked",
+          "values": "string[]"
+        },
+        {
+          "part": "Tree",
+          "prop": "defaultChecked",
+          "values": "string[]"
+        },
+        {
+          "part": "Tree",
+          "prop": "onCheckedChange",
+          "values": "(ids) => void"
+        },
+        {
+          "part": "Tree",
+          "prop": "size",
+          "values": "'sm' | 'md' ('md')"
+        },
+        {
+          "part": "Tree",
+          "prop": "hideChevrons",
+          "values": "boolean (false)"
+        },
+        {
+          "part": "Tree",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/tree-depth`: Beyond three or four levels, give people search as well."
+      ],
+      "docs": ".agents/skills/design-system/references/components/tree.md",
+      "source": "src/components/tree/tree.tsx",
+      "styles": "src/components/tree/tree.css"
+    },
+    {
+      "name": "wheel-picker",
+      "summary": "A scrolling column that snaps to a value, the basis of the date and time pickers.",
+      "exports": [
+        "WheelPicker"
+      ],
+      "useWhen": [
+        "Choosing from an ordered, familiar set on a phone"
+      ],
+      "avoidWhen": [
+        "Unordered or long lists: use a List",
+        "Desktop forms: use Select"
+      ],
+      "props": [
+        {
+          "part": "WheelPicker",
+          "prop": "label",
+          "values": "string required"
+        },
+        {
+          "part": "WheelPicker",
+          "prop": "options",
+          "values": "WheelOption[] required"
+        },
+        {
+          "part": "WheelPicker",
+          "prop": "value",
+          "values": "string required"
+        },
+        {
+          "part": "WheelPicker",
+          "prop": "onValueChange",
+          "values": "(value) => void required"
+        },
+        {
+          "part": "WheelPicker",
+          "prop": "platform",
+          "values": "'ios' | 'android' (from PlatformProvider, else 'ios')"
+        },
+        {
+          "part": "WheelPicker",
+          "prop": "className",
+          "values": "string"
+        }
+      ],
+      "rules": [
+        "`rule/wheel-ordered`: ordered values only."
+      ],
+      "docs": ".agents/skills/design-system/references/components/wheel-picker.md",
+      "source": "src/components/wheel-picker/wheel-picker.tsx",
+      "styles": "src/components/wheel-picker/wheel-picker.css"
+    }
+  ]
+}

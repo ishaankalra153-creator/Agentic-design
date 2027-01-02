@@ -21,7 +21,7 @@
 .id { flex: none; color: var(--ds-color-fg-neutral-muted); font-family: var(--ds-ref-font-family-mono); font-size: 0.75rem; }
 .cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-gap-sm); }
 .spread { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-space-gap-sm); }
-.col { display: flex; flex-direction: column; gap: var(--ds-space-gap-sm); min-width: 0; }
+.col { display: flex; flex-direction: column; gap: var(--ds-space-gap-sm); min-width: 0; max-width: 100%; }
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--ds-space-gap-md); width: 100%; text-align: start; }
 .price { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .shell { display: grid; grid-template-columns: 9rem minmax(0, 1fr); }
