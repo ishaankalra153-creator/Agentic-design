@@ -22,6 +22,7 @@ export * from './components/alert';
 export * from './components/combobox';
 export * from './components/number-field';
 export * from './components/toggle-group';
+export * from './components/filter-chip';
 export * from './components/progress';
 export * from './components/skeleton';
 export * from './components/empty-state';

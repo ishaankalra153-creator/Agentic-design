@@ -5,7 +5,7 @@
 .st-muted { color: var(--ds-color-fg-neutral-muted); }
 .st-nav { padding: var(--ds-space-inset-md) var(--ds-space-inset-sm); overflow-y: auto; border-inline-end: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); }
 .st-nav ul { margin: 0; padding: 0; list-style: none; }
-.st .st-back-app { display: block; padding: var(--ds-space-inset-xs) var(--ds-space-inset-sm); color: var(--ds-color-fg-neutral-muted); text-decoration: none; }
+.st .st-back-app { display: flex; align-items: center; gap: var(--ds-space-gap-sm); padding: var(--ds-space-inset-xs) var(--ds-space-inset-sm); color: var(--ds-color-fg-neutral-muted); text-decoration: none; }
 .st p.st-nav-title { margin: var(--ds-space-gap-lg) var(--ds-space-inset-sm) var(--ds-space-gap-xs); color: var(--ds-color-fg-neutral-muted); font-size: var(--ds-typography-caption-font-size); }
 .st-nav-item { display: flex; align-items: center; width: 100%; min-height: var(--ds-size-control-md); padding: 0 var(--ds-space-inset-sm); border: 0; border-radius: var(--ds-radius-control); background: none; color: inherit; font: inherit; cursor: pointer; }
 .st-nav-item[aria-current="page"] { background: var(--ds-color-bg-neutral-hover); font-weight: var(--ds-typography-label-font-weight); }

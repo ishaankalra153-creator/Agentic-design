@@ -13,6 +13,7 @@ Teams ask the same questions of the same data every week.
 | Choice | Why |
 | --- | --- |
 | Views are just saved filters | One idea to learn, and the active view is detected |
+| Options show a count | An empty result is visible before it is chosen |
 | Active filters are visible chips | Nothing hides rows without saying so |
 | Count updates everywhere | In the header and on the phone filter button |
 | Cards on phones | Seven columns cannot be read at 390px |

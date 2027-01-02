@@ -16,7 +16,7 @@ Linear's Manage members page and invitation flow, from its public documentation:
 
 | Part | What it does |
 | --- | --- |
-| Seats | How many are used, and what to do when none are left |
+| Seats | One segment per seat, joined and invited apart, and what to do when none are left |
 | Search and role filter | Apply to members and invitations |
 | Tabs | Members and pending invitations, each with a count |
 | Rows | Person, last active, inline role and an actions menu |

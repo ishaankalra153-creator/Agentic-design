@@ -4,20 +4,28 @@
  * Phone: cover cards, then a screen per list. Each place has an actions button.
  */
 import { useState, type FormEvent } from 'react';
-import { ActionSheet, AlertDialog, Button, Dialog, EditIcon, EmptyState, Fab, FolderIcon, Input, Menu, MoreIcon, PinIcon, PlusIcon, RadioGroup, TopBar, TrashIcon, useCompact, useToast } from '../../../src';
+import { ActionSheet, AlertDialog, Button, Dialog, EditIcon, EmptyState, Fab, FolderIcon, Input, Menu, MoreIcon, PinIcon, PlusIcon, RadioGroup, TabBar, HeartIcon, SearchIcon, SuitcaseIcon, UserIcon, TopBar, TrashIcon, useCompact, useToast } from '../../../src';
+import { Scene, type Place as SceneKind } from './shared/scenes';
 import './saved-lists.css';
 
 type Place = { id: string; name: string; note: string };
 type List = { id: string; name: string; places: Place[] };
 
 /** Stand-in photography: each place keeps its own scene. Swap for real images. */
-const scene = (id: string) => ['blue', 'violet', 'teal', 'amber', 'plum'][[...id].reduce((n, c) => n + c.charCodeAt(0), 0) % 5];
+const pictures: Record<string, SceneKind> = { p1: 'vineyard', p2: 'lake', p3: 'barn', p4: 'surf' };
+const scene = (id: string): SceneKind => pictures[id] ?? 'coast';
 const Cover = ({ places }: { places: Place[] }) => (
   <span className="sl-cover" data-count={Math.min(places.length, 3)} aria-hidden="true">
-    {places.length === 0 ? <span data-empty="true"><PinIcon /></span> : places.slice(0, 3).map((p) => <span key={p.id} data-tone={scene(p.id)} />)}
+    {places.length === 0 ? <span data-empty="true"><PinIcon /></span> : places.slice(0, 3).map((p) => <span key={p.id}><Scene place={scene(p.id)} /></span>)}
   </span>
 );
 
+const navItems = [
+  { value: 'explore', label: 'Explore', icon: <SearchIcon variant="outline" />, activeIcon: <SearchIcon /> },
+  { value: 'saved', label: 'Saved', icon: <HeartIcon variant="outline" />, activeIcon: <HeartIcon /> },
+  { value: 'trips', label: 'Trips', icon: <SuitcaseIcon variant="outline" />, activeIcon: <SuitcaseIcon /> },
+  { value: 'profile', label: 'Profile', icon: <UserIcon variant="outline" />, activeIcon: <UserIcon /> },
+];
 const initial: List[] = [
   { id: 'douro', name: 'Douro weekend', places: [
     { id: 'p1', name: 'Vineyard cottage', note: 'Pinhão · €131 a night' },
@@ -134,7 +142,7 @@ export default function SavedLists() {
         <ul className="sl-places">
           {open.places.map((p, i) => (
             <li key={p.id}>
-              <span className="sl-photo" data-tone={scene(p.id)} aria-hidden="true" />
+              <span className="sl-photo"><Scene place={scene(p.id)} /></span>
               <div><strong>{p.name}</strong><span className="sl-muted">{p.note}</span></div>
               <span className="sl-more">
                 {compact
@@ -158,6 +166,7 @@ export default function SavedLists() {
             ? <TopBar headingLevel={1} title={open.name} backLabel="Lists" onBack={() => setOpenId(null)} actions={<ActionSheet title={open.name} actions={[{ label: 'Rename', onSelect: () => startName('rename') }, { label: 'Delete list', destructive: true, onSelect: () => setDeleting(true) }]} trigger={<Button variant="ghost" iconOnly aria-label="List options" iconStart={<MoreIcon />} />} />} />
             : <TopBar headingLevel={1} largeTitle title="Saved" />}
           <main className="sl-scroll" tabIndex={0}>{openId && open ? detail : covers}</main>
+          {!openId && <TabBar floating items={navItems} value="saved" onValueChange={(v) => v !== 'saved' && toast({ title: 'Connect this tab to your own screen', timeout: 2000 })} />}
           {!openId && lists.length > 0 && <Fab className="sl-fab" extended label="New list" icon={<PlusIcon />} onClick={() => startName('new')} />}
         </>
       ) : (

@@ -4,14 +4,15 @@
  * Phone: a Select mode (or long press) with the actions pinned to the bottom.
  */
 import { useEffect, useRef, useState } from 'react';
-import { ActionSheet, Button, Checkbox, Dialog, DownloadIcon, EmptyState, FileIcon, FolderIcon, GridIcon, RadioGroup, RowsIcon, ToggleGroup, TopBar, TrashIcon, useCompact, useToast, CheckIcon, CloseIcon } from '../../../src';
+import { ActionSheet, Avatar, Button, Checkbox, Dialog, DownloadIcon, EmptyState, FileIcon, FolderIcon, GridIcon, RadioGroup, RowsIcon, ToggleGroup, TopBar, TrashIcon, useCompact, useToast, CheckIcon, CloseIcon } from '../../../src';
 import './file-selection.css';
 
-type Item = { id: string; name: string; size: number; folder: string; edited: string };
+type Item = { id: string; name: string; size: number; folder: string; edited: string; owner: string; recent: boolean };
+const owners = ['Priya Raman', 'Aisha Bello', 'Marcus Chen', 'Elena Voss', 'Wen Li', 'Tomás Ortega', 'Marcus Chen', 'Priya Raman'];
 const initial: Item[] = [
   ['Onboarding flows.fig', 18.4], ['Brand photography.zip', 240], ['Usability notes.pdf', 1.2], ['App store copy.docx', 0.4],
   ['Launch film.mp4', 512], ['Icon set.svg', 0.8], ['Research synthesis.pdf', 3.6], ['Pricing model.xlsx', 0.9],
-].map(([name, size], i) => ({ id: `f${i}`, name: name as string, size: size as number, folder: 'All files', edited: ['2 hours ago', 'Yesterday', 'Yesterday', '3 days ago', 'Last week', 'Last week', '12 Dec', '4 Dec'][i]! }));
+].map(([name, size], i) => ({ id: `f${i}`, name: name as string, size: size as number, folder: 'All files', edited: ['2 hours ago', 'Yesterday', 'Yesterday', '3 days ago', 'Last week', 'Last week', '12 Dec', '4 Dec'][i]!, owner: owners[i]!, recent: i < 4 }));
 /** The extension picks the tile's tint, so kinds are told apart at a glance. */
 const ext = (name: string) => name.split('.').pop()!;
 const tone = (name: string) => ({ fig: 'violet', zip: 'amber', pdf: 'red', docx: 'blue', mp4: 'plum', svg: 'teal', xlsx: 'green' })[ext(name)] ?? 'neutral';
@@ -80,6 +81,38 @@ export default function FileSelection() {
   const all = chosen.length === shown.length && shown.length > 0;
   const rows = compact || view === 'rows';
 
+  const tile = (i: Item) => {
+              const on = selected.includes(i.id);
+              return (
+                <li key={i.id} data-selected={on || undefined}>
+                  <button
+                    type="button"
+                    className="fs-item ds-focusable"
+                    aria-pressed={selecting ? on : undefined}
+                    onPointerDown={() => { held.current = false; if (compact && !mode) press.current = setTimeout(() => { held.current = true; setMode(true); setSelected([i.id]); anchor.current = i.id; }, 450); }}
+                    onPointerUp={() => clearTimeout(press.current)}
+                    onPointerLeave={() => clearTimeout(press.current)}
+                    onPointerCancel={() => clearTimeout(press.current)}
+                    onContextMenu={(e) => e.preventDefault()}
+                    onClick={(e) => {
+                      if (held.current) return;
+                      if (selecting || e.shiftKey || e.metaKey || e.ctrlKey) toggle(i.id, e.shiftKey);
+                      else toast({ title: `Opens ${i.name}`, timeout: 2000 });
+                    }}
+                  >
+                    <span className="fs-art" data-tone={tone(i.name)} aria-hidden="true">
+                      {selecting && compact ? <span className="fs-mark" data-on={on || undefined}>{on && <CheckIcon />}</span> : <span className="fs-ext">{ext(i.name)}</span>}
+                    </span>
+                    <span className="fs-name">{i.name}{compact && <span className="fs-sub">{mb(i.size)} · {i.edited}</span>}</span>
+                    {!compact && rows && <span className="fs-meta fs-owner"><Avatar name={i.owner} size="xs" tinted />{i.owner}</span>}
+                    {!compact && <span className="fs-meta fs-size">{mb(i.size)}</span>}
+                    {!compact && rows && <span className="fs-meta fs-edited">{i.edited}</span>}
+                  </button>
+                  {!compact && <span className="fs-check"><Checkbox label={<span className="fs-sr">Select {i.name}</span>} checked={on} onCheckedChange={() => toggle(i.id, shift.current)} /></span>}
+                </li>
+              );
+  };
+
   return (
     <div className="fs">
       {compact ? (
@@ -104,45 +137,23 @@ export default function FileSelection() {
           <div className="fs-columns" data-view={view}>
             <Checkbox label={<span className="fs-sr">Select all {shown.length} files</span>} checked={all} indeterminate={chosen.length > 0 && !all} onCheckedChange={(on) => setSelected(on ? shown.map((i) => i.id) : [])} />
             {view === 'rows'
-              ? <><span className="fs-col-name">Name</span><span className="fs-col">Size</span><span className="fs-col">Edited</span></>
+              ? <><span className="fs-col-name">Name</span><span className="fs-col fs-owner">Owner</span><span className="fs-col fs-size">Size</span><span className="fs-col">Edited</span></>
               : <span className="fs-col-name">Select all</span>}
           </div>
         )}
         {shown.length === 0 ? (
           <EmptyState icon={<FileIcon variant="outline" />} title="No files here" description="Everything has been moved or deleted." actions={<Button variant="secondary" onClick={() => setItems(initial)}>Restore sample files</Button>} />
         ) : (
-          <ul className="fs-items" data-view={rows ? 'rows' : 'grid'} data-selecting={selecting || undefined}>
-            {shown.map((i) => {
-              const on = selected.includes(i.id);
-              return (
-                <li key={i.id} data-selected={on || undefined}>
-                  <button
-                    type="button"
-                    className="fs-item ds-focusable"
-                    aria-pressed={selecting ? on : undefined}
-                    onPointerDown={() => { held.current = false; if (compact && !mode) press.current = setTimeout(() => { held.current = true; setMode(true); setSelected([i.id]); anchor.current = i.id; }, 450); }}
-                    onPointerUp={() => clearTimeout(press.current)}
-                    onPointerLeave={() => clearTimeout(press.current)}
-                    onPointerCancel={() => clearTimeout(press.current)}
-                    onContextMenu={(e) => e.preventDefault()}
-                    onClick={(e) => {
-                      if (held.current) return;
-                      if (selecting || e.shiftKey || e.metaKey || e.ctrlKey) toggle(i.id, e.shiftKey);
-                      else toast({ title: `Opens ${i.name}`, timeout: 2000 });
-                    }}
-                  >
-                    <span className="fs-art" data-tone={tone(i.name)} aria-hidden="true">
-                      {selecting && compact ? <span className="fs-mark" data-on={on || undefined}>{on && <CheckIcon />}</span> : <span className="fs-ext">{ext(i.name)}</span>}
-                    </span>
-                    <span className="fs-name">{i.name}</span>
-                    <span className="fs-meta">{mb(i.size)}</span>
-                    <span className="fs-meta fs-edited">{i.edited}</span>
-                  </button>
-                  {!compact && <span className="fs-check"><Checkbox label={<span className="fs-sr">Select {i.name}</span>} checked={on} onCheckedChange={() => toggle(i.id, shift.current)} /></span>}
-                </li>
-              );
-            })}
-          </ul>
+          rows ? (
+            <div className="fs-table" data-selecting={selecting || undefined}>
+              {[{ label: 'This week', items: shown.filter((i) => i.recent) }, { label: 'Earlier', items: shown.filter((i) => !i.recent) }].filter((g) => g.items.length).map((g) => (
+                <section key={g.label} aria-label={g.label}>
+                  <h2 className="fs-group">{g.label}<span>{g.items.length}</span></h2>
+                  <ul className="fs-items" data-view="rows" data-selecting={selecting || undefined}>{g.items.map(tile)}</ul>
+                </section>
+              ))}
+            </div>
+          ) : <ul className="fs-items" data-view="grid" data-selecting={selecting || undefined}>{shown.map(tile)}</ul>
         )}
       </main>
       {!compact && chosen.length > 0 && (

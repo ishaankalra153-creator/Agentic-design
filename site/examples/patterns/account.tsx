@@ -14,10 +14,10 @@ const fields: { key: FieldKey; label: string; type: string; autoComplete: string
 ];
 
 const tabs = [
-  { value: 'explore', label: 'Explore', icon: <SearchIcon variant="outline" /> },
-  { value: 'saved', label: 'Wishlists', icon: <HeartIcon variant="outline" /> },
-  { value: 'trips', label: 'Trips', icon: <SuitcaseIcon variant="outline" /> },
-  { value: 'profile', label: 'Profile', icon: <UserIcon variant="outline" /> },
+  { value: 'explore', label: 'Explore', icon: <SearchIcon variant="outline" />, activeIcon: <SearchIcon /> },
+  { value: 'saved', label: 'Saved', icon: <HeartIcon variant="outline" />, activeIcon: <HeartIcon /> },
+  { value: 'trips', label: 'Trips', icon: <SuitcaseIcon variant="outline" />, activeIcon: <SuitcaseIcon /> },
+  { value: 'profile', label: 'Profile', icon: <UserIcon variant="outline" />, activeIcon: <UserIcon /> },
 ];
 
 export default function Account() {
@@ -61,7 +61,7 @@ export default function Account() {
           <>
             <h1 className="ac-sr">Your account</h1>
             <a className="ac-card ds-focusable" href="#public-profile">
-              <Avatar name={info.name} size="xl" />
+              <Avatar name={info.name} size="xl" tinted />
               <strong>{info.preferred || info.name.split(' ')[0]}</strong>
               <span className="ac-muted">Guest since 2022 · 11 trips</span>
             </a>
@@ -109,7 +109,7 @@ export default function Account() {
           </div>
         )}
       </main>
-      <TabBar items={tabs} value="profile" onValueChange={(v) => (v === 'profile' ? go('profile') : toast({ title: 'Connect this tab to your own screen' }))} />
+      <TabBar floating items={tabs} value="profile" onValueChange={(v) => (v === 'profile' ? go('profile') : toast({ title: 'Connect this tab to your own screen' }))} />
       <AlertDialog
         open={logout}
         onOpenChange={setLogout}

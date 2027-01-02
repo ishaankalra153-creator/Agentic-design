@@ -95,6 +95,7 @@ Tabs.Root
 | --- | --- | --- | --- |
 | Tabs | `items` | `TabItem[]` **required** |  |
 | Tabs | `aria-label` | `string` **required** | Names the tab list |
+| Tabs | `stacked` | `boolean` | Icon above the label |
 | Tabs | `value` | `string` | Controlled |
 | Tabs | `defaultValue` | `string` (first item) |  |
 | Tabs | `onValueChange` | `(value: string) => void` |  |

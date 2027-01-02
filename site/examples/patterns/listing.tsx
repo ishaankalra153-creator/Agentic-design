@@ -5,6 +5,7 @@
  */
 import { useState } from 'react';
 import { Accordion, ActionSheet, Alert, Avatar, BackIcon, BottomSheet, Button, Card, CheckIcon, DateRangePicker, Dialog, HeartIcon, LinkIcon, ListGroup, ListRow, Menu, NumberField, ShareIcon, StarIcon, TopBar, useCompact, useToast } from '../../../src';
+import { Scene, type Place, type View } from './shared/scenes';
 import './listing.css';
 
 const amenities = {
@@ -13,18 +14,22 @@ const amenities = {
   Outside: ['Private terrace', 'Free parking on the street', 'Outdoor dining table'],
 };
 const reviews = [
-  { name: 'Hana Kim', when: 'December 2026', text: 'Exactly as described. The terrace at sunset was the highlight of the trip.' },
-  { name: 'Luis Ferreira', when: 'November 2026', text: 'Spotless, quiet and easy to find. The host answered within minutes.' },
+  { name: 'Hana Kim', from: 'Seoul, South Korea', when: 'December 2026', stayed: '5 nights', stars: 5, text: 'Exactly as described. We ate every dinner on the terrace and watched the river change colour. Inês left a bottle from the family vineyard.' },
+  { name: 'Luis Ferreira', from: 'Braga, Portugal', when: 'November 2026', stayed: '2 nights', stars: 5, text: 'Spotless, quiet and easy to find. The lockbox worked first time and the host answered within minutes.' },
+  { name: 'Amara Okafor', from: 'Manchester, UK', when: 'October 2026', stayed: '3 nights', stars: 5, text: 'Harvest week was magical. The road up is narrow, so take it slowly at night, but the view is worth it.' },
+  { name: 'Jonas Weber', from: 'Hamburg, Germany', when: 'September 2026', stayed: '4 nights', stars: 4, text: 'Lovely house and a very good kitchen. Wifi dropped once in the bedroom, otherwise faultless.' },
 ];
+const scores = [['Cleanliness', 5.0], ['Accuracy', 4.9], ['Location', 4.9], ['Value', 4.8]] as const;
+const views: [View, string][] = [['outside', 'The house from the road'], ['living', 'Living room'], ['terrace', 'Terrace'], ['bedroom', 'Main bedroom'], ['kitchen', 'Kitchen']];
 const about = 'A restored vineyard cottage on the slope above Pinhão, with two bedrooms, a stone-floored kitchen and a terrace that looks straight down the river. Mornings are quiet; the village bakery is a ten minute walk. The road up is narrow but paved, and there is parking beside the gate. We leave a bottle from the family vineyard for every arrival.';
 const day = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 const range = (a: Date, b: Date) => (a.getMonth() === b.getMonth() ? `${a.getDate()}–${day(b)}` : `${day(a)} – ${day(b)}`);
 const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 const CLEANING = 45, TAX = 2;
 
-export type Stay = { title: string; short: string; place: string; price: number; rating: number };
+export type Stay = { title: string; short: string; place: string; price: number; rating: number; scene?: Place };
 export type Trip = { from: Date; to: Date; guests: number };
-const vineyard: Stay = { title: 'Vineyard cottage with a terrace', short: 'Vineyard cottage', place: 'Pinhão, Douro Valley', price: 131, rating: 4.97 };
+const vineyard: Stay = { title: 'Vineyard cottage with a terrace', short: 'Vineyard cottage', place: 'Pinhão, Douro Valley', price: 131, rating: 4.97, scene: 'vineyard' };
 
 export default function Listing({ stay = vineyard, onBack, onReserve }: { stay?: Stay; onBack?: () => void; onReserve?: (trip: Trip) => void }) {
   const compact = useCompact();
@@ -55,8 +60,13 @@ export default function Listing({ stay = vineyard, onBack, onReserve }: { stay?:
 
   const form = (
     <div className="ld-form">
-      <DateRangePicker label="Dates" presets={[]} value={dates} min={today} onValueChange={setDates} />
-      <NumberField layout="row" label="Guests" value={guests} min={1} max={4} onValueChange={setGuests} description="Sleeps 4" />
+      <div className="ld-fields">
+        <DateRangePicker label="Dates" presets={[]} value={dates} min={today} onValueChange={setDates} />
+        <NumberField layout="row" label="Guests" value={guests} min={1} max={4} onValueChange={setGuests} description="Sleeps 4" />
+      </div>
+      {problem && <Alert variant="warning" title={problem} />}
+      <Button fullWidth size="lg" disabled={!!problem || !guests} onClick={reserve}>Reserve</Button>
+      {dates && !problem && <p className="ld-muted ld-center">Free cancellation until {day(addDays(dates.start, -5))}. You won’t be charged yet.</p>}
       {nights > 0 && (
         <dl className="ld-price">
           <div><dt>€{stay.price} × {nights} {nights === 1 ? 'night' : 'nights'}</dt><dd>€{nights * stay.price}</dd></div>
@@ -65,13 +75,10 @@ export default function Listing({ stay = vineyard, onBack, onReserve }: { stay?:
           <div className="ld-total"><dt>Total</dt><dd>€{total}</dd></div>
         </dl>
       )}
-      {problem && <Alert variant="warning" title={problem} />}
-      <Button fullWidth size="lg" disabled={!!problem || !guests} onClick={reserve}>Reserve</Button>
-      <p className="ld-muted ld-center">You won’t be charged yet.</p>
     </div>
   );
 
-  const photos = [0, 1, 2, 3, 0].map((tone, n) => <div key={n} className="ld-photo" data-tone={tone} role="img" aria-label={`Photo ${n + 1} of 5`} />);
+  const photos = views.map(([view, label]) => <div key={view} className="ld-photo"><Scene place={stay.scene ?? 'vineyard'} view={view} label={label} /></div>);
 
   return (
     <div className="ld">
@@ -109,7 +116,7 @@ export default function Listing({ stay = vineyard, onBack, onReserve }: { stay?:
               </section>
               <section>
                 <ListGroup>
-                  <ListRow leading={<Avatar name="Inês Duarte" />} title="Hosted by Inês" subtitle="Superhost · 6 years hosting" />
+                  <ListRow leading={<Avatar name="Inês Duarte" tinted />} title="Hosted by Inês" subtitle="Superhost · 6 years hosting" />
                   <ListRow leading={<CheckIcon />} title="Self check-in" subtitle="Lockbox by the front door" />
                   <ListRow leading={<CheckIcon />} title="Free cancellation" subtitle="Until 5 days before you arrive" />
                 </ListGroup>
@@ -124,16 +131,27 @@ export default function Listing({ stay = vineyard, onBack, onReserve }: { stay?:
                 <ul className="ld-amenities">{Object.values(amenities).flat().slice(0, 6).map((a) => <li key={a}><CheckIcon />{a}</li>)}</ul>
                 <Button variant="secondary" size="sm" onClick={() => setMore('amenities')}>Show all {Object.values(amenities).flat().length} amenities</Button>
               </section>
-              <section id="reviews">
-                <h2>Reviews</h2>
-                <div className="ld-reviews">
-                  {reviews.map((r) => (
-                    <Card key={r.name}>
-                      <div className="ld-who"><Avatar name={r.name} size="sm" /><div><strong>{r.name}</strong><span className="ld-muted">{r.when}</span></div></div>
-                      <p>{r.text}</p>
-                    </Card>
-                  ))}
+              <section id="reviews" aria-labelledby="ld-reviews-title">
+                <div className="ld-score">
+                  <p className="ld-score-value"><StarIcon />{stay.rating.toFixed(2)}</p>
+                  <div><h2 id="ld-reviews-title">128 reviews</h2><p className="ld-muted">Top 5% of homes in the Douro Valley</p></div>
                 </div>
+                <dl className="ld-scores">
+                  {scores.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value.toFixed(1)}</dd></div>)}
+                </dl>
+                <ul className="ld-reviews">
+                  {reviews.map((r) => (
+                    <li key={r.name}>
+                      <div className="ld-who"><Avatar name={r.name} tinted /><div><strong>{r.name}</strong><span className="ld-muted">{r.from}</span></div></div>
+                      <p className="ld-review-meta">
+                        <span className="ld-stars" role="img" aria-label={`${r.stars} out of 5 stars`}>{[1, 2, 3, 4, 5].map((n) => <StarIcon key={n} data-off={n > r.stars || undefined} />)}</span>
+                        <span className="ld-muted">{r.when} · {r.stayed}</span>
+                      </p>
+                      <p>{r.text}</p>
+                    </li>
+                  ))}
+                </ul>
+                <Button variant="secondary" size="sm" onClick={() => toast({ title: 'Opening all 128 reviews', timeout: 2000 })}>Show all 128 reviews</Button>
               </section>
               <section>
                 <h2>Things to know</h2>
@@ -144,7 +162,13 @@ export default function Listing({ stay = vineyard, onBack, onReserve }: { stay?:
                 ]} />
               </section>
             </div>
-            {!compact && <aside aria-label="Book"><Card variant="raised" className="ld-book"><p><strong className="ld-big">€{stay.price}</strong> a night</p>{form}</Card></aside>}
+            {!compact && <aside aria-label="Book"><Card variant="raised" className="ld-book">
+              <header className="ld-book-head">
+                <p><strong className="ld-big">€{nights ? total : stay.price}</strong> <span className="ld-muted">{nights ? `for ${nights} ${nights === 1 ? 'night' : 'nights'}` : 'a night'}</span></p>
+                <p className="ld-rating"><StarIcon />{stay.rating.toFixed(2)}</p>
+              </header>
+              {form}
+            </Card></aside>}
           </div>
         </div>
       </main>

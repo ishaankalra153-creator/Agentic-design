@@ -1,5 +1,5 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
-import { Alert, AlertDialog, Avatar, Button, Dialog, Kbd, Menu, Switch, useToast, CloseIcon, FileIcon, FolderIcon, PlusIcon } from '../../../src';
+import { Alert, AlertDialog, Avatar, Button, Dialog, Input, Kbd, Menu, Switch, Textarea, useToast, CloseIcon, FileIcon, FolderIcon, PaperclipIcon, PlusIcon } from '../../../src';
 import './create-issue.css';
 
 export type NewIssue = {
@@ -61,7 +61,7 @@ export default function CreateIssue({ onCreate = saveIssue, defaultOpen = true }
         <button type="button" className="ci-pill ds-focusable" aria-label={`${name}: ${value ?? 'none'}`} data-empty={!value || undefined}>
           {name === 'Status' && <StateDot value={value ?? 'Todo'} />}
           {name === 'Priority' && <Bars value={value ?? 'none'} />}
-          {name === 'Assignee' && (value ? <Avatar name={value} size="xs" /> : <span className="ci-nobody" aria-hidden="true" />)}
+          {name === 'Assignee' && (value ? <Avatar name={value} size="xs" tinted /> : <span className="ci-nobody" aria-hidden="true" />)}
           {name === 'Project' && <FolderIcon />}
           {value ?? name}
         </button>
@@ -84,9 +84,8 @@ export default function CreateIssue({ onCreate = saveIssue, defaultOpen = true }
         onOpenChange={(next) => { if (!next && dirty) setDiscard(true); else setOpen(next); }}
       >
         <div className="ci-body" onKeyDown={onKeyDown}>
-          <input ref={title} className="ci-title" aria-label="Issue title" aria-invalid={error === 'title' || undefined} aria-describedby={error === 'title' ? 'ci-title-error' : undefined} placeholder="Issue title" maxLength={200} value={issue.title} onChange={(e) => { set('title', e.target.value); if (error === 'title') setError(null); }} />
-          {error === 'title' && <p id="ci-title-error" className="ci-error">Add a title. It is the only required field.</p>}
-          <textarea className="ci-description" aria-label="Description" placeholder="Add description… What happened, and what did you expect?" rows={4} value={issue.description} onChange={(e) => set('description', e.target.value)} />
+          <Input ref={title} label="Title" placeholder="Summarise the problem in a sentence" maxLength={200} value={issue.title} error={error === 'title' ? 'Add a title. It is the only required field.' : undefined} onValueChange={(v) => { set('title', v); if (error === 'title') setError(null); }} />
+          <Textarea label="Description" rows={8} placeholder="What happened, what did you expect, and how can someone reproduce it?" value={issue.description} onChange={(e) => set('description', e.target.value)} toolbar={<Button variant="ghost" size="sm" iconStart={<PaperclipIcon />} onClick={() => file.current?.click()}>Attach files</Button>} />
           {issue.files.length > 0 && (
             <ul className="ci-files" aria-label="Attachments">
               {issue.files.map((f) => (
@@ -109,7 +108,6 @@ export default function CreateIssue({ onCreate = saveIssue, defaultOpen = true }
           )}
           <footer className="ci-footer">
             <input ref={file} type="file" multiple hidden onChange={(e) => { set('files', [...new Set([...issue.files, ...Array.from(e.target.files ?? [], (f) => f.name)])]); e.target.value = ''; }} />
-            <Button variant="ghost" size="sm" iconStart={<FileIcon />} onClick={() => file.current?.click()}>Attach</Button>
             <span className="ci-spacer" />
             <Switch size="sm" label="Create more" checked={more} onCheckedChange={setMore} />
             <Button size="sm" loading={saving} onClick={submit}>{error === 'save' ? 'Try again' : 'Create issue'}<span className="ci-keys" aria-hidden="true"><Kbd>⌘</Kbd><Kbd>↵</Kbd></span></Button>

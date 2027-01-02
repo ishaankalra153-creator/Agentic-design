@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { AlertDialog, Avatar, Badge, Button, Dialog, DialogClose, EmptyState, Input, LinkIcon, Menu, Progress, RadioGroup, Select, Tabs, useToast, CheckIcon, CloseIcon, MoreIcon, PlusIcon, SearchIcon } from '../../../src';
+import { AlertDialog, Avatar, Badge, Button, Dialog, DialogClose, EmptyState, Input, LinkIcon, Menu, RadioGroup, Select, Tabs, useToast, CheckIcon, CloseIcon, MoreIcon, PlusIcon, SearchIcon } from '../../../src';
 import './members.css';
 
 export type Role = 'admin' | 'member' | 'guest';
@@ -79,15 +79,19 @@ export default function Members({ seats = 10 }: { seats?: number }) {
       <header className="mb-head">
         <h1 className="ds-text-title">Members</h1>
         <span className="mb-grow" />
-        <div className="mb-seats">
-          <Progress label={`${used} of ${seats} seats`} showValue={false} value={used} max={seats} tone={left === 0 ? 'warning' : 'default'} size="sm" />
-        </div>
         <Button size="sm" iconStart={<PlusIcon />} onClick={() => setInviting(true)}>Invite people</Button>
       </header>
       <main className="mb-page">
+        <div className="mb-seats">
+          <p><strong>{used} of {seats}</strong> seats<span data-full={left === 0 || undefined}>{left === 0 ? 'Full' : `${left} left`}</span></p>
+          <div className="mb-meter" role="meter" aria-label="Seats used" aria-valuemin={0} aria-valuemax={seats} aria-valuenow={used} aria-valuetext={`${used} of ${seats}`}>
+            {Array.from({ length: seats }, (_, n) => <span key={n} data-kind={n < members.length ? 'member' : n < used ? 'invited' : 'free'} />)}
+          </div>
+          <p className="mb-legend" aria-hidden="true"><span data-kind="member">{members.length} joined</span><span data-kind="invited">{used - members.length} invited</span></p>
+        </div>
         <div className="mb-toolbar">
-          <div className="mb-search"><Input size="sm" label={<span className="mb-sr">Search members</span>} type="search" iconStart={<SearchIcon />} placeholder="Search by name or email" value={query} onValueChange={setQuery} /></div>
-          <div className="mb-filter"><Select size="sm" label={<span className="mb-sr">Filter by role</span>} value={role} onValueChange={(v) => setRole(v ?? 'all')} options={[{ value: 'all', label: 'All roles' }, ...roles.map(({ value, label }) => ({ value, label }))]} /></div>
+          <div className="mb-search"><Input label={<span className="mb-sr">Search members</span>} type="search" iconStart={<SearchIcon />} placeholder="Search by name or email" value={query} onValueChange={setQuery} /></div>
+          <div className="mb-filter"><Select label={<span className="mb-sr">Filter by role</span>} value={role} onValueChange={(v) => setRole(v ?? 'all')} options={[{ value: 'all', label: 'All roles' }, ...roles.map(({ value, label }) => ({ value, label }))]} /></div>
         </div>
         {left === 0 && <p className="mb-full" role="status">All seats are taken. Add seats or remove someone to invite more.</p>}
         <Tabs
@@ -102,7 +106,7 @@ export default function Members({ seats = 10 }: { seats?: number }) {
                   const onlyAdmin = m.role === 'admin' && admins === 1;
                   return (
                     <li key={m.email} className="mb-row">
-                      <Avatar name={m.name} size="sm" />
+                      <Avatar name={m.name} size="sm" tinted />
                       <div className="mb-who"><strong>{m.name}{m.email === you && <span className="mb-you">You</span>}</strong><span className="mb-muted">{m.email}</span></div>
                       <span className="mb-when mb-muted"><span className="mb-sr">Last active </span>{m.lastActive}</span>
                       <div className="mb-role">
@@ -125,7 +129,7 @@ export default function Members({ seats = 10 }: { seats?: number }) {
               <ul className="mb-list">
                 {pending.map((i) => (
                   <li key={i.email} className="mb-row">
-                    <Avatar name={i.email} size="sm" />
+                    <Avatar name={i.email} size="sm" tinted />
                     <div className="mb-who"><strong>{i.email}</strong><span className="mb-muted">{roles.find((r) => r.value === i.role)!.label}, sent {i.sent}</span></div>
                     {i.expired ? <Badge variant="warning" size="sm">Expired</Badge> : <Badge size="sm">Invited</Badge>}
                     <Button variant="secondary" size="sm" onClick={() => { setInvites(invites.map((x) => (x.email === i.email ? { ...x, sent: 'just now', expired: false } : x))); toast({ title: `Invitation resent to ${i.email}` }); }}>Resend</Button>

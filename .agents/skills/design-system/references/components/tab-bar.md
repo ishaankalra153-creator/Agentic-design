@@ -88,12 +88,13 @@ nav
 
 | Part | Prop | Values (default) | Note |
 | --- | --- | --- | --- |
-| TabBar | `items` | `TabBarItem[]` **required** | `value`, `label`, `icon`, `badge` |
+| TabBar | `items` | `TabBarItem[]` **required** | `value`, `label`, `icon`, `activeIcon`, `badge` |
 | TabBar | `value` | `string` | Controlled |
 | TabBar | `defaultValue` | `string` (first item) |  |
 | TabBar | `onValueChange` | `(value) => void` |  |
 | TabBar | `label` | `string` (`'Main'`) | Landmark name |
 | TabBar | `platform` | `'ios' \| 'android'` (from `PlatformProvider`, else `'ios'`) |  |
+| TabBar | `floating` | `boolean` | Content scrolls behind it; pad the scroller |
 | TabBar | `className` | `string` |  |
 
 ## Keyboard

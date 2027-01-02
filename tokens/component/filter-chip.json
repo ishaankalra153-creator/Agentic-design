@@ -1,0 +1,12 @@
+{
+  "filter-chip": {
+    "$extensions": { "ds": { "parts": [], "variants": [] } },
+    "radius": { "$value": "{radius.pill}" },
+    "gap": { "$value": "{space.1-5}" },
+    "padding-x": { "$value": "{space.3}" },
+    "height": { "sm": { "$value": "{size.control.sm}" }, "md": { "$value": "{size.control.md}" } },
+    "bg": { "rest": { "$value": "{color.bg.surface.rest}" }, "hover": { "$value": "{color.bg.neutral.hover}" }, "selected": { "$value": "{color.bg.neutral.hover}" } },
+    "fg": { "rest": { "$value": "{color.fg.neutral.rest}" }, "selected": { "$value": "{color.fg.neutral.rest}" } },
+    "border": { "rest": { "$value": "{color.border.neutral.rest}" }, "selected": { "$value": "{color.bg.solid.rest}" } }
+  }
+}

@@ -4,7 +4,7 @@
  * Phone: cards, with Filter and Sort as sheets and a live result count.
  */
 import { useState, type FormEvent } from 'react';
-import { Badge, BottomSheet, Button, Card, Checkbox, Dialog, EmptyState, FilterIcon, Input, Pagination, Popover, RadioGroup, SearchBar, SortIcon, Table, ToggleGroup, useCompact, useToast, type TableSort, CloseIcon } from '../../../src';
+import { Badge, BottomSheet, Button, Card, Checkbox, Dialog, EmptyState, FilterIcon, Input, Pagination, Popover, RadioGroup, SearchBar, SegmentedControl, SortIcon, Table, useCompact, useToast, type TableSort, FilterChip, FilterChipGroup } from '../../../src';
 import './data-views.css';
 
 type Request = { id: string; title: string; customer: string; plan: string; status: string; votes: number; age: number };
@@ -17,7 +17,7 @@ const rows: Request[] = Array.from({ length: 34 }, (_, i) => ({
   title: titles[i % titles.length]!,
   customer: customers[(i * 3) % customers.length]!,
   plan: ['Free', 'Team', 'Enterprise'][(i * 5) % 3]!,
-  status: ['Open', 'Planned', 'Shipped'][(i * 7) % 3]!,
+  status: ['Open', 'Planned', 'Shipped'][(i + Math.floor(i / 3)) % 3]!,
   votes: ((i * 37) % 90) + 3,
   age: (i % 12) + 1,
 }));
@@ -70,7 +70,12 @@ export default function DataViews() {
       {([['status', 'Status', statuses], ['plan', 'Plan', plans]] as const).map(([key, label, options]) => (
         <fieldset key={key}>
           <legend>{label}</legend>
-          {options.map((o) => <Checkbox key={o} label={o} checked={value[key].includes(o)} onCheckedChange={() => set(toggle(value, key, o))} />)}
+          {options.map((o) => (
+            <div key={o} className="dv-option">
+              <Checkbox label={o} checked={value[key].includes(o)} onCheckedChange={() => set(toggle(value, key, o))} />
+              <span className="dv-muted" aria-hidden="true">{apply({ ...value, [key]: [o] }, query).length}</span>
+            </div>
+          ))}
         </fieldset>
       ))}
     </div>
@@ -84,7 +89,7 @@ export default function DataViews() {
       <main className="dv-page" tabIndex={0}>
         <div className="dv-bar">
         <div className="dv-views">
-          <ToggleGroup aria-label="Saved views" value={view ? [view.name] : []} options={views.map((v) => ({ value: v.name, label: v.name }))} onValueChange={(v) => v[0] && change(views.find((x) => x.name === v[0])!.filters)} />
+          <SegmentedControl size="sm" aria-label="Saved views" value={view?.name ?? ''} options={views.map((v) => ({ value: v.name, label: v.name }))} onValueChange={(name) => change(views.find((x) => x.name === name)!.filters)} />
           {!view && <Button variant="ghost" size="sm" onClick={() => { setName(''); setNaming(true); }}>Save view</Button>}
         </div>
         <div className="dv-tools">
@@ -93,13 +98,21 @@ export default function DataViews() {
             <Button variant="secondary" size="sm" iconStart={<FilterIcon />} onClick={() => { setDraft(filters); setSheet('filter'); }}>Filter{active.length > 0 && ` (${active.length})`}</Button>
             <Button variant="secondary" size="sm" iconStart={<SortIcon />} onClick={() => setSheet('sort')}>Sort</Button>
           </> : (
-            <Popover title="Filter requests" align="end" trigger={<Button variant="secondary" size="sm" iconStart={<FilterIcon />}>Filter{active.length > 0 && ` (${active.length})`}</Button>}>{checks(filters, change)}</Popover>
+            <Popover title="Filter requests" align="end" trigger={<Button variant="secondary" size="sm" iconStart={<FilterIcon />}>Filter{active.length > 0 && ` (${active.length})`}</Button>}>
+              {checks(filters, change)}
+              <div className="dv-filter-foot">
+                <span className="dv-muted">{found.length} {found.length === 1 ? 'request' : 'requests'}</span>
+                <Button variant="ghost" size="sm" disabled={!active.length} onClick={() => change(none)}>Clear all</Button>
+              </div>
+            </Popover>
           )}
         </div>
         </div>
         {active.length > 0 && (
           <div className="dv-chips">
-            {(['status', 'plan'] as const).flatMap((key) => filters[key].map((v) => <Button key={v} variant="secondary" size="sm" aria-label={`Remove filter: ${v}`} onClick={() => change(toggle(filters, key, v))} iconEnd={<CloseIcon />}>{v}</Button>))}
+            <FilterChipGroup aria-label="Applied filters">
+              {(['status', 'plan'] as const).flatMap((key) => filters[key].map((v) => <FilterChip key={v} size="sm" field={key === 'status' ? 'Status' : 'Plan'} label={v} onRemove={() => change(toggle(filters, key, v))} />))}
+            </FilterChipGroup>
             <Button variant="ghost" size="sm" onClick={() => change(none)}>Clear all</Button>
           </div>
         )}

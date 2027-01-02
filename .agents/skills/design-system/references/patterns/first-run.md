@@ -15,7 +15,7 @@ An empty product looks broken. Each empty screen should say what goes there and 
 | Every section has its own empty state | "No data" tells nobody what to do |
 | One primary action | Import and other routes stay secondary |
 | Checklist shows what is already done | Starting at one of three is easier than zero |
-| Templates instead of a blank page | The choice teaches what a project can be |
+| Templates on the empty screen | Each says what it sets up, and opens the form already chosen |
 
 ## Desktop and phone
 

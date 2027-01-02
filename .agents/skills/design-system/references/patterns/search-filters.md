@@ -17,6 +17,7 @@ Airbnb's filter sheet, inspected on the live site: type of place, a price histog
 | Part | What it does |
 | --- | --- |
 | Filters button | With the number of active filters |
+| Quick filters | Filter chips for the common choices |
 | Applied chips | Remove one without reopening the sheet |
 | Sheet | Type, price, rooms, amenities and booking options |
 | Footer | Clear all, and the result count as the primary action |
@@ -40,7 +41,7 @@ A bottom sheet with its own scroll and a pinned footer; the applied chips scroll
 
 ## Accessibility
 
-- Options are toggle buttons with a pressed state.
+- Type of place is a radio group; amenities are filter chips with a pressed state.
 - The price slider has two named thumbs.
 - Each counter button names what it changes.
 

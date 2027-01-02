@@ -12,7 +12,7 @@ Status questions interrupt people. One page should answer them.
 
 | Choice | Why |
 | --- | --- |
-| Latest update first | It is the answer most visitors came for |
+| Summary strip first | Health, progress and target answer most visits |
 | Health is a word and a dot | Readable without colour |
 | Properties apart from narrative | Facts are scanned, prose is read |
 | Milestones hold their tasks | Progress is computed, never typed |
@@ -23,6 +23,7 @@ Status questions interrupt people. One page should answer them.
 | --- | --- | --- |
 | Properties | Side column, always editable | Summary rows; edit in a sheet |
 | Post update | Button by the title | Pinned to the bottom |
+| Sections | Overview, Updates and Resources tabs | The same tabs |
 | Breadcrumb | Shown | Replaced by back |
 
 ## Behaviour and states
@@ -40,9 +41,9 @@ Status questions interrupt people. One page should answer them.
 
 ## Accessibility
 
-- Tasks are toggle buttons.
+- Tasks are checkboxes.
 - The progress bar is labelled with the counts.
-- Tabs and accordion follow the keyboard patterns.
+- Tabs follow the keyboard pattern.
 
 ## Reference
 
