@@ -58,6 +58,9 @@
         },
         "subtle": {
           "$value": "{color.pink.50}"
+        },
+        "strong": {
+          "$value": "{color.pink.600}"
         }
       },
       "secondary": {
@@ -99,6 +102,9 @@
         },
         "subtle": {
           "$value": "{color.amber.50}"
+        },
+        "strong": {
+          "$value": "{color.amber.600}"
         }
       },
       "info": {
@@ -128,16 +134,25 @@
       "violet": {
         "subtle": {
           "$value": "{color.violet.50}"
+        },
+        "strong": {
+          "$value": "{color.violet.700}"
         }
       },
       "sky": {
         "subtle": {
           "$value": "{color.sky.50}"
+        },
+        "strong": {
+          "$value": "{color.sky.500}"
         }
       },
       "teal": {
         "subtle": {
           "$value": "{color.teal.50}"
+        },
+        "strong": {
+          "$value": "{color.teal.500}"
         }
       },
       "plum": {

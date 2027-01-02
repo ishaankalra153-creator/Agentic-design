@@ -1,0 +1,57 @@
+{
+  "chart": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "series-1",
+          "series-2",
+          "series-3",
+          "series-4",
+          "series-5"
+        ],
+        "variants": []
+      }
+    },
+    "radius": {
+      "$value": "{radius.surface}"
+    },
+    "padding": {
+      "$value": "{space.inset.md}"
+    },
+    "series-1": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.primary.strong}"
+        }
+      }
+    },
+    "series-2": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.sky.strong}"
+        }
+      }
+    },
+    "series-3": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.violet.strong}"
+        }
+      }
+    },
+    "series-4": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.teal.strong}"
+        }
+      }
+    },
+    "series-5": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.warning.strong}"
+        }
+      }
+    }
+  }
+}

@@ -48,6 +48,16 @@ description: Use whenever building or reviewing UI with this design system - cho
 - [otp-input](references/components/otp-input.md): One box per character for a one-time code.
 - [spinner](references/components/spinner.md): A turning ring for waits of unknown length.
 - [steps](references/components/steps.md): Ordered steps, with or without progress.
+- [tree](references/components/tree.md): Folders and pages that open in place.
+- [chart](references/components/chart.md): Stacked bars or lines with a tooltip and totals.
+- [image-view](references/components/image-view.md): A picture with caption, states and zoom.
+- [middle-truncate](references/components/middle-truncate.md): One line cut in the middle.
+- [collapsible](references/components/collapsible.md): One region that opens and closes.
+- [date-range-picker](references/components/date-range-picker.md): Quick ranges beside a calendar.
+- [color-picker](references/components/color-picker.md): A hex field with a picker.
+- [scroll-area](references/components/scroll-area.md): A scrolling region with a thin scrollbar.
+- [divider](references/components/divider.md): A hairline between groups.
+- [link](references/components/link.md): Navigation to another page or site.
 
 ## Mobile
 Set the platform with `PlatformProvider`. See [mobile overview](../../../docs/mobile.md).

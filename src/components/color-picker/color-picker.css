@@ -1,0 +1,24 @@
+.ds-color-field { display: flex; align-items: center; gap: var(--ds-space-gap-sm); height: var(--ds-size-control-md); padding-inline: var(--ds-space-inset-xs) var(--ds-input-padding-x); border-radius: var(--ds-input-radius); background: var(--ds-input-bg-rest); color: var(--ds-input-fg-rest); box-shadow: var(--ds-input-shadow-rest); }
+.ds-color-field:focus-within { box-shadow: var(--ds-input-shadow-focus); }
+.ds-color-field[data-invalid] { box-shadow: var(--ds-input-shadow-invalid); }
+.ds-color-field[data-disabled] { background: var(--ds-input-bg-disabled); color: var(--ds-input-fg-disabled); }
+.ds-color-trigger { display: flex; flex: none; align-items: center; justify-content: center; height: 100%; aspect-ratio: 1; margin-inline-start: calc(-1 * var(--ds-space-inset-xs)); padding: 0; border: 0; border-radius: var(--ds-input-radius); background: none; cursor: pointer; }
+.ds-color-trigger:disabled { cursor: not-allowed; opacity: var(--ds-opacity-disabled); }
+.ds-color-chip { display: block; flex: none; width: 1.25rem; height: 1.25rem; border-radius: var(--ds-color-picker-swatch-radius); box-shadow: inset 0 0 0 var(--ds-border-width-default) color-mix(in srgb, var(--ds-color-fg-neutral-rest) 18%, transparent); }
+.ds-color-input { font-variant-numeric: tabular-nums; }
+.ds-color-positioner { z-index: var(--ds-color-picker-popup-layer); }
+.ds-color-popup { display: flex; flex-direction: column; gap: var(--ds-space-gap-md); width: 15rem; max-width: var(--available-width); max-height: var(--available-height); overflow-y: auto; box-sizing: border-box; padding: var(--ds-space-inset-sm); border-radius: var(--ds-color-picker-popup-radius); background: var(--ds-color-bg-overlay-rest); color: var(--ds-color-fg-neutral-rest); box-shadow: var(--ds-color-picker-popup-shadow); outline: 0; transform-origin: var(--transform-origin); transition: opacity var(--ds-motion-duration-enter) var(--ds-motion-easing-enter), transform var(--ds-motion-duration-enter) var(--ds-motion-easing-enter); }
+.ds-color-popup[data-starting-style], .ds-color-popup[data-ending-style] { opacity: var(--ds-opacity-hidden); transform: scale(var(--ds-motion-scale-enter)); }
+.ds-color-area { position: relative; flex: none; height: 9rem; border-radius: var(--ds-radius-control); cursor: crosshair; touch-action: none; }
+.ds-color-thumb { position: absolute; width: 0.875rem; height: 0.875rem; border-radius: var(--ds-radius-pill); border: var(--ds-border-width-focus) solid var(--ds-color-bg-surface-rest); box-shadow: var(--ds-shadow-knob); transform: translate(-50%, -50%); pointer-events: none; }
+.ds-color-hue { appearance: none; width: 100%; height: 0.75rem; margin: 0; border-radius: var(--ds-radius-pill); cursor: pointer; }
+.ds-color-hue::-webkit-slider-thumb { appearance: none; width: 1rem; height: 1rem; border-radius: var(--ds-radius-pill); border: 0; background: var(--ds-color-bg-surface-rest); box-shadow: var(--ds-shadow-knob); }
+.ds-color-hue::-moz-range-thumb { width: 1rem; height: 1rem; border-radius: var(--ds-radius-pill); border: 0; background: var(--ds-color-bg-surface-rest); box-shadow: var(--ds-shadow-knob); }
+@media (pointer: coarse) { .ds-color-hue { height: 1rem; } .ds-color-hue::-webkit-slider-thumb { width: 1.75rem; height: 1.75rem; } }
+.ds-color-tools { display: flex; align-items: center; gap: var(--ds-space-gap-sm); }
+.ds-color-code { flex: 1; font-variant-numeric: tabular-nums; }
+.ds-color-dropper { display: flex; align-items: center; justify-content: center; width: var(--ds-size-control-sm); height: var(--ds-size-control-sm); padding: 0; border: 0; border-radius: var(--ds-radius-control); background: none; color: inherit; cursor: pointer; }
+@media (hover: hover) { .ds-color-dropper:hover { background: var(--ds-color-bg-neutral-hover); } }
+.ds-color-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(1.75rem, 1fr)); gap: var(--ds-space-gap-sm); padding-top: var(--ds-space-gap-sm); border-top: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); }
+.ds-color-swatch { aspect-ratio: 1; padding: 0; border: var(--ds-border-width-default) solid color-mix(in srgb, var(--ds-color-fg-neutral-rest) 22%, transparent); border-radius: var(--ds-color-picker-swatch-radius); cursor: pointer; }
+.ds-color-swatch[aria-pressed="true"] { box-shadow: 0 0 0 var(--ds-border-width-focus) var(--ds-color-bg-overlay-rest), 0 0 0 calc(2 * var(--ds-border-width-focus)) var(--ds-color-fg-neutral-rest); }

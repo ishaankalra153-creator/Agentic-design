@@ -1,0 +1,22 @@
+{
+  "scroll-area": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "thumb"
+        ],
+        "variants": []
+      }
+    },
+    "thumb": {
+      "radius": {
+        "$value": "{radius.pill}"
+      },
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.neutral.strong}"
+        }
+      }
+    }
+  }
+}

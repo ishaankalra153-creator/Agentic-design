@@ -1,0 +1,18 @@
+{
+  "image": {
+    "$extensions": {
+      "ds": {
+        "parts": [],
+        "variants": []
+      }
+    },
+    "radius": {
+      "$value": "{radius.surface}"
+    },
+    "bg": {
+      "rest": {
+        "$value": "{color.bg.muted.rest}"
+      }
+    }
+  }
+}

@@ -379,6 +379,76 @@
   "category": "Data display"
  },
  {
+  "path": "/components/tree",
+  "title": "Tree",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/tree.md",
+  "category": "Data display"
+ },
+ {
+  "path": "/components/chart",
+  "title": "Chart",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/chart.md",
+  "category": "Data display"
+ },
+ {
+  "path": "/components/image-view",
+  "title": "Image view",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/image-view.md",
+  "category": "Data display"
+ },
+ {
+  "path": "/components/middle-truncate",
+  "title": "Middle truncate",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/middle-truncate.md",
+  "category": "Data display"
+ },
+ {
+  "path": "/components/collapsible",
+  "title": "Collapsible",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/collapsible.md",
+  "category": "Layout and navigation"
+ },
+ {
+  "path": "/components/date-range-picker",
+  "title": "Date range picker",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/date-range-picker.md",
+  "category": "Forms"
+ },
+ {
+  "path": "/components/color-picker",
+  "title": "Color picker",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/color-picker.md",
+  "category": "Forms"
+ },
+ {
+  "path": "/components/scroll-area",
+  "title": "Scroll area",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/scroll-area.md",
+  "category": "Layout and navigation"
+ },
+ {
+  "path": "/components/divider",
+  "title": "Divider",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/divider.md",
+  "category": "Layout and navigation"
+ },
+ {
+  "path": "/components/link",
+  "title": "Link",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/link.md",
+  "category": "Layout and navigation"
+ },
+ {
   "path": "/mobile",
   "title": "Overview",
   "group": "Mobile",

@@ -1,0 +1,26 @@
+{
+  "collapsible": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "trigger",
+          "panel"
+        ],
+        "variants": []
+      }
+    },
+    "trigger": {
+      "radius": {
+        "$value": "{radius.control}"
+      }
+    },
+    "panel": {
+      "duration": {
+        "$value": "{motion.duration.enter}"
+      },
+      "easing": {
+        "$value": "{motion.easing.enter}"
+      }
+    }
+  }
+}

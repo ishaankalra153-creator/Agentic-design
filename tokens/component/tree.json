@@ -1,0 +1,30 @@
+{
+  "tree": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "item"
+        ],
+        "variants": []
+      }
+    },
+    "item": {
+      "radius": {
+        "$value": "{radius.control}"
+      },
+      "height": {
+        "md": {
+          "$value": "{size.control.sm}"
+        }
+      },
+      "bg": {
+        "hover": {
+          "$value": "{color.bg.neutral.hover}"
+        },
+        "selected": {
+          "$value": "{color.bg.primary.subtle}"
+        }
+      }
+    }
+  }
+}
