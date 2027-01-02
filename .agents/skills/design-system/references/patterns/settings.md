@@ -2,7 +2,7 @@
 
 A settings area with preferences that save on change, a profile form that saves on purpose, notifications and security.
 
-<!-- screen: settings desktop -->
+<!-- screen: settings both -->
 
 ## The problem
 
@@ -31,6 +31,10 @@ Linear's Preferences screen, seen in its public documentation: a settings sideba
 | Edit the profile | Save and Discard appear and stay in view |
 | Leave with edits | Asks first; closing the tab warns too |
 | Invalid or taken username | Explained under the field; Save is disabled |
+
+## Built from
+
+<!-- uses: settings -->
 
 ## Responsive behaviour
 

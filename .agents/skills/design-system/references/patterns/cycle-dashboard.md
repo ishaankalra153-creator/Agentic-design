@@ -2,7 +2,7 @@
 
 Is this cycle on track, who is carrying it, and what needs a decision today.
 
-<!-- screen: cycle-dashboard desktop -->
+<!-- screen: cycle-dashboard both -->
 
 ## The problem
 
@@ -30,6 +30,10 @@ Linear's cycles and dashboards, from general product knowledge: scope against co
 | Point at the chart, or use the arrow keys | Reads the values for that day |
 | Move an issue to next cycle | It leaves the list, with Undo |
 | Nothing at risk | The card says so |
+
+## Built from
+
+<!-- uses: cycle-dashboard -->
 
 ## Responsive behaviour
 

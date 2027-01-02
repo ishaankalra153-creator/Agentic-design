@@ -30,6 +30,10 @@ Airbnb's filter sheet, inspected on the live site: type of place, a price histog
 | Close the sheet | Discards the draft |
 | No matches | The button says so and is disabled |
 
+## Built from
+
+<!-- uses: search-filters -->
+
 ## Responsive behaviour
 
 A bottom sheet with its own scroll and a pinned footer; the applied chips scroll sideways.

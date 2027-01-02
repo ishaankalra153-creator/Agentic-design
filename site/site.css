@@ -353,9 +353,22 @@ button.token-name { cursor: pointer; }
 .canvas .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* Pattern previews */
+article[data-wide] { max-width: 68rem; }
+article[data-wide] > .prose > :is(p, ul, ol, h2, h3) { max-width: 46rem; }
 .screen { margin-block: var(--ds-space-gap-lg); border: 1px solid var(--line); border-radius: var(--ds-radius-surface); overflow: hidden; }
 .screen-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--ds-space-gap-sm); padding: var(--ds-space-inset-sm); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 0.8125rem; }
 .screen-tools { display: flex; gap: var(--ds-space-gap-xs); }
-.screen-stage { background: var(--ds-color-bg-muted-rest); overflow: hidden; }
-.screen iframe { display: block; border: 0; transform-origin: top left; background: var(--ds-color-bg-canvas-rest); }
 .screen-tools a { text-decoration: none; }
+.screen-stage { padding: var(--ds-space-inset-md); background: var(--ds-color-bg-muted-rest); overflow: hidden; }
+.screen-row { display: flex; justify-content: center; align-items: flex-start; }
+.screen-frame { margin: 0; }
+.screen-frame > div { overflow: hidden; border: 1px solid var(--line); border-radius: var(--ds-radius-surface); box-shadow: var(--ds-shadow-raised); box-sizing: content-box; }
+.screen-frame figcaption { margin-top: var(--ds-space-gap-sm); color: var(--muted); font-size: 0.75rem; text-align: center; }
+.screen iframe { display: block; border: 0; transform-origin: top left; background: var(--ds-color-bg-canvas-rest); }
+.gallery.patterns { grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); }
+.thumb { position: relative; aspect-ratio: 11 / 7; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--ds-color-bg-muted-rest); pointer-events: none; }
+.thumb iframe { position: absolute; top: 0; border: 0; transform-origin: top left; background: var(--ds-color-bg-canvas-rest); }
+.thumb[data-phone] iframe { top: 1rem; border: 1px solid var(--line); border-radius: 1.5rem; }
+.uses { display: flex; flex-wrap: wrap; gap: var(--ds-space-gap-sm); margin: 0; padding: 0; list-style: none; }
+.prose .uses li { margin: 0; padding: 0; }
+.prose .uses a, .uses a { display: inline-block; padding: var(--ds-space-inset-xs) var(--ds-space-inset-sm); border: 1px solid var(--line); border-radius: var(--ds-radius-pill); color: inherit; font-size: 0.8125rem; text-decoration: none; }

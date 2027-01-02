@@ -2,7 +2,7 @@
 
 A focused composer: a title, an optional description, properties as pills, attachments, and a switch for filing several in a row.
 
-<!-- screen: create-issue desktop -->
+<!-- screen: create-issue both -->
 
 ## The problem
 
@@ -31,6 +31,10 @@ Linear's issue composer, seen in a screenshot in its public documentation: borde
 | Request fails | An alert explains; everything typed is kept; the button reads Try again |
 | Close with text entered | Asks before discarding |
 | Created | A toast names the issue and links to it |
+
+## Built from
+
+<!-- uses: create-issue -->
 
 ## Responsive behaviour
 

@@ -42,3 +42,5 @@ export * from './components/search-bar';
 export * from './components/wheel-picker';
 export * from './components/date-picker';
 export * from './components/time-picker';
+export * from './utils/icons';
+export { useCompact, useMediaQuery } from './utils/use-media-query';

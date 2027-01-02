@@ -101,6 +101,7 @@ header
 | TopBar | `leading` | `ReactNode` | Replaces back |
 | TopBar | `actions` | `ReactNode` |  |
 | TopBar | `platform` | `'ios' \| 'android'` (from `PlatformProvider`, else `'ios'`) |  |
+| TopBar | `headingLevel` | `1 \| 2` (`2`) | Use 1 when the title is the page heading |
 | TopBar | `className` | `string` |  |
 
 ## Keyboard

@@ -17,6 +17,9 @@ const font = document.createElement('style');
 font.textContent = ':root { --ds-ref-font-family-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif; }';
 document.head.append(font);
 
+// Gallery thumbnails are pictures: they must never take focus from the page around them.
+if (location.search === '?still') HTMLElement.prototype.focus = () => {};
+
 const slug = location.pathname.split('/')[2]!;
 const load = screens[`./examples/patterns/${slug}.tsx`];
 const root = createRoot(document.getElementById('root')!);

@@ -31,6 +31,10 @@ Airbnb's mobile web search, inspected on the live site: a pill that summarises t
 | Save a home | The heart fills and a short toast confirms |
 | No results | One press widens the search |
 
+## Built from
+
+<!-- uses: place-search -->
+
 ## Responsive behaviour
 
 Fills the height of the screen and stays centred at 30rem on wider ones.

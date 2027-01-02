@@ -40,8 +40,9 @@ export function RadioGroup({ label, options, value, defaultValue, onValueChange,
         required={required}
         onValueChange={(next) => onValueChange?.(String(next))}
       >
+        {/* Field.Item gives each option its own label and control ids. */}
         {options.map((option) => (
-          <label key={option.value} className="ds-radio-row ds-text-body">
+          <Field.Item key={option.value} disabled={option.disabled} render={<label className="ds-radio-row ds-text-body" />}>
             <Radio.Root value={option.value} disabled={option.disabled} className="ds-radio ds-focusable">
               <Radio.Indicator className="ds-radio-indicator" />
             </Radio.Root>
@@ -50,7 +51,7 @@ export function RadioGroup({ label, options, value, defaultValue, onValueChange,
               {option.description && <span className="ds-radio-description">{option.description}</span>}
             </span>
             {option.meta && <span className="ds-radio-meta">{option.meta}</span>}
-          </label>
+          </Field.Item>
         ))}
       </BaseRadioGroup>
       {description && <Field.Description className="ds-field-description ds-text-body">{description}</Field.Description>}

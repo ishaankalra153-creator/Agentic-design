@@ -426,59 +426,136 @@
   "source": ".agents/skills/design-system/references/patterns/overview.md"
  },
  {
-  "path": "/patterns/issue-tracker",
-  "title": "Issue tracker",
+  "path": "/patterns/explore",
+  "title": "Search and discovery",
   "group": "Patterns",
-  "category": "SaaS and enterprise",
-  "source": ".agents/skills/design-system/references/patterns/issue-tracker.md"
- },
- {
-  "path": "/patterns/create-issue",
-  "title": "Create issue",
-  "group": "Patterns",
-  "category": "SaaS and enterprise",
-  "source": ".agents/skills/design-system/references/patterns/create-issue.md"
- },
- {
-  "path": "/patterns/members",
-  "title": "Members and invitations",
-  "group": "Patterns",
-  "category": "SaaS and enterprise",
-  "source": ".agents/skills/design-system/references/patterns/members.md"
- },
- {
-  "path": "/patterns/settings",
-  "title": "Settings and profile",
-  "group": "Patterns",
-  "category": "SaaS and enterprise",
-  "source": ".agents/skills/design-system/references/patterns/settings.md"
- },
- {
-  "path": "/patterns/cycle-dashboard",
-  "title": "Cycle dashboard",
-  "group": "Patterns",
-  "category": "SaaS and enterprise",
-  "source": ".agents/skills/design-system/references/patterns/cycle-dashboard.md"
+  "category": "Discover and book",
+  "source": ".agents/skills/design-system/references/patterns/explore.md"
  },
  {
   "path": "/patterns/place-search",
   "title": "Search and results",
   "group": "Patterns",
-  "category": "Mobile screens",
+  "category": "Discover and book",
   "source": ".agents/skills/design-system/references/patterns/place-search.md"
  },
  {
   "path": "/patterns/search-filters",
   "title": "Search filters",
   "group": "Patterns",
-  "category": "Mobile screens",
+  "category": "Discover and book",
   "source": ".agents/skills/design-system/references/patterns/search-filters.md"
+ },
+ {
+  "path": "/patterns/listing",
+  "title": "Listing detail",
+  "group": "Patterns",
+  "category": "Discover and book",
+  "source": ".agents/skills/design-system/references/patterns/listing.md"
+ },
+ {
+  "path": "/patterns/booking",
+  "title": "Confirm and pay",
+  "group": "Patterns",
+  "category": "Discover and book",
+  "source": ".agents/skills/design-system/references/patterns/booking.md"
+ },
+ {
+  "path": "/patterns/trips",
+  "title": "Trips and cancellation",
+  "group": "Patterns",
+  "category": "Discover and book",
+  "source": ".agents/skills/design-system/references/patterns/trips.md"
+ },
+ {
+  "path": "/patterns/saved-lists",
+  "title": "Saved lists",
+  "group": "Patterns",
+  "category": "Lists and selection",
+  "source": ".agents/skills/design-system/references/patterns/saved-lists.md"
+ },
+ {
+  "path": "/patterns/inbox",
+  "title": "Inbox triage",
+  "group": "Patterns",
+  "category": "Lists and selection",
+  "source": ".agents/skills/design-system/references/patterns/inbox.md"
+ },
+ {
+  "path": "/patterns/file-selection",
+  "title": "File selection and bulk actions",
+  "group": "Patterns",
+  "category": "Lists and selection",
+  "source": ".agents/skills/design-system/references/patterns/file-selection.md"
+ },
+ {
+  "path": "/patterns/members",
+  "title": "Members and invitations",
+  "group": "Patterns",
+  "category": "Lists and selection",
+  "source": ".agents/skills/design-system/references/patterns/members.md"
+ },
+ {
+  "path": "/patterns/issue-tracker",
+  "title": "Issue tracker",
+  "group": "Patterns",
+  "category": "Work and data",
+  "source": ".agents/skills/design-system/references/patterns/issue-tracker.md"
+ },
+ {
+  "path": "/patterns/create-issue",
+  "title": "Create issue",
+  "group": "Patterns",
+  "category": "Work and data",
+  "source": ".agents/skills/design-system/references/patterns/create-issue.md"
+ },
+ {
+  "path": "/patterns/command-menu",
+  "title": "Command menu and contextual actions",
+  "group": "Patterns",
+  "category": "Work and data",
+  "source": ".agents/skills/design-system/references/patterns/command-menu.md"
+ },
+ {
+  "path": "/patterns/project-detail",
+  "title": "Project overview",
+  "group": "Patterns",
+  "category": "Work and data",
+  "source": ".agents/skills/design-system/references/patterns/project-detail.md"
+ },
+ {
+  "path": "/patterns/data-views",
+  "title": "Filters, sorting and saved views",
+  "group": "Patterns",
+  "category": "Work and data",
+  "source": ".agents/skills/design-system/references/patterns/data-views.md"
+ },
+ {
+  "path": "/patterns/cycle-dashboard",
+  "title": "Cycle dashboard",
+  "group": "Patterns",
+  "category": "Work and data",
+  "source": ".agents/skills/design-system/references/patterns/cycle-dashboard.md"
+ },
+ {
+  "path": "/patterns/first-run",
+  "title": "First-run and empty states",
+  "group": "Patterns",
+  "category": "Account and setup",
+  "source": ".agents/skills/design-system/references/patterns/first-run.md"
+ },
+ {
+  "path": "/patterns/settings",
+  "title": "Settings and profile",
+  "group": "Patterns",
+  "category": "Account and setup",
+  "source": ".agents/skills/design-system/references/patterns/settings.md"
  },
  {
   "path": "/patterns/account",
   "title": "Account and profile",
   "group": "Patterns",
-  "category": "Mobile screens",
+  "category": "Account and setup",
   "source": ".agents/skills/design-system/references/patterns/account.md"
  },
  {

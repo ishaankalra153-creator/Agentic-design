@@ -4,8 +4,8 @@
 .ds-top-bar-leading, .ds-top-bar-actions { display: flex; align-items: center; gap: var(--ds-space-gap-xs); }
 .ds-top-bar-actions { justify-content: flex-end; margin-inline-start: auto; }
 .ds-top-bar-heading { min-width: 0; }
-.ds-top-bar-title, .ds-top-bar-subtitle { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ds-top-bar-title { font-size: var(--ds-typography-title-font-size); line-height: var(--ds-typography-title-line-height); font-weight: var(--ds-typography-title-font-weight); }
+.ds-top-bar-heading .ds-top-bar-title, .ds-top-bar-subtitle { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-top-bar-heading .ds-top-bar-title { font-size: var(--ds-typography-title-font-size); line-height: var(--ds-typography-title-line-height); font-weight: var(--ds-typography-title-font-weight); }
 .ds-top-bar-subtitle { color: var(--ds-color-fg-neutral-muted); }
 /* iOS centres the title between equal sides. */
 .ds-top-bar[data-platform="ios"]:not([data-large]) .ds-top-bar-row { display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; }

@@ -2,7 +2,7 @@
 
 Who has access, what they can do, who has been invited and how many seats are left.
 
-<!-- screen: members desktop -->
+<!-- screen: members both -->
 
 ## The problem
 
@@ -31,6 +31,10 @@ Linear's Manage members page and invitation flow, from its public documentation:
 | Change a role or revoke | Applies at once, with Undo |
 | Remove or leave | Confirms first, and says what is kept |
 | Expired invitation | Marked, with Resend |
+
+## Built from
+
+<!-- uses: members -->
 
 ## Responsive behaviour
 

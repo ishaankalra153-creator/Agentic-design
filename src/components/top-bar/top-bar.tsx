@@ -19,13 +19,16 @@ export type TopBarProps = {
   actions?: ReactNode;
   platform?: Platform;
   className?: string;
+  /** Use 1 when the bar title is the page's only heading. */
+  headingLevel?: 1 | 2;
 };
 
-export function TopBar({ title, subtitle, largeTitle = false, onBack, backLabel = 'Back', leading, actions, platform, className }: TopBarProps) {
+export function TopBar({ title, subtitle, largeTitle = false, onBack, backLabel = 'Back', leading, actions, platform, className, headingLevel = 2 }: TopBarProps) {
   const os = usePlatform(platform);
+  const Title = `h${headingLevel}` as 'h2';
   const heading = (
     <div className="ds-top-bar-heading">
-      <h2 className="ds-top-bar-title">{title}</h2>
+      <Title className="ds-top-bar-title">{title}</Title>
       {subtitle && <p className="ds-top-bar-subtitle">{subtitle}</p>}
     </div>
   );

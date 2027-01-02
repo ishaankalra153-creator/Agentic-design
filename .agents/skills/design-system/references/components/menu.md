@@ -39,6 +39,10 @@ Checkable items keep view settings in one place, under headings.
 | `variant="destructive"` | Removes or revokes |
 | Group `label` | Two or more kinds of action |
 
+### Right-click and long press
+
+`ContextMenu` opens the same groups where the person points. It is a shortcut, so keep a visible `Menu` button for the same actions. See the [Command menu](/patterns/command-menu) pattern.
+
 ## Writing the content
 
 - Verbs for commands, nouns for toggles.
@@ -79,8 +83,8 @@ Checkable items keep view settings in one place, under headings.
 ## Import
 
 ```tsx
-import { Menu } from '../src';
-import type { MenuAction, MenuProps } from '../src';
+import { ContextMenu, Menu } from '../src';
+import type { ContextMenuProps, MenuAction, MenuProps } from '../src';
 ```
 
 ## Anatomy
@@ -98,6 +102,8 @@ Menu.Root
 | Menu | `trigger` | `ReactElement` **required** | Usually a `Button` |
 | Menu | `groups` | `MenuAction[][]` **required** |  |
 | Menu | `align` | `start` \| `center` \| `end` (`'start'`) |  |
+| ContextMenu | `children` | `ReactElement` **required** | The right-click or long-press area |
+| ContextMenu | `groups` | `MenuAction[][]` **required** | Same shape as `Menu` |
 | MenuAction | `label` | `string` **required** | Unique within its group |
 | MenuAction | `onSelect` | `() => void` |  |
 | MenuAction | `variant` | `default` \| `destructive` (`'default'`) |  |

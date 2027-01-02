@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import remarkGfm from 'remark-gfm';
 import { Source, Example, TokenTable } from './blocks';
 import { Screen } from './Screen';
+import { Uses } from './Patterns';
 import { Code } from './Code';
 import { demos } from './pages/Foundations';
 import { tokenDemos } from './pages/Tokens';
@@ -69,7 +70,7 @@ function Text({ text, theme }: { text: string; theme: string }) {
   );
 }
 
-const MARKER = /<!-- (playground|example|tokens|demo|screen|source): ([\w/-]+(?: desktop| phone)?) -->/g;
+const MARKER = /<!-- (playground|example|tokens|demo|screen|source|uses): ([\w/-]+(?: desktop| phone| both)?) -->/g;
 
 /** Markdown with live blocks where the source has markers. */
 export function Markdown({ text, theme }: { text: string; theme: string }) {
@@ -97,9 +98,10 @@ export function Markdown({ text, theme }: { text: string; theme: string }) {
     if (kind === 'example') out.push(<Example key={id} id={id} />);
     if (kind === 'tokens') out.push(<TokenTable key={`t-${id}`} name={id} />);
     if (kind === 'screen') {
-      const [slug, device] = id.split(' ') as [string, 'desktop' | 'phone'];
+      const [slug, device] = id.split(' ') as [string, 'desktop' | 'phone' | 'both'];
       out.push(<Screen key={slug} slug={slug} device={device} />);
     }
+    if (kind === 'uses') out.push(<Uses key={`b-${id}`} slug={id} />);
     if (kind === 'source') out.push(<Source key={`c-${id}`} slug={id} />);
   }
   return <div className="prose">{out}</div>;

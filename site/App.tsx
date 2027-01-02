@@ -6,6 +6,7 @@ import { Blueprint, cardArt } from './art';
 import { useCopy } from './Code';
 import { ArrowIcon, CodeIcon, CopyIcon, FileIcon, Logo, MenuIcon, MoonIcon, SearchIcon, SunIcon } from './icons';
 import { Markdown } from './Markdown';
+import { PatternGallery } from './Patterns';
 import { previews } from './Previews';
 import { pageMarkdown, pages, read, type Page } from './registry';
 import { Toc } from './Toc';
@@ -105,12 +106,14 @@ function PageView({ page, theme }: { page: Page; theme: string }) {
   const home = page.path === '/';
   // The introduction draws its own link cards in place of the Markdown list.
   if (home) body = body.split('## Where to go')[0]!;
+  // The patterns overview shows live thumbnails in place of the Markdown list.
+  if (page.path === '/patterns') body = body.split('## All patterns')[0]!;
   const index = pages.indexOf(page);
   const previous = pages[index - 1];
   const next = pages[index + 1];
   const md = home ? '/index.md' : `${page.path}.md`;
   return (
-    <article>
+    <article data-wide={page.group === 'Patterns' || undefined}>
       <header className="page-header">
         <p className="eyebrow">{page.category ?? page.group}</p>
         <h1>{title!.replace(/^#\s*/, '')}</h1>
@@ -123,6 +126,7 @@ function PageView({ page, theme }: { page: Page; theme: string }) {
         </div>
       </header>
       {body.trim() && <Markdown theme={theme} text={body} />}
+      {page.path === '/patterns' && <PatternGallery />}
       {page.path === '/components' && <Gallery group="Components" />}
       {page.path === '/mobile' && <Gallery group="Mobile" />}
       {home && <Home />}

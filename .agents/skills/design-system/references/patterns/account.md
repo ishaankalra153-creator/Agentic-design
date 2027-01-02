@@ -31,6 +31,10 @@ Airbnb's profile and personal information screens, from general product knowledg
 | Back | Returns to Profile and drops an unsaved edit |
 | Change screen | Starts at the top, with focus moved |
 
+## Built from
+
+<!-- uses: account -->
+
 ## Responsive behaviour
 
 Fills the height of the screen and stays centred at 30rem on wider ones.

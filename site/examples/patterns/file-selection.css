@@ -1,0 +1,28 @@
+.fs { display: flex; flex-direction: column; height: 100dvh; background: var(--ds-color-bg-surface-rest); color: var(--ds-color-fg-neutral-rest); font-family: var(--ds-typography-body-font-family); font-size: var(--ds-typography-body-font-size); line-height: var(--ds-typography-body-line-height); }
+.fs * { box-sizing: border-box; }
+.fs h1 { margin: 0; font-size: var(--ds-typography-heading-lg-font-size); line-height: var(--ds-typography-heading-lg-line-height); font-weight: var(--ds-typography-heading-lg-font-weight); }
+.fs-muted { color: var(--ds-color-fg-neutral-muted); font-size: var(--ds-typography-caption-font-size); }
+.fs-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.fs-page { flex: 1; width: 100%; max-width: 64rem; min-height: 0; margin: 0 auto; padding: var(--ds-space-inset-lg); overflow-y: auto; }
+.fs-head { display: flex; justify-content: space-between; align-items: center; gap: var(--ds-space-gap-md); margin-bottom: var(--ds-space-gap-lg); }
+.fs-bar { position: sticky; top: 0; z-index: var(--ds-layer-sticky); display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-gap-sm); min-height: 3.5rem; margin-bottom: var(--ds-space-gap-md); padding: var(--ds-space-inset-sm); border: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); border-radius: var(--ds-radius-surface); background: var(--ds-color-bg-surface-rest); }
+.fs-bar > :first-child { margin-inline-end: auto; }
+.fs-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: var(--ds-space-gap-md); margin: 0; padding: 0; list-style: none; }
+.fs-items li { position: relative; display: flex; min-width: 0; border: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); border-radius: var(--ds-radius-surface); }
+.fs-items li[data-selected] { border-color: var(--ds-color-border-primary-rest); box-shadow: inset 0 0 0 1px var(--ds-color-border-primary-rest); background: var(--ds-color-bg-info-rest); }
+.fs-item { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: var(--ds-space-gap-xs); min-width: 0; padding: var(--ds-space-inset-sm); border: 0; border-radius: inherit; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; user-select: none; touch-action: manipulation; }
+.fs-art { display: grid; place-items: center; align-self: stretch; height: 7rem; border-radius: var(--ds-radius-control); background: var(--ds-color-bg-muted-rest); color: var(--ds-color-fg-neutral-muted); }
+.fs-name { max-width: 100%; overflow: hidden; font-weight: var(--ds-typography-label-font-weight); text-overflow: ellipsis; white-space: nowrap; }
+.fs-check { position: absolute; top: var(--ds-space-inset-md); left: var(--ds-space-inset-md); }
+.fs-items[data-view="rows"] { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-gap-xs); }
+.fs-items[data-view="rows"] .fs-item { flex-direction: row; align-items: center; gap: var(--ds-space-gap-md); padding-inline-start: 3rem; }
+.fs-items[data-view="rows"] .fs-art { align-self: center; flex: none; width: 2.5rem; height: 2.5rem; }
+.fs-items[data-view="rows"] .fs-name { flex: 1; }
+.fs-items[data-view="rows"] .fs-check { top: 50%; left: var(--ds-space-inset-md); translate: 0 -50%; }
+.fs-mark { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 2px solid var(--ds-color-border-neutral-strong); border-radius: var(--ds-radius-pill); }
+.fs-mark[data-on] { border-color: var(--ds-color-bg-primary-rest); background: var(--ds-color-bg-primary-rest); color: var(--ds-color-fg-primary-on); }
+.fs-actions { display: flex; justify-content: space-around; gap: var(--ds-space-gap-sm); padding: var(--ds-space-inset-sm) var(--ds-space-inset-md) max(var(--ds-space-inset-sm), env(safe-area-inset-bottom)); border-top: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); }
+@media (max-width: 47.99rem) {
+  .fs-page { padding: var(--ds-space-inset-sm) var(--ds-space-inset-md); }
+  .fs-items[data-view="rows"] .fs-item { padding-inline-start: var(--ds-space-inset-sm); }
+}

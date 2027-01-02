@@ -2,7 +2,7 @@
 
 A team's work in one screen: navigate, filter, group, edit in place, open details and act on many issues at once.
 
-<!-- screen: issue-tracker desktop -->
+<!-- screen: issue-tracker both -->
 
 ## The problem
 
@@ -32,6 +32,10 @@ Linear: a workspace sidebar, a list grouped by status, properties changed from t
 | Press C, or + on a group | An inline field opens in that group; Enter adds, Escape cancels |
 | No issues, or none match | Each has its own message and next step |
 | Select rows | A bulk bar appears and announces the count |
+
+## Built from
+
+<!-- uses: issue-tracker -->
 
 ## Responsive behaviour
 

@@ -51,7 +51,7 @@ Failures stay long enough to act on and are announced assertively.
 | Many in a row | Three are visible; older ones are held back |
 | Important information | Never only in a toast: show it on the page too |
 | Reading time | Keep under two lines |
-| Touch | Swipe right or down to dismiss |
+| Touch | Swipe right, up or down to dismiss |
 
 ## Guidelines
 
@@ -73,7 +73,7 @@ toast({ title: 'Invoice ready. Find it in Billing.' });
 | State | What happens |
 | --- | --- |
 | Enter | Slides up from below over 400ms and reverses on exit |
-| Swipe | Drag right or down to dismiss |
+| Swipe | Drag right, up or down to dismiss |
 | Stack | At most three; hovering pauses the timer |
 
 ## Import
@@ -131,7 +131,8 @@ Classes `ds-toast-viewport`, `ds-toast`, `ds-toast-title`, `ds-toast-description
 
 - `useToast` works only inside `ToastProvider`.
 - At most three show; older ones are hidden.
-- Position is fixed at the bottom end.
+- Fixed at the bottom end. Below 640px it moves to the top, clear of sheets and bottom actions.
+- Pressing the action runs it and closes the toast.
 
 ## Rules
 
