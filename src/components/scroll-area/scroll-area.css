@@ -1,0 +1,12 @@
+.ds-scroll { position: relative; width: 100%; min-width: 0; }
+.ds-scroll-viewport { overscroll-behavior: contain; border-radius: inherit; }
+.ds-scroll[data-orientation="vertical"] .ds-scroll-viewport { overflow-x: hidden !important; }
+.ds-scroll[data-orientation="vertical"] .ds-scroll-content { min-width: 0 !important; }
+.ds-scroll[data-orientation="horizontal"] .ds-scroll-viewport { overflow-y: hidden !important; }
+.ds-scroll-bar { display: flex; padding: var(--ds-space-inset-xs); opacity: var(--ds-opacity-hidden); transition: opacity var(--ds-motion-duration-exit) var(--ds-motion-easing-exit); touch-action: none; }
+.ds-scroll-bar[data-orientation="vertical"] { width: 0.375rem; box-sizing: content-box; }
+.ds-scroll-bar[data-orientation="horizontal"] { height: 0.375rem; flex-direction: column; box-sizing: content-box; }
+.ds-scroll-bar[data-hovering], .ds-scroll-bar[data-scrolling] { opacity: var(--ds-opacity-visible); transition-duration: var(--ds-motion-duration-hover); }
+.ds-scroll-thumb { flex: 1; border-radius: var(--ds-scroll-area-thumb-radius); background: var(--ds-scroll-area-thumb-bg-rest); }
+.ds-scroll[data-fade]:not([data-orientation="horizontal"]) .ds-scroll-viewport { mask-image: linear-gradient(to bottom, transparent, black min(2rem, var(--scroll-area-overflow-y-start, 0px)), black calc(100% - min(2rem, var(--scroll-area-overflow-y-end, 2rem))), transparent); }
+.ds-scroll[data-fade][data-orientation="horizontal"] .ds-scroll-viewport { mask-image: linear-gradient(to right, transparent, black min(2rem, var(--scroll-area-overflow-x-start, 0px)), black calc(100% - min(2rem, var(--scroll-area-overflow-x-end, 2rem))), transparent); }

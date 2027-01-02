@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import {
   Accordion, Alert, Avatar, Badge, Breadcrumb, Button, Checkbox, Combobox, EmptyState, Input, NumberField, Pagination, Progress, RadioGroup,
   SegmentedControl, Skeleton, Slider, Switch, Textarea, ToggleGroup,
-  Fab, ButtonGroup, Kbd, OTPInput, Spinner, Steps,
+  Fab, ButtonGroup, Kbd, OTPInput, Spinner, Steps, Collapsible, Divider, Link, MiddleTruncate, Tree,
 } from '../src';
 import { PlusIcon } from '../src/utils/icons';
 
@@ -10,6 +10,16 @@ const noop = () => {};
 
 /** Small, inert renderings for the component index. */
 export const previews: Record<string, ReactNode> = {
+  tree: <div className="mini"><Tree label="Files" defaultExpanded={['g']} defaultSelected="q" items={[{ id: 'g', label: 'Guides', children: [{ id: 'q', label: 'quickstart.mdx' }] }]} /></div>,
+  chart: <div className="mini mini-panel mini-bars"><span /><span /><span /><span /><span /></div>,
+  'image-view': <div className="mini mini-panel"><svg className="mini-picture" viewBox="0 0 160 70" aria-hidden="true"><circle cx="118" cy="22" r="12" /><path d="M0 70L48 28l30 32 20-20 62 30z" /></svg></div>,
+  'middle-truncate': <div className="mini clip"><MiddleTruncate text="quarterly-revenue-report-final-v3.xlsx" /></div>,
+  collapsible: <div className="mini"><Collapsible variant="card" label="Fare breakdown" defaultOpen>Base $612, bag $90.</Collapsible></div>,
+  'date-range-picker': <div className="mini mini-field"><span>Period</span><span>Last 7 days ▾</span></div>,
+  'color-picker': <div className="mini mini-field"><span>Accent</span><span><i className="mini-chip" /> #C22570</span></div>,
+  'scroll-area': <div className="mini mini-panel mini-scroll"><span>v2.20.0</span><span>v2.19.0</span><span>v2.18.0</span></div>,
+  divider: <div className="mini narrow"><Divider label="or" /></div>,
+  link: <div className="mini"><Link href="#x" variant="standalone">View all releases</Link></div>,
   'button-group': <ButtonGroup label="Pages"><Button variant="secondary">Back</Button><Button variant="secondary">2 of 9</Button><Button variant="secondary">Next</Button></ButtonGroup>,
   kbd: <div className="row"><Kbd keys={['⌘', 'K']} /><Kbd>Esc</Kbd><Kbd>↵</Kbd></div>,
   spinner: <div className="row"><Spinner size="sm" /><Spinner size="md" /><Spinner size="lg" /></div>,

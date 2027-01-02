@@ -1,0 +1,15 @@
+.ds-collapsible { width: 100%; min-width: 0; color: var(--ds-color-fg-neutral-rest); }
+.ds-collapsible[data-variant="card"] { border-radius: var(--ds-radius-surface); background: var(--ds-color-bg-surface-rest); box-shadow: var(--ds-shadow-control); }
+.ds-collapsible-trigger { display: flex; align-items: center; gap: var(--ds-space-gap-sm); width: 100%; min-height: var(--ds-size-control-md); padding: 0 var(--ds-space-inset-sm); border: 0; border-radius: var(--ds-collapsible-trigger-radius); background: none; color: inherit; font-family: inherit; text-align: start; cursor: pointer; transition: background-color var(--ds-motion-duration-hover) var(--ds-motion-easing-color); }
+.ds-collapsible[data-variant="card"] > .ds-collapsible-trigger { min-height: var(--ds-size-control-lg); padding-inline: var(--ds-space-inset-md); border-radius: var(--ds-radius-surface); }
+@media (hover: hover) { .ds-collapsible-trigger:hover:not([data-disabled]) { background: var(--ds-color-bg-neutral-hover); } }
+.ds-collapsible-trigger[data-disabled] { opacity: var(--ds-opacity-disabled); cursor: not-allowed; }
+.ds-collapsible-chevron { flex: none; transform: rotate(-90deg); transition: transform var(--ds-collapsible-panel-duration) var(--ds-collapsible-panel-easing); }
+.ds-collapsible-trigger[data-panel-open] .ds-collapsible-chevron { transform: rotate(0deg); }
+[dir="rtl"] .ds-collapsible-trigger:not([data-panel-open]) .ds-collapsible-chevron { transform: rotate(90deg); }
+.ds-collapsible-label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ds-collapsible-end { color: var(--ds-color-fg-neutral-muted); font-weight: var(--ds-typography-body-font-weight); font-variant-numeric: tabular-nums; }
+.ds-collapsible-panel { height: var(--collapsible-panel-height); overflow: hidden; transition: height var(--ds-collapsible-panel-duration) var(--ds-collapsible-panel-easing); }
+.ds-collapsible-panel[data-starting-style], .ds-collapsible-panel[data-ending-style] { height: 0; }
+.ds-collapsible-content { padding: var(--ds-space-inset-xs) var(--ds-space-inset-sm) var(--ds-space-inset-sm); color: var(--ds-color-fg-neutral-muted); }
+.ds-collapsible[data-variant="card"] .ds-collapsible-content { padding: 0 var(--ds-space-inset-md) var(--ds-space-inset-md); }

@@ -1,0 +1,18 @@
+{
+  "link": {
+    "$extensions": {
+      "ds": {
+        "parts": [],
+        "variants": []
+      }
+    },
+    "gap": {
+      "$value": "{space.gap.xs}"
+    },
+    "fg": {
+      "rest": {
+        "$value": "{color.fg.primary.text}"
+      }
+    }
+  }
+}

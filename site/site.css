@@ -372,3 +372,15 @@ main > article[data-wide] > .prose > :is(p, ul, ol, h2, h3) { max-width: 46rem; 
 .uses { display: flex; flex-wrap: wrap; gap: var(--ds-space-gap-sm); margin: 0; padding: 0; list-style: none; }
 .prose .uses li { margin: 0; padding: 0; }
 .prose .uses a, .uses a { display: inline-block; padding: var(--ds-space-inset-xs) var(--ds-space-inset-sm); border: 1px solid var(--line); border-radius: var(--ds-radius-pill); color: inherit; font-size: 0.8125rem; text-decoration: none; }
+
+.clip { width: 100%; max-width: 14rem; }
+.rows { margin: 0; padding: 0; list-style: none; }
+.rows li { padding: var(--ds-space-inset-sm); border-bottom: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); }
+.strip { display: flex; gap: var(--ds-space-gap-sm); padding-block: var(--ds-space-inset-xs); white-space: nowrap; }
+.mini-bars { flex-direction: row; align-items: flex-end; height: 5rem; }
+.mini-bars span { flex: 1; height: 45%; border-radius: var(--ds-radius-indicator); background: var(--ds-color-bg-primary-rest); }
+.mini-bars span:nth-child(2) { height: 70%; }
+.mini-bars span:nth-child(3) { height: 55%; }
+.mini-bars span:nth-child(4) { height: 100%; }
+.mini-picture { display: block; width: 100%; border-radius: var(--ds-radius-control); background: var(--ds-color-bg-primary-subtle); fill: var(--ds-color-bg-primary-rest); }
+.mini-chip { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: var(--ds-radius-indicator); background: var(--ds-color-bg-primary-rest); }

@@ -63,3 +63,7 @@ export const SuccessSolidIcon = solid('M8 1.5a6.5 6.5 0 110 13 6.5 6.5 0 010-13z
 export const WarningSolidIcon = solid('M6.7 2.4a1.5 1.5 0 012.6 0l5.1 9a1.5 1.5 0 01-1.3 2.25H2.9A1.5 1.5 0 011.6 11.4zM7.25 5.75v3.5h1.5v-3.5zM8 10.2a.9.9 0 100 1.8.9.9 0 000-1.8z');
 export const ErrorSolidIcon = solid('M5.3 1.5h5.4l3.8 3.8v5.4l-3.8 3.8H5.3l-3.8-3.8V5.3zM7.25 4.5v4.25h1.5V4.5zM8 9.9a.9.9 0 100 1.8.9.9 0 000-1.8z');
 export const NeutralSolidIcon = solid('M8 1.5a6.5 6.5 0 110 13 6.5 6.5 0 010-13zM5 7.25v1.5h6v-1.5z');
+
+export const ExternalIcon = icon('M9.5 3.5h3v3M12.5 3.5L7.5 8.5M11 9.5v3H3.5V5h3');
+export const ExpandIcon = icon('M9.5 3h3.5v3.5M13 3L9 7M6.5 13H3V9.5M3 13l4-4');
+export const DropperIcon = icon('M10 3.5a1.8 1.8 0 012.5 2.5L11 7.500l.5.5-1 1L7 5.500l1-1 .5.5zM9 7.500L4 12.500l-1.500.500.500-1.500 5-5');

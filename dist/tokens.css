@@ -137,6 +137,11 @@
   --ds-ref-color-crimson-800: oklch(0.4 0.1 14);
   --ds-ref-color-crimson-900: oklch(0.31 0.075 14);
   --ds-ref-color-crimson-950: oklch(0.25 0.05 14);
+  --ds-ref-color-chart-dark-1: oklch(0.62 0.19 358);
+  --ds-ref-color-chart-dark-2: oklch(0.56 0.13 238);
+  --ds-ref-color-chart-dark-3: oklch(0.66 0.16 292);
+  --ds-ref-color-chart-dark-4: oklch(0.54 0.11 178);
+  --ds-ref-color-chart-dark-5: oklch(0.56 0.12 68);
   --ds-ref-space-0: 0px;
   --ds-ref-space-1: 4px;
   --ds-ref-space-2: 8px;
@@ -415,6 +420,7 @@
   --ds-color-bg-primary-hover: var(--ds-ref-color-pink-700);
   --ds-color-bg-primary-active: var(--ds-ref-color-pink-800);
   --ds-color-bg-primary-subtle: var(--ds-ref-color-pink-50);
+  --ds-color-bg-primary-strong: var(--ds-ref-color-pink-600);
   --ds-color-bg-secondary-rest: var(--ds-ref-color-white);
   --ds-color-bg-secondary-hover: var(--ds-ref-color-neutral-50);
   --ds-color-bg-secondary-active: var(--ds-ref-color-neutral-100);
@@ -426,6 +432,7 @@
   --ds-color-bg-success-subtle: var(--ds-ref-color-green-50);
   --ds-color-bg-warning-rest: var(--ds-ref-color-amber-400);
   --ds-color-bg-warning-subtle: var(--ds-ref-color-amber-50);
+  --ds-color-bg-warning-strong: var(--ds-ref-color-amber-600);
   --ds-color-bg-info-rest: var(--ds-ref-color-blue-600);
   --ds-color-bg-info-subtle: var(--ds-ref-color-blue-50);
   --ds-color-bg-inverse-rest: var(--ds-ref-color-neutral-900);
@@ -433,8 +440,11 @@
   --ds-color-bg-solid-hover: var(--ds-ref-color-neutral-800);
   --ds-color-bg-solid-active: var(--ds-ref-color-neutral-700);
   --ds-color-bg-violet-subtle: var(--ds-ref-color-violet-50);
+  --ds-color-bg-violet-strong: var(--ds-ref-color-violet-700);
   --ds-color-bg-sky-subtle: var(--ds-ref-color-sky-50);
+  --ds-color-bg-sky-strong: var(--ds-ref-color-sky-500);
   --ds-color-bg-teal-subtle: var(--ds-ref-color-teal-50);
+  --ds-color-bg-teal-strong: var(--ds-ref-color-teal-500);
   --ds-color-bg-plum-subtle: var(--ds-ref-color-plum-50);
   --ds-color-bg-crimson-subtle: var(--ds-ref-color-crimson-50);
   --ds-color-fg-neutral-rest: var(--ds-ref-color-neutral-950);
@@ -493,6 +503,7 @@
   --ds-color-bg-primary-hover: var(--ds-ref-color-pink-700);
   --ds-color-bg-primary-active: var(--ds-ref-color-pink-800);
   --ds-color-bg-primary-subtle: var(--ds-ref-color-pink-950);
+  --ds-color-bg-primary-strong: var(--ds-ref-color-chart-dark-1);
   --ds-color-bg-secondary-rest: var(--ds-ref-color-neutral-850);
   --ds-color-bg-secondary-hover: var(--ds-ref-color-neutral-800);
   --ds-color-bg-secondary-active: var(--ds-ref-color-neutral-700);
@@ -504,6 +515,7 @@
   --ds-color-bg-success-subtle: var(--ds-ref-color-green-950);
   --ds-color-bg-warning-rest: var(--ds-ref-color-amber-400);
   --ds-color-bg-warning-subtle: var(--ds-ref-color-amber-950);
+  --ds-color-bg-warning-strong: var(--ds-ref-color-chart-dark-5);
   --ds-color-bg-info-rest: var(--ds-ref-color-blue-400);
   --ds-color-bg-info-subtle: var(--ds-ref-color-blue-950);
   --ds-color-bg-inverse-rest: var(--ds-ref-color-neutral-800);
@@ -511,8 +523,11 @@
   --ds-color-bg-solid-hover: var(--ds-ref-color-neutral-200);
   --ds-color-bg-solid-active: var(--ds-ref-color-neutral-300);
   --ds-color-bg-violet-subtle: var(--ds-ref-color-violet-950);
+  --ds-color-bg-violet-strong: var(--ds-ref-color-chart-dark-3);
   --ds-color-bg-sky-subtle: var(--ds-ref-color-sky-950);
+  --ds-color-bg-sky-strong: var(--ds-ref-color-chart-dark-2);
   --ds-color-bg-teal-subtle: var(--ds-ref-color-teal-950);
+  --ds-color-bg-teal-strong: var(--ds-ref-color-chart-dark-4);
   --ds-color-bg-plum-subtle: var(--ds-ref-color-plum-950);
   --ds-color-bg-crimson-subtle: var(--ds-ref-color-crimson-950);
   --ds-color-fg-neutral-rest: var(--ds-ref-color-neutral-50);
@@ -718,6 +733,13 @@
   --ds-card-shadow-active: var(--ds-ref-shadow-raised);
   --ds-card-footer-bg-rest: var(--ds-color-bg-canvas-rest);
   --ds-card-footer-border-rest: var(--ds-color-border-neutral-rest);
+  --ds-chart-radius: var(--ds-radius-surface);
+  --ds-chart-padding: var(--ds-space-inset-md);
+  --ds-chart-series-1-bg-rest: var(--ds-color-bg-primary-strong);
+  --ds-chart-series-2-bg-rest: var(--ds-color-bg-sky-strong);
+  --ds-chart-series-3-bg-rest: var(--ds-color-bg-violet-strong);
+  --ds-chart-series-4-bg-rest: var(--ds-color-bg-teal-strong);
+  --ds-chart-series-5-bg-rest: var(--ds-color-bg-warning-strong);
   --ds-checkbox-width: var(--ds-size-toggle-box);
   --ds-checkbox-height: var(--ds-size-toggle-box);
   --ds-checkbox-radius: var(--ds-radius-indicator);
@@ -733,6 +755,13 @@
   --ds-checkbox-indicator-fg-disabled: var(--ds-color-fg-neutral-disabled);
   --ds-checkbox-shadow-rest: var(--ds-ref-shadow-control);
   --ds-checkbox-shadow-checked: var(--ds-ref-shadow-solid);
+  --ds-collapsible-trigger-radius: var(--ds-radius-control);
+  --ds-collapsible-panel-duration: var(--ds-motion-duration-enter);
+  --ds-collapsible-panel-easing: var(--ds-motion-easing-enter);
+  --ds-color-picker-popup-radius: var(--ds-radius-surface);
+  --ds-color-picker-popup-shadow: var(--ds-ref-shadow-overlay);
+  --ds-color-picker-popup-layer: var(--ds-layer-modal);
+  --ds-color-picker-swatch-radius: var(--ds-radius-indicator);
   --ds-combobox-height-md: var(--ds-size-control-md);
   --ds-combobox-radius: var(--ds-radius-control);
   --ds-combobox-padding-x: var(--ds-space-inset-sm);
@@ -766,6 +795,13 @@
   --ds-date-picker-day-fg-selected: var(--ds-color-fg-primary-on);
   --ds-date-picker-day-border-rest: var(--ds-color-border-primary-rest);
   --ds-date-picker-day-radius: var(--ds-radius-pill);
+  --ds-date-range-popup-radius: var(--ds-radius-surface);
+  --ds-date-range-popup-shadow: var(--ds-ref-shadow-overlay);
+  --ds-date-range-popup-layer: var(--ds-layer-modal);
+  --ds-date-range-day-radius: var(--ds-radius-control);
+  --ds-date-range-day-bg-hover: var(--ds-color-bg-neutral-hover);
+  --ds-date-range-day-bg-selected: var(--ds-color-bg-primary-rest);
+  --ds-date-range-day-bg-highlighted: var(--ds-color-bg-primary-subtle);
   --ds-dialog-width: var(--ds-size-container-dialog);
   --ds-dialog-radius: var(--ds-radius-overlay);
   --ds-dialog-padding: var(--ds-space-inset-lg);
@@ -780,6 +816,7 @@
   --ds-dialog-backdrop-layer: var(--ds-layer-overlay);
   --ds-dialog-footer-bg-rest: var(--ds-color-bg-canvas-rest);
   --ds-dialog-footer-border-rest: var(--ds-color-border-neutral-rest);
+  --ds-divider-gap: var(--ds-space-gap-md);
   --ds-drawer-width-sm: var(--ds-size-container-toast);
   --ds-drawer-width-md: var(--ds-size-container-dialog);
   --ds-drawer-width-lg: var(--ds-size-container-prose);
@@ -811,6 +848,8 @@
   --ds-fab-radius: var(--ds-radius-overlay);
   --ds-fab-height-md: var(--ds-size-mobile-fab);
   --ds-fab-height-lg: var(--ds-size-mobile-fab-lg);
+  --ds-image-radius: var(--ds-radius-surface);
+  --ds-image-bg-rest: var(--ds-color-bg-muted-rest);
   --ds-input-height-md: var(--ds-size-control-md);
   --ds-input-height-sm: var(--ds-size-control-sm);
   --ds-input-height-lg: var(--ds-size-control-lg);
@@ -824,6 +863,8 @@
   --ds-input-shadow-rest: var(--ds-ref-shadow-control);
   --ds-input-shadow-focus: var(--ds-ref-shadow-focus);
   --ds-input-shadow-invalid: var(--ds-ref-shadow-invalid);
+  --ds-link-gap: var(--ds-space-gap-xs);
+  --ds-link-fg-rest: var(--ds-color-fg-primary-text);
   --ds-list-bg-rest: var(--ds-color-bg-surface-rest);
   --ds-list-fg-rest: var(--ds-color-fg-neutral-rest);
   --ds-list-border-rest: var(--ds-color-border-neutral-rest);
@@ -912,6 +953,8 @@
   --ds-radio-shadow-rest: var(--ds-ref-shadow-control);
   --ds-radio-shadow-checked: var(--ds-ref-shadow-solid);
   --ds-radio-indicator-bg-rest: var(--ds-color-fg-primary-on);
+  --ds-scroll-area-thumb-radius: var(--ds-radius-pill);
+  --ds-scroll-area-thumb-bg-rest: var(--ds-color-bg-neutral-strong);
   --ds-search-bar-bg-rest: var(--ds-color-bg-muted-rest);
   --ds-search-bar-fg-rest: var(--ds-color-fg-neutral-rest);
   --ds-search-bar-radius: var(--ds-radius-pill);
@@ -1106,6 +1149,10 @@
   --ds-top-bar-border-rest: var(--ds-color-border-neutral-rest);
   --ds-top-bar-ios-height: var(--ds-size-mobile-top-ios);
   --ds-top-bar-android-height: var(--ds-size-mobile-top-android);
+  --ds-tree-item-radius: var(--ds-radius-control);
+  --ds-tree-item-height-md: var(--ds-size-control-sm);
+  --ds-tree-item-bg-hover: var(--ds-color-bg-neutral-hover);
+  --ds-tree-item-bg-selected: var(--ds-color-bg-primary-subtle);
   --ds-wheel-picker-fg-rest: var(--ds-color-fg-neutral-muted);
   --ds-wheel-picker-fg-selected: var(--ds-color-fg-neutral-rest);
   --ds-wheel-picker-selection-bg-rest: var(--ds-color-bg-muted-rest);

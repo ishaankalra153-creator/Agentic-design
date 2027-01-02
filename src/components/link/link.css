@@ -1,0 +1,10 @@
+.ds-link { color: var(--ds-link-fg-rest); border-radius: var(--ds-radius-indicator); text-decoration: underline; text-decoration-thickness: var(--ds-border-width-default); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: text-decoration-color var(--ds-motion-duration-hover) var(--ds-motion-easing-color), color var(--ds-motion-duration-hover) var(--ds-motion-easing-color); }
+@media (hover: hover) { .ds-link:hover { text-decoration-color: currentColor; } }
+.ds-link .ds-icon { display: inline-block; width: 0.875em; height: 0.875em; margin-inline: 0.15em; vertical-align: -0.075em; }
+.ds-link[data-variant="standalone"] { display: inline-flex; align-items: center; gap: var(--ds-link-gap); text-decoration-color: transparent; font-weight: var(--ds-typography-label-font-weight); }
+@media (hover: hover) { .ds-link[data-variant="standalone"]:hover { text-decoration-color: currentColor; } }
+.ds-link[data-variant="standalone"] .ds-icon { margin: 0; }
+@media (pointer: coarse) { .ds-link[data-variant="standalone"] { min-height: var(--ds-size-control-md); } }
+.ds-link[data-variant="muted"] { color: var(--ds-color-fg-neutral-muted); }
+@media (hover: hover) { .ds-link[data-variant="muted"]:hover { color: var(--ds-color-fg-neutral-rest); } }
+.ds-link-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

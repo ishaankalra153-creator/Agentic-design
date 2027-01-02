@@ -1,0 +1,40 @@
+{
+  "date-range": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "popup",
+          "day"
+        ],
+        "variants": []
+      }
+    },
+    "popup": {
+      "radius": {
+        "$value": "{radius.surface}"
+      },
+      "shadow": {
+        "$value": "{shadow.overlay}"
+      },
+      "layer": {
+        "$value": "{layer.modal}"
+      }
+    },
+    "day": {
+      "radius": {
+        "$value": "{radius.control}"
+      },
+      "bg": {
+        "hover": {
+          "$value": "{color.bg.neutral.hover}"
+        },
+        "selected": {
+          "$value": "{color.bg.primary.rest}"
+        },
+        "highlighted": {
+          "$value": "{color.bg.primary.subtle}"
+        }
+      }
+    }
+  }
+}

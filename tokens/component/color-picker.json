@@ -1,0 +1,29 @@
+{
+  "color-picker": {
+    "$extensions": {
+      "ds": {
+        "parts": [
+          "popup",
+          "swatch"
+        ],
+        "variants": []
+      }
+    },
+    "popup": {
+      "radius": {
+        "$value": "{radius.surface}"
+      },
+      "shadow": {
+        "$value": "{shadow.overlay}"
+      },
+      "layer": {
+        "$value": "{layer.modal}"
+      }
+    },
+    "swatch": {
+      "radius": {
+        "$value": "{radius.indicator}"
+      }
+    }
+  }
+}

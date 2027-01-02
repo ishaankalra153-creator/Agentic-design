@@ -5,7 +5,7 @@ import {
   Breadcrumb, Combobox, Drawer, EmptyState, NumberField, Pagination, Progress, Skeleton, Table, ToggleGroup,
   Accordion, Alert, Avatar, Badge, Button, Card, CardDescription, CardTitle, Checkbox, Dialog, DialogClose, Input, Menu, Popover,
   RadioGroup, SegmentedControl, Select, Slider, Switch, Tabs, Textarea, Tooltip, useToast,
-  ButtonGroup, CodeBlock, Command, Kbd, OTPInput, Spinner, Steps,
+  ButtonGroup, CodeBlock, Command, Kbd, OTPInput, Spinner, Steps, Chart, Collapsible, ColorPicker, DateRangePicker, Divider, ImageView, Link, MiddleTruncate, ScrollArea, Tree,
   BackIcon, PlusIcon, SearchIcon,
 } from '../src';
 import { Code } from './Code';
@@ -55,6 +55,20 @@ const spinner = { size: ['sm', 'md', 'lg'] };
 const otp = { size: ['md', 'sm'], mask: false, disabled: false, error: false };
 const command = { loading: false };
 const codeBlock = { lineNumbers: false };
+const tree = { checkable: false };
+const chart = { type: ['bars', 'lines'], legend: true, loading: false };
+const imageView = { framed: false, zoom: false, fit: ['cover', 'contain'] };
+const truncate = { tail: ['8', '4', '12'] };
+const collapsible = { variant: ['plain', 'card'], disabled: false };
+const range = { disabled: false };
+const color = { disabled: false };
+const scroll = { fade: false };
+const divider = { variant: ['solid', 'dashed'], align: ['center', 'start', 'end'] };
+const link = { variant: ['inline', 'standalone', 'muted'], external: false };
+const treeItems = [{ id: 'g', label: 'Guides', children: [{ id: 'q', label: 'quickstart.mdx' }, { id: 'r', label: 'redirects.mdx' }] }, { id: 'd', label: 'docs.json' }];
+const chartSeries = [{ key: 'a', label: 'Web' }, { key: 'b', label: 'Mobile' }];
+const chartData = [['Mon', 40, 22], ['Tue', 52, 30], ['Wed', 47, 35], ['Thu', 63, 41], ['Fri', 58, 38]].map(([label, a, b]) => ({ label: String(label), values: { a: Number(a), b: Number(b) } }));
+const preview = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#f7dbe6"/><path d="M0 360L190 150l120 130 80-80 250 160z" fill="#5d4b98"/></svg>')}`;
 const steps = { variant: ['timeline', 'cards'], orientation: ['vertical', 'horizontal'] };
 const commands = [{ label: 'Actions', items: [{ id: 'new', label: 'Create issue', icon: <PlusIcon />, shortcut: ['C'] }, { id: 'find', label: 'Search issues', icon: <SearchIcon /> }] }];
 const stepItems = [{ title: 'Trip', description: 'Dates and fare' }, { title: 'Travellers', description: 'Names and seats' }, { title: 'Payment', description: 'Card or transfer' }];
@@ -316,6 +330,56 @@ const specs: Record<string, Spec> = {
     controls: codeBlock,
     render: (v) => <CodeBlock title="install.sh" code={'npm install agentic-design\nnpm run dev'} lineNumbers={Boolean(v.lineNumbers)} />,
     code: (v) => `<CodeBlock title="install.sh" code={code}${attrs(v, codeBlock)} />`,
+  },
+  tree: {
+    controls: tree,
+    render: (v) => <Tree key={String(v.checkable)} label="Files" items={treeItems} defaultExpanded={['g']} checkable={Boolean(v.checkable)} />,
+    code: (v) => `<Tree label="Files" items={items}${attrs(v, tree)} />`,
+  },
+  chart: {
+    controls: chart,
+    render: (v) => <Chart title="Visits" series={chartSeries} data={chartData} type={v.type as 'bars'} legend={Boolean(v.legend)} loading={Boolean(v.loading)} height={180} />,
+    code: (v) => `<Chart title="Visits" series={series} data={data}${v.type === 'bars' ? '' : ' type="lines"'}${v.legend ? '' : ' legend={false}'}${v.loading ? ' loading' : ''} />`,
+  },
+  'image-view': {
+    controls: imageView,
+    render: (v) => <div className="col"><ImageView src={preview} alt="Hills" framed={Boolean(v.framed)} zoom={Boolean(v.zoom)} fit={v.fit as 'cover'} /></div>,
+    code: (v) => `<ImageView src={src} alt="Hills"${attrs(v, imageView)} />`,
+  },
+  'middle-truncate': {
+    controls: truncate,
+    render: (v) => <div className="clip"><MiddleTruncate text="onboarding-screens-exploration-round-two.fig" tail={Number(v.tail)} /></div>,
+    code: (v) => `<MiddleTruncate text={name}${v.tail === '8' ? '' : ` tail={${v.tail}}`} />`,
+  },
+  collapsible: {
+    controls: collapsible,
+    render: (v) => <div className="col"><Collapsible label="Advanced options" variant={v.variant as 'card'} disabled={Boolean(v.disabled)}>Custom domain and redirects.</Collapsible></div>,
+    code: (v) => `<Collapsible label="Advanced options"${attrs(v, collapsible)}>…</Collapsible>`,
+  },
+  'date-range-picker': {
+    controls: range,
+    render: (v) => <div className="col"><DateRangePicker label="Period" disabled={Boolean(v.disabled)} /></div>,
+    code: (v) => `<DateRangePicker label="Period"${attrs(v, range)} />`,
+  },
+  'color-picker': {
+    controls: color,
+    render: (v) => <div className="col"><ColorPicker label="Accent" defaultValue="#C22570" disabled={Boolean(v.disabled)} /></div>,
+    code: (v) => `<ColorPicker label="Accent" defaultValue="#C22570"${attrs(v, color)} />`,
+  },
+  'scroll-area': {
+    controls: scroll,
+    render: (v) => <div className="col narrow"><ScrollArea label="Recent releases" maxHeight="8rem" fade={Boolean(v.fade)}><ul className="rows">{[9, 8, 7, 6, 5, 4, 3].map((n) => <li key={n}>v2.{n}.0</li>)}</ul></ScrollArea></div>,
+    code: (v) => `<ScrollArea label="Releases" maxHeight="8rem"${attrs(v, scroll)}>…</ScrollArea>`,
+  },
+  divider: {
+    controls: divider,
+    render: (v) => <div className="col"><Divider label="or" variant={v.variant as 'solid'} align={v.align as 'center'} /></div>,
+    code: (v) => `<Divider label="or"${attrs(v, divider)} />`,
+  },
+  link: {
+    controls: link,
+    render: (v) => <Link href="#playground" variant={v.variant as 'inline'} external={Boolean(v.external)}>Read the guide</Link>,
+    code: (v) => `<Link href="/guide"${attrs(v, link)}>Read the guide</Link>`,
   },
   steps: {
     controls: steps,

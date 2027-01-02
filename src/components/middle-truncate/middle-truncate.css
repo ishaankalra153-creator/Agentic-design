@@ -1,0 +1,4 @@
+.ds-truncate { position: relative; display: inline-block; min-width: 0; max-width: 100%; white-space: pre; vertical-align: bottom; }
+.ds-truncate-sizer { display: block; overflow: hidden; visibility: hidden; }
+.ds-truncate-shown { position: absolute; inset: 0; overflow: hidden; text-overflow: ellipsis; }
+.ds-truncate-full { position: absolute; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
