@@ -14,7 +14,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@base-ui/react": "^1.10.0"
+    "@base-ui/react": "^1.10.0",
+    "@heroicons/react": "^2.2.0"
   },
   "devDependencies": {
     "@fontsource-variable/geist": "^6.0.2",

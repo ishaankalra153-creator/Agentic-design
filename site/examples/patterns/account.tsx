@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { AlertDialog, Avatar, Button, Input, ListGroup, ListRow, Switch, TabBar, TopBar, useToast } from '../../../src';
+import { AlertDialog, Avatar, Button, Input, ListGroup, ListRow, Switch, TabBar, TopBar, useToast, SearchIcon, HeartIcon, SuitcaseIcon, UserIcon } from '../../../src';
 import './account.css';
 
 type Screen = 'profile' | 'personal' | 'notifications';
@@ -13,12 +13,11 @@ const fields: { key: FieldKey; label: string; type: string; autoComplete: string
   { key: 'emergency', label: 'Emergency contact', type: 'text', autoComplete: 'off', hint: 'A name and phone number.' },
 ];
 
-const icon = (d: string) => <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
 const tabs = [
-  { value: 'explore', label: 'Explore', icon: icon('M10.5 17a6.5 6.5 0 100-13 6.5 6.5 0 000 13zM15.5 15.5L20 20') },
-  { value: 'saved', label: 'Wishlists', icon: icon('M12 20s-7-4.3-7-9.5A3.8 3.8 0 0112 8a3.8 3.8 0 017 2.5C19 15.7 12 20 12 20z') },
-  { value: 'trips', label: 'Trips', icon: icon('M5 8h14v11H5zM9 8V5h6v3') },
-  { value: 'profile', label: 'Profile', icon: icon('M12 12a4 4 0 100-8 4 4 0 000 8zM5 20c1-3.5 3.8-5 7-5s6 1.5 7 5') },
+  { value: 'explore', label: 'Explore', icon: <SearchIcon variant="outline" /> },
+  { value: 'saved', label: 'Wishlists', icon: <HeartIcon variant="outline" /> },
+  { value: 'trips', label: 'Trips', icon: <SuitcaseIcon variant="outline" /> },
+  { value: 'profile', label: 'Profile', icon: <UserIcon variant="outline" /> },
 ];
 
 export default function Account() {

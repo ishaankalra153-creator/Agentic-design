@@ -4,7 +4,7 @@
  * Phone: search takes over the screen, categories scroll, one card per row, tab bar.
  */
 import { useEffect, useState } from 'react';
-import { Button, Card, EmptyState, HeartIcon, HomeIcon, ListGroup, ListRow, PinIcon, SearchBar, SearchIcon, Skeleton, StarIcon, SuitcaseIcon, TabBar, ToggleGroup, UserIcon, ClockIcon, useCompact, useToast } from '../../../src';
+import { Badge, Button, Card, EmptyState, HeartIcon, HomeIcon, ListGroup, ListRow, PinIcon, SearchBar, SearchIcon, Skeleton, StarIcon, SuitcaseIcon, TabBar, ToggleGroup, UserIcon, ClockIcon, useCompact, useToast } from '../../../src';
 import './explore.css';
 
 type Stay = { id: string; title: string; place: string; category: string; price: number; rating: number; tone: number };
@@ -22,10 +22,10 @@ const stays: Stay[] = [
 const categories = [{ value: 'all', label: 'All stays' }, { value: 'beach', label: 'Beach' }, { value: 'cabins', label: 'Cabins' }, { value: 'city', label: 'City' }, { value: 'countryside', label: 'Countryside' }];
 const places = [...new Set(stays.map((s) => s.place))];
 const tabs = [
-  { value: 'explore', label: 'Explore', icon: <SearchIcon /> },
-  { value: 'saved', label: 'Saved', icon: <HeartIcon /> },
-  { value: 'trips', label: 'Trips', icon: <SuitcaseIcon /> },
-  { value: 'profile', label: 'Profile', icon: <UserIcon /> },
+  { value: 'explore', label: 'Explore', icon: <SearchIcon variant="outline" /> },
+  { value: 'saved', label: 'Saved', icon: <HeartIcon variant="outline" /> },
+  { value: 'trips', label: 'Trips', icon: <SuitcaseIcon variant="outline" /> },
+  { value: 'profile', label: 'Profile', icon: <UserIcon variant="outline" /> },
 ];
 
 const count = (n: number) => `${n} ${n === 1 ? 'stay' : 'stays'}`;
@@ -119,10 +119,10 @@ export default function Explore({ onOpenStay, onOpenTrips }: Props) {
         )}
         <h1 aria-live="polite">{heading}</h1>
         {tab === 'trips' || tab === 'profile' ? (
-          <EmptyState icon={tab === 'trips' ? <SuitcaseIcon /> : <UserIcon />} title={tab === 'trips' ? 'No trips yet' : 'You’re browsing as a guest'} description={tab === 'trips' ? 'Stays you book appear here.' : 'Sign in to keep saved stays across devices.'} actions={<Button variant="secondary" onClick={() => { setTab('explore'); clear(); }}>Explore stays</Button>} />
+          <EmptyState icon={tab === 'trips' ? <SuitcaseIcon variant="outline" /> : <UserIcon variant="outline" />} title={tab === 'trips' ? 'No trips yet' : 'You’re browsing as a guest'} description={tab === 'trips' ? 'Stays you book appear here.' : 'Sign in to keep saved stays across devices.'} actions={<Button variant="secondary" onClick={() => { setTab('explore'); clear(); }}>Explore stays</Button>} />
         ) : loading && tab === 'explore' ? (
           <ul className="ex-grid" aria-busy="true">
-            {[0, 1, 2, 3].map((n) => <li key={n}><Skeleton shape="block" height="12rem" /><Skeleton lines={2} /></li>)}
+            {[0, 1, 2, 3].map((n) => <li key={n}><div className="ex-photo"><Skeleton shape="block" height="100%" /></div><Skeleton lines={2} /></li>)}
           </ul>
         ) : shown.length ? (
           <ul className="ex-grid">
@@ -135,9 +135,10 @@ export default function Explore({ onOpenStay, onOpenTrips }: Props) {
                     <span><StarIcon />{s.rating.toFixed(2)}</span>
                   </div>
                   <p className="ex-muted">{s.place}</p>
-                  <p><strong>€{s.price}</strong> a night</p>
+                  <p className="ex-price"><strong>€{s.price}</strong> a night</p>
                 </Card>
-                <Button variant="secondary" size="sm" iconOnly round className="ex-heart" aria-pressed={saved.includes(s.id)} aria-label={`Save ${s.title}`} iconStart={<HeartIcon />} onClick={() => save(s)} />
+                {s.rating >= 4.9 && <Badge className="ex-badge">Guest favourite</Badge>}
+                <Button variant="ghost" size="sm" iconOnly round className="ex-heart" aria-pressed={saved.includes(s.id)} aria-label={`Save ${s.title}`} iconStart={<HeartIcon variant="outline" />} onClick={() => save(s)} />
               </li>
             ))}
           </ul>

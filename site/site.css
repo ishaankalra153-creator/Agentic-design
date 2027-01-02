@@ -200,11 +200,14 @@ td, th { border-bottom: 1px solid var(--line); }
 .usage h2 { margin: 0; font-size: 0.875rem; letter-spacing: 0; }
 .usage ul { margin: var(--ds-space-gap-sm) 0; padding: 0; list-style: none; }
 .usage li { position: relative; padding: var(--ds-space-inset-xs) 0 var(--ds-space-inset-xs) 1.5rem; }
-.usage li::before { position: absolute; left: 0; content: "✓"; color: var(--ds-color-fg-success-text); font-weight: 600; }
-.usage .avoid li::before { content: "✕"; color: var(--ds-color-fg-destructive-text); }
+/* Heroicons check and x-mark, drawn as masks so they take the text colour. */
+.usage li::before, .guide.dodont th::before { content: ""; width: var(--ds-size-icon-md); height: var(--ds-size-icon-md); background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.usage li::before { position: absolute; top: calc(var(--ds-space-inset-xs) + 0.2em); left: 0; color: var(--ds-color-fg-success-text); }
+.usage .avoid li::before, .guide.dodont th:last-child::before { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M5.28 4.22a.75.75 0 0 0-1.06 1.06L6.94 8l-2.72 2.72a.75.75 0 1 0 1.06 1.06L8 9.06l2.72 2.72a.75.75 0 1 0 1.06-1.06L9.06 8l2.72-2.72a.75.75 0 0 0-1.06-1.06L8 6.94 5.28 4.22Z'/%3E%3C/svg%3E"); }
+.usage .avoid li::before { color: var(--ds-color-fg-destructive-text); }
 .guide.dodont th:first-child { color: var(--ds-color-fg-success-text); }
 .guide.dodont th:last-child { color: var(--ds-color-fg-destructive-text); }
-.guide.dodont th::before { content: "✓ "; } .guide.dodont th:last-child::before { content: "✕ "; }
+.guide.dodont th::before { display: inline-block; margin-inline-end: 0.25rem; vertical-align: -0.15em; }
 .guide.dodont td { width: 50%; }
 
 /* Helpers used by examples and foundation pages */

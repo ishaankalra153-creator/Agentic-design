@@ -6,7 +6,7 @@ import {
   Accordion, Alert, Avatar, Badge, Button, Card, CardDescription, CardTitle, Checkbox, Dialog, DialogClose, Input, Menu, Popover,
   RadioGroup, SegmentedControl, Select, Slider, Switch, Tabs, Textarea, Tooltip, useToast,
   ButtonGroup, CodeBlock, Command, Kbd, OTPInput, Spinner, Steps, Chart, Collapsible, ColorPicker, DateRangePicker, Divider, ImageView, Link, MiddleTruncate, ScrollArea, Tree,
-  BackIcon, PlusIcon, SearchIcon,
+  BackIcon, HomeIcon, PlusIcon, SearchIcon, UserIcon,
 } from '../src';
 import { Code } from './Code';
 
@@ -108,8 +108,7 @@ const topSpec = { platform: os, largeTitle: false };
 const tabSpec = { platform: os };
 const sheetSpec = { platform: os };
 const fabSpec = { size: ['md', 'lg'], extended: false };
-const Dot = () => <span aria-hidden="true">●</span>;
-const destinations = [{ value: 'home', label: 'Home', icon: <Dot /> }, { value: 'search', label: 'Search', icon: <Dot /> }, { value: 'you', label: 'You', icon: <Dot /> }];
+const destinations = [{ value: 'home', label: 'Home', icon: <HomeIcon variant="outline" /> }, { value: 'search', label: 'Search', icon: <SearchIcon variant="outline" /> }, { value: 'you', label: 'You', icon: <UserIcon variant="outline" /> }];
 const twoChoices = [{ label: 'Delete', role: 'destructive' as const }, { label: 'Cancel', role: 'cancel' as const }];
 
 function SnackbarDemo({ v }: { v: Values }) {
@@ -184,7 +183,7 @@ const specs: Record<string, Spec> = {
   },
   fab: {
     controls: fabSpec,
-    render: (v) => <Fab label="Compose" icon={<Dot />} size={v.size as 'md'} extended={Boolean(v.extended)} />,
+    render: (v) => <Fab label="Compose" icon={<PlusIcon />} size={v.size as 'md'} extended={Boolean(v.extended)} />,
     code: (v) => `<Fab label="Compose" icon={<Plus />}${attrs(v, fabSpec)} />`,
   },
 

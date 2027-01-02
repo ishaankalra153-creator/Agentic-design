@@ -1,5 +1,5 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
-import { Alert, AlertDialog, Avatar, Button, Dialog, Menu, Switch, useToast } from '../../../src';
+import { Alert, AlertDialog, Avatar, Button, Dialog, Menu, Switch, useToast, CloseIcon } from '../../../src';
 import './create-issue.css';
 
 export type NewIssue = {
@@ -82,7 +82,7 @@ export default function CreateIssue({ onCreate = saveIssue, defaultOpen = true }
           {issue.files.length > 0 && (
             <ul className="ci-files" aria-label="Attachments">
               {issue.files.map((f) => (
-                <li key={f}><span>{f}</span><button type="button" className="ds-focusable" aria-label={`Remove ${f}`} onClick={() => set('files', issue.files.filter((x) => x !== f))}>×</button></li>
+                <li key={f}><span>{f}</span><button type="button" className="ds-focusable" aria-label={`Remove ${f}`} onClick={() => set('files', issue.files.filter((x) => x !== f))}><CloseIcon /></button></li>
               ))}
             </ul>
           )}

@@ -4,7 +4,7 @@
  * Phone: cards, with Filter and Sort as sheets and a live result count.
  */
 import { useState, type FormEvent } from 'react';
-import { Badge, BottomSheet, Button, Card, Checkbox, Dialog, EmptyState, FilterIcon, Input, Pagination, Popover, RadioGroup, SearchBar, SortIcon, Table, ToggleGroup, useCompact, useToast, type TableSort } from '../../../src';
+import { Badge, BottomSheet, Button, Card, Checkbox, Dialog, EmptyState, FilterIcon, Input, Pagination, Popover, RadioGroup, SearchBar, SortIcon, Table, ToggleGroup, useCompact, useToast, type TableSort, CloseIcon } from '../../../src';
 import './data-views.css';
 
 type Request = { id: string; title: string; customer: string; plan: string; status: string; votes: number; age: number };
@@ -97,7 +97,7 @@ export default function DataViews() {
         </div>
         {active.length > 0 && (
           <div className="dv-chips">
-            {(['status', 'plan'] as const).flatMap((key) => filters[key].map((v) => <Button key={v} variant="secondary" size="sm" aria-label={`Remove filter: ${v}`} onClick={() => change(toggle(filters, key, v))}>{v} ×</Button>))}
+            {(['status', 'plan'] as const).flatMap((key) => filters[key].map((v) => <Button key={v} variant="secondary" size="sm" aria-label={`Remove filter: ${v}`} onClick={() => change(toggle(filters, key, v))} iconEnd={<CloseIcon />}>{v}</Button>))}
             <Button variant="ghost" size="sm" onClick={() => change(none)}>Clear all</Button>
           </div>
         )}
@@ -105,7 +105,7 @@ export default function DataViews() {
           shown.length ? (
             <ul className="dv-cards">
               {shown.map((r) => (
-                <li key={r.id}><Card className="dv-card"><div><span className="dv-muted">{r.id}</span>{badge(r.status)}</div><strong>{r.title}</strong><div><span className="dv-muted">{r.customer} · {r.plan}</span><span>▲ {r.votes}</span></div></Card></li>
+                <li key={r.id}><Card className="dv-card"><div><span className="dv-muted">{r.id}</span>{badge(r.status)}</div><strong>{r.title}</strong><div><span className="dv-muted">{r.customer} · {r.plan}</span><span>{r.votes} votes</span></div></Card></li>
               ))}
             </ul>
           ) : nothing

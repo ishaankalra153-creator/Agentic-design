@@ -1,4 +1,5 @@
 /** Live specimens for the foundation pages. Each one fills a `<!-- demo: name -->` marker. */
+import { AlertIcon, CheckIcon, ChevronIcon, CloseIcon, HeartIcon, SearchIcon } from '../../src/utils/icons';
 import { useState, type ReactNode } from 'react';
 import base from '../../tokens/semantic/base.json';
 import theme from '../../tokens/semantic/theme.light.json';
@@ -293,15 +294,13 @@ const focus = () => (
   </Stage>
 );
 
-const paths: Record<string, string> = {
-  Check: 'M3.5 8.5 6.5 11.5 12.5 4.5', Minus: 'M3.5 8h9', Chevron: 'M4.5 6.5 8 10l3.5-3.5', Close: 'M4.5 4.5l7 7M11.5 4.5l-7 7', Alert: 'M8 4v5M8 11.5v.5',
-};
+const glyphs = { Check: CheckIcon, Chevron: ChevronIcon, Close: CloseIcon, Search: SearchIcon, Heart: HeartIcon, Alert: AlertIcon };
 const icons = () => (
   <div className="tiles">
-    {Object.entries(paths).map(([name, d]) => (
+    {Object.entries(glyphs).map(([name, Glyph]) => (
       <figure key={name}>
-        <div className="level"><svg width="24" height="24" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg></div>
-        <figcaption><code>{name}</code></figcaption>
+        <div className="level"><Glyph variant="outline" width={24} height={24} style={{ width: 24, height: 24 }} /><Glyph /></div>
+        <figcaption><code>{name}Icon</code></figcaption>
       </figure>
     ))}
   </div>

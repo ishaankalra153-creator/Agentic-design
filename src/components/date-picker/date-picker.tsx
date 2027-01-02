@@ -1,3 +1,4 @@
+import { BackIcon, ChevronRightIcon } from '../../utils/icons';
 import { Dialog as Base } from '@base-ui/react/dialog';
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { usePlatform, type Platform } from '../../utils/platform';
@@ -92,8 +93,8 @@ export function DatePicker({ label, value, defaultValue = null, onValueChange, m
           <Base.Title className="ds-picker-title">{label}</Base.Title>
           <div className="ds-picker-month">
             <span aria-live="polite">{new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(draft)}</span>
-            <button type="button" className="ds-picker-nav ds-focusable" aria-label="Previous month" disabled={day(y, m, 1) <= low} onClick={() => set(y, m - 1, d)}>‹</button>
-            <button type="button" className="ds-picker-nav ds-focusable" aria-label="Next month" disabled={day(y, m + 1, 1) > high} onClick={() => set(y, m + 1, d)}>›</button>
+            <button type="button" className="ds-picker-nav ds-focusable" aria-label="Previous month" disabled={day(y, m, 1) <= low} onClick={() => set(y, m - 1, d)}><BackIcon /></button>
+            <button type="button" className="ds-picker-nav ds-focusable" aria-label="Next month" disabled={day(y, m + 1, 1) > high} onClick={() => set(y, m + 1, d)}><ChevronRightIcon /></button>
           </div>
           <div className="ds-picker-grid" ref={grid} role="group" aria-label="Days" onKeyDown={key}>
             {Array.from({ length: 7 }, (_, i) => <span key={`w${i}`} className="ds-picker-weekday" aria-hidden="true">{weekday.format(day(2023, 0, 1 + i))}</span>)}

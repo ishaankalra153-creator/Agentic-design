@@ -79,7 +79,7 @@ export default function Inbox() {
     </ListGroup>
   ) : (
     <EmptyState
-      icon={threads.length ? <CheckIcon /> : <InboxIcon />}
+      icon={threads.length ? <CheckIcon variant="outline" /> : <InboxIcon variant="outline" />}
       title={threads.length ? 'Nothing unread' : 'Inbox zero'}
       description={threads.length ? 'You are up to date.' : 'New mentions and assignments arrive here.'}
       actions={threads.length ? <Button variant="secondary" onClick={() => setFilter('all')}>Show all</Button> : undefined}
@@ -138,7 +138,7 @@ export default function Inbox() {
       ) : (
         <div className="ib-page">
           <section className="ib-side" aria-label="Inbox list"><h1>Inbox</h1>{toolbar}{rows}<p className="ib-muted ib-keys"><kbd>J</kbd> <kbd>K</kbd> move · <kbd>E</kbd> archive</p></section>
-          <main className="ib-scroll">{conversation ?? <EmptyState headingLevel={2} icon={<InboxIcon />} title="Choose a notification" description={`${unread} unread`} />}</main>
+          <main className="ib-scroll">{conversation ?? <EmptyState headingLevel={2} icon={<InboxIcon variant="outline" />} title="Choose a notification" description={`${unread} unread`} />}</main>
         </div>
       )}
     </div>

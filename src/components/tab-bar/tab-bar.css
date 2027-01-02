@@ -2,7 +2,8 @@
 .ds-tab-bar-item { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: var(--ds-space-gap-xs); min-width: 0; min-height: var(--ds-tab-bar-ios-height); padding: var(--ds-space-inset-xs); border: 0; background: none; color: var(--ds-tab-bar-fg-rest); font: inherit; font-size: 0.75rem; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ds-tab-bar[data-platform="android"] .ds-tab-bar-item { min-height: var(--ds-tab-bar-android-height); }
 .ds-tab-bar-item[aria-current] { color: var(--ds-tab-bar-fg-selected); }
-.ds-tab-bar-icon { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: var(--ds-size-control-lg); min-height: var(--ds-size-icon-lg); border-radius: var(--ds-tab-bar-indicator-radius); }
+.ds-tab-bar-icon { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: var(--ds-size-control-lg); min-height: var(--ds-size-icon-xl); border-radius: var(--ds-tab-bar-indicator-radius); }
+.ds-tab-bar-icon .ds-icon { width: var(--ds-size-icon-xl); height: var(--ds-size-icon-xl); }
 .ds-tab-bar[data-platform="android"] .ds-tab-bar-icon { min-width: var(--ds-size-mobile-top-android); min-height: var(--ds-size-control-sm); transition: background-color var(--ds-motion-duration-hover) var(--ds-motion-easing-enter); }
 .ds-tab-bar[data-platform="android"] [aria-current] .ds-tab-bar-icon { background: var(--ds-tab-bar-indicator-bg-rest); }
 .ds-tab-bar[data-platform="android"] [aria-current] .ds-tab-bar-label { font-weight: 600; color: var(--ds-color-fg-neutral-rest); }

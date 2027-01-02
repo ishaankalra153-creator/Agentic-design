@@ -1,3 +1,4 @@
+import { CloseIcon } from '../../utils/icons';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { usePlatform, type Platform } from '../../utils/platform';
@@ -46,7 +47,7 @@ export function Snackbar({ open, onOpenChange, message, action, duration = 5000,
               {action.label}
             </button>
           )}
-          <button type="button" className="ds-snackbar-action ds-focusable" aria-label="Dismiss" onClick={() => { onOpenChange(false); setHeld(false); }}>✕</button>
+          <button type="button" className="ds-snackbar-action ds-focusable" aria-label="Dismiss" onClick={() => { onOpenChange(false); setHeld(false); }}><CloseIcon /></button>
         </div>
       )}
     </div>,

@@ -1,6 +1,6 @@
 import { useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
-import { ChevronIcon } from '../../utils/icons';
+import { ChevronIcon, MoreIcon } from '../../utils/icons';
 import { usePlatform, type Platform } from '../../utils/platform';
 import './list.css';
 
@@ -120,7 +120,7 @@ export function ListRow({ title, subtitle, leading, trailing, onPress, actions, 
             onClick={(e) => { e.stopPropagation(); setOpen(!open); }}
             onClickCapture={(e) => { if (open) { e.stopPropagation(); setOpen(false); } }}
           >
-            ⋯
+            <MoreIcon />
           </button>
         ) : null}
       </div>

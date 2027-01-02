@@ -16,7 +16,6 @@
 .ds-range-nav { display: flex; align-items: center; justify-content: center; width: var(--ds-size-control-sm); height: var(--ds-size-control-sm); padding: 0; border: 0; border-radius: var(--ds-radius-control); background: none; color: inherit; cursor: pointer; }
 @media (hover: hover) { .ds-range-nav:hover:not(:disabled) { background: var(--ds-color-bg-neutral-hover); } }
 .ds-range-nav:disabled { opacity: var(--ds-opacity-disabled); cursor: default; }
-.ds-range-forward { transform: scaleX(-1); }
 .ds-range-grid { margin-top: var(--ds-space-gap-sm); border-collapse: separate; border-spacing: 0 2px; }
 .ds-range-grid th { height: 1.75rem; color: var(--ds-color-fg-neutral-muted); font-weight: var(--ds-typography-body-font-weight); }
 .ds-range-grid td { padding: 0; text-align: center; }

@@ -1,8 +1,5 @@
 import { useEffect, useState } from 'react';
-import {
-  Avatar, Badge, Button, Checkbox, Drawer, EmptyState, Input, Menu, SegmentedControl,
-  Select, Textarea, useToast,
-} from '../../../src';
+import { Avatar, Badge, Button, Checkbox, Drawer, EmptyState, Input, Menu, SegmentedControl, Select, Textarea, useToast, CloseIcon } from '../../../src';
 import './issue-tracker.css';
 
 export type Status = 'in_progress' | 'todo' | 'backlog' | 'done';
@@ -161,8 +158,8 @@ export default function IssueTracker({ initialIssues = sample }: { initialIssues
 
         {(assignees.length > 0 || priorityFilter.length > 0) && (
           <div className="it-filters">
-            {assignees.map((a) => <button key={a} type="button" className="it-chip ds-focusable" onClick={() => setAssignees(toggle(assignees, a))} aria-label={`Remove filter: ${a}`}>Assignee is {a} <span aria-hidden="true">×</span></button>)}
-            {priorityFilter.map((p) => <button key={p} type="button" className="it-chip ds-focusable" onClick={() => setPriorityFilter(toggle(priorityFilter, p))} aria-label={`Remove filter: ${priorities[p]} priority`}>Priority is {priorities[p]} <span aria-hidden="true">×</span></button>)}
+            {assignees.map((a) => <button key={a} type="button" className="it-chip ds-focusable" onClick={() => setAssignees(toggle(assignees, a))} aria-label={`Remove filter: ${a}`}>Assignee is {a} <CloseIcon /></button>)}
+            {priorityFilter.map((p) => <button key={p} type="button" className="it-chip ds-focusable" onClick={() => setPriorityFilter(toggle(priorityFilter, p))} aria-label={`Remove filter: ${priorities[p]} priority`}>Priority is {priorities[p]} <CloseIcon /></button>)}
             <Button variant="ghost" size="sm" onClick={clearFilters}>Clear all</Button>
           </div>
         )}
@@ -223,7 +220,7 @@ export default function IssueTracker({ initialIssues = sample }: { initialIssues
             <Menu trigger={<Button variant="ghost" size="sm">Priority</Button>} groups={[priorityActions(selected)]} />
             <Menu trigger={<Button variant="ghost" size="sm">Assign</Button>} groups={[assigneeActions(selected)]} />
             <Button variant="ghost" size="sm" onClick={() => remove(selected)}>Delete</Button>
-            <Button variant="ghost" size="sm" aria-label="Clear selection" onClick={() => setSelected([])}>×</Button>
+            <Button variant="ghost" size="sm" aria-label="Clear selection" onClick={() => setSelected([])}><CloseIcon /></Button>
           </div>
         )}
       </main>

@@ -102,14 +102,14 @@ export default function CommandMenu() {
           </>}
         </header>
         {docs.length === 0 ? (
-          <EmptyState icon={<FileIcon />} title="No documents" description="Write the first one for your team." actions={<Button onClick={create}>New document</Button>} />
+          <EmptyState icon={<FileIcon variant="outline" />} title="No documents" description="Write the first one for your team." actions={<Button onClick={create}>New document</Button>} />
         ) : compact ? (
           <ListGroup>
             {docs.map((d) => (
               <ListRow
                 key={d.id}
                 leading={<FileIcon />}
-                title={d.starred ? `${d.title} ★` : d.title}
+                title={d.title}
                 subtitle={`${d.owner} · ${d.edited}`}
                 trailing={<span onPointerDown={() => setCurrent(d.id)}><ActionSheet title={d.title} actions={actions(d)} trigger={<Button variant="ghost" iconOnly aria-label={`Actions for ${d.title}`} iconStart={<MoreIcon />} />} /></span>}
               />
