@@ -1,4 +1,4 @@
-.ds-range-trigger { display: flex; align-items: center; gap: var(--ds-space-gap-sm); width: 100%; height: var(--ds-size-control-md); padding: 0 var(--ds-input-padding-x); border: 0; border-radius: var(--ds-input-radius); background: var(--ds-input-bg-rest); color: var(--ds-input-fg-rest); box-shadow: var(--ds-input-shadow-rest); font-family: inherit; font-size: inherit; text-align: start; cursor: pointer; }
+.ds-range-trigger { display: flex; align-items: center; gap: var(--ds-space-gap-sm); width: 100%; height: var(--ds-size-control-md); padding: 0 var(--ds-input-padding-x); border: var(--ds-border-width-default) solid var(--ds-input-border-rest); border-radius: var(--ds-input-radius); background: var(--ds-input-bg-rest); color: var(--ds-input-fg-rest); font-family: inherit; font-size: inherit; text-align: start; cursor: pointer; }
 .ds-range-trigger[data-popup-open] { box-shadow: var(--ds-input-shadow-focus); }
 .ds-range-trigger:disabled { background: var(--ds-input-bg-disabled); color: var(--ds-input-fg-disabled); cursor: not-allowed; }
 .ds-range-trigger .ds-icon { flex: none; color: var(--ds-color-fg-neutral-muted); }

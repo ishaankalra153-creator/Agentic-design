@@ -46,7 +46,7 @@ An inbox is cleared dozens of items at a time, so every step saved counts.
 
 ## Reference
 
-Linear's Inbox, from its public documentation and general product knowledge: split view, keyboard triage and snooze.
+Linear's Inbox: the sidebar and inset panel, row layout and empty state were seen in the product; keyboard triage and snooze come from its public documentation and general product knowledge.
 
 ## Use it
 

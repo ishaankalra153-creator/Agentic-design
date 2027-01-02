@@ -47,7 +47,7 @@ export function Combobox({ label, options, multiple = false, value, defaultValue
         required={required}
         autoHighlight
       >
-        <Base.Label className="ds-field-label ds-text-label">{label}</Base.Label>
+        <Base.Label className="ds-field-label ds-text-label-sm">{label}</Base.Label>
         <Base.InputGroup ref={anchor} className="ds-combobox ds-text-body" data-multiple={multiple || undefined}>
           <Base.Chips className="ds-combobox-chips">
             {multiple && (
@@ -86,8 +86,8 @@ export function Combobox({ label, options, multiple = false, value, defaultValue
           </Base.Positioner>
         </Base.Portal>
       </Base.Root>
-      {description && <Field.Description className="ds-field-description ds-text-body">{description}</Field.Description>}
-      {error && <Field.Error match className="ds-field-error ds-text-body">{error}</Field.Error>}
+      {description && <Field.Description className="ds-field-description ds-text-meta">{description}</Field.Description>}
+      {error && <Field.Error match className="ds-field-error ds-text-meta">{error}</Field.Error>}
     </Field.Root>
   );
 }

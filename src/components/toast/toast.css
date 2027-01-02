@@ -7,7 +7,7 @@
 .ds-toast {
   display: flex; align-items: flex-start; gap: var(--ds-toast-gap);
   box-sizing: border-box; padding: var(--ds-toast-padding);
-  border: 0;
+  border: var(--ds-border-width-default) solid var(--ds-toast-border-rest);
   border-radius: var(--ds-toast-radius);
   background: var(--ds-toast-bg-rest); color: var(--ds-toast-fg-rest); box-shadow: var(--ds-toast-shadow);
   transform: translateX(var(--toast-swipe-movement-x)) translateY(var(--toast-swipe-movement-y));
@@ -21,27 +21,21 @@
 .ds-toast[data-starting-style], .ds-toast[data-ending-style] { opacity: var(--ds-opacity-hidden); transform: translateY(100%); }
 .ds-toast[data-type="success"] .ds-toast-icon { color: var(--ds-toast-success-icon-fg-rest); }
 .ds-toast[data-type="destructive"] .ds-toast-icon { color: var(--ds-toast-destructive-icon-fg-rest); }
-.ds-toast-content { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: var(--ds-space-gap-xs); min-width: 0; }
+.ds-toast-content { display: flex; flex: 1; flex-direction: column; align-self: center; min-width: 0; }
 .ds-toast-title { margin: 0; }
 .ds-toast-description { margin: 0; color: var(--ds-toast-description-fg-rest); }
-.ds-toast-action, .ds-toast-close {
-  border: 0; border-radius: var(--ds-radius-control);
-  background: var(--ds-color-bg-neutral-rest); cursor: pointer;
-}
-.ds-toast-action { min-height: var(--ds-size-control-sm); padding: 0; color: var(--ds-color-fg-primary-text); }
-.ds-toast-close {
-  display: inline-flex; flex: none; align-items: center; justify-content: center;
-  width: var(--ds-size-control-sm); height: var(--ds-size-control-sm); padding: 0; color: var(--ds-color-fg-neutral-muted);
-}
-@media (hover: hover) { .ds-toast-close:hover { background: var(--ds-color-bg-neutral-hover); } }
+.ds-toast-action, .ds-toast-close { border: 0; cursor: pointer; font-family: inherit; }
+.ds-toast-action { flex: none; align-self: center; min-height: var(--ds-size-control-sm); padding-inline: var(--ds-space-inset-sm); border: var(--ds-border-width-default) solid var(--ds-toast-border-rest); border-radius: var(--ds-radius-control); background: var(--ds-color-bg-neutral-rest); color: var(--ds-toast-fg-rest); }
+.ds-toast-close { display: inline-flex; flex: none; align-self: center; align-items: center; justify-content: center; width: var(--ds-size-control-sm); height: var(--ds-size-control-sm); padding: 0; border-radius: var(--ds-radius-indicator); background: var(--ds-color-bg-neutral-rest); color: var(--ds-color-fg-neutral-muted); }
+.ds-toast-close svg { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); }
+@media (hover: hover) { .ds-toast-close:hover, .ds-toast-action:hover { background: var(--ds-color-bg-neutral-hover); } }
 @media (prefers-reduced-motion: reduce) {
   .ds-toast[data-starting-style], .ds-toast[data-ending-style] { transform: none; }
 }
-.ds-toast-icon { box-sizing: content-box; padding: var(--ds-space-inset-xs); border-radius: var(--ds-radius-pill); }
-.ds-toast[data-type="success"] .ds-toast-icon { background: var(--ds-toast-success-icon-bg-rest); }
-.ds-toast[data-type="destructive"] .ds-toast-icon { background: var(--ds-toast-destructive-icon-bg-rest); }
-.ds-toast[data-type="warning"] .ds-toast-icon { background: var(--ds-color-bg-warning-subtle); color: var(--ds-color-fg-warning-text); }
-.ds-toast-spinner { flex: none; width: var(--ds-size-icon-md); height: var(--ds-size-icon-md); box-sizing: border-box; border: var(--ds-border-width-focus) solid var(--ds-color-border-neutral-rest); border-top-color: var(--ds-color-bg-primary-rest); border-radius: var(--ds-radius-pill); animation: ds-toast-spin 0.8s linear infinite; }
+.ds-toast-icon { flex: none; width: var(--ds-size-icon-md); height: var(--ds-size-icon-md); margin-block-start: var(--ds-border-width-default); }
+.ds-toast[data-type="warning"] .ds-toast-icon { color: var(--ds-toast-warning-icon-fg-rest); }
+.ds-toast[data-type="info"] .ds-toast-icon { color: var(--ds-toast-info-icon-fg-rest); }
+.ds-toast-spinner { flex: none; align-self: center; width: var(--ds-size-icon-md); height: var(--ds-size-icon-md); box-sizing: border-box; border: var(--ds-border-width-focus) solid var(--ds-color-border-neutral-rest); border-top-color: var(--ds-color-bg-primary-rest); border-radius: var(--ds-radius-pill); animation: ds-toast-spin 0.8s linear infinite; }
 @keyframes ds-toast-spin { to { transform: rotate(360deg); } }
 .ds-toast-content { overflow-wrap: anywhere; }
 /* On phones the bottom edge holds sheets and primary actions, so toasts arrive from the top. */

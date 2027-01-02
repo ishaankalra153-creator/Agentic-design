@@ -48,6 +48,7 @@ Dialog
 | Command | `open` | `boolean` |  |
 | Command | `onOpenChange` | `(open) => void` |  |
 | Command | `placeholder` | `string` |  |
+| Command | `context` | `ReactNode` | What the commands act on |
 | Command | `loading` | `boolean` |  |
 | Command | `empty` | `ReactNode` | Nothing matched |
 

@@ -57,6 +57,12 @@
     },
     "invalid-deep": {
       "$value": "0 0 0 1px oklch(0.72 0.187 27), 0 0 0 4px oklch(0.72 0.187 27 / 0.22)"
+    },
+    "field-soft": {
+      "$value": "inset 0 0 0 1px oklch(0.9 0.0025 350)"
+    },
+    "field-deep": {
+      "$value": "inset 0 0 0 1px oklch(0.318 0 0)"
     }
   },
   "opacity": {

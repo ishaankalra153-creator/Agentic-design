@@ -1,5 +1,5 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
-import { Alert, AlertDialog, Avatar, Button, Dialog, Menu, Switch, useToast, CloseIcon } from '../../../src';
+import { Alert, AlertDialog, Avatar, Button, Dialog, Kbd, Menu, Switch, useToast, CloseIcon, FileIcon, FolderIcon, PlusIcon } from '../../../src';
 import './create-issue.css';
 
 export type NewIssue = {
@@ -12,6 +12,11 @@ const priorities = ['No priority', 'Urgent', 'High', 'Medium', 'Low'];
 const people = ['Priya Raman', 'Marcus Chen', 'Elena Voss', 'Tomás Ortega'];
 const projects = ['Checkout reliability', 'Trip planner', 'Offline mode'];
 const labelOptions = ['Bug', 'Feature', 'Design', 'Chore'];
+/** Status and priority are read by shape as well as by name. */
+const StateDot = ({ value }: { value: string }) => <span className="ci-state" data-state={value} aria-hidden="true" />;
+const Bars = ({ value }: { value: string }) => (
+  <span className="ci-bars" data-level={value} aria-hidden="true"><i /><i /><i /></span>
+);
 const blank: NewIssue = { title: '', description: '', status: 'Todo', priority: 'No priority', assignee: null, project: null, labels: [], files: [] };
 
 /** Replace with your API call. Reject to show the error state. */
@@ -54,7 +59,10 @@ export default function CreateIssue({ onCreate = saveIssue, defaultOpen = true }
     <Menu
       trigger={
         <button type="button" className="ci-pill ds-focusable" aria-label={`${name}: ${value ?? 'none'}`} data-empty={!value || undefined}>
-          {name === 'Assignee' && value && <Avatar name={value} size="xs" />}
+          {name === 'Status' && <StateDot value={value ?? 'Todo'} />}
+          {name === 'Priority' && <Bars value={value ?? 'none'} />}
+          {name === 'Assignee' && (value ? <Avatar name={value} size="xs" /> : <span className="ci-nobody" aria-hidden="true" />)}
+          {name === 'Project' && <FolderIcon />}
           {value ?? name}
         </button>
       }
@@ -65,8 +73,8 @@ export default function CreateIssue({ onCreate = saveIssue, defaultOpen = true }
   return (
     <div className="ci">
       <header className="ci-bar">
-        <h1>Mobile issues</h1>
-        <Button size="sm" onClick={() => setOpen(true)}>New issue</Button>
+        <h1 className="ds-text-title">Mobile issues</h1>
+        <Button size="sm" iconStart={<PlusIcon />} onClick={() => setOpen(true)}>New issue</Button>
       </header>
       <Dialog
         size="lg"
@@ -82,7 +90,7 @@ export default function CreateIssue({ onCreate = saveIssue, defaultOpen = true }
           {issue.files.length > 0 && (
             <ul className="ci-files" aria-label="Attachments">
               {issue.files.map((f) => (
-                <li key={f}><span>{f}</span><button type="button" className="ds-focusable" aria-label={`Remove ${f}`} onClick={() => set('files', issue.files.filter((x) => x !== f))}><CloseIcon /></button></li>
+                <li key={f}><FileIcon /><span>{f}</span><button type="button" className="ds-focusable" aria-label={`Remove ${f}`} onClick={() => set('files', issue.files.filter((x) => x !== f))}><CloseIcon /></button></li>
               ))}
             </ul>
           )}
@@ -92,7 +100,7 @@ export default function CreateIssue({ onCreate = saveIssue, defaultOpen = true }
             {pick('Assignee', issue.assignee, people, (v) => set('assignee', v), 'Unassigned')}
             {pick('Project', issue.project, projects, (v) => set('project', v), 'No project')}
             <Menu
-              trigger={<button type="button" className="ci-pill ds-focusable" data-empty={!issue.labels.length || undefined} aria-label={`Labels: ${issue.labels.join(', ') || 'none'}`}>{issue.labels.join(', ') || 'Labels'}</button>}
+              trigger={<button type="button" className="ci-pill ds-focusable" data-empty={!issue.labels.length || undefined} aria-label={`Labels: ${issue.labels.join(', ') || 'none'}`}><PlusIcon />{issue.labels.join(', ') || 'Labels'}</button>}
               groups={[labelOptions.map((l) => ({ label: l, checked: issue.labels.includes(l), onSelect: () => set('labels', issue.labels.includes(l) ? issue.labels.filter((x) => x !== l) : [...issue.labels, l]) }))]}
             />
           </div>
@@ -101,12 +109,11 @@ export default function CreateIssue({ onCreate = saveIssue, defaultOpen = true }
           )}
           <footer className="ci-footer">
             <input ref={file} type="file" multiple hidden onChange={(e) => { set('files', [...new Set([...issue.files, ...Array.from(e.target.files ?? [], (f) => f.name)])]); e.target.value = ''; }} />
-            <Button variant="ghost" size="sm" onClick={() => file.current?.click()}>Attach file</Button>
+            <Button variant="ghost" size="sm" iconStart={<FileIcon />} onClick={() => file.current?.click()}>Attach</Button>
             <span className="ci-spacer" />
             <Switch size="sm" label="Create more" checked={more} onCheckedChange={setMore} />
-            <Button size="sm" loading={saving} onClick={submit}>{error === 'save' ? 'Try again' : 'Create issue'}</Button>
+            <Button size="sm" loading={saving} onClick={submit}>{error === 'save' ? 'Try again' : 'Create issue'}<span className="ci-keys" aria-hidden="true"><Kbd>⌘</Kbd><Kbd>↵</Kbd></span></Button>
           </footer>
-          <p className="ci-hint">⌘ Enter creates the issue</p>
         </div>
       </Dialog>
       <AlertDialog

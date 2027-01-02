@@ -4,14 +4,17 @@
  * Phone: a Select mode (or long press) with the actions pinned to the bottom.
  */
 import { useEffect, useRef, useState } from 'react';
-import { ActionSheet, Button, Checkbox, Dialog, DownloadIcon, EmptyState, FileIcon, FolderIcon, GridIcon, RadioGroup, RowsIcon, ToggleGroup, TopBar, TrashIcon, useCompact, useToast, CheckIcon } from '../../../src';
+import { ActionSheet, Button, Checkbox, Dialog, DownloadIcon, EmptyState, FileIcon, FolderIcon, GridIcon, RadioGroup, RowsIcon, ToggleGroup, TopBar, TrashIcon, useCompact, useToast, CheckIcon, CloseIcon } from '../../../src';
 import './file-selection.css';
 
-type Item = { id: string; name: string; size: number; folder: string };
+type Item = { id: string; name: string; size: number; folder: string; edited: string };
 const initial: Item[] = [
   ['Onboarding flows.fig', 18.4], ['Brand photography.zip', 240], ['Usability notes.pdf', 1.2], ['App store copy.docx', 0.4],
   ['Launch film.mp4', 512], ['Icon set.svg', 0.8], ['Research synthesis.pdf', 3.6], ['Pricing model.xlsx', 0.9],
-].map(([name, size], i) => ({ id: `f${i}`, name: name as string, size: size as number, folder: 'All files' }));
+].map(([name, size], i) => ({ id: `f${i}`, name: name as string, size: size as number, folder: 'All files', edited: ['2 hours ago', 'Yesterday', 'Yesterday', '3 days ago', 'Last week', 'Last week', '12 Dec', '4 Dec'][i]! }));
+/** The extension picks the tile's tint, so kinds are told apart at a glance. */
+const ext = (name: string) => name.split('.').pop()!;
+const tone = (name: string) => ({ fig: 'violet', zip: 'amber', pdf: 'red', docx: 'blue', mp4: 'plum', svg: 'teal', xlsx: 'green' })[ext(name)] ?? 'neutral';
 const folders = ['Archive', 'Marketing', 'Research'];
 const mb = (n: number) => `${n.toFixed(1)} MB`;
 
@@ -27,6 +30,8 @@ export default function FileSelection() {
   const anchor = useRef<string | null>(null);
   const press = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const held = useRef(false);
+  // Checkboxes report only on/off, so Shift is read from the click that caused it.
+  const shift = useRef(false);
 
   const shown = items.filter((i) => i.folder === 'All files');
   const chosen = shown.filter((i) => selected.includes(i.id));
@@ -34,7 +39,7 @@ export default function FileSelection() {
   const done = () => { setSelected([]); setMode(false); };
 
   const toggle = (id: string, range = false) => {
-    if (range && anchor.current) {
+    if (range && anchor.current && shown.some((i) => i.id === anchor.current)) {
       const ids = shown.map((i) => i.id);
       const [a, b] = [ids.indexOf(anchor.current), ids.indexOf(id)].sort((x, y) => x - y);
       setSelected((s) => [...new Set([...s, ...ids.slice(a, b! + 1)])]);
@@ -54,7 +59,7 @@ export default function FileSelection() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement).closest('[role="dialog"]')) return;
+      if ((e.target as HTMLElement).closest('[role="dialog"], input:not([type="checkbox"]), textarea')) return;
       if (e.key === 'Escape') done();
       if ((e.metaKey || e.ctrlKey) && e.key === 'a') { e.preventDefault(); setSelected(shown.map((i) => i.id)); setMode(true); }
     };
@@ -64,43 +69,49 @@ export default function FileSelection() {
 
   const bulk = (
     <>
-      <Button variant="secondary" size="sm" iconStart={<DownloadIcon />} disabled={!chosen.length} onClick={download}>Download</Button>
-      <Button variant="secondary" size="sm" iconStart={<FolderIcon />} disabled={!chosen.length} onClick={() => { setFolder(''); setMoving(true); }}>Move</Button>
+      <Button variant="ghost" size="sm" iconStart={<DownloadIcon />} disabled={!chosen.length} onClick={download}>Download</Button>
+      <Button variant="ghost" size="sm" iconStart={<FolderIcon />} disabled={!chosen.length} onClick={() => { setFolder(''); setMoving(true); }}>Move</Button>
       {compact
-        ? <ActionSheet title={`Delete ${files}?`} actions={[{ label: 'Delete', destructive: true, onSelect: remove }]} trigger={<Button variant="secondary" size="sm" iconStart={<TrashIcon />} disabled={!chosen.length}>Delete</Button>} />
-        : <Button variant="secondary" size="sm" iconStart={<TrashIcon />} onClick={remove}>Delete</Button>}
+        ? <ActionSheet title={`Delete ${files}?`} actions={[{ label: 'Delete', destructive: true, onSelect: remove }]} trigger={<Button variant="ghost" size="sm" iconStart={<TrashIcon />} disabled={!chosen.length}>Delete</Button>} />
+        : <Button variant="ghost" size="sm" iconStart={<TrashIcon />} onClick={remove}>Delete</Button>}
     </>
   );
 
+  const all = chosen.length === shown.length && shown.length > 0;
+  const rows = compact || view === 'rows';
+
   return (
     <div className="fs">
-      {compact && (
+      {compact ? (
         <TopBar
           headingLevel={1}
           title={mode ? `${chosen.length} selected` : 'Design files'}
           leading={mode ? <Button variant="ghost" size="sm" onClick={done}>Cancel</Button> : undefined}
           actions={mode
-            ? <Button variant="ghost" size="sm" onClick={() => setSelected(chosen.length === shown.length ? [] : shown.map((i) => i.id))}>{chosen.length === shown.length ? 'None' : 'All'}</Button>
+            ? <Button variant="ghost" size="sm" onClick={() => setSelected(all ? [] : shown.map((i) => i.id))}>{all ? 'None' : 'All'}</Button>
             : <Button variant="ghost" size="sm" disabled={!shown.length} onClick={() => setMode(true)}>Select</Button>}
         />
+      ) : (
+        <header className="fs-head">
+          <h1 className="ds-text-title">Design files</h1>
+          <span className="fs-muted">{shown.length} files · {mb(shown.reduce((s, i) => s + i.size, 0))}</span>
+          <span className="fs-grow" />
+          <ToggleGroup aria-label="Layout" value={[view]} onValueChange={(v) => v[0] && setView(v[0])} options={[{ value: 'grid', label: 'Grid', icon: <GridIcon />, iconOnly: true }, { value: 'rows', label: 'List', icon: <RowsIcon />, iconOnly: true }]} />
+        </header>
       )}
-      <main className="fs-page" tabIndex={0}>
-        {!compact && (
-          <header className="fs-head">
-            <h1>Design files</h1>
-            <ToggleGroup aria-label="Layout" value={[view]} onValueChange={(v) => v[0] && setView(v[0])} options={[{ value: 'grid', label: 'Grid', icon: <GridIcon />, iconOnly: true }, { value: 'rows', label: 'List', icon: <RowsIcon />, iconOnly: true }]} />
-          </header>
-        )}
+      <main className="fs-page" tabIndex={0} onClickCapture={(e) => { shift.current = e.shiftKey; }} onKeyDownCapture={(e) => { shift.current = e.shiftKey; }}>
         {!compact && shown.length > 0 && (
-          <div className="fs-bar" role="toolbar" aria-label="Selection">
-            <Checkbox label={chosen.length ? `${files} selected · ${mb(chosen.reduce((s, i) => s + i.size, 0))}` : `Select all ${shown.length}`} checked={chosen.length === shown.length} indeterminate={chosen.length > 0 && chosen.length < shown.length} onCheckedChange={(on) => setSelected(on ? shown.map((i) => i.id) : [])} />
-            {selecting ? <>{bulk}<Button variant="ghost" size="sm" onClick={done}>Clear</Button></> : <span className="fs-muted">Shift-click selects a range</span>}
+          <div className="fs-columns" data-view={view}>
+            <Checkbox label={<span className="fs-sr">Select all {shown.length} files</span>} checked={all} indeterminate={chosen.length > 0 && !all} onCheckedChange={(on) => setSelected(on ? shown.map((i) => i.id) : [])} />
+            {view === 'rows'
+              ? <><span className="fs-col-name">Name</span><span className="fs-col">Size</span><span className="fs-col">Edited</span></>
+              : <span className="fs-col-name">Select all</span>}
           </div>
         )}
         {shown.length === 0 ? (
           <EmptyState icon={<FileIcon variant="outline" />} title="No files here" description="Everything has been moved or deleted." actions={<Button variant="secondary" onClick={() => setItems(initial)}>Restore sample files</Button>} />
         ) : (
-          <ul className="fs-items" data-view={compact ? 'rows' : view}>
+          <ul className="fs-items" data-view={rows ? 'rows' : 'grid'} data-selecting={selecting || undefined}>
             {shown.map((i) => {
               const on = selected.includes(i.id);
               return (
@@ -109,7 +120,7 @@ export default function FileSelection() {
                     type="button"
                     className="fs-item ds-focusable"
                     aria-pressed={selecting ? on : undefined}
-                    onPointerDown={() => { held.current = false; if (compact && !mode) press.current = setTimeout(() => { held.current = true; setMode(true); setSelected([i.id]); }, 450); }}
+                    onPointerDown={() => { held.current = false; if (compact && !mode) press.current = setTimeout(() => { held.current = true; setMode(true); setSelected([i.id]); anchor.current = i.id; }, 450); }}
                     onPointerUp={() => clearTimeout(press.current)}
                     onPointerLeave={() => clearTimeout(press.current)}
                     onPointerCancel={() => clearTimeout(press.current)}
@@ -120,17 +131,29 @@ export default function FileSelection() {
                       else toast({ title: `Opens ${i.name}`, timeout: 2000 });
                     }}
                   >
-                    <span className="fs-art" aria-hidden="true">{selecting && compact ? <span className="fs-mark" data-on={on || undefined}>{on && <CheckIcon />}</span> : <FileIcon />}</span>
+                    <span className="fs-art" data-tone={tone(i.name)} aria-hidden="true">
+                      {selecting && compact ? <span className="fs-mark" data-on={on || undefined}>{on && <CheckIcon />}</span> : <span className="fs-ext">{ext(i.name)}</span>}
+                    </span>
                     <span className="fs-name">{i.name}</span>
-                    <span className="fs-muted">{mb(i.size)}</span>
+                    <span className="fs-meta">{mb(i.size)}</span>
+                    <span className="fs-meta fs-edited">{i.edited}</span>
                   </button>
-                  {!compact && <span className="fs-check"><Checkbox label={<span className="fs-sr">Select {i.name}</span>} checked={on} onCheckedChange={() => toggle(i.id)} /></span>}
+                  {!compact && <span className="fs-check"><Checkbox label={<span className="fs-sr">Select {i.name}</span>} checked={on} onCheckedChange={() => toggle(i.id, shift.current)} /></span>}
                 </li>
               );
             })}
           </ul>
         )}
       </main>
+      {!compact && chosen.length > 0 && (
+        <div className="fs-float" role="toolbar" aria-label="Selection">
+          <span className="fs-count" aria-live="polite">{files} selected</span>
+          <span className="fs-muted">{mb(chosen.reduce((s, i) => s + i.size, 0))}</span>
+          <span className="fs-rule" aria-hidden="true" />
+          {bulk}
+          <Button variant="ghost" size="sm" iconOnly aria-label="Clear selection" iconStart={<CloseIcon />} onClick={done} />
+        </div>
+      )}
       {compact && mode && <footer className="fs-actions" role="toolbar" aria-label="Selection">{bulk}</footer>}
       <Dialog size="sm" open={moving} onOpenChange={setMoving} title={`Move ${files}`} footer={<Button disabled={!folder} onClick={move}>Move here</Button>}>
         <RadioGroup label="Folder" variant="card" value={folder} onValueChange={setFolder} options={folders.map((f) => ({ value: f, label: f, meta: `${items.filter((i) => i.folder === f).length} files` }))} />

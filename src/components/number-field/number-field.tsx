@@ -36,7 +36,7 @@ export function NumberField({ label, size = 'md', layout = 'stacked', formatValu
   return (
     <Field.Root className="ds-field" data-layout={layout} invalid={Boolean(error)} disabled={disabled} name={name}>
       <Base.Root className="ds-number-root" {...props} id={id} disabled={disabled} onValueChange={(next) => { setInner(next); onValueChange?.(next); }}>
-        <label htmlFor={id} className="ds-field-label ds-text-label">{label}</label>
+        <label htmlFor={id} className="ds-field-label ds-text-label-sm">{label}</label>
         <Base.Group className="ds-number" data-size={size}>
           <Base.Decrement className="ds-number-button ds-focusable" aria-label={typeof label === 'string' ? `Decrease ${label.toLowerCase()}` : 'Decrease'}><MinusIcon /></Base.Decrement>
           <span className="ds-number-value" data-formatted={formatValue && current !== null ? '' : undefined}>
@@ -46,8 +46,8 @@ export function NumberField({ label, size = 'md', layout = 'stacked', formatValu
           <Base.Increment className="ds-number-button ds-focusable" aria-label={typeof label === 'string' ? `Increase ${label.toLowerCase()}` : 'Increase'}><PlusIcon /></Base.Increment>
         </Base.Group>
       </Base.Root>
-      {description && <Field.Description className="ds-field-description ds-text-body">{description}</Field.Description>}
-      {error && <Field.Error match className="ds-field-error ds-text-body">{error}</Field.Error>}
+      {description && <Field.Description className="ds-field-description ds-text-meta">{description}</Field.Description>}
+      {error && <Field.Error match className="ds-field-error ds-text-meta">{error}</Field.Error>}
     </Field.Root>
   );
 }

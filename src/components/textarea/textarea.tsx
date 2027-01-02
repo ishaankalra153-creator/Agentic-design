@@ -24,18 +24,18 @@ export function Textarea({ label, description, error, disabled, className, rows 
   const count = props.value === undefined ? length : String(props.value).length;
   return (
     <Field.Root className="ds-field" invalid={Boolean(error)} disabled={disabled} name={name}>
-      <Field.Label className="ds-field-label ds-text-label">{label}</Field.Label>
+      <Field.Label className="ds-field-label ds-text-label-sm">{label}</Field.Label>
       <div className="ds-textarea-box" data-invalid={error ? '' : undefined} data-disabled={disabled || undefined}>
         <Field.Control render={<textarea rows={rows} maxLength={maxLength} data-auto={autoResize || undefined} onChange={(event) => { setLength(event.target.value.length); onChange?.(event); }} {...props} />} className={cx('ds-textarea ds-text-body', className)} />
         {toolbar && <div className="ds-textarea-toolbar">{toolbar}</div>}
       </div>
       {(description || showCount) && (
         <div className="ds-textarea-foot">
-          {description && <Field.Description className="ds-field-description ds-text-body">{description}</Field.Description>}
+          {description && <Field.Description className="ds-field-description ds-text-meta">{description}</Field.Description>}
           {showCount && <span className="ds-textarea-count" data-near={(maxLength && count >= maxLength * 0.9) || undefined} aria-live="polite">{count}{maxLength ? ` / ${maxLength}` : ''}</span>}
         </div>
       )}
-      {error && <Field.Error match className="ds-field-error ds-text-body">{error}</Field.Error>}
+      {error && <Field.Error match className="ds-field-error ds-text-meta">{error}</Field.Error>}
     </Field.Root>
   );
 }

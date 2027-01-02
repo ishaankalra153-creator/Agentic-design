@@ -4,27 +4,30 @@
     "bg": {
       "canvas": {
         "rest": {
-          "$value": "{color.neutral.925}"
+          "$value": "{color.gray.1}"
         }
       },
       "surface": {
         "rest": {
-          "$value": "{color.neutral.900}"
+          "$value": "{color.gray.2}"
         }
       },
       "overlay": {
         "rest": {
-          "$value": "{color.neutral.875}"
+          "$value": "{color.gray.3}"
         }
       },
       "muted": {
         "rest": {
-          "$value": "{color.neutral.875}"
+          "$value": "{color.gray.3}"
+        },
+        "subtle": {
+          "$value": "{color.gray.1}"
         }
       },
       "disabled": {
         "rest": {
-          "$value": "{color.neutral.875}"
+          "$value": "{color.gray.3}"
         }
       },
       "scrim": {
@@ -37,13 +40,13 @@
           "$value": "{color.transparent}"
         },
         "hover": {
-          "$value": "{color.neutral.850}"
+          "$value": "{color.gray.4}"
         },
         "active": {
-          "$value": "{color.neutral.800}"
+          "$value": "{color.gray.5}"
         },
         "strong": {
-          "$value": "{color.neutral.500}"
+          "$value": "{color.gray.9}"
         }
       },
       "primary": {
@@ -57,7 +60,7 @@
           "$value": "{color.pink.800}"
         },
         "subtle": {
-          "$value": "{color.pink.950}"
+          "$value": "{color.pink.tint}"
         },
         "strong": {
           "$value": "{color.chart.dark-1}"
@@ -65,13 +68,13 @@
       },
       "secondary": {
         "rest": {
-          "$value": "{color.neutral.850}"
+          "$value": "{color.gray.4}"
         },
         "hover": {
-          "$value": "{color.neutral.800}"
+          "$value": "{color.gray.5}"
         },
         "active": {
-          "$value": "{color.neutral.700}"
+          "$value": "{color.gray.6}"
         }
       },
       "destructive": {
@@ -85,7 +88,7 @@
           "$value": "{color.red.800}"
         },
         "subtle": {
-          "$value": "{color.red.950}"
+          "$value": "{color.red.tint}"
         }
       },
       "success": {
@@ -93,7 +96,7 @@
           "$value": "{color.green.400}"
         },
         "subtle": {
-          "$value": "{color.green.950}"
+          "$value": "{color.green.tint}"
         }
       },
       "warning": {
@@ -101,7 +104,7 @@
           "$value": "{color.amber.400}"
         },
         "subtle": {
-          "$value": "{color.amber.950}"
+          "$value": "{color.amber.tint}"
         },
         "strong": {
           "$value": "{color.chart.dark-5}"
@@ -112,17 +115,17 @@
           "$value": "{color.blue.400}"
         },
         "subtle": {
-          "$value": "{color.blue.950}"
+          "$value": "{color.blue.tint}"
         }
       },
       "inverse": {
         "rest": {
-          "$value": "{color.neutral.800}"
+          "$value": "{color.gray.5}"
         }
       },
       "solid": {
         "rest": {
-          "$value": "{color.neutral.100}"
+          "$value": "{color.gray.12}"
         },
         "hover": {
           "$value": "{color.neutral.200}"
@@ -133,7 +136,7 @@
       },
       "violet": {
         "subtle": {
-          "$value": "{color.violet.950}"
+          "$value": "{color.violet.tint}"
         },
         "strong": {
           "$value": "{color.chart.dark-3}"
@@ -141,7 +144,7 @@
       },
       "sky": {
         "subtle": {
-          "$value": "{color.sky.950}"
+          "$value": "{color.sky.tint}"
         },
         "strong": {
           "$value": "{color.chart.dark-2}"
@@ -149,7 +152,7 @@
       },
       "teal": {
         "subtle": {
-          "$value": "{color.teal.950}"
+          "$value": "{color.teal.tint}"
         },
         "strong": {
           "$value": "{color.chart.dark-4}"
@@ -157,25 +160,28 @@
       },
       "plum": {
         "subtle": {
-          "$value": "{color.plum.950}"
+          "$value": "{color.plum.tint}"
         }
       },
       "crimson": {
         "subtle": {
-          "$value": "{color.crimson.950}"
+          "$value": "{color.crimson.tint}"
         }
       }
     },
     "fg": {
       "neutral": {
         "rest": {
-          "$value": "{color.neutral.50}"
+          "$value": "{color.gray.12}"
+        },
+        "subtle": {
+          "$value": "{color.gray.11}"
         },
         "muted": {
-          "$value": "{color.neutral.400}"
+          "$value": "{color.gray.10}"
         },
         "disabled": {
-          "$value": "{color.neutral.600}"
+          "$value": "{color.gray.8}"
         }
       },
       "primary": {
@@ -188,7 +194,7 @@
       },
       "secondary": {
         "on": {
-          "$value": "{color.neutral.50}"
+          "$value": "{color.gray.12}"
         }
       },
       "destructive": {
@@ -225,15 +231,15 @@
       },
       "inverse": {
         "on": {
-          "$value": "{color.neutral.50}"
+          "$value": "{color.gray.12}"
         },
         "muted": {
-          "$value": "{color.neutral.300}"
+          "$value": "{color.gray.11}"
         }
       },
       "solid": {
         "on": {
-          "$value": "{color.neutral.950}"
+          "$value": "{color.gray.1}"
         }
       },
       "violet": {
@@ -265,10 +271,13 @@
     "border": {
       "neutral": {
         "rest": {
-          "$value": "{color.neutral.850}"
+          "$value": "{color.gray.5}"
+        },
+        "subtle": {
+          "$value": "{color.gray.4}"
         },
         "strong": {
-          "$value": "{color.neutral.500}"
+          "$value": "{color.gray.9}"
         }
       },
       "focus": {
@@ -316,6 +325,9 @@
     },
     "invalid": {
       "$value": "{shadow.invalid-deep}"
+    },
+    "field": {
+      "$value": "{shadow.field-deep}"
     }
   },
   "gradient": {

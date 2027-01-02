@@ -5,11 +5,14 @@
         "parts": [
           "title",
           "description",
-          "icon"
+          "icon",
+          "border"
         ],
         "variants": [
           "success",
-          "destructive"
+          "destructive",
+          "warning",
+          "info"
         ]
       }
     },
@@ -20,10 +23,10 @@
       "$value": "{radius.surface}"
     },
     "padding": {
-      "$value": "{space.inset.md}"
+      "$value": "{space.inset.sm}"
     },
     "gap": {
-      "$value": "{space.gap.md}"
+      "$value": "{space.gap.sm}"
     },
     "shadow": {
       "$value": "{shadow.overlay}"
@@ -60,11 +63,6 @@
           "rest": {
             "$value": "{color.fg.success.text}"
           }
-        },
-        "bg": {
-          "rest": {
-            "$value": "{color.bg.success.subtle}"
-          }
         }
       }
     },
@@ -74,10 +72,28 @@
           "rest": {
             "$value": "{color.fg.destructive.text}"
           }
-        },
-        "bg": {
+        }
+      }
+    },
+    "border": {
+      "rest": {
+        "$value": "{color.border.neutral.rest}"
+      }
+    },
+    "warning": {
+      "icon": {
+        "fg": {
           "rest": {
-            "$value": "{color.bg.destructive.subtle}"
+            "$value": "{color.fg.warning.text}"
+          }
+        }
+      }
+    },
+    "info": {
+      "icon": {
+        "fg": {
+          "rest": {
+            "$value": "{color.fg.info.text}"
           }
         }
       }

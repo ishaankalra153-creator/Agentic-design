@@ -1,6 +1,6 @@
 # Typography
 
-Nine styles, each a complete set of family, size, line height and weight. Use a whole style, never a mix.
+Eleven styles, each a complete set of family, size, line height and weight. Display and heading-lg step down below 768px. Use a whole style, never a mix.
 
 <!-- demo: type-play -->
 
@@ -31,7 +31,9 @@ Geist Mono for code, token names and values.
 | A card or dialog title | title |
 | Paragraphs | body, or body-lg for an introduction |
 | Buttons, field labels, tabs | label |
-| Help text and metadata | caption |
+| Field labels in dense UI, column headers | label-sm |
+| Help text, subtitles and row metadata | meta |
+| Timestamps, key hints and group labels | caption |
 
 ## Rules
 

@@ -15,14 +15,14 @@ Saved items pile up. People need to group them and tidy the groups.
 | Undo for items, confirm for lists | Removing one thing is cheap to reverse; removing a list is not |
 | Move up and down as actions | Reordering works without dragging |
 | Duplicate names rejected | Two identical lists cannot be told apart later |
-| Swipe plus a button | The gesture is a shortcut, never the only way |
+| Covers made from saved places | A list is recognised before it is read |
 
 ## Desktop and phone
 
 | Part | Desktop | Phone |
 | --- | --- | --- |
-| Layout | Lists in a side column | Lists, then a screen per list |
-| Row actions | Dropdown menu | Action sheet and swipe |
+| Layout | Thumbnails in a side column | Cover grid, then a screen per list |
+| Places | Photo grid with a menu on each | Photo grid with an action sheet on each |
 | New list | Button in the header | Floating button |
 
 ## Behaviour and states

@@ -4,7 +4,7 @@
   position: relative; display: inline-flex; flex: none; align-items: center; box-sizing: border-box;
   width: var(--_width); height: var(--_height); padding: var(--ds-switch-padding);
   border: 0; border-radius: var(--ds-switch-radius);
-  background: var(--ds-switch-bg-rest); box-shadow: var(--ds-switch-shadow); cursor: inherit;
+  background: var(--ds-switch-bg-rest); cursor: inherit;
   transition: background-color var(--ds-switch-duration) var(--ds-motion-easing-color);
 }
 /* The drawn track is small; the area that takes a press is not. */

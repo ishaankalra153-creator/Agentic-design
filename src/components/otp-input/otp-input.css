@@ -2,7 +2,7 @@
 .ds-otp-slot {
   box-sizing: border-box; width: var(--ds-size-control-lg); min-width: 0; height: var(--ds-size-control-lg); padding: 0; flex: 0 1 var(--ds-size-control-lg);
   border: 0; border-radius: var(--ds-radius-control); background: var(--ds-color-bg-surface-rest); color: var(--ds-color-fg-neutral-rest);
-  box-shadow: var(--ds-shadow-control); text-align: center; caret-color: var(--ds-color-border-focus-rest);
+  box-shadow: var(--ds-shadow-field); text-align: center; caret-color: var(--ds-color-border-focus-rest);
   font-family: var(--ds-typography-body-font-family); font-size: var(--ds-typography-title-font-size); font-weight: var(--ds-typography-label-font-weight); font-variant-numeric: tabular-nums;
   transition: box-shadow var(--ds-motion-duration-hover) var(--ds-motion-easing-color);
 }

@@ -2,15 +2,6 @@
 
 Complete screens for real tasks, each with a desktop and a phone layout. One component file and one stylesheet to copy, built only from this library.
 
-## What earns a place here
-
-- `rule/pattern-problem`: it solves one real user problem from start to finish.
-- `rule/pattern-reference`: it names the product it learns from, and says what was inspected.
-- `rule/pattern-states`: loading, empty, error and undo are built in wherever they can happen.
-- `rule/pattern-reuse`: controls come from the library. A missing one is added to the library, not to the pattern.
-- `rule/pattern-two-layouts`: the phone layout is designed, not shrunk.
-- `rule/pattern-portable`: one `.tsx` and one `.css`, with no styles from this site.
-
 ## All patterns
 
 ### Discover and book
@@ -43,3 +34,12 @@ Complete screens for real tasks, each with a desktop and a phone layout. One com
 - [First-run and empty states](/patterns/first-run): Take a brand new workspace from nothing to a first project and a teammate.
 - [Settings and profile](/patterns/settings): A settings area with preferences that save on change, a profile form that saves on purpose, notifications and security.
 - [Account and profile](/patterns/account): A profile tab with account settings: personal details edited one at a time, notification switches and logging out.
+
+## What earns a place here
+
+- `rule/pattern-problem`: it solves one real user problem from start to finish.
+- `rule/pattern-reference`: it names the product it learns from, and says what was inspected.
+- `rule/pattern-states`: loading, empty, error and undo are built in wherever they can happen.
+- `rule/pattern-reuse`: controls come from the library. A missing one is added to the library, not to the pattern.
+- `rule/pattern-two-layouts`: the phone layout is designed, not shrunk.
+- `rule/pattern-portable`: one `.tsx` and one `.css`, with no styles from this site.

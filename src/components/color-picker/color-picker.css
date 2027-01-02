@@ -1,4 +1,4 @@
-.ds-color-field { display: flex; align-items: center; gap: var(--ds-space-gap-sm); height: var(--ds-size-control-md); padding-inline: var(--ds-space-inset-xs) var(--ds-input-padding-x); border-radius: var(--ds-input-radius); background: var(--ds-input-bg-rest); color: var(--ds-input-fg-rest); box-shadow: var(--ds-input-shadow-rest); }
+.ds-color-field { display: flex; align-items: center; gap: var(--ds-space-gap-sm); height: var(--ds-size-control-md); padding-inline: var(--ds-space-inset-xs) var(--ds-input-padding-x); border-radius: var(--ds-input-radius); background: var(--ds-input-bg-rest); color: var(--ds-input-fg-rest); box-sizing: border-box; border: var(--ds-border-width-default) solid var(--ds-input-border-rest); }
 .ds-color-field:focus-within { box-shadow: var(--ds-input-shadow-focus); }
 .ds-color-field[data-invalid] { box-shadow: var(--ds-input-shadow-invalid); }
 .ds-color-field[data-disabled] { background: var(--ds-input-bg-disabled); color: var(--ds-input-fg-disabled); }
