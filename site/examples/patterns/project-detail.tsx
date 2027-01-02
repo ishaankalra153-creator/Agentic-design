@@ -4,13 +4,18 @@
  * Phone: properties collapse into rows under the title, edited in a sheet.
  */
 import { useState } from 'react';
-import { Accordion, Avatar, AvatarGroup, Badge, Breadcrumb, Button, Card, CheckIcon, DatePicker, Dialog, EmptyState, ListGroup, ListRow, Progress, RadioGroup, Select, Tabs, Textarea, TopBar, useCompact, useToast } from '../../../src';
+import { Avatar, AvatarGroup, Badge, Breadcrumb, Button, Card, CalendarIcon, Checkbox, DatePicker, Dialog, ExternalIcon, FileIcon, GridIcon, LinkIcon, ListGroup, ListRow, RadioGroup, Select, Tabs, Textarea, TopBar, useCompact, useToast } from '../../../src';
 import './project-detail.css';
 
 type Health = 'on-track' | 'at-risk' | 'off-track';
 const health = { 'on-track': { label: 'On track', variant: 'success' }, 'at-risk': { label: 'At risk', variant: 'warning' }, 'off-track': { label: 'Off track', variant: 'destructive' } } as const;
 const people = ['Priya Raman', 'Marcus Chen', 'Tomás Ortega', 'Aisha Bello'];
 const options = (values: string[]) => values.map((v) => ({ value: v, label: v }));
+const resourcesList = [
+  { title: 'Offline states, final designs', kind: 'Design file', by: 'Aisha Bello', icon: <GridIcon /> },
+  { title: 'Sync and conflict handling', kind: 'Spec', by: 'Tomás Ortega', icon: <FileIcon /> },
+  { title: 'Beta crash and sync dashboard', kind: 'Dashboard', by: 'Marcus Chen', icon: <LinkIcon /> },
+];
 const initialMilestones = [
   { name: 'Design sign-off', due: '12 Dec', tasks: ['Offline states', 'Conflict copy'], done: ['Offline states', 'Conflict copy'] },
   { name: 'Private beta', due: '23 Jan', tasks: ['Cache boarding passes', 'Sync on reconnect', 'Conflict screen'], done: ['Cache boarding passes'] },
@@ -34,7 +39,6 @@ export default function ProjectDetail() {
   const latest = updates[0]!;
   const toggle = (name: string, task: string) => setMilestones(milestones.map((m) => (m.name === name ? { ...m, done: m.done.includes(task) ? m.done.filter((t) => t !== task) : [...m.done, task] } : m)));
   const set = (key: keyof typeof properties, value: string | null) => { if (!value) return; setProperties({ ...properties, [key]: value }); toast({ title: 'Project updated', timeout: 2000 }); };
-  const date = target?.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) ?? 'No date';
   const post = () => {
     setUpdates([{ author: 'Priya Raman', when: 'Just now', health: state, text: text.trim() }, ...updates]);
     setPosting(false);
@@ -48,41 +52,73 @@ export default function ProjectDetail() {
       <Select size="sm" label="Priority" value={properties.priority} onValueChange={(v) => set('priority', v)} options={options(['Urgent', 'High', 'Medium', 'Low'])} />
       <Select size="sm" label="Lead" value={properties.lead} onValueChange={(v) => set('lead', v)} options={options(people)} />
       <DatePicker label="Target date" value={target} onValueChange={setTarget} />
-      <div><span className="pj-muted">Members</span><AvatarGroup label="Members" people={people.map((name) => ({ name }))} /></div>
+      {compact && <div><span className="pj-muted">Members</span><AvatarGroup label="Members" people={people.map((name) => ({ name }))} /></div>}
     </div>
   );
 
   const card = (u: (typeof updates)[number], i: number) => (
     <Card key={i} className="pj-update">
-      <div><Avatar name={u.author} size="sm" /><strong>{u.author}</strong><span className="pj-muted">{u.when}</span><Badge size="sm" dot variant={health[u.health].variant}>{health[u.health].label}</Badge></div>
+      <div><Avatar name={u.author} size="sm" tinted /><strong>{u.author}</strong><span className="pj-muted">{u.when}</span><span className="pj-grow" /><Badge size="sm" dot variant={health[u.health].variant}>{health[u.health].label}</Badge></div>
       <p>{u.text}</p>
     </Card>
+  );
+  const current = milestones.find((m) => m.done.length < m.tasks.length);
+  const daysLeft = target ? Math.ceil((target.getTime() - new Date(2027, 0, 2).getTime()) / 864e5) : null;
+
+  const summary = (
+    <section className="pj-summary" aria-label="Progress">
+      <dl className="pj-facts">
+        <div><dt>Health</dt><dd><Badge size="sm" dot variant={health[latest.health].variant}>{health[latest.health].label}</Badge></dd></div>
+        <div><dt>Progress</dt><dd>{Math.round((done / all) * 100)}%<span className="pj-muted">{done} of {all} tasks</span></dd></div>
+        <div><dt>Target</dt><dd>{target ? target.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : 'No date'}{daysLeft !== null && <span className="pj-muted">{daysLeft} days left</span>}</dd></div>
+      </dl>
+      {/* One segment per milestone, as wide as its share of the work. */}
+      <div className="pj-track" aria-hidden="true">
+        {milestones.map((m) => <span key={m.name} style={{ flexGrow: m.tasks.length }}><i style={{ inlineSize: `${(m.done.length / m.tasks.length) * 100}%` }} /></span>)}
+      </div>
+    </section>
   );
 
   const overview = (
     <div className="pj-panel">
-      <section aria-label="Latest update"><h2>Latest update</h2>{card(latest, 0)}</section>
-      <section><h2>About</h2><p>Travellers lose their boarding pass when the signal drops at the gate. This project keeps trips, passes and addresses available offline, and syncs changes when the phone reconnects.</p></section>
-      <section>
-        <h2>Milestones</h2>
-        <Progress label={`${done} of ${all} tasks done`} value={done} max={all} />
-        <Accordion multiple defaultValue={['Private beta']} items={milestones.map((m) => ({
-          value: m.name,
-          title: m.name,
-          meta: m.done.length === m.tasks.length ? 'Done' : `${m.done.length}/${m.tasks.length} · ${m.due}`,
-          content: (
-            <ul className="pj-tasks">
-              {m.tasks.map((t) => (
-                <li key={t}><button type="button" className="ds-focusable" aria-pressed={m.done.includes(t)} onClick={() => toggle(m.name, t)}><span aria-hidden="true">{m.done.includes(t) && <CheckIcon />}</span>{t}</button></li>
-              ))}
-            </ul>
-          ),
-        }))} />
+      <section aria-labelledby="pj-latest">
+        <div className="pj-section-head"><h2 id="pj-latest">Latest update</h2><span className="pj-muted">{updates.length} in total</span></div>
+        {card(latest, 0)}
+      </section>
+      <section aria-labelledby="pj-about"><h2 id="pj-about">About</h2><p className="pj-prose">Travellers lose their boarding pass when the signal drops at the gate. This project keeps trips, passes and addresses available offline, and syncs changes when the phone reconnects.</p></section>
+      <section aria-labelledby="pj-milestones">
+        <h2 id="pj-milestones">Milestones</h2>
+        <ol className="pj-milestones">
+          {milestones.map((m) => {
+            const state = m.done.length === m.tasks.length ? 'done' : m === current ? 'current' : 'next';
+            return (
+              <li key={m.name} data-state={state}>
+                <header>
+                  <h3>{m.name}</h3>
+                  <Badge size="sm" variant={state === 'done' ? 'success' : state === 'current' ? 'info' : 'neutral'}>{state === 'done' ? 'Done' : state === 'current' ? 'In progress' : 'Up next'}</Badge>
+                  <span className="pj-grow" />
+                  <span className="pj-due pj-muted"><CalendarIcon />{m.due}</span>
+                  <span className="pj-count pj-muted">{m.done.length}/{m.tasks.length}</span>
+                </header>
+                <ul className="pj-tasks">
+                  {m.tasks.map((t) => <li key={t}><Checkbox label={t} checked={m.done.includes(t)} onCheckedChange={() => toggle(m.name, t)} /></li>)}
+                </ul>
+              </li>
+            );
+          })}
+        </ol>
       </section>
     </div>
   );
   const feed = <div className="pj-panel">{updates.map(card)}</div>;
-  const resources = <div className="pj-panel"><EmptyState title="No resources yet" description="Link the design file, the spec or a dashboard." actions={<Button variant="secondary" onClick={() => toast({ title: 'Connect to your link picker' })}>Add a link</Button>} /></div>;
+  const resources = (
+    <div className="pj-panel">
+      <ListGroup>
+        {resourcesList.map((r) => <ListRow key={r.title} leading={r.icon} title={r.title} subtitle={`${r.kind} · added by ${r.by}`} trailing={<ExternalIcon />} onPress={() => toast({ title: `Opens ${r.title}`, timeout: 2000 })} />)}
+      </ListGroup>
+      <div><Button variant="secondary" size="sm" iconStart={<LinkIcon />} onClick={() => toast({ title: 'Connect to your link picker' })}>Add a link</Button></div>
+    </div>
+  );
 
   return (
     <div className="pj">
@@ -98,13 +134,10 @@ export default function ProjectDetail() {
         <main className="pj-main" tabIndex={0}>
           <div className="pj-inner">
             <header className="pj-head">
+              <span className="pj-icon" aria-hidden="true"><GridIcon /></span>
               <div><h1>Offline trips</h1><p className="pj-muted">Your trip, even with no signal.</p></div>
             </header>
-            <dl className="pj-facts">
-              <div><dt>Health</dt><dd><Badge size="sm" dot variant={health[latest.health].variant}>{health[latest.health].label}</Badge></dd></div>
-              <div><dt>Progress</dt><dd>{Math.round((done / all) * 100)}%</dd></div>
-              <div><dt>Target</dt><dd>{date}</dd></div>
-            </dl>
+            {summary}
             {compact && (
               <ListGroup>
                 <ListRow title="Status" trailing={properties.status} />
@@ -119,7 +152,13 @@ export default function ProjectDetail() {
             ]} />
           </div>
         </main>
-        {!compact && <aside className="pj-side" aria-label="Properties"><h2>Properties</h2>{form}</aside>}
+        {!compact && (
+          <aside className="pj-side" aria-label="Properties">
+            <h2>Properties</h2>{form}
+            <h2 className="pj-side-more">Team</h2>
+            <ul className="pj-team">{people.map((name) => <li key={name}><Avatar name={name} size="sm" tinted />{name}{name === properties.lead && <Badge size="sm">Lead</Badge>}</li>)}</ul>
+          </aside>
+        )}
       </div>
       {compact && <footer className="pj-bar"><Button fullWidth size="lg" onClick={() => setPosting(true)}>Post update</Button></footer>}
 

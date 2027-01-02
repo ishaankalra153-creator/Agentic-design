@@ -1,3 +1,17 @@
+import SunMicro from '@heroicons/react/16/solid/SunIcon';
+import SunLine from '@heroicons/react/24/outline/SunIcon';
+import HomeModernMicro from '@heroicons/react/16/solid/HomeModernIcon';
+import HomeModernLine from '@heroicons/react/24/outline/HomeModernIcon';
+import BuildingOffice2Micro from '@heroicons/react/16/solid/BuildingOffice2Icon';
+import BuildingOffice2Line from '@heroicons/react/24/outline/BuildingOffice2Icon';
+import MapMicro from '@heroicons/react/16/solid/MapIcon';
+import MapLine from '@heroicons/react/24/outline/MapIcon';
+import BellMicro from '@heroicons/react/16/solid/BellIcon';
+import BellLine from '@heroicons/react/24/outline/BellIcon';
+import UserPlusMicro from '@heroicons/react/16/solid/UserPlusIcon';
+import UserPlusLine from '@heroicons/react/24/outline/UserPlusIcon';
+import PaperClipMicro from '@heroicons/react/16/solid/PaperClipIcon';
+import PaperClipLine from '@heroicons/react/24/outline/PaperClipIcon';
 // Every icon is from Heroicons (https://heroicons.com), MIT, by Tailwind Labs.
 import type { ComponentType, SVGProps } from 'react';
 import CheckCircleFilled from '@heroicons/react/20/solid/CheckCircleIcon';
@@ -145,6 +159,13 @@ export const WrapIcon = icon(ArrowTurnDownLeftMicro, ArrowTurnDownLeftLine);
 export const ExternalIcon = icon(ArrowTopRightOnSquareMicro, ArrowTopRightOnSquareLine);
 export const ExpandIcon = icon(ArrowsPointingOutMicro, ArrowsPointingOutLine);
 export const DropperIcon = icon(EyeDropperMicro, EyeDropperLine);
+export const SunIcon = icon(SunMicro, SunLine);
+export const CabinIcon = icon(HomeModernMicro, HomeModernLine);
+export const CityIcon = icon(BuildingOffice2Micro, BuildingOffice2Line);
+export const MapIcon = icon(MapMicro, MapLine);
+export const BellIcon = icon(BellMicro, BellLine);
+export const UserPlusIcon = icon(UserPlusMicro, UserPlusLine);
+export const PaperclipIcon = icon(PaperClipMicro, PaperClipLine);
 
 /** Status glyphs are always solid: they read at a glance in alerts and badges. */
 export const InfoSolidIcon = icon(InformationCircleMicro);

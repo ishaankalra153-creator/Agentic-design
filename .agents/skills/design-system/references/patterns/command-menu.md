@@ -15,6 +15,7 @@ Experts want speed and newcomers need to see what is possible. The same actions 
 | One list of actions per item | Surfaces cannot drift apart |
 | Commands follow the highlighted item | "Rename" means the thing you are looking at |
 | Right-click is extra | Each row also has a visible button |
+| Preview beside the list | The highlighted document and its actions are visible before opening a menu |
 | Delete sits apart | Last, marked, and confirmed |
 
 ## Desktop and phone

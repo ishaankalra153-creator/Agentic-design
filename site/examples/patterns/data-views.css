@@ -15,9 +15,13 @@
 .dv-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-gap-sm); }
 .dv-tools > :first-child { flex: 0 1 16rem; }
 .dv-chips { display: flex; flex-wrap: wrap; gap: var(--ds-space-gap-sm); }
-.dv-checks { display: flex; flex-direction: column; gap: var(--ds-space-gap-lg); min-width: 12rem; }
-.dv-checks fieldset { display: flex; flex-direction: column; gap: var(--ds-space-gap-sm); margin: 0; padding: 0; border: 0; }
-.dv-checks legend { margin-bottom: var(--ds-space-gap-sm); padding: 0; font-weight: var(--ds-typography-label-font-weight); }
+.dv-checks { display: flex; flex-direction: column; min-width: 14rem; }
+.dv-checks fieldset { display: flex; flex-direction: column; margin: 0; padding: 0; border: 0; }
+.dv-checks fieldset + fieldset { margin-top: var(--ds-space-gap-sm); padding-top: var(--ds-space-inset-sm); border-top: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); }
+.dv-checks legend { float: inline-start; width: 100%; padding: 0 0 var(--ds-space-gap-xs); color: var(--ds-color-fg-neutral-muted); font-size: var(--ds-typography-label-sm-font-size); font-weight: var(--ds-typography-label-sm-font-weight); }
+.dv-option { display: flex; justify-content: space-between; align-items: center; gap: var(--ds-space-gap-lg); min-height: var(--ds-size-control-sm); }
+.dv-option span { font-size: var(--ds-typography-caption-font-size); font-variant-numeric: tabular-nums; }
+.dv-filter-foot { display: flex; justify-content: space-between; align-items: center; gap: var(--ds-space-gap-md); margin-top: var(--ds-space-gap-sm); padding-top: var(--ds-space-inset-xs); border-top: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); }
 .dv-sheet { display: flex; flex-direction: column; gap: var(--ds-space-gap-lg); }
 .dv-cards { display: flex; flex-direction: column; gap: var(--ds-space-gap-sm); margin: 0; padding: 0; list-style: none; }
 .dv .dv-card { display: flex; flex-direction: column; gap: var(--ds-space-gap-sm); background: var(--ds-color-bg-surface-rest); }

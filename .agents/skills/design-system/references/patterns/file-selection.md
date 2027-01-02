@@ -23,7 +23,7 @@ Acting on files one at a time does not scale, and selection must be obvious and 
 | --- | --- | --- |
 | Selecting | Checkbox, Shift, ⌘A, Escape | Select button or long press |
 | Actions | Bar above the files | Bar pinned to the bottom |
-| Layout | Grid or list | List |
+| Layout | Grid, or a table grouped by age | List grouped by age |
 
 ## Behaviour and states
 

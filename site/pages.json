@@ -141,6 +141,13 @@
   "category": "Actions"
  },
  {
+  "path": "/components/filter-chip",
+  "title": "Filter Chip",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/filter-chip.md",
+  "category": "Actions"
+ },
+ {
   "path": "/components/button-group",
   "title": "Button Group",
   "group": "Components",

@@ -10,14 +10,14 @@ Capture work in seconds, without a long form, and never lose what was typed.
 
 ## Reference
 
-Linear's issue composer, seen in a screenshot in its public documentation: borderless title and description, property pills, attach at the bottom left, "Create more" beside the primary button.
+Linear's issue composer, seen in a screenshot in its public documentation: property pills and "Create more" beside the primary button. Title and description use the system's own Input and Textarea, so the typing area is clearly bounded.
 
 ## What is in it
 
 | Part | What it does |
 | --- | --- |
 | Title | The only required field, focused on open |
-| Description | Grows with the text |
+| Description | A large Textarea, with Attach files in its toolbar |
 | Property pills | Status, priority, assignee, project and labels, each a menu |
 | Attach file | Lists file names, each removable |
 | Create more | Keeps the dialog and the properties for the next issue |
@@ -42,7 +42,7 @@ Below 640px the dialog becomes a bottom sheet and the pills wrap. The keyboard h
 
 ## Accessibility
 
-- The borderless fields have accessible names and a visible focus line.
+- Both fields have visible labels and the standard focus ring.
 - Each pill announces the property and its value.
 - ⌘ or Ctrl with Enter submits from either field.
 

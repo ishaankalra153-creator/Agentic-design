@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Button, CloseIcon, Drawer, EmptyState, NumberField, SegmentedControl, Slider, Switch, ToggleGroup } from '../../../src';
+import { Badge, Button, Drawer, EmptyState, FilterChip, FilterChipGroup, FilterIcon, HomeIcon, NumberField, RadioGroup, Slider, Switch } from '../../../src';
+import { Scene, type Place } from './shared/scenes';
 import './search-filters.css';
 
 type Home = { id: number; title: string; type: 'home' | 'room'; price: number; bedrooms: number; beds: number; bathrooms: number; amenities: string[]; instant: boolean };
@@ -7,6 +8,8 @@ type Filters = { type: string; price: [number, number]; bedrooms: number; beds: 
 
 const amenityList = ['Wifi', 'Kitchen', 'Washer', 'Air conditioning', 'Free parking', 'Workspace', 'Pets allowed', 'Pool', 'Self check-in'];
 const MIN = 40, MAX = 400;
+const scenes: Place[] = ['city', 'loft', 'coast', 'vineyard', 'lake', 'barn', 'surf', 'cabin'];
+const quick = ['Wifi', 'Kitchen', 'Free parking', 'Pool'];
 
 // Sample data. Replace with your search results.
 const homes: Home[] = Array.from({ length: 48 }, (_, i) => ({
@@ -53,20 +56,35 @@ export default function SearchFilters() {
     <div className="sf">
       <header className="sf-header">
         <div><h1>Stays in Lisbon</h1><p className="sf-muted">12–17 May · 2 guests</p></div>
-        <Button variant="secondary" size="sm" onClick={show} aria-label={`Filters, ${active.length} applied`}>Filters{active.length > 0 && <span className="sf-count">{active.length}</span>}</Button>
+        <Button variant="secondary" size="sm" iconStart={<FilterIcon />} onClick={show} aria-label={`Filters, ${active.length} applied`}>Filters{active.length > 0 && <span className="sf-count">{active.length}</span>}</Button>
       </header>
-      {active.length > 0 && (
-        <div className="sf-applied">
-          {active.map((c) => <Button key={c.label} variant="secondary" size="sm" round aria-label={`Remove filter: ${c.label}`} iconEnd={<CloseIcon />} onClick={() => setApplied(c.without)}>{c.label}</Button>)}
-        </div>
-      )}
+      <div className="sf-quick">
+        <FilterChipGroup overflow="scroll" aria-label="Quick filters">
+          <FilterChip label="Instant Book" selected={applied.instant} onSelectedChange={(instant) => setApplied({ ...applied, instant })} />
+          {quick.map((a) => <FilterChip key={a} label={a} selected={applied.amenities.includes(a)} onSelectedChange={(on) => setApplied({ ...applied, amenities: on ? [...applied.amenities, a] : applied.amenities.filter((x) => x !== a) })} />)}
+        </FilterChipGroup>
+      </div>
       <main className="sf-results" tabIndex={0}>
-        <p aria-live="polite"><strong>{results.length} {results.length === 1 ? 'stay' : 'stays'}</strong></p>
+        <p className="sf-summary" aria-live="polite"><strong>{results.length} {results.length === 1 ? 'stay' : 'stays'}</strong>{active.length > 0 && <Button variant="ghost" size="sm" onClick={() => setApplied(none)}>Clear filters</Button>}</p>
+        {active.length > 0 && (
+          <FilterChipGroup aria-label="Applied filters" className="sf-applied">
+            {active.map((c) => <FilterChip key={c.label} size="sm" label={c.label} onRemove={() => setApplied(c.without)} />)}
+          </FilterChipGroup>
+        )}
         {results.length ? (
           <ul>
-            {results.map((h) => <li key={h.id}><span className="sf-thumb" aria-hidden="true" /><div><strong>{h.title}</strong><span className="sf-muted">{h.bedrooms} {h.bedrooms === 1 ? 'bedroom' : 'bedrooms'} · {h.beds} {h.beds === 1 ? 'bed' : 'beds'}</span><span>€{h.price} a night</span></div></li>)}
+            {results.map((h) => (
+              <li key={h.id}>
+                <div className="sf-thumb"><Scene place={scenes[h.id % scenes.length]!} view={h.type === 'room' ? 'bedroom' : 'outside'} />{h.instant && <Badge size="sm" className="sf-flag">Instant Book</Badge>}</div>
+                <div className="sf-info">
+                  <strong>{h.title}</strong>
+                  <span className="sf-muted">{h.type === 'room' ? 'Private room' : 'Entire home'} · {h.bedrooms} {h.bedrooms === 1 ? 'bedroom' : 'bedrooms'} · {h.beds} {h.beds === 1 ? 'bed' : 'beds'}</span>
+                  <span><strong>€{h.price}</strong> <span className="sf-muted">a night</span></span>
+                </div>
+              </li>
+            ))}
           </ul>
-        ) : <EmptyState title="No stays match" description="Remove a filter above, or start again." actions={<Button variant="secondary" onClick={() => setApplied(none)}>Clear all filters</Button>} />}
+        ) : <EmptyState icon={<HomeIcon variant="outline" />} title="No stays match" description="Remove a filter above, or start again." actions={<Button variant="secondary" onClick={() => setApplied(none)}>Clear all filters</Button>} />}
       </main>
 
       <Drawer
@@ -84,7 +102,7 @@ export default function SearchFilters() {
         <div className="sf-form">
           <section aria-labelledby="sf-type">
             <h3 id="sf-type">Type of place</h3>
-            <SegmentedControl fullWidth aria-label="Type of place" value={draft.type} onValueChange={(type) => setDraft({ ...draft, type })} options={[{ value: 'any', label: 'Any type' }, { value: 'home', label: 'Entire home' }, { value: 'room', label: 'Room' }]} />
+            <RadioGroup variant="card" label="Type of place" value={draft.type} onValueChange={(type) => setDraft({ ...draft, type })} options={[{ value: 'any', label: 'Any type', description: 'Homes and private rooms' }, { value: 'home', label: 'Entire home', description: 'A place to yourself' }, { value: 'room', label: 'Room', description: 'Your own room in a shared home' }]} />
           </section>
           <section aria-labelledby="sf-price">
             <h3 id="sf-price">Price a night</h3>
@@ -99,7 +117,9 @@ export default function SearchFilters() {
           </section>
           <section aria-labelledby="sf-amenities">
             <h3 id="sf-amenities">Amenities</h3>
-            <ToggleGroup variant="chips" multiple aria-label="Amenities" value={draft.amenities} onValueChange={(amenities) => setDraft({ ...draft, amenities })} options={(more ? amenityList : amenityList.slice(0, 5)).map((a) => ({ value: a, label: a }))} />
+            <FilterChipGroup aria-label="Amenities">
+              {(more ? amenityList : amenityList.slice(0, 5)).map((a) => <FilterChip key={a} label={a} selected={draft.amenities.includes(a)} onSelectedChange={(on) => setDraft({ ...draft, amenities: on ? [...draft.amenities, a] : draft.amenities.filter((x) => x !== a) })} />)}
+            </FilterChipGroup>
             <Button variant="ghost" size="sm" aria-expanded={more} onClick={() => setMore(!more)}>{more ? 'Show less' : `Show ${amenityList.length - 5} more`}</Button>
           </section>
           <section aria-labelledby="sf-booking">

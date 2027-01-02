@@ -14,7 +14,7 @@
 .bk .bk-summary { display: flex; flex-direction: column; gap: var(--ds-space-gap-lg); background: var(--ds-color-bg-surface-rest); }
 .bk-home { display: flex; gap: var(--ds-space-gap-md); }
 .bk-home div { display: flex; flex-direction: column; min-width: 0; }
-.bk-thumb { flex: none; width: 4.5rem; height: 4.5rem; border-radius: var(--ds-radius-indicator); background: color-mix(in oklab, var(--ds-color-bg-success-rest) 70%, var(--ds-color-bg-surface-rest)); }
+.bk-thumb { flex: none; width: 4.5rem; height: 4.5rem; overflow: hidden; border-radius: var(--ds-radius-control); }
 .bk dl { display: flex; flex-direction: column; gap: var(--ds-space-gap-sm); margin: 0; font-variant-numeric: tabular-nums; }
 .bk dl div { display: flex; justify-content: space-between; }
 .bk dd { margin: 0; }
@@ -22,8 +22,10 @@
 .bk-bar { padding: var(--ds-space-inset-sm) var(--ds-space-inset-md) max(var(--ds-space-inset-sm), env(safe-area-inset-bottom)); border-top: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); background: var(--ds-color-bg-surface-rest); }
 .bk-success { display: flex; flex-direction: column; align-items: center; gap: var(--ds-space-gap-lg); max-width: 32rem; margin: 0 auto; padding: var(--ds-space-inset-xl) var(--ds-space-inset-md); text-align: center; }
 .bk-success > .ds-list { text-align: start; }
-.bk-tick { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: var(--ds-radius-pill); background: var(--ds-color-bg-success-rest); color: var(--ds-color-fg-success-on); }
-.bk-tick svg { width: 2rem; height: 2rem; }
+.bk-art { position: relative; align-self: stretch; margin-bottom: var(--ds-space-gap-lg); }
+.bk-art-picture { height: 10rem; overflow: hidden; border-radius: var(--ds-radius-overlay); }
+.bk-tick { position: absolute; bottom: -1.5rem; left: 50%; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; box-shadow: 0 0 0 4px var(--ds-color-bg-canvas-rest); transform: translateX(-50%); border-radius: var(--ds-radius-pill); background: var(--ds-color-bg-success-rest); color: var(--ds-color-fg-success-on); }
+.bk-tick svg { width: 1.75rem; height: 1.75rem; }
 .bk .bk-code { display: flex; flex-direction: row; align-self: stretch; justify-content: space-between; align-items: center; background: var(--ds-color-bg-surface-rest); text-align: start; }
 .bk-code div { display: flex; flex-direction: column; }
 .bk-code strong { font-size: var(--ds-typography-title-font-size); font-variant-numeric: tabular-nums; }

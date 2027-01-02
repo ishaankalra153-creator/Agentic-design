@@ -40,6 +40,7 @@
 .ds-button[data-variant="destructive"] { box-shadow: var(--ds-button-destructive-shadow); }
 .ds-button[data-variant="secondary"] { box-shadow: var(--ds-button-secondary-shadow); }
 .ds-button[data-disabled]:not([data-loading]) { background-image: none; box-shadow: none; }
+.ds-button[data-variant="primary"]:active:not([data-disabled]) { background-image: none; box-shadow: none; }
 .ds-button { max-width: 100%; }
 .ds-button-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .ds-button[data-full] { width: 100%; }

@@ -15,13 +15,14 @@ An inbox is cleared dozens of items at a time, so every step saved counts.
 | Opening marks it read | No extra step for the common case |
 | Next item opens after archive | Keeps the rhythm of clearing a queue |
 | Undo instead of confirm | Archive is frequent and reversible |
+| Type badge on the sender | Mention, assignment and comment are told apart before reading |
 | Unread shown three ways | Dot, weight and hidden text, never colour alone |
 
 ## Desktop and phone
 
 | Part | Desktop | Phone |
 | --- | --- | --- |
-| Layout | List and conversation side by side | One at a time |
+| Layout | List grouped by day beside the item, with its properties and activity | One at a time |
 | Actions | Buttons and J, K, E keys | Swipe rows, icons in the top bar |
 | Snooze | Menu | Action sheet |
 
@@ -31,7 +32,7 @@ An inbox is cleared dozens of items at a time, so every step saved counts.
 | --- | --- |
 | Nothing unread | Offers to show all |
 | Everything cleared | Inbox zero |
-| Reply | Appends to the thread; ⌘ Enter sends |
+| Reply | Appends to the activity; ⌘ Enter sends |
 | Snooze | Says until when, with Undo |
 
 ## Built from

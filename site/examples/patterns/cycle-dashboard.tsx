@@ -127,7 +127,7 @@ export default function CycleDashboard({ status = 'ready' }: { status?: 'loading
                 <ul className="cd-list">
                   {breakdown[by].map(([name, complete, total]) => (
                     <li key={name} className="cd-person">
-                      {by === 'assignee' && <Avatar name={name} size="sm" />}
+                      {by === 'assignee' && <Avatar name={name} size="sm" tinted />}
                       <div><Progress size="sm" label={name} value={complete} max={total} showValue={false} /></div>
                       <span className="cd-muted">{complete}/{total}</span>
                     </li>
@@ -141,7 +141,7 @@ export default function CycleDashboard({ status = 'ready' }: { status?: 'loading
                     {items.map((i) => (
                       <li key={i.id} className="cd-risk">
                         <div><a className="ds-focusable" href={`#${i.id}`}>{i.title}</a><span className="cd-muted">{i.id} · {i.who}</span></div>
-                        <Badge variant={i.reason === 'Blocked' ? 'destructive' : 'warning'} size="sm">{i.reason}</Badge>
+                        <span><Badge variant={i.reason === 'Blocked' ? 'destructive' : 'warning'} size="sm">{i.reason}</Badge></span>
                         <Button variant="ghost" size="sm" aria-label={`Move to next cycle: ${i.id}`} onClick={() => moveOut(i.id)}>Move to next</Button>
                       </li>
                     ))}

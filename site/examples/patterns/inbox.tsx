@@ -1,23 +1,64 @@
 /**
  * Triage: read, act, move on.
- * Desktop: list and conversation side by side, J and K to move, E to archive.
- * Phone: swipeable rows, then a screen per conversation with actions in reach.
+ * Desktop: grouped notifications beside the item, with its properties and activity.
+ * J and K move, E archives. Phone: swipeable rows, then a screen per item.
  */
-import { useEffect, useState } from 'react';
-import { ActionSheet, ArchiveIcon, Avatar, Button, CheckIcon, ClockIcon, EmptyState, FileIcon, GridIcon, InboxIcon, Kbd, ListGroup, ListRow, Menu, SegmentedControl, TopBar, useCompact, useToast } from '../../../src';
+import { useEffect, useState, type ReactNode } from 'react';
+import { ActionSheet, ArchiveIcon, Avatar, Badge, Button, CalendarIcon, ChatIcon, CheckIcon, ClockIcon, EmptyState, FileIcon, GridIcon, InboxIcon, Kbd, ListGroup, ListRow, Menu, SegmentedControl, Select, Textarea, TopBar, UserIcon, useCompact, useToast } from '../../../src';
 import './inbox.css';
 
-type Message = { from: string; text: string; at: string };
-type Thread = { id: string; from: string; subject: string; context: string; at: string; unread: boolean; messages: Message[] };
+type Kind = 'assigned' | 'mention' | 'review' | 'status';
+type Entry = { from: string; at: string; text: string; event?: boolean };
+type Thread = {
+  id: string; kind: Kind; from: string; title: string; summary: string; key: string; project: string; at: string; day: 'Today' | 'Yesterday' | 'Earlier'; unread: boolean;
+  description: string; status: string; priority: string; assignee: string; due: string; labels: string[]; activity: Entry[];
+};
 
-const thread = (id: string, from: string, subject: string, context: string, at: string, unread: boolean, text: string): Thread => ({ id, from, subject, context, at, unread, messages: [{ from, text, at }] });
+const kinds: Record<Kind, { label: string; icon: ReactNode }> = {
+  assigned: { label: 'Assigned to you', icon: <UserIcon /> },
+  mention: { label: 'Mentioned you', icon: <ChatIcon /> },
+  review: { label: 'Review moved', icon: <CalendarIcon /> },
+  status: { label: 'Status changed', icon: <CheckIcon /> },
+};
+const statuses = ['Backlog', 'Todo', 'In progress', 'In review', 'Done'].map((v) => ({ value: v, label: v }));
+const priorities = ['Urgent', 'High', 'Medium', 'Low'].map((v) => ({ value: v, label: v }));
+
 const initial: Thread[] = [
-  thread('n1', 'Marcus Chen', 'Can you look at the payment bug?', 'MOB-412 · Assigned to you', '12m', true, 'It fails whenever the billing address has an emoji. I have a reproduction on staging, but I am not sure whether we should strip them or fix the encoding.'),
-  thread('n2', 'Elena Voss', 'Search results copy is ready', 'MOB-398 · Mentioned you', '1h', true, 'Final strings are in the doc. The only open question is whether "fees included" goes on every card or once at the top.'),
-  thread('n3', 'Aisha Bello', 'Moved the review to Thursday', 'Design review', '3h', false, 'Thursday at 15:00 gives Tomás time to finish the offline states. Shout if that clashes.'),
-  thread('n4', 'Tomás Ortega', 'Boarding pass fix is merged', 'MOB-421 · Status changed', 'Yesterday', false, 'It refreshes on gate changes now. I will watch the error rate over the weekend.'),
+  { id: 'n1', kind: 'assigned', from: 'Marcus Chen', title: 'Payment fails when the address has an emoji', summary: 'Marcus assigned this to you', key: 'MOB-412', project: 'Checkout', at: '12m', day: 'Today', unread: true,
+    description: 'Card payments return a 422 when the billing address contains an emoji. It reproduces on staging with any saved card.', status: 'Todo', priority: 'Urgent', assignee: 'Priya Raman', due: '5 Jan', labels: ['Bug', 'Payments'],
+    activity: [
+      { from: 'Marcus Chen', at: '2h', text: 'created the issue', event: true },
+      { from: 'Marcus Chen', at: '14m', text: 'set priority to Urgent', event: true },
+      { from: 'Marcus Chen', at: '12m', text: 'I have a reproduction on staging, but I am not sure whether we should strip them or fix the encoding.' },
+    ] },
+  { id: 'n2', kind: 'mention', from: 'Elena Voss', title: 'Search results copy is ready', summary: 'Elena mentioned you in a comment', key: 'MOB-398', project: 'Search', at: '1h', day: 'Today', unread: true,
+    description: 'Rewrite the result card and empty state strings so the total price is clear before someone opens a listing.', status: 'In review', priority: 'Medium', assignee: 'Elena Voss', due: '8 Jan', labels: ['Content'],
+    activity: [
+      { from: 'Elena Voss', at: '1d', text: 'moved this to In review', event: true },
+      { from: 'Elena Voss', at: '1h', text: 'Final strings are in the doc. @Priya the only open question is whether “fees included” goes on every card or once at the top.' },
+    ] },
+  { id: 'n3', kind: 'review', from: 'Aisha Bello', title: 'Offline states design review', summary: 'Aisha moved it to Thursday, 15:00', key: 'DES-57', project: 'Mobile app', at: '3h', day: 'Today', unread: false,
+    description: 'Walk through boarding pass, trip detail and search with no connection. Decide what is cached and what is greyed out.', status: 'In progress', priority: 'High', assignee: 'Tomás Ortega', due: '7 Jan', labels: ['Design'],
+    activity: [
+      { from: 'Aisha Bello', at: '3h', text: 'changed the due date from 5 Jan to 7 Jan', event: true },
+      { from: 'Aisha Bello', at: '3h', text: 'Thursday at 15:00 gives Tomás time to finish the offline states. Shout if that clashes.' },
+    ] },
+  { id: 'n4', kind: 'status', from: 'Tomás Ortega', title: 'Boarding pass does not refresh on gate change', summary: 'Tomás marked this as Done', key: 'MOB-421', project: 'Mobile app', at: '1d', day: 'Yesterday', unread: false,
+    description: 'The pass keeps the old gate until the app is restarted. Refresh it when the push notification arrives.', status: 'Done', priority: 'High', assignee: 'Tomás Ortega', due: '2 Jan', labels: ['Bug'],
+    activity: [
+      { from: 'Tomás Ortega', at: '1d', text: 'merged the fix and marked this Done', event: true },
+      { from: 'Tomás Ortega', at: '1d', text: 'It refreshes on gate changes now. I will watch the error rate over the weekend.' },
+    ] },
+  { id: 'n5', kind: 'mention', from: 'Wen Li', title: 'Dark mode screenshots for the store listing', summary: 'Wen asked which devices to capture', key: 'MKT-18', project: 'Launch', at: '3d', day: 'Earlier', unread: false,
+    description: 'Six screenshots per platform in light and dark, using the Lisbon sample trip.', status: 'Backlog', priority: 'Low', assignee: 'Wen Li', due: '15 Jan', labels: ['Marketing'],
+    activity: [{ from: 'Wen Li', at: '3d', text: '@Priya should I capture the small phone too, or only the two large sizes?' }] },
 ];
+const days = ['Today', 'Yesterday', 'Earlier'] as const;
 const snoozes = ['Later today', 'Tomorrow', 'Next week'];
+
+const TypedAvatar = ({ t }: { t: Thread }) => (
+  <span className="ib-who" data-unread={t.unread || undefined}><Avatar name={t.from} tinted /><span className="ib-kind" data-kind={t.kind} aria-hidden="true">{kinds[t.kind].icon}</span></span>
+);
 
 export default function Inbox() {
   const compact = useCompact();
@@ -25,11 +66,11 @@ export default function Inbox() {
   const [threads, setThreads] = useState(initial);
   const [filter, setFilter] = useState('all');
   // Beside the list there is room to show a conversation straight away.
-  const [openId, setOpenId] = useState<string | null>(compact ? null : 'n3');
+  const [openId, setOpenId] = useState<string | null>(compact ? null : 'n1');
   const [reply, setReply] = useState('');
 
   const unread = threads.filter((t) => t.unread).length;
-  const list = threads.filter((t) => filter === 'all' || t.unread || t.id === openId);
+  const list = threads.filter((t) => filter === 'all' || (filter === 'mentions' ? t.kind === 'mention' : t.unread || t.id === openId));
   const open = threads.find((t) => t.id === openId);
   const update = (id: string, change: Partial<Thread>) => setThreads((all) => all.map((t) => (t.id === id ? { ...t, ...change } : t)));
   const show = (id: string) => { setOpenId(id); setReply(''); update(id, { unread: false }); };
@@ -45,7 +86,7 @@ export default function Inbox() {
   };
   const send = () => {
     if (!reply.trim() || !open) return;
-    update(open.id, { messages: [...open.messages, { from: 'You', text: reply.trim(), at: 'Now' }] });
+    update(open.id, { activity: [...open.activity, { from: 'Priya Raman', text: reply.trim(), at: 'now' }] });
     setReply('');
   };
 
@@ -60,44 +101,49 @@ export default function Inbox() {
     return () => removeEventListener('keydown', onKey);
   });
 
-  // Phone rows swipe. Beside a conversation, rows are denser and carry a preview.
-  const rows = list.length ? (
-    compact ? (
-      <ListGroup className="ib-rows">
-        {list.map((t) => (
-          <ListRow
-            key={t.id}
-            leading={<span className="ib-who" data-unread={t.unread || undefined}><Avatar name={t.from} /></span>}
-            title={<span className="ib-title" data-unread={t.unread || undefined}>{t.unread && <span className="ib-sr">Unread: </span>}{t.subject}</span>}
-            subtitle={`${t.from} · ${t.at}`}
-            onPress={() => show(t.id)}
-            actions={[
-              { label: t.unread ? 'Read' : 'Unread', onSelect: () => update(t.id, { unread: !t.unread }) },
-              { label: 'Archive', onSelect: () => clear(t.id, 'Archived') },
-            ]}
-            actionsLabel={`Actions for ${t.subject}`}
-          />
-        ))}
-      </ListGroup>
-    ) : (
-      <ul className="ib-list">
-        {list.map((t) => (
-          <li key={t.id}>
-            <button type="button" className="ib-item ds-focusable" aria-current={t.id === openId || undefined} data-unread={t.unread || undefined} onClick={() => show(t.id)}>
-              <Avatar name={t.from} />
-              <span className="ib-item-title">{t.unread && <span className="ib-sr">Unread: </span>}{t.subject}</span>
-              {t.unread && <span className="ib-dot" aria-hidden="true" />}
-              <span className="ib-item-preview">{t.from}: {t.messages[t.messages.length - 1]!.text}</span>
-              <span className="ib-item-at">{t.at}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-    )
-  ) : (
+  // Grouped by day, so age is read once per group rather than on every row.
+  const groups = days.map((day) => ({ day, items: list.filter((t) => t.day === day) })).filter((g) => g.items.length);
+  const rows = list.length ? groups.map(({ day, items }) => (
+    <section key={day} className="ib-group" aria-label={day}>
+      <h2 className="ib-day">{day}<span>{items.length}</span></h2>
+      {compact ? (
+        <ListGroup className="ib-rows">
+          {items.map((t) => (
+            <ListRow
+              key={t.id}
+              leading={<TypedAvatar t={t} />}
+              title={<span className="ib-title" data-unread={t.unread || undefined}>{t.unread && <span className="ib-sr">Unread: </span>}{t.title}</span>}
+              subtitle={<span className="ib-title">{t.summary} · {t.at}</span>}
+              trailing={t.unread ? <span className="ib-dot" aria-hidden="true" /> : undefined}
+              onPress={() => show(t.id)}
+              actions={[
+                { label: t.unread ? 'Read' : 'Unread', onSelect: () => update(t.id, { unread: !t.unread }) },
+                { label: 'Archive', onSelect: () => clear(t.id, 'Archived') },
+              ]}
+              actionsLabel={`Actions for ${t.title}`}
+            />
+          ))}
+        </ListGroup>
+      ) : (
+        <ul className="ib-list">
+          {items.map((t) => (
+            <li key={t.id}>
+              <button type="button" className="ib-item ds-focusable" aria-current={t.id === openId || undefined} data-unread={t.unread || undefined} onClick={() => show(t.id)}>
+                <TypedAvatar t={t} />
+                <span className="ib-item-title">{t.unread && <span className="ib-sr">Unread: </span>}{t.title}</span>
+                {t.unread && <span className="ib-dot" aria-hidden="true" />}
+                <span className="ib-item-preview">{t.summary}</span>
+                <span className="ib-item-at">{t.at}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )) : (
     <EmptyState
       icon={threads.length ? <CheckIcon variant="outline" /> : <InboxIcon variant="outline" />}
-      title={threads.length ? 'Nothing unread' : 'Inbox zero'}
+      title={threads.length ? (filter === 'mentions' ? 'No mentions' : 'Nothing unread') : 'Inbox zero'}
       description={threads.length ? 'You are up to date.' : 'New mentions and assignments arrive here.'}
       actions={threads.length ? <Button variant="secondary" onClick={() => setFilter('all')}>Show all</Button> : undefined}
     />
@@ -105,29 +151,54 @@ export default function Inbox() {
 
   const toolbar = (
     <div className="ib-toolbar">
-      <SegmentedControl size="sm" aria-label="Show" value={filter} onValueChange={setFilter} options={[{ value: 'all', label: 'All' }, { value: 'unread', label: 'Unread' }]} />
+      <SegmentedControl size="sm" aria-label="Show" value={filter} onValueChange={setFilter} options={[{ value: 'all', label: 'All' }, { value: 'unread', label: 'Unread' }, { value: 'mentions', label: 'Mentions' }]} />
       <Button variant="ghost" size="sm" disabled={!unread} onClick={() => setThreads(threads.map((t) => ({ ...t, unread: false })))}>Mark all read</Button>
     </div>
   );
 
   const snoozeActions = (id: string) => snoozes.map((s) => ({ label: s, onSelect: () => clear(id, `Snoozed until ${s.toLowerCase()}`) }));
 
+  const properties = open && (
+    <dl className="ib-props" aria-label="Properties">
+      <div><dt>Status</dt><dd><Select size="sm" label={<span className="ib-sr">Status</span>} value={open.status} options={statuses} onValueChange={(v) => v && update(open.id, { status: v })} /></dd></div>
+      <div><dt>Priority</dt><dd><Select size="sm" label={<span className="ib-sr">Priority</span>} value={open.priority} options={priorities} onValueChange={(v) => v && update(open.id, { priority: v })} /></dd></div>
+      <div><dt>Assignee</dt><dd className="ib-value"><Avatar name={open.assignee} size="xs" tinted />{open.assignee}</dd></div>
+      <div><dt>Due</dt><dd className="ib-value"><CalendarIcon />{open.due}</dd></div>
+      <div><dt>Project</dt><dd className="ib-value"><GridIcon />{open.project}</dd></div>
+      <div><dt>Labels</dt><dd className="ib-value">{open.labels.map((l) => <Badge key={l} size="sm" appearance="outline">{l}</Badge>)}</dd></div>
+    </dl>
+  );
+
   const conversation = open && (
-    <article className="ib-thread" aria-label={open.subject}>
-      <header>
-        <p className="ib-context">{open.context}</p>
-        <h2>{open.subject}</h2>
-      </header>
-      <ol className="ib-messages">
-        {open.messages.map((m, i) => (
-          <li key={i}><div className="ib-from"><Avatar name={m.from} size="sm" /><strong>{m.from}</strong><span className="ib-muted">{m.at}</span></div><p>{m.text}</p></li>
-        ))}
-      </ol>
-      <form className="ib-reply" onSubmit={(e) => { e.preventDefault(); send(); }}>
-        <textarea aria-label="Reply" rows={2} placeholder="Reply…" value={reply} onChange={(e) => setReply(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) send(); }} />
-        <div><span className="ib-muted">{compact ? '' : '⌘ Enter to send'}</span><Button type="submit" size="sm" disabled={!reply.trim()}>Send</Button></div>
-      </form>
-    </article>
+    <div className="ib-detail">
+      <article className="ib-thread" aria-label={open.title}>
+        <header>
+          <p className="ib-context"><span className="ib-kind" data-kind={open.kind} aria-hidden="true">{kinds[open.kind].icon}</span>{kinds[open.kind].label}</p>
+          <h2>{open.title}</h2>
+          <p className="ib-description">{open.description}</p>
+        </header>
+        {compact && <div className="ib-aside">{properties}</div>}
+        <section aria-labelledby="ib-activity">
+          <h3 id="ib-activity">Activity</h3>
+          <ol className="ib-messages">
+            {open.activity.map((m, i) => (m.event ? (
+              <li key={i} className="ib-event"><Avatar name={m.from} size="xs" tinted /><span><strong>{m.from}</strong> {m.text} · {m.at}</span></li>
+            ) : (
+              <li key={i} className="ib-comment"><div className="ib-from"><Avatar name={m.from} size="sm" tinted /><strong>{m.from}</strong><span className="ib-muted">{m.at}</span></div><p>{m.text}</p></li>
+            )))}
+          </ol>
+        </section>
+        <form className="ib-reply" onSubmit={(e) => { e.preventDefault(); send(); }}>
+          <Textarea
+            label="Reply" rows={3} autoResize placeholder="Leave a reply…" value={reply}
+            onChange={(e) => setReply(e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) send(); }}
+            toolbar={<>{!compact && <span className="ib-muted ib-hint">⌘ Enter to send</span>}<Button type="submit" size="sm" disabled={!reply.trim()}>Comment</Button></>}
+          />
+        </form>
+      </article>
+      {!compact && <aside className="ib-aside">{properties}</aside>}
+    </div>
   );
 
   return (
@@ -135,7 +206,7 @@ export default function Inbox() {
       {compact ? (
         open ? (
           <>
-            <TopBar headingLevel={1} title={open.from} backLabel="Inbox" onBack={() => setOpenId(null)} actions={<>
+            <TopBar headingLevel={1} title={open.key} backLabel="Inbox" onBack={() => setOpenId(null)} actions={<>
               <ActionSheet title="Snooze until" actions={snoozeActions(open.id)} trigger={<Button variant="ghost" iconOnly aria-label="Snooze" iconStart={<ClockIcon />} />} />
               <Button variant="ghost" iconOnly aria-label="Archive" iconStart={<ArchiveIcon />} onClick={() => clear(open.id, 'Archived')} />
             </>} />
@@ -158,13 +229,14 @@ export default function Inbox() {
             </ul>
           </nav>
           <div className="ib-panel">
-          <section className="ib-side" aria-label="Inbox list"><div className="ib-bar"><h1>Inbox</h1>{unread > 0 && <span className="ib-muted">{unread} unread</span>}</div>{toolbar}<div className="ib-side-scroll">{rows}</div><p className="ib-keys"><Kbd>J</Kbd><Kbd>K</Kbd> move <Kbd>E</Kbd> archive</p></section>
+          <section className="ib-side" aria-label="Inbox list"><div className="ib-bar"><h1>Inbox</h1><span className="ib-grow" />{unread > 0 && <Badge size="sm">{unread} unread</Badge>}</div>{toolbar}<div className="ib-side-scroll">{rows}</div><p className="ib-keys"><Kbd>J</Kbd><Kbd>K</Kbd> move <Kbd>E</Kbd> archive</p></section>
           <main className="ib-main">
             {open && (
               <div className="ib-bar ib-actions">
+                <span className="ib-crumbs">{open.project}<span aria-hidden="true">/</span><strong>{open.key}</strong></span>
                 <span className="ib-grow" />
                 <Menu align="end" groups={[{ label: 'Snooze until', items: snoozeActions(open.id) }]} trigger={<Button variant="ghost" size="sm" iconStart={<ClockIcon />}>Snooze</Button>} />
-                <Button variant="ghost" size="sm" iconStart={<ArchiveIcon />} onClick={() => clear(open.id, 'Archived')}>Archive</Button>
+                <Button variant="secondary" size="sm" iconStart={<ArchiveIcon />} onClick={() => clear(open.id, 'Archived')}>Archive</Button>
               </div>
             )}
             <div className="ib-scroll">{conversation ?? <EmptyState headingLevel={2} icon={<InboxIcon variant="outline" />} title="No notification selected" />}</div>

@@ -110,7 +110,7 @@ export default function Settings() {
           {page === 'profile' && (
             <form onSubmit={save} noValidate className="st-form">
               <div className="st-card">
-                <Row title="Profile picture" hint="Shown next to your comments"><Avatar name={profile.name || '?'} size="xl" /></Row>
+                <Row title="Profile picture" hint="Shown next to your comments"><Avatar name={profile.name || '?'} size="xl" tinted /></Row>
                 <div className="st-fields">
                   <Input label="Full name" autoComplete="name" value={profile.name} onValueChange={(v) => setProfile({ ...profile, name: v })} error={nameError} />
                   <Input label="Username" autoComplete="username" autoCapitalize="none" prefix="@" value={profile.username} onValueChange={(v) => setProfile({ ...profile, username: v.toLowerCase() })} error={userError} />

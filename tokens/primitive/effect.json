@@ -29,10 +29,10 @@
       "$value": "0 0 0 0.5px oklch(0 0 0 / 0.7), 0 8px 16px -4px oklch(0 0 0 / 0.45), 0 40px 64px -16px oklch(0 0 0 / 0.7), inset 0 0.5px 0 oklch(1 0 0 / 0.14), inset 0 0 0 0.5px oklch(1 0 0 / 0.08)"
     },
     "solid": {
-      "$value": "inset 0 1px 0 oklch(1 0 0 / 0.22), 0 0 0 0.5px oklch(0 0 0 / 0.34), 0 1px 2px oklch(0 0 0 / 0.2), 0 3px 6px -2px oklch(0 0 0 / 0.18)"
+      "$value": "inset 0 1px 0 oklch(1 0 0 / 0.14), 0 1px 2px oklch(0.35 0.14 358 / 0.24)"
     },
     "solid-deep": {
-      "$value": "inset 0 1px 0 oklch(1 0 0 / 0.18), 0 0 0 0.5px oklch(0 0 0 / 0.7), 0 1px 2px oklch(0 0 0 / 0.5), 0 3px 6px -2px oklch(0 0 0 / 0.4)"
+      "$value": "inset 0 1px 0 oklch(1 0 0 / 0.14), 0 1px 2px oklch(0 0 0 / 0.4)"
     },
     "well": {
       "$value": "inset 0 1px 2px oklch(0 0 0 / 0.16), inset 0 0 0 0.5px oklch(0 0 0 / 0.12)"
@@ -180,7 +180,7 @@
   "gradient": {
     "$type": "gradient",
     "sheen": {
-      "$value": "linear-gradient(to bottom, oklch(1 0 0 / 0.16), oklch(1 0 0 / 0))"
+      "$value": "linear-gradient(to bottom, oklch(1 0 0 / 0.08), oklch(1 0 0 / 0))"
     },
     "knob": {
       "$value": "linear-gradient(to bottom, oklch(1 0 0), oklch(0.94 0 0))"

@@ -5,6 +5,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { Alert, BackIcon, Button, Card, CalendarIcon, CheckIcon, CopyIcon, DateRangePicker, Dialog, DownloadIcon, ListGroup, ListRow, NumberField, RadioGroup, Textarea, TopBar, useCompact, useToast } from '../../../src';
+import { Scene, type Place } from './shared/scenes';
 import './booking.css';
 
 const day = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
@@ -27,8 +28,8 @@ const download = (name: string, type: string, text: string) => {
 };
 const stamp = (d: Date) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
 
-export type Stay = { title: string; price: number; rating: number };
-const vineyard: Stay = { title: 'Vineyard cottage with a terrace', price: 131, rating: 4.97 };
+export type Stay = { title: string; price: number; rating: number; scene?: Place };
+const vineyard: Stay = { title: 'Vineyard cottage with a terrace', price: 131, rating: 4.97, scene: 'vineyard' };
 
 type Props = { stay?: Stay; initial?: { from: Date; to: Date; guests: number }; onBack?: () => void; onViewTrip?: () => void; onExplore?: () => void };
 
@@ -62,7 +63,7 @@ export default function Booking({ stay = vineyard, initial, onBack, onViewTrip, 
       <div className="bk">
         <main className="bk-scroll">
           <div className="bk-success">
-            <span className="bk-tick"><CheckIcon /></span>
+            <div className="bk-art"><div className="bk-art-picture"><Scene place={stay.scene ?? 'vineyard'} view="terrace" /></div><span className="bk-tick"><CheckIcon /></span></div>
             <h1 tabIndex={-1} ref={(h) => h?.focus()}>Your stay is booked</h1>
             <p className="bk-muted">We emailed the receipt to priya@example.com. Inês will send arrival details the day before.</p>
             <Card className="bk-code">
@@ -86,7 +87,7 @@ export default function Booking({ stay = vineyard, initial, onBack, onViewTrip, 
 
   const summary = (
     <Card className="bk-summary">
-      <div className="bk-home"><span className="bk-thumb" aria-hidden="true" /><div><strong>{stay.title}</strong><span className="bk-muted">Entire home · {stay.rating.toFixed(2)}</span></div></div>
+      <div className="bk-home"><span className="bk-thumb"><Scene place={stay.scene ?? 'vineyard'} /></span><div><strong>{stay.title}</strong><span className="bk-muted">Entire home · {stay.rating.toFixed(2)}</span></div></div>
       <dl>
         <div><dt>€{stay.price} × {nights} nights</dt><dd>€{nights * stay.price}</dd></div>
         <div><dt>Cleaning fee</dt><dd>€45</dd></div>

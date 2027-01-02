@@ -231,6 +231,13 @@ export function App() {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key === 'k') {
+        // While the pointer is over a live demo with its own ⌘K, the shortcut belongs to the demo.
+        const demo = document.querySelector<HTMLIFrameElement>('iframe:hover')?.contentWindow;
+        if (demo && !demo.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true, cancelable: true }))) {
+          event.preventDefault();
+          demo.focus();
+          return;
+        }
         event.preventDefault();
         setSearching(true);
       }

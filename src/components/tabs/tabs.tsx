@@ -9,6 +9,8 @@ export type TabsProps = {
   items: TabItem[];
   /** `underline` for page sections, `segmented` for switching a view inside a panel. */
   variant?: 'underline' | 'segmented';
+  /** Icon above the label, for browsing by category. */
+  stacked?: boolean;
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
@@ -17,11 +19,12 @@ export type TabsProps = {
   'aria-label': string;
 };
 
-export function Tabs({ items, variant = 'underline', value, defaultValue = items[0]?.value, onValueChange, className, 'aria-label': ariaLabel }: TabsProps) {
+export function Tabs({ items, variant = 'underline', stacked, value, defaultValue = items[0]?.value, onValueChange, className, 'aria-label': ariaLabel }: TabsProps) {
   return (
     <BaseTabs.Root
       className={cx('ds-tabs', className)}
       data-variant={variant}
+      data-stacked={stacked || undefined}
       value={value}
       defaultValue={value === undefined ? defaultValue : undefined}
       onValueChange={(next) => onValueChange?.(String(next))}

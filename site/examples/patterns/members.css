@@ -3,13 +3,25 @@
 .mb h1, .mb p, .mb-form p { margin: 0; }
 .mb-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-gap-md); min-height: 3.25rem; padding: var(--ds-space-inset-xs) var(--ds-space-inset-lg); border-bottom: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); }
 .mb-grow { flex: 1; }
-.mb-seats { width: 9rem; font-size: var(--ds-typography-caption-font-size); color: var(--ds-color-fg-neutral-muted); }
+.mb-seats { display: flex; flex-direction: column; gap: var(--ds-space-gap-sm); padding: var(--ds-space-inset-md); border: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); border-radius: var(--ds-radius-surface); font-variant-numeric: tabular-nums; }
+.mb-seats p:first-child { display: flex; align-items: baseline; gap: var(--ds-space-gap-xs); }
+.mb-seats p:first-child strong { font-size: var(--ds-typography-title-font-size); font-weight: var(--ds-typography-title-font-weight); }
+.mb-seats p:first-child span { margin-inline-start: auto; color: var(--ds-color-fg-neutral-muted); font-size: var(--ds-typography-meta-font-size); }
+.mb-seats p:first-child span[data-full] { color: var(--ds-color-fg-warning-text); font-weight: var(--ds-typography-label-font-weight); }
+.mb-meter { display: flex; gap: 3px; height: 0.5rem; }
+.mb-meter span { flex: 1; border-radius: var(--ds-radius-pill); background: var(--ds-color-bg-muted-rest); box-shadow: inset 0 0 0 var(--ds-border-width-default) var(--ds-color-border-neutral-rest); }
+.mb-meter span[data-kind="member"] { background: var(--ds-color-bg-primary-rest); box-shadow: none; }
+.mb-meter span[data-kind="invited"] { background: color-mix(in oklab, var(--ds-color-bg-primary-rest) 35%, var(--ds-color-bg-surface-rest)); box-shadow: none; }
+.mb-legend { display: flex; gap: var(--ds-space-gap-lg); color: var(--ds-color-fg-neutral-muted); font-size: var(--ds-typography-caption-font-size); }
+.mb-legend span { display: flex; align-items: center; gap: var(--ds-space-gap-xs); }
+.mb-legend span::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: var(--ds-radius-pill); background: var(--ds-color-bg-primary-rest); }
+.mb-legend span[data-kind="invited"]::before { background: color-mix(in oklab, var(--ds-color-bg-primary-rest) 35%, var(--ds-color-bg-surface-rest)); }
 .mb-page { display: flex; flex-direction: column; gap: var(--ds-space-gap-md); max-width: 60rem; margin: 0 auto; padding: var(--ds-space-inset-lg); container: mb / inline-size; }
 .mb-muted { color: var(--ds-color-fg-neutral-muted); font-weight: 400; }
 .mb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .mb-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--ds-space-gap-sm); }
-.mb-search { width: 18rem; max-width: 100%; }
-.mb-filter { width: 9rem; margin-inline-start: auto; }
+.mb-search { flex: 1 1 16rem; min-width: 0; }
+.mb-filter { width: 10rem; }
 .mb-search .ds-field-label, .mb-filter .ds-field-label, .mb-role .ds-field-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .mb-full { color: var(--ds-color-fg-warning-text); font-size: var(--ds-typography-meta-font-size); }
 .mb-list { margin: 0; padding: 0; list-style: none; }
@@ -43,7 +55,7 @@
 .mb-team[aria-pressed="true"] { border-color: var(--ds-color-border-primary-rest); background: var(--ds-color-bg-primary-subtle); color: var(--ds-color-fg-primary-text); }
 .mb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-gap-sm); padding-top: var(--ds-space-inset-md); border-top: var(--ds-border-width-default) solid var(--ds-color-border-neutral-subtle); }
 @media (pointer: coarse) { .mb-team, .mb-chip button { min-height: 2.75rem; } }
-@media (max-width: 30rem) { .mb-seats { display: none; } .mb-filter { margin-inline-start: 0; } .mb-search, .mb-filter { width: 100%; } }
+@media (max-width: 30rem) { .mb-page { padding: var(--ds-space-inset-md); } .mb-filter { width: 100%; } .mb-search { flex-basis: 100%; } }
 @container mb (max-width: 34rem) {
   .mb-when, .mb-cols { display: none; }
   .mb-row { gap: var(--ds-space-gap-sm); padding-inline: 0; }

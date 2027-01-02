@@ -4,16 +4,26 @@
  * Phone: the list, then a screen per trip. Steps open as a sheet.
  */
 import { useState } from 'react';
-import { Badge, Button, Card, CheckIcon, Dialog, DialogClose, EmptyState, ListGroup, ListRow, PinIcon, RadioGroup, StarIcon, SuitcaseIcon, Tabs, Textarea, TopBar, ChatIcon, CalendarIcon, useCompact, useToast } from '../../../src';
+import { Alert, Avatar, Badge, Button, Card, CheckIcon, Dialog, DialogClose, EmptyState, ListGroup, ListRow, PinIcon, RadioGroup, StarIcon, SuitcaseIcon, TabBar, Tabs, HeartIcon, SearchIcon, UserIcon, Textarea, TopBar, ChatIcon, CalendarIcon, useCompact, useToast } from '../../../src';
+import { Scene, type Place } from './shared/scenes';
 import './trips.css';
 
 type Status = 'upcoming' | 'past' | 'cancelled';
-type Trip = { id: string; place: string; home: string; dates: string; total: number; status: Status; tone: number; nights: number; daysAway?: number; reviewed?: boolean };
+type Trip = { id: string; place: string; home: string; dates: string; total: number; status: Status; scene: Place; nights: number; guests: number; code: string; host: string; daysAway?: number; reviewed?: boolean };
 
 const initial: Trip[] = [
-  { id: 't1', place: 'Pinhão', home: 'Vineyard cottage with a terrace', dates: '23–28 Jan', nights: 5, total: 710, status: 'upcoming', tone: 1, daysAway: 21 },
-  { id: 't2', place: 'Sagres', home: 'Whitewashed house above the bay', dates: '3–6 Jan', nights: 3, total: 471, status: 'upcoming', tone: 0, daysAway: 1 },
-  { id: 't3', place: 'Porto', home: 'Top-floor flat by the cathedral', dates: '12–15 Oct 2026', nights: 3, total: 399, status: 'past', tone: 2 },
+  { id: 't2', place: 'Sagres', home: 'Whitewashed house above the bay', dates: '3–6 Jan', nights: 3, guests: 2, total: 471, status: 'upcoming', scene: 'coast', daysAway: 1, code: 'WF-3QD7-19', host: 'Rui Matos' },
+  { id: 't1', place: 'Pinhão', home: 'Vineyard cottage with a terrace', dates: '23–28 Jan', nights: 5, guests: 2, total: 710, status: 'upcoming', scene: 'vineyard', daysAway: 21, code: 'WF-8K2M-41', host: 'Inês Duarte' },
+  { id: 't4', place: 'Gerês', home: 'Cedar cabin with a wood stove', dates: '12–15 Mar', nights: 3, guests: 4, total: 339, status: 'upcoming', scene: 'cabin', daysAway: 69, code: 'WF-5LTA-02', host: 'Marta Nunes' },
+  { id: 't3', place: 'Porto', home: 'Top-floor flat by the cathedral', dates: '12–15 Oct 2026', nights: 3, guests: 2, total: 399, status: 'past', scene: 'city', code: 'WF-1HBE-88', host: 'Tiago Lopes' },
+  { id: 't5', place: 'Lisbon', home: 'Tiled loft on a quiet street', dates: '4–6 Jun 2026', nights: 2, guests: 1, total: 299, status: 'past', scene: 'loft', reviewed: true, code: 'WF-9XCV-34', host: 'Sofia Reis' },
+  { id: 't6', place: 'Ericeira', home: 'Surf studio two minutes from sand', dates: '18–21 Sep 2026', nights: 3, guests: 2, total: 297, status: 'cancelled', scene: 'surf', code: 'WF-2MPK-60', host: 'Bruno Sá' },
+];
+const navItems = [
+  { value: 'explore', label: 'Explore', icon: <SearchIcon variant="outline" />, activeIcon: <SearchIcon /> },
+  { value: 'saved', label: 'Saved', icon: <HeartIcon variant="outline" />, activeIcon: <HeartIcon /> },
+  { value: 'trips', label: 'Trips', icon: <SuitcaseIcon variant="outline" />, activeIcon: <SuitcaseIcon /> },
+  { value: 'profile', label: 'Profile', icon: <UserIcon variant="outline" />, activeIcon: <UserIcon /> },
 ];
 const reasons = [
   { value: 'plans', label: 'My plans changed' },
@@ -42,22 +52,34 @@ export default function Trips({ onExplore }: { onExplore?: () => void }) {
   const start = (t: Trip, step: 'reason' | 'rate' | 'message') => { setTarget(t); setReason(''); setStars(''); setNote(''); setFlow(step); };
   const cancel = () => { setTrips(trips.map((t) => (t.id === target!.id ? { ...t, status: 'cancelled' } : t))); setOpenId(null); setTab('cancelled'); setFlow('done'); };
 
+  const when = (t: Trip) => (t.daysAway === 1 ? 'Tomorrow' : `In ${t.daysAway} days`);
+  const badge = (t: Trip) => (
+    t.status === 'upcoming' ? <Badge size="sm" dot variant={t.daysAway! <= 3 ? 'warning' : 'neutral'}>{when(t)}</Badge>
+    : t.status === 'cancelled' ? <Badge size="sm" dot variant="destructive">Refunded</Badge>
+    : <Badge size="sm" dot variant={t.reviewed ? 'success' : 'primary'}>{t.reviewed ? 'Reviewed' : 'Review due'}</Badge>
+  );
+
   const detail = (t: Trip) => (
     <article className="tp-detail" aria-label={`Trip to ${t.place}`}>
-      <div className="tp-photo" data-tone={t.tone} aria-hidden="true" />
-      <div>
-        <h2>{t.place}</h2>
-        <p className="tp-muted">{t.home}</p>
-      </div>
-      <ListGroup>
-        <ListRow leading={<CalendarIcon />} title={t.dates} subtitle="Check in 15:00 · check out 11:00" />
-        <ListRow leading={<PinIcon />} title="Get directions" onPress={() => window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${t.place}, Portugal`)}`, '_blank', 'noreferrer')} />
-        <ListRow leading={<ChatIcon />} title="Message your host" onPress={() => start(t, 'message')} />
-        <ListRow title="Total paid" trailing={`€${t.total}`} />
+      <div className="tp-photo"><Scene place={t.scene} view={t.status === 'past' ? 'terrace' : 'outside'} /></div>
+      <header className="tp-title">
+        <div><h2>{t.place}</h2><p className="tp-muted">{t.home}</p></div>
+        {badge(t)}
+      </header>
+      {t.status === 'upcoming' && t.daysAway! <= 3 && <Alert title="Check-in opens tomorrow at 15:00">Your door code arrives by message two hours before.</Alert>}
+      {t.status === 'cancelled' && <Alert title={`€${t.total} refunded`}>Sent to your Visa on 2 September. Banks take 5 to 10 working days.</Alert>}
+      <ListGroup header="Your stay">
+        <ListRow leading={<CalendarIcon />} title={t.dates} subtitle={`${t.nights} nights · ${t.guests} ${t.guests === 1 ? 'guest' : 'guests'}`} />
+        <ListRow leading={<Avatar name={t.host} size="sm" tinted />} title={`Hosted by ${t.host}`} subtitle={t.status === 'upcoming' ? 'Usually replies within an hour' : undefined} trailing={t.status === 'upcoming' ? <Button variant="secondary" size="sm" iconStart={<ChatIcon />} onClick={() => start(t, 'message')}>Message</Button> : undefined} />
+        {t.status === 'upcoming' && <ListRow leading={<PinIcon />} title="Get directions" onPress={() => window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${t.place}, Portugal`)}`, '_blank', 'noreferrer')} />}
       </ListGroup>
-      {t.status === 'upcoming' && <Button variant="secondary" onClick={() => start(t, 'reason')}>Cancel booking</Button>}
-      {t.status === 'past' && (t.reviewed ? <p className="tp-muted" role="status">Thanks, your review is published.</p> : <Button iconStart={<StarIcon />} onClick={() => start(t, 'rate')}>Write a review</Button>)}
-      {t.status === 'cancelled' && <p className="tp-muted">Cancelled. Any refund reaches you in 5 to 10 working days.</p>}
+      <ListGroup header="Booking">
+        <ListRow title="Confirmation code" trailing={<span className="tp-num">{t.code}</span>} />
+        <ListRow title={t.status === 'cancelled' ? 'Total refunded' : 'Total paid'} trailing={<span className="tp-num">€{t.total}</span>} />
+      </ListGroup>
+      {t.status === 'upcoming' && <div className="tp-danger"><p className="tp-muted">{t.daysAway! < 5 ? 'Cancelling now keeps the first night.' : 'Free to cancel until 5 days before check-in.'}</p><Button variant="destructive" onClick={() => start(t, 'reason')}>Cancel booking</Button></div>}
+      {t.status === 'past' && !t.reviewed && <Button iconStart={<StarIcon />} onClick={() => start(t, 'rate')}>Write a review</Button>}
+      {t.status !== 'upcoming' && <Button variant="secondary" onClick={() => (onExplore ? onExplore() : toast({ title: 'Opening search', timeout: 2000 }))}>Book again</Button>}
     </article>
   );
 
@@ -66,12 +88,11 @@ export default function Trips({ onExplore }: { onExplore?: () => void }) {
       {items.map((t) => (
         <li key={t.id}>
           <Card interactive selected={!compact && open?.id === t.id} className="tp-card">
-            <span className="tp-thumb" data-tone={t.tone} aria-hidden="true" />
+            <span className="tp-thumb"><Scene place={t.scene} /></span>
             <div>
               <button type="button" className="tp-link" aria-current={!compact && open?.id === t.id ? 'true' : undefined} onClick={() => setOpenId(t.id)}>{t.place}</button>
               <span className="tp-muted">{t.dates}</span>
-              {t.status === 'upcoming' && <Badge size="sm" variant={t.daysAway! <= 3 ? 'warning' : 'neutral'}>{t.daysAway === 1 ? 'Tomorrow' : `In ${t.daysAway} days`}</Badge>}
-              {t.status === 'cancelled' && <Badge size="sm" variant="destructive">Cancelled</Badge>}
+              {badge(t)}
             </div>
           </Card>
         </li>
@@ -103,6 +124,9 @@ export default function Trips({ onExplore }: { onExplore?: () => void }) {
           </div>
           {!compact && <div className="tp-pane">{open ? detail(open) : <EmptyState title="Select a trip" />}</div>}
         </main>
+      )}
+      {compact && !showDetail && (
+        <TabBar floating items={navItems} value="trips" onValueChange={(v) => { if (v === 'explore' && onExplore) onExplore(); else if (v !== 'trips') toast({ title: 'Connect this tab to your own screen', timeout: 2000 }); }} />
       )}
 
       <Dialog
