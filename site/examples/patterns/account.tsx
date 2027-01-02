@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { AlertDialog, Avatar, Button, Input, ListGroup, ListRow, Switch, TabBar, TopBar, useToast, SearchIcon, HeartIcon, SuitcaseIcon, UserIcon } from '../../../src';
+import { AlertDialog, Avatar, Button, Input, ListGroup, ListRow, Progress, Switch, TabBar, TopBar, useCompact, useToast, BellIcon, ChevronRightIcon, SearchIcon, HeartIcon, InfoIcon, LinkIcon, StarIcon, SuitcaseIcon, UserIcon, FileIcon } from '../../../src';
+import { Scene } from './shared/scenes';
 import './account.css';
 
 type Screen = 'profile' | 'personal' | 'notifications';
@@ -31,6 +32,7 @@ export default function Account() {
   const [logout, setLogout] = useState(false);
   const main = useRef<HTMLElement>(null);
   const first = useRef(true);
+  const compact = useCompact();
 
   // Each screen starts at the top, and focus moves with it.
   useEffect(() => {
@@ -51,65 +53,136 @@ export default function Account() {
     toast({ title: `${field.label} saved`, variant: 'success', timeout: 2500 });
   };
 
-  return (
-    <div className="ac">
-      {screen === 'profile'
-        ? <TopBar largeTitle title="Profile" />
-        : <TopBar title={screen === 'personal' ? 'Personal info' : 'Notifications'} backLabel="Profile" onBack={() => go('profile')} />}
-      <main className="ac-scroll" ref={main} tabIndex={-1}>
-        {screen === 'profile' && (
-          <>
-            <h1 className="ac-sr">Your account</h1>
-            <a className="ac-card ds-focusable" href="#public-profile">
-              <Avatar name={info.name} size="xl" tinted />
-              <strong>{info.preferred || info.name.split(' ')[0]}</strong>
-              <span className="ac-muted">Guest since 2022 · 11 trips</span>
-            </a>
-            <ListGroup header="Account settings">
-              <ListRow title="Personal information" onPress={() => go('personal')} />
-              <ListRow title="Notifications" onPress={() => go('notifications')} />
-              <ListRow title="Payments and payouts" onPress={() => toast({ title: 'Connect this row to your payments screen' })} />
-            </ListGroup>
-            <ListGroup header="Support">
-              <ListRow title="Get help" onPress={() => toast({ title: 'Connect this row to your help centre' })} />
-              <ListRow title="Terms and privacy" onPress={() => toast({ title: 'Connect this row to your legal pages' })} />
-            </ListGroup>
-            <Button variant="secondary" fullWidth onClick={() => setLogout(true)}>Log out</Button>
-            <p className="ac-muted ac-version">Version 4.12.0</p>
-          </>
-        )}
+  const titles: Record<Screen, string> = { profile: 'Profile', personal: 'Personal info', notifications: 'Notifications' };
+  const stub = (title: string) => () => toast({ title });
+  const filled = fields.filter((f) => info[f.key]).length;
+  const missing = fields.find((f) => !info[f.key]);
+  const shown = info.preferred || info.name.split(' ')[0]!;
 
-        {screen !== 'profile' && <h1 className="ac-sr">{screen === 'personal' ? 'Personal information' : 'Notification settings'}</h1>}
-        {screen === 'personal' && (
-          <ul className="ac-fields">
-            {fields.map((f) => (
-              <li key={f.key}>
-                <div className="ac-field-head">
-                  <div><h2>{f.label}</h2>{editing !== f.key && <p className="ac-muted">{info[f.key] || 'Not provided'}</p>}</div>
-                  <button type="button" className="ac-edit ds-focusable" disabled={!!editing && editing !== f.key} aria-label={`${editing === f.key ? 'Cancel editing' : info[f.key] ? 'Edit' : 'Add'} ${f.label.toLowerCase()}`} onClick={() => { setError(undefined); setDraft(info[f.key]); setEditing(editing === f.key ? null : f.key); }}>
-                    {editing === f.key ? 'Cancel' : info[f.key] ? 'Edit' : 'Add'}
-                  </button>
-                </div>
-                {editing === f.key && (
-                  <form onSubmit={save} noValidate>
-                    <Input autoFocus label={f.label} type={f.type} autoComplete={f.autoComplete} enterKeyHint="done" description={f.hint} error={error} value={draft} onValueChange={(v) => { setDraft(v); setError(undefined); }} />
-                    <Button type="submit">Save</Button>
-                  </form>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
+  const identity = (
+    <section className="ac-identity" aria-label="Your profile">
+      <Avatar name={info.name} size="xl" tinted />
+      <div>
+        <strong>{shown}</strong>
+        <span className="ac-muted">{info.email}</span>
+      </div>
+      <dl className="ac-stats">
+        <div><dt>Trips</dt><dd>11</dd></div>
+        <div><dt>Reviews</dt><dd>8</dd></div>
+        <div><dt>Guest since</dt><dd>2022</dd></div>
+      </dl>
+    </section>
+  );
 
-        {screen === 'notifications' && (
-          <div className="ac-switches">
-            {([['messages', 'Messages', 'From hosts and guests'], ['reminders', 'Trip reminders', 'Check-in times and directions'], ['offers', 'Offers', 'Occasional deals and ideas']] as const).map(([key, label, hint]) => (
-              <Switch key={key} side="end" label={label} description={hint} checked={notify[key]} onCheckedChange={(v) => setNotify({ ...notify, [key]: v })} />
-            ))}
+  const overview = (
+    <>
+      <section className="ac-block" aria-labelledby="ac-next">
+        <h2 id="ac-next">Your next trip</h2>
+        <button type="button" className="ac-trip ds-focusable" onClick={stub('Connect this card to your trip screen')}>
+          <span className="ac-trip-art"><Scene place="coast" /></span>
+          <span className="ac-trip-text">
+            <strong>Casa Azul, Lisbon</strong>
+            <span className="ac-muted">14 to 18 Feb · 2 guests</span>
+            <span className="ac-muted">Hosted by Inês</span>
+          </span>
+          <ChevronRightIcon />
+        </button>
+      </section>
+
+      {missing && (
+        <section className="ac-block ac-complete" aria-labelledby="ac-complete">
+          <div>
+            <h2 id="ac-complete">Finish your profile</h2>
+            <p className="ac-muted">Add your {missing.label.toLowerCase()} so hosts have what they need.</p>
           </div>
-        )}
+          <Progress size="sm" label={`${filled} of ${fields.length} details added`} value={filled} max={fields.length} showValue={false} />
+          <Button size="sm" variant="secondary" onClick={() => { go('personal'); setDraft(''); setEditing(missing.key); }}>Add {missing.label.toLowerCase()}</Button>
+        </section>
+      )}
+
+      {compact && (
+        <ListGroup header="Account settings">
+          <ListRow leading={<UserIcon variant="outline" />} title="Personal information" onPress={() => go('personal')} />
+          <ListRow leading={<BellIcon />} title="Notifications" onPress={() => go('notifications')} />
+          <ListRow leading={<LinkIcon />} title="Payments and payouts" onPress={stub('Connect this row to your payments screen')} />
+        </ListGroup>
+      )}
+      <ListGroup header="Support">
+        <ListRow leading={<InfoIcon />} title="Get help" subtitle="Help centre and host messages" onPress={stub('Connect this row to your help centre')} />
+        <ListRow leading={<FileIcon />} title="Terms and privacy" onPress={stub('Connect this row to your legal pages')} />
+      </ListGroup>
+    </>
+  );
+
+  const personal = (
+    <ul className="ac-fields">
+      {fields.map((f) => (
+        <li key={f.key} data-editing={editing === f.key || undefined}>
+          <div className="ac-field-head">
+            <div><h2>{f.label}</h2>{editing !== f.key && <p className="ac-muted">{info[f.key] || 'Not provided'}</p>}</div>
+            <button type="button" className="ac-edit ds-focusable" disabled={!!editing && editing !== f.key} aria-label={`${editing === f.key ? 'Cancel editing' : info[f.key] ? 'Edit' : 'Add'} ${f.label.toLowerCase()}`} onClick={() => { setError(undefined); setDraft(info[f.key]); setEditing(editing === f.key ? null : f.key); }}>
+              {editing === f.key ? 'Cancel' : info[f.key] ? 'Edit' : 'Add'}
+            </button>
+          </div>
+          {editing === f.key && (
+            <form onSubmit={save} noValidate>
+              <Input autoFocus label={f.label} type={f.type} autoComplete={f.autoComplete} enterKeyHint="done" description={f.hint} error={error} value={draft} onValueChange={(v) => { setDraft(v); setError(undefined); }} />
+              <Button type="submit" size="sm">Save</Button>
+            </form>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+
+  const notifications = (
+    <div className="ac-switches">
+      {([['messages', 'Messages', 'From hosts and guests'], ['reminders', 'Trip reminders', 'Check-in times and directions'], ['offers', 'Offers', 'Occasional deals and ideas']] as const).map(([key, label, hint]) => (
+        <Switch key={key} side="end" label={label} description={hint} checked={notify[key]} onCheckedChange={(v) => setNotify({ ...notify, [key]: v })} />
+      ))}
+    </div>
+  );
+
+  const nav = [
+    { value: 'profile', label: 'Overview', icon: <StarIcon /> },
+    { value: 'personal', label: 'Personal info', icon: <UserIcon variant="outline" /> },
+    { value: 'notifications', label: 'Notifications', icon: <BellIcon /> },
+  ] as const;
+
+  return (
+    <div className="ac" data-compact={compact || undefined}>
+      {compact
+        ? screen === 'profile' ? <TopBar largeTitle title="Profile" /> : <TopBar title={titles[screen]} backLabel="Profile" onBack={() => go('profile')} />
+        : <header className="ac-top"><strong>Account</strong></header>}
+      <main className="ac-scroll" ref={main} tabIndex={-1}>
+        <div className="ac-layout">
+          {!compact && (
+            <aside className="ac-side">
+              {identity}
+              <nav aria-label="Account">
+                {nav.map((n) => <button key={n.value} type="button" className="ac-nav ds-focusable" aria-current={screen === n.value ? 'page' : undefined} onClick={() => go(n.value)}>{n.icon}{n.label}</button>)}
+              </nav>
+              <div className="ac-side-end">
+                <Button variant="ghost" size="sm" onClick={() => setLogout(true)}>Log out</Button>
+                <span className="ac-muted">Version 4.12.0</span>
+              </div>
+            </aside>
+          )}
+          <div className="ac-content">
+            <h1 className={compact ? 'ac-sr' : 'ac-title'}>{screen === 'profile' ? (compact ? 'Your account' : `Hello, ${shown}`) : titles[screen]}</h1>
+            {screen === 'profile' && <>{compact && identity}{overview}</>}
+            {screen === 'personal' && personal}
+            {screen === 'notifications' && notifications}
+            {compact && screen === 'profile' && (
+              <>
+                <Button variant="secondary" fullWidth onClick={() => setLogout(true)}>Log out</Button>
+                <p className="ac-muted ac-version">Version 4.12.0</p>
+              </>
+            )}
+          </div>
+        </div>
       </main>
-      <TabBar floating items={tabs} value="profile" onValueChange={(v) => (v === 'profile' ? go('profile') : toast({ title: 'Connect this tab to your own screen' }))} />
+      {compact && <TabBar floating items={tabs} value="profile" onValueChange={(v) => (v === 'profile' ? go('profile') : toast({ title: 'Connect this tab to your own screen' }))} />}
       <AlertDialog
         open={logout}
         onOpenChange={setLogout}

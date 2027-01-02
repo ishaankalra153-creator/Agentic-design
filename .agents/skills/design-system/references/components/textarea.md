@@ -8,6 +8,8 @@ Several lines of text, with the same label, help and error model as Input.
 
 - Descriptions, comments, messages and notes
 
+With a `toolbar`, the tools sit under a hairline inside the field and the resize handle is removed.
+
 ## When not to use
 
 - A single short value: use Input

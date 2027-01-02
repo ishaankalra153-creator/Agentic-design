@@ -169,35 +169,57 @@ export default function Inbox() {
     </dl>
   );
 
+  // The message that raised the notification leads; replies to it and the issue's history follow.
+  const [message, ...replies] = open?.activity.filter((m) => !m.event) ?? [];
+  const history = open?.activity.filter((m) => m.event) ?? [];
   const conversation = open && (
     <div className="ib-detail">
       <article className="ib-thread" aria-label={open.title}>
-        <header>
-          <p className="ib-context"><span className="ib-kind" data-kind={open.kind} aria-hidden="true">{kinds[open.kind].icon}</span>{kinds[open.kind].label}</p>
+        <header className="ib-lead">
           <h2>{open.title}</h2>
-          <p className="ib-description">{open.description}</p>
+          {message && (
+            <div className="ib-sender">
+              <TypedAvatar t={open} />
+              <p><strong>{message.from}</strong><span className="ib-muted">{kinds[open.kind].label} · {message.at === 'now' ? 'just now' : `${message.at} ago`}</span></p>
+            </div>
+          )}
+          {message && <p className="ib-message">{message.text}</p>}
         </header>
-        {compact && <div className="ib-aside">{properties}</div>}
-        <section aria-labelledby="ib-activity">
-          <h3 id="ib-activity">Activity</h3>
-          <ol className="ib-messages">
-            {open.activity.map((m, i) => (m.event ? (
-              <li key={i} className="ib-event"><Avatar name={m.from} size="xs" tinted /><span><strong>{m.from}</strong> {m.text} · {m.at}</span></li>
-            ) : (
-              <li key={i} className="ib-comment"><div className="ib-from"><Avatar name={m.from} size="sm" tinted /><strong>{m.from}</strong><span className="ib-muted">{m.at}</span></div><p>{m.text}</p></li>
-            )))}
+
+        {replies.length > 0 && (
+          <ol className="ib-replies" aria-label="Replies">
+            {replies.map((m, i) => (
+              <li key={i} className="ib-comment"><Avatar name={m.from} size="sm" tinted /><div><p><strong>{m.from}</strong><span className="ib-muted">{m.at}</span></p><p>{m.text}</p></div></li>
+            ))}
           </ol>
-        </section>
+        )}
+
         <form className="ib-reply" onSubmit={(e) => { e.preventDefault(); send(); }}>
           <Textarea
-            label="Reply" rows={3} autoResize placeholder="Leave a reply…" value={reply}
+            label={<span className="ib-sr">Reply</span>} rows={2} autoResize placeholder={`Reply to ${(message?.from ?? open.from).split(' ')[0]}…`} value={reply}
             onChange={(e) => setReply(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) send(); }}
             toolbar={<>{!compact && <span className="ib-muted ib-hint">⌘ Enter to send</span>}<Button type="submit" size="sm" disabled={!reply.trim()}>Comment</Button></>}
           />
         </form>
+
+        <section className="ib-issue" aria-labelledby="ib-issue">
+          <h3 id="ib-issue">About this issue</h3>
+          <div className="ib-card">
+            <p className="ib-description">{open.description}</p>
+            {properties}
+          </div>
+        </section>
+
+        {history.length > 0 && (
+          <section aria-labelledby="ib-history">
+            <h3 id="ib-history">History</h3>
+            <ol className="ib-history">
+              {history.map((m, i) => <li key={i}><Avatar name={m.from} size="xs" tinted /><span><strong>{m.from}</strong> {m.text}</span><span className="ib-muted">{m.at}</span></li>)}
+            </ol>
+          </section>
+        )}
       </article>
-      {!compact && <aside className="ib-aside">{properties}</aside>}
     </div>
   );
 

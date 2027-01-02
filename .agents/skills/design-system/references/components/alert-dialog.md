@@ -9,6 +9,8 @@ Interrupts for something that needs a decision now. It does not close when the b
 - Confirming an action that cannot be undone
 - A problem that blocks going further
 
+Below 640px the iOS dialog is a narrow 17rem column, as the system alert is.
+
 ## When not to use
 
 - Reporting success: use Snackbar or Toast

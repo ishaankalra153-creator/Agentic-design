@@ -3,19 +3,25 @@
  * Desktop: tick boxes, Shift for a range, ⌘A for all, Escape to clear.
  * Phone: a Select mode (or long press) with the actions pinned to the bottom.
  */
-import { useEffect, useRef, useState } from 'react';
-import { ActionSheet, Avatar, Button, Checkbox, Dialog, DownloadIcon, EmptyState, FileIcon, FolderIcon, GridIcon, RadioGroup, RowsIcon, ToggleGroup, TopBar, TrashIcon, useCompact, useToast, CheckIcon, CloseIcon } from '../../../src';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { ActionSheet, Avatar, Button, Checkbox, Dialog, DownloadIcon, EmptyState, FileIcon, FolderIcon, GridIcon, RadioGroup, RowsIcon, ToggleGroup, TopBar, TrashIcon, DocumentTextIcon, FilmIcon, PhotoIcon, SwatchIcon, TableIcon, ZipIcon, useCompact, useToast, CheckIcon, CloseIcon } from '../../../src';
+import { Scene } from './shared/scenes';
 import './file-selection.css';
 
 type Item = { id: string; name: string; size: number; folder: string; edited: string; owner: string; recent: boolean };
-const owners = ['Priya Raman', 'Aisha Bello', 'Marcus Chen', 'Elena Voss', 'Wen Li', 'Tomás Ortega', 'Marcus Chen', 'Priya Raman'];
+const owners = ['Wen Li', 'Priya Raman', 'Aisha Bello', 'Marcus Chen', 'Elena Voss', 'Wen Li', 'Tomás Ortega', 'Marcus Chen', 'Priya Raman'];
 const initial: Item[] = [
-  ['Onboarding flows.fig', 18.4], ['Brand photography.zip', 240], ['Usability notes.pdf', 1.2], ['App store copy.docx', 0.4],
+  ['Lisbon cover.jpg', 2.8], ['Onboarding flows.fig', 18.4], ['Brand photography.zip', 240], ['Usability notes.pdf', 1.2], ['App store copy.docx', 0.4],
   ['Launch film.mp4', 512], ['Icon set.svg', 0.8], ['Research synthesis.pdf', 3.6], ['Pricing model.xlsx', 0.9],
-].map(([name, size], i) => ({ id: `f${i}`, name: name as string, size: size as number, folder: 'All files', edited: ['2 hours ago', 'Yesterday', 'Yesterday', '3 days ago', 'Last week', 'Last week', '12 Dec', '4 Dec'][i]!, owner: owners[i]!, recent: i < 4 }));
-/** The extension picks the tile's tint, so kinds are told apart at a glance. */
+].map(([name, size], i) => ({ id: `f${i}`, name: name as string, size: size as number, folder: 'All files', edited: ['1 hour ago', '2 hours ago', 'Yesterday', 'Yesterday', '3 days ago', 'Last week', 'Last week', '12 Dec', '4 Dec'][i]!, owner: owners[i]!, recent: i < 5 }));
+/** Each kind has its own glyph, on one quiet tile. Images show what is in them. */
 const ext = (name: string) => name.split('.').pop()!;
-const tone = (name: string) => ({ fig: 'violet', zip: 'amber', pdf: 'red', docx: 'blue', mp4: 'plum', svg: 'teal', xlsx: 'green' })[ext(name)] ?? 'neutral';
+const kinds: Record<string, { label: string; icon: ReactNode }> = {
+  fig: { label: 'Figma file', icon: <SwatchIcon variant="outline" /> }, zip: { label: 'ZIP archive', icon: <ZipIcon variant="outline" /> },
+  pdf: { label: 'PDF', icon: <DocumentTextIcon variant="outline" /> }, docx: { label: 'Word document', icon: <DocumentTextIcon variant="outline" /> },
+  mp4: { label: 'Video', icon: <FilmIcon variant="outline" /> }, svg: { label: 'Vector image', icon: <PhotoIcon variant="outline" /> },
+  xlsx: { label: 'Spreadsheet', icon: <TableIcon variant="outline" /> }, jpg: { label: 'JPEG image', icon: <PhotoIcon variant="outline" /> },
+};
 const folders = ['Archive', 'Marketing', 'Research'];
 const mb = (n: number) => `${n.toFixed(1)} MB`;
 
@@ -100,10 +106,12 @@ export default function FileSelection() {
                       else toast({ title: `Opens ${i.name}`, timeout: 2000 });
                     }}
                   >
-                    <span className="fs-art" data-tone={tone(i.name)} aria-hidden="true">
-                      {selecting && compact ? <span className="fs-mark" data-on={on || undefined}>{on && <CheckIcon />}</span> : <span className="fs-ext">{ext(i.name)}</span>}
+                    {selecting && compact && <span className="fs-mark" data-on={on || undefined} aria-hidden="true">{on && <CheckIcon />}</span>}
+                    <span className="fs-art" aria-hidden="true">
+                      {ext(i.name) === 'jpg' ? <span className="fs-thumb"><Scene place="coast" /></span> : kinds[ext(i.name)]?.icon}
+                      {!rows && <span className="fs-ext">{ext(i.name)}</span>}
                     </span>
-                    <span className="fs-name">{i.name}{compact && <span className="fs-sub">{mb(i.size)} · {i.edited}</span>}</span>
+                    <span className="fs-name"><span>{i.name}</span>{rows && <span className="fs-sub">{compact ? `${mb(i.size)} · ${i.edited}` : kinds[ext(i.name)]?.label}</span>}</span>
                     {!compact && rows && <span className="fs-meta fs-owner"><Avatar name={i.owner} size="xs" tinted />{i.owner}</span>}
                     {!compact && <span className="fs-meta fs-size">{mb(i.size)}</span>}
                     {!compact && rows && <span className="fs-meta fs-edited">{i.edited}</span>}
@@ -133,11 +141,11 @@ export default function FileSelection() {
         </header>
       )}
       <main className="fs-page" tabIndex={0} onClickCapture={(e) => { shift.current = e.shiftKey; }} onKeyDownCapture={(e) => { shift.current = e.shiftKey; }}>
-        {!compact && shown.length > 0 && (
+        {!compact && !rows && shown.length > 0 && (
           <div className="fs-columns" data-view={view}>
-            <Checkbox label={<span className="fs-sr">Select all {shown.length} files</span>} checked={all} indeterminate={chosen.length > 0 && !all} onCheckedChange={(on) => setSelected(on ? shown.map((i) => i.id) : [])} />
+            <span className="fs-head-check"><Checkbox label={<span className="fs-sr">Select all {shown.length} files</span>} checked={all} indeterminate={chosen.length > 0 && !all} onCheckedChange={(on) => setSelected(on ? shown.map((i) => i.id) : [])} /></span>
             {view === 'rows'
-              ? <><span className="fs-col-name">Name</span><span className="fs-col fs-owner">Owner</span><span className="fs-col fs-size">Size</span><span className="fs-col">Edited</span></>
+              ? <><span className="fs-col-name">Name</span><span className="fs-col fs-owner">Owner</span><span className="fs-col fs-size">Size</span><span className="fs-col fs-edited">Edited</span></>
               : <span className="fs-col-name">Select all</span>}
           </div>
         )}
@@ -146,6 +154,14 @@ export default function FileSelection() {
         ) : (
           rows ? (
             <div className="fs-table" data-selecting={selecting || undefined}>
+              {!compact && shown.length > 0 && (
+              <div className="fs-columns" data-view={view}>
+                <span className="fs-head-check"><Checkbox label={<span className="fs-sr">Select all {shown.length} files</span>} checked={all} indeterminate={chosen.length > 0 && !all} onCheckedChange={(on) => setSelected(on ? shown.map((i) => i.id) : [])} /></span>
+                {view === 'rows'
+                  ? <><span className="fs-col-name">Name</span><span className="fs-col fs-owner">Owner</span><span className="fs-col fs-size">Size</span><span className="fs-col fs-edited">Edited</span></>
+                  : <span className="fs-col-name">Select all</span>}
+              </div>
+            )}
               {[{ label: 'This week', items: shown.filter((i) => i.recent) }, { label: 'Earlier', items: shown.filter((i) => !i.recent) }].filter((g) => g.items.length).map((g) => (
                 <section key={g.label} aria-label={g.label}>
                   <h2 className="fs-group">{g.label}<span>{g.items.length}</span></h2>

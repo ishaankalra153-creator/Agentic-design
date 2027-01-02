@@ -36,6 +36,8 @@ export default function CreateIssue({ onCreate = saveIssue, defaultOpen = true }
   const set = <K extends keyof NewIssue>(key: K, value: NewIssue[K]) => setIssue((i) => ({ ...i, [key]: value }));
   const dirty = Boolean(issue.title || issue.description || issue.files.length);
 
+  const attach = (list: FileList) => set('files', [...new Set([...issue.files, ...Array.from(list, (f) => f.name)])]);
+
   const submit = async () => {
     if (saving) return;
     if (!issue.title.trim()) { setError('title'); title.current?.focus(); return; }
@@ -85,7 +87,7 @@ export default function CreateIssue({ onCreate = saveIssue, defaultOpen = true }
       >
         <div className="ci-body" onKeyDown={onKeyDown}>
           <Input ref={title} label="Title" placeholder="Summarise the problem in a sentence" maxLength={200} value={issue.title} error={error === 'title' ? 'Add a title. It is the only required field.' : undefined} onValueChange={(v) => { set('title', v); if (error === 'title') setError(null); }} />
-          <Textarea label="Description" rows={8} placeholder="What happened, what did you expect, and how can someone reproduce it?" value={issue.description} onChange={(e) => set('description', e.target.value)} toolbar={<Button variant="ghost" size="sm" iconStart={<PaperclipIcon />} onClick={() => file.current?.click()}>Attach files</Button>} />
+          <Textarea label="Description" rows={8} placeholder="What happened, what did you expect, and how can someone reproduce it?" value={issue.description} onChange={(e) => set('description', e.target.value)} onDragOver={(e) => e.preventDefault()} onDrop={(e) => { if (!e.dataTransfer.files.length) return; e.preventDefault(); attach(e.dataTransfer.files); }} toolbar={<><Button variant="ghost" size="sm" iconStart={<PaperclipIcon />} onClick={() => file.current?.click()}>Attach files</Button><span className="ci-drop">or drop them here</span></>} />
           {issue.files.length > 0 && (
             <ul className="ci-files" aria-label="Attachments">
               {issue.files.map((f) => (
@@ -107,7 +109,7 @@ export default function CreateIssue({ onCreate = saveIssue, defaultOpen = true }
             <Alert variant="destructive" title="The issue was not created">Check your connection and try again. Everything you typed is still here.</Alert>
           )}
           <footer className="ci-footer">
-            <input ref={file} type="file" multiple hidden onChange={(e) => { set('files', [...new Set([...issue.files, ...Array.from(e.target.files ?? [], (f) => f.name)])]); e.target.value = ''; }} />
+            <input ref={file} type="file" multiple hidden onChange={(e) => { if (e.target.files) attach(e.target.files); e.target.value = ''; }} />
             <span className="ci-spacer" />
             <Switch size="sm" label="Create more" checked={more} onCheckedChange={setMore} />
             <Button size="sm" loading={saving} onClick={submit}>{error === 'save' ? 'Try again' : 'Create issue'}<span className="ci-keys" aria-hidden="true"><Kbd>⌘</Kbd><Kbd>↵</Kbd></span></Button>

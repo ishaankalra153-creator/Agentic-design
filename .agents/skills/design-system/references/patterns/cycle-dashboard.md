@@ -18,7 +18,7 @@ Linear's cycles and dashboards, from general product knowledge: scope against co
 | --- | --- |
 | Headline numbers | Scope, completed, in progress and projected |
 | Burn-up chart | Completed, scope and ideal pace on one axis, with a table view |
-| Breakdown | Progress by assignee or label |
+| Workload | Per person or label: bar length is the load, split into done, in progress and not started |
 | Needs attention | Blocked or stalled issues with one action each |
 
 ## Behaviour and states

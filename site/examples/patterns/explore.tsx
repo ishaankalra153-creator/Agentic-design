@@ -127,6 +127,7 @@ export default function Explore({ onOpenStay, onOpenTrips }: Props) {
         {!compact && <button type="button" className="ex-brand ds-focusable" onClick={() => { setTab('explore'); clear(); }}>Wayfare</button>}
         <div className="ex-search" onFocus={() => setSearching(true)} onBlur={(e) => { if (!compact && !e.currentTarget.contains(e.relatedTarget)) setSearching(false); }}>
           <SearchBar
+            size="lg"
             label="Where to?"
             placeholder="Where to?"
             value={query}

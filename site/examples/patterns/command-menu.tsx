@@ -4,7 +4,7 @@
  * Phone: the row button opens an action sheet; a floating button opens commands.
  */
 import { useEffect, useState } from 'react';
-import { ActionSheet, AlertDialog, Avatar, Badge, Button, Command, ContextMenu, CopyIcon, Dialog, EditIcon, EmptyState, Fab, FileIcon, Input, LinkIcon, ListGroup, ListRow, Menu, Kbd, Tabs, MoreIcon, PlusIcon, SearchIcon, StarIcon, TrashIcon, useCompact, useToast } from '../../../src';
+import { ActionSheet, AlertDialog, Avatar, Badge, Button, Command, ContextMenu, CopyIcon, Dialog, EditIcon, EmptyState, Fab, FileIcon, Input, LinkIcon, ListGroup, ListRow, Menu, Kbd, SearchTrigger, Tabs, MoreIcon, PlusIcon, SearchIcon, StarIcon, TrashIcon, useCompact, useToast } from '../../../src';
 import './command-menu.css';
 
 type Doc = { id: string; title: string; owner: string; edited: string; starred: boolean; team: string; summary: string };
@@ -129,7 +129,7 @@ export default function CommandMenu() {
       <header className="cm-head">
         <h1 className="ds-text-title">Documents</h1>
         {!compact && <>
-          <Button variant="secondary" size="sm" className="cm-search" iconStart={<SearchIcon />} onClick={openPalette}>Search or run a command<Kbd keys={['⌘', 'K']} aria-hidden="true" /></Button>
+          <SearchTrigger className="cm-search" shortcut={['⌘', 'K']} onClick={openPalette}>Search or run a command</SearchTrigger>
           <Button size="sm" iconStart={<PlusIcon />} onClick={create}>New document</Button>
         </>}
       </header>

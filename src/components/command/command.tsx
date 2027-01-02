@@ -3,7 +3,8 @@ import { Dialog } from '@base-ui/react/dialog';
 import { useState, type ReactElement, type ReactNode } from 'react';
 import { Kbd } from '../kbd';
 import { Spinner } from '../spinner';
-import { SearchIcon } from '../../utils/icons';
+import { CloseIcon, SearchIcon } from '../../utils/icons';
+import '../search-bar/search-bar.css';
 import './command.css';
 
 export type CommandItem = {
@@ -88,9 +89,12 @@ function Body({ groups, placeholder, loading, empty }: { groups: CommandGroup[];
       filter={(item: CommandItem, query: string) => contains.contains(`${item.label} ${item.path ?? ''} ${item.keywords ?? ''}`, query)}
     >
       <div className="ds-command-search">
-        <SearchIcon />
-        <Autocomplete.Input className="ds-command-input" placeholder={placeholder} aria-label={placeholder} />
-        {loading && <Spinner label="Loading results" />}
+        <div className="ds-search-field">
+          <SearchIcon />
+          <Autocomplete.Input className="ds-command-input" placeholder={placeholder} aria-label={placeholder} />
+          {loading && <Spinner label="Loading results" />}
+          {query && <button type="button" className="ds-search-button ds-focusable" aria-label="Clear search" onClick={() => setQuery('')}><CloseIcon /></button>}
+        </div>
       </div>
       <div className="ds-command-results">
         <Autocomplete.Empty><div className="ds-command-empty">{loading ? 'Searching' : empty}</div></Autocomplete.Empty>

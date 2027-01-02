@@ -38,8 +38,23 @@
 .ds-toast-spinner { flex: none; align-self: center; width: var(--ds-size-icon-md); height: var(--ds-size-icon-md); box-sizing: border-box; border: var(--ds-border-width-focus) solid var(--ds-color-border-neutral-rest); border-top-color: var(--ds-color-bg-primary-rest); border-radius: var(--ds-radius-pill); animation: ds-toast-spin 0.8s linear infinite; }
 @keyframes ds-toast-spin { to { transform: rotate(360deg); } }
 .ds-toast-content { overflow-wrap: anywhere; }
-/* On phones the bottom edge holds sheets and primary actions, so toasts arrive from the top. */
+/*
+ * On phones the bottom edge holds sheets and primary actions, so a toast drops from under the status bar:
+ * a centred, content-sized capsule that is swiped up to dismiss, not a desktop card stretched to the edges.
+ */
 @media (max-width: 39.99rem) {
-  .ds-toast-viewport { top: calc(var(--ds-space-inset-md) + env(safe-area-inset-top)); bottom: auto; flex-direction: column; }
-  .ds-toast[data-starting-style], .ds-toast[data-ending-style] { transform: translateY(-100%); }
+  .ds-toast-viewport { top: calc(env(safe-area-inset-top) + var(--ds-space-gap-sm)); right: var(--ds-space-inset-md); bottom: auto; left: var(--ds-space-inset-md); flex-direction: column; align-items: center; width: auto; pointer-events: none; }
+  .ds-toast {
+    pointer-events: auto; align-items: center; width: fit-content; min-width: min(14rem, 100%); max-width: min(22rem, 100%); min-height: 3rem;
+    padding: var(--ds-space-gap-sm) var(--ds-space-inset-md); border-color: var(--ds-color-border-neutral-subtle); border-radius: 1.5rem;
+    background: color-mix(in oklab, var(--ds-toast-bg-rest) 97%, transparent); backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  }
+  .ds-toast-icon { margin: 0; width: var(--ds-size-icon-lg); height: var(--ds-size-icon-lg); }
+  .ds-toast-action { min-height: 2.75rem; margin-block: calc(-1 * var(--ds-space-gap-xs)); margin-inline: var(--ds-space-gap-xs) calc(-1 * var(--ds-space-gap-sm)); border: 0; background: none; color: var(--ds-color-fg-primary-text); }
+  /* Swiping is the gesture. The button stays for screen readers and keyboards, and shows on toasts that never leave. */
+  .ds-toast:not([data-sticky]) .ds-toast-close:not(:focus-visible) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ds-toast[data-starting-style], .ds-toast[data-ending-style] { transform: translateY(-150%); }
+}
+@media (max-width: 39.99rem) and (prefers-reduced-motion: reduce) {
+  .ds-toast[data-starting-style], .ds-toast[data-ending-style] { transform: none; }
 }

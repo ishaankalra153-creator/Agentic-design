@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { AlertDialog, Avatar, Badge, Button, Dialog, DialogClose, EmptyState, Input, LinkIcon, Menu, RadioGroup, Select, Tabs, useToast, CheckIcon, CloseIcon, MoreIcon, PlusIcon, SearchIcon } from '../../../src';
+import { AlertDialog, Avatar, Badge, Button, Dialog, DialogClose, EmptyState, LinkIcon, Menu, RadioGroup, SearchBar, Select, Tabs, useToast, CheckIcon, CloseIcon, MoreIcon, PlusIcon } from '../../../src';
 import './members.css';
 
 export type Role = 'admin' | 'member' | 'guest';
@@ -83,14 +83,14 @@ export default function Members({ seats = 10 }: { seats?: number }) {
       </header>
       <main className="mb-page">
         <div className="mb-seats">
-          <p><strong>{used} of {seats}</strong> seats<span data-full={left === 0 || undefined}>{left === 0 ? 'Full' : `${left} left`}</span></p>
+          <p><strong>{used} of {seats}</strong> seats used</p>
           <div className="mb-meter" role="meter" aria-label="Seats used" aria-valuemin={0} aria-valuemax={seats} aria-valuenow={used} aria-valuetext={`${used} of ${seats}`}>
             {Array.from({ length: seats }, (_, n) => <span key={n} data-kind={n < members.length ? 'member' : n < used ? 'invited' : 'free'} />)}
           </div>
-          <p className="mb-legend" aria-hidden="true"><span data-kind="member">{members.length} joined</span><span data-kind="invited">{used - members.length} invited</span></p>
+          <p className="mb-seats-note"><span data-full={left === 0 || undefined}>{left === 0 ? 'No seats left' : `${left} left`}</span> · {used - members.length} invited</p>
         </div>
         <div className="mb-toolbar">
-          <div className="mb-search"><Input label={<span className="mb-sr">Search members</span>} type="search" iconStart={<SearchIcon />} placeholder="Search by name or email" value={query} onValueChange={setQuery} /></div>
+          <div className="mb-search"><SearchBar label="Search members" placeholder="Search by name or email" value={query} onValueChange={setQuery} /></div>
           <div className="mb-filter"><Select label={<span className="mb-sr">Filter by role</span>} value={role} onValueChange={(v) => setRole(v ?? 'all')} options={[{ value: 'all', label: 'All roles' }, ...roles.map(({ value, label }) => ({ value, label }))]} /></div>
         </div>
         {left === 0 && <p className="mb-full" role="status">All seats are taken. Add seats or remove someone to invite more.</p>}

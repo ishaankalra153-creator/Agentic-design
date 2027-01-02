@@ -26,6 +26,10 @@ An inbox is cleared dozens of items at a time, so every step saved counts.
 | Actions | Buttons and J, K, E keys | Swipe rows, icons in the top bar |
 | Snooze | Menu | Action sheet |
 
+## The open item
+
+One reading column, in this order: subject, sender, message, replies, reply box, then the issue's properties in one card, then history. Actions on the item stay in the bar above it.
+
 ## Behaviour and states
 
 | Moment | What happens |

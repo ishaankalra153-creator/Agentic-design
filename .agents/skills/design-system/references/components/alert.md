@@ -9,6 +9,8 @@ A message that stays in the page next to what it is about.
 - A condition that lasts, such as a failed payment
 - Context someone needs before acting
 
+Below 640px, action buttons share the width at a touch height and the dismiss target is 44px.
+
 ## When not to use
 
 - Confirming a finished action: use Toast

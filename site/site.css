@@ -32,8 +32,7 @@ kbd { font-family: var(--ds-ref-font-family-sans); font-size: 0.75rem; padding: 
 .brand span { font-weight: 400; color: var(--muted); }
 .logo { width: 1.5rem; height: 1.5rem; stroke: var(--ds-color-bg-canvas-rest); stroke-width: 1; stroke-linejoin: round; }
 .logo-1 { fill: var(--ds-ref-color-pink-400); } .logo-2 { fill: var(--ds-ref-color-pink-600); } .logo-3 { fill: var(--ds-ref-color-pink-800); }
-.search-trigger { min-width: 14rem; justify-content: flex-start; color: var(--muted); font-weight: 400; }
-.search-trigger kbd { margin-inline-start: auto; }
+button.search-trigger { width: 14rem; }
 .menu-button { display: none; }
 .sidebar { position: sticky; top: var(--top); height: calc(100dvh - var(--top)); overflow-y: auto; padding: var(--ds-space-inset-xs) var(--ds-space-inset-sm) var(--ds-space-inset-xl) var(--ds-space-inset-md); scrollbar-width: thin; }
 main { min-width: 0; padding: var(--ds-space-inset-xl) var(--ds-space-inset-lg) var(--ds-space-gap-section); }
@@ -271,7 +270,7 @@ button.token-name { cursor: pointer; }
   .layout { grid-template-columns: minmax(0, 1fr); }
   .menu-button { display: inline-flex; }
   .brand span, .search-trigger span, .search-trigger kbd { display: none; }
-  .search-trigger { min-width: 0; justify-content: center; width: var(--ds-size-control-lg); padding-inline: 0; }
+  button.search-trigger { justify-content: center; width: var(--ds-size-control-lg); padding-inline: 0; }
   .sidebar { display: none; position: fixed; inset: var(--top) 0 0 0; height: auto; z-index: var(--ds-layer-sticky); background: var(--ds-color-bg-canvas-rest); }
   .sidebar[data-open] { display: block; }
   main { padding-inline: var(--ds-space-inset-md); }

@@ -28,7 +28,7 @@
         "$value": "{color.bg.surface.rest}"
       },
       "checked": {
-        "$value": "{color.bg.primary.rest}"
+        "$value": "{color.bg.solid.rest}"
       },
       "disabled": {
         "$value": "{color.bg.disabled.rest}"
@@ -39,7 +39,7 @@
         "$value": "{color.border.neutral.strong}"
       },
       "checked": {
-        "$value": "{color.bg.primary.rest}"
+        "$value": "{color.bg.solid.rest}"
       },
       "invalid": {
         "$value": "{color.border.destructive.rest}"
@@ -48,7 +48,7 @@
     "indicator": {
       "fg": {
         "rest": {
-          "$value": "{color.fg.primary.on}"
+          "$value": "{color.fg.solid.on}"
         },
         "disabled": {
           "$value": "{color.fg.neutral.disabled}"
@@ -60,7 +60,7 @@
         "$value": "{shadow.control}"
       },
       "checked": {
-        "$value": "{shadow.solid}"
+        "$value": "{shadow.control}"
       }
     }
   }

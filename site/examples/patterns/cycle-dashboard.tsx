@@ -1,15 +1,43 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
-import { Alert, Avatar, Badge, Button, EmptyState, Progress, SegmentedControl, Skeleton, Table, useToast } from '../../../src';
+import { Alert, Avatar, Badge, Button, EmptyState, SegmentedControl, Skeleton, Table, useToast } from '../../../src';
 import './cycle-dashboard.css';
 
 const days = ['Dec 21', 'Dec 22', 'Dec 23', 'Dec 24', 'Dec 25', 'Dec 26', 'Dec 27', 'Dec 28', 'Dec 29', 'Dec 30', 'Dec 31', 'Jan 1', 'Jan 2', 'Jan 3'];
 const scope = [34, 34, 34, 37, 37, 37, 37, 37, 40, 40, 40, 40, 40];
 const done = [0, 2, 5, 7, 7, 9, 10, 14, 17, 20, 22, 23, 26];
 
+/* Points per group: done, in progress, not started. */
 const breakdown = {
-  assignee: [['Priya Raman', 9, 12], ['Marcus Chen', 7, 11], ['Tomás Ortega', 6, 9], ['Aisha Bello', 4, 8]],
-  label: [['Bug', 12, 15], ['Feature', 9, 17], ['Design', 3, 5], ['Chore', 2, 3]],
+  assignee: [['Priya Raman', 9, 2, 1], ['Marcus Chen', 7, 3, 1], ['Tomás Ortega', 6, 2, 1], ['Aisha Bello', 4, 2, 2]],
+  label: [['Feature', 9, 5, 3], ['Bug', 12, 2, 1], ['Design', 3, 1, 1], ['Chore', 2, 1, 0]],
 } as const;
+const parts = [['done', 'Done'], ['doing', 'In progress'], ['todo', 'Not started']] as const;
+
+/* Bar length is the load, the fill inside it is how far along it is. */
+function Workload({ by }: { by: keyof typeof breakdown }) {
+  const rows = breakdown[by];
+  const most = Math.max(...rows.map(([, ...v]) => v[0] + v[1] + v[2]));
+  return (
+    <div className="cd-load">
+      <ul>
+        {rows.map(([name, ...values]) => {
+          const total = values[0] + values[1] + values[2];
+          return (
+            <li key={name} data-by={by}>
+              {by === 'assignee' && <Avatar name={name} size="sm" tinted />}
+              <span className="cd-load-name">{name}</span>
+              <span className="cd-load-count"><strong>{values[0]}</strong> of {total} done</span>
+              <span className="cd-load-bar" role="img" aria-label={parts.map(([, label], i) => `${values[i]} ${label.toLowerCase()}`).join(', ')} style={{ inlineSize: `${(total / most) * 100}%` }}>
+                {parts.map(([key, label], i) => values[i]! > 0 && <i key={key} data-part={key} style={{ flexGrow: values[i] }} title={`${label}: ${values[i]} points`} />)}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="cd-load-legend" aria-hidden="true">{parts.map(([key, label]) => <span key={key} data-part={key}>{label}</span>)}</p>
+    </div>
+  );
+}
 
 const risky = [
   { id: 'MOB-412', title: 'Card payment fails when the billing address has an emoji', who: 'Marcus Chen', reason: 'Blocked' },
@@ -121,18 +149,10 @@ export default function CycleDashboard({ status = 'ready' }: { status?: 'loading
             <div className="cd-columns">
               <section className="cd-card" aria-labelledby="cd-by">
                 <div className="cd-card-head">
-                  <h2 id="cd-by">Breakdown</h2>
-                  <SegmentedControl size="sm" aria-label="Break down by" value={by} onValueChange={(v) => setBy(v as keyof typeof breakdown)} options={[{ value: 'assignee', label: 'Assignee' }, { value: 'label', label: 'Label' }]} />
+                  <h2 id="cd-by">Workload</h2>
+                  <SegmentedControl size="sm" aria-label="Break down by" value={by} onValueChange={(v) => setBy(v as keyof typeof breakdown)} options={[{ value: 'assignee', label: 'Assigned' }, { value: 'label', label: 'Label' }]} />
                 </div>
-                <ul className="cd-list">
-                  {breakdown[by].map(([name, complete, total]) => (
-                    <li key={name} className="cd-person">
-                      {by === 'assignee' && <Avatar name={name} size="sm" tinted />}
-                      <div><Progress size="sm" label={name} value={complete} max={total} showValue={false} /></div>
-                      <span className="cd-muted">{complete}/{total}</span>
-                    </li>
-                  ))}
-                </ul>
+                <Workload by={by} />
               </section>
               <section className="cd-card" aria-labelledby="cd-risk">
                 <div className="cd-card-head"><h2 id="cd-risk">Needs attention</h2><span className="cd-muted">{items.length}</span></div>

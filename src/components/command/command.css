@@ -10,9 +10,7 @@
 .ds-command-title { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 /* What the commands will act on. */
 .ds-command-context { align-self: flex-start; max-width: calc(100% - 2 * var(--ds-space-inset-md)); margin: var(--ds-space-inset-sm) var(--ds-space-inset-md) 0; padding: var(--ds-space-gap-xs) var(--ds-space-inset-xs); overflow: hidden; border-radius: var(--ds-radius-indicator); background: var(--ds-color-bg-muted-rest); color: var(--ds-color-fg-neutral-subtle); font-size: var(--ds-typography-caption-font-size); text-overflow: ellipsis; white-space: nowrap; }
-.ds-command-search { display: flex; flex: none; align-items: center; gap: var(--ds-space-gap-sm); height: var(--ds-size-control-lg); padding: var(--ds-space-inset-xs) var(--ds-space-inset-md); border-bottom: var(--ds-border-width-default) solid var(--ds-color-border-neutral-subtle); color: var(--ds-color-fg-neutral-muted); }
-.ds-command-input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ds-color-fg-neutral-rest); font: inherit; font-size: var(--ds-typography-body-lg-font-size); }
-.ds-command-input::placeholder { color: var(--ds-color-fg-neutral-muted); }
+.ds-command-search { display: flex; flex: none; padding: var(--ds-space-inset-sm); border-bottom: var(--ds-border-width-default) solid var(--ds-color-border-neutral-subtle); }
 .ds-command-results { min-height: 0; flex: 1; overflow-y: auto; overscroll-behavior: contain; }
 .ds-command-list { padding: var(--ds-space-inset-xs); scroll-padding: var(--ds-space-inset-xs); outline: 0; }
 .ds-command-list:empty { padding: 0; }
