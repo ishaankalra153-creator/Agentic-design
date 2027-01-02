@@ -362,6 +362,7 @@ main > article[data-wide] > .prose > :is(p, ul, ol, h2, h3) { max-width: 46rem; 
 .screen-stage { padding: var(--ds-space-inset-md); background: var(--ds-color-bg-muted-rest); overflow: hidden; }
 .screen-row { display: flex; justify-content: center; align-items: flex-start; }
 .screen-frame { margin: 0; }
+.screen-frame[hidden] { display: none; }
 .screen-frame > div { overflow: hidden; border: 1px solid var(--line); border-radius: var(--ds-radius-surface); box-shadow: var(--ds-shadow-raised); box-sizing: content-box; }
 .screen-frame figcaption { margin-top: var(--ds-space-gap-sm); color: var(--muted); font-size: 0.75rem; text-align: center; }
 .screen iframe { display: block; border: 0; transform-origin: top left; background: var(--ds-color-bg-canvas-rest); }

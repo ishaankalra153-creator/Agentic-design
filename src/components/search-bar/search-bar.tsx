@@ -28,7 +28,7 @@ export function SearchBar({ label = 'Search', placeholder = 'Search', value, def
   const set = (next: string) => { setInner(next); onValueChange?.(next); };
   const cancel = () => { set(''); setActive(false); input.current?.blur(); onCancel?.(); };
   return (
-    <form role="search" aria-label={label} className={cx('ds-search ds-text-body', className)} data-platform={os} onSubmit={(e) => { e.preventDefault(); onSearch?.(text); input.current?.blur(); }}>
+    <form role="search" aria-label={label} className={cx('ds-search ds-text-body', className)} data-platform={os} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setActive(false); }} onSubmit={(e) => { e.preventDefault(); onSearch?.(text); input.current?.blur(); }}>
       <div className="ds-search-field">
         {os === 'android' && active ? (
           <button type="button" className="ds-search-button ds-focusable" aria-label="Leave search" onClick={cancel}><ArrowBackIcon /></button>
@@ -40,7 +40,7 @@ export function SearchBar({ label = 'Search', placeholder = 'Search', value, def
           <button type="button" className="ds-search-button ds-focusable" aria-label="Clear search" onClick={() => { set(''); input.current?.focus(); }}><CloseIcon /></button>
         )}
       </div>
-      {os === 'ios' && (active || text) && <button type="button" className="ds-search-cancel ds-focusable" onClick={cancel}>Cancel</button>}
+      {os === 'ios' && active && <button type="button" className="ds-search-cancel ds-focusable" onMouseDown={(e) => e.preventDefault()} onClick={cancel}>Cancel</button>}
     </form>
   );
 }

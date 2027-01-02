@@ -36,3 +36,4 @@
 .ds-accordion[data-variant="plain"] .ds-accordion-content { padding-inline: 0; }
 .ds-accordion[data-variant="plain"][data-side="start"] .ds-accordion-content { padding-inline-start: calc(var(--ds-size-icon-md) + var(--ds-space-gap-md)); }
 @media (hover: hover) { .ds-accordion[data-variant="plain"] .ds-accordion-trigger:hover:not([data-disabled]) { background: transparent; color: var(--ds-color-fg-primary-text); } }
+@media (pointer: coarse) { .ds-accordion-trigger { min-height: var(--ds-size-mobile-touch-ios); } }

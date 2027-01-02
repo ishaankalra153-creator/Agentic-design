@@ -28,7 +28,7 @@
       }
     },
     "radius": {
-      "$value": "{radius.overlay}"
+      "$value": "{radius.surface}"
     },
     "row": {
       "bg": {

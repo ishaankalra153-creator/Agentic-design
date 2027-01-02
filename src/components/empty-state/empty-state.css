@@ -4,3 +4,5 @@
 .ds-empty-title { margin: 0; }
 .ds-empty-description { max-width: 34ch; margin: 0; color: var(--ds-color-fg-neutral-muted); text-wrap: balance; }
 .ds-empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ds-space-gap-sm); margin-top: var(--ds-space-gap-sm); }
+.ds-empty[data-tone="success"] .ds-empty-icon { display: grid; place-items: center; padding: 0; width: 3.5rem; height: 3.5rem; border-radius: var(--ds-radius-pill); background: var(--ds-color-bg-success-rest); color: var(--ds-color-fg-success-on); box-shadow: none; }
+.ds-empty[data-tone="success"] .ds-empty-icon svg { width: 1.75rem; height: 1.75rem; }

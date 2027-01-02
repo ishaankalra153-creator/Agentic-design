@@ -29,9 +29,9 @@ Committing money is where people hesitate. Show exactly what happens, and recove
 
 | Moment | What happens |
 | --- | --- |
-| No message to host | Error on the field, which takes focus |
+| Host message | Optional, so it never blocks payment |
 | Paying | Button shows progress and blocks repeats |
-| Declined | Says nothing was charged and dates are held |
+| Declined | Explained beside the payment choice, which takes focus |
 | Booked | Success screen with code, calendar and receipt |
 
 ## Built from
@@ -57,6 +57,7 @@ Airbnb's confirm-and-pay and confirmation screens, from general product knowledg
 - `methods`: from your payment provider
 - `pay`: your payment call; keep the declined branch
 - Price lines: your quote
+- `stay`, `initial`, `onBack`, `onViewTrip`, `onExplore`: your data and navigation
 
 ## Code
 

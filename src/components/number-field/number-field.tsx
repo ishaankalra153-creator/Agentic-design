@@ -1,6 +1,6 @@
 import { Field } from '@base-ui/react/field';
 import { NumberField as Base } from '@base-ui/react/number-field';
-import { useId, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { MinusIcon, PlusIcon } from '../../utils/icons';
 import '../input/input.css';
 import './number-field.css';
@@ -17,6 +17,10 @@ export type NumberFieldProps = {
   /** `Intl.NumberFormat` options, for currency, percent or units. */
   format?: Intl.NumberFormatOptions;
   size?: 'sm' | 'md';
+  /** `row` puts the label beside a compact − value + counter, for guest and room counts. */
+  layout?: 'stacked' | 'row';
+  /** Words for the value, such as 'Any' for zero or '2+'. The field still holds the number. */
+  formatValue?: (value: number) => string;
   description?: ReactNode;
   error?: ReactNode;
   disabled?: boolean;
@@ -25,16 +29,21 @@ export type NumberFieldProps = {
   name?: string;
 };
 
-export function NumberField({ label, size = 'md', description, error, disabled, name, onValueChange, ...props }: NumberFieldProps) {
+export function NumberField({ label, size = 'md', layout = 'stacked', formatValue, description, error, disabled, name, onValueChange, ...props }: NumberFieldProps) {
   const id = useId();
+  const [inner, setInner] = useState<number | null>(props.defaultValue ?? null);
+  const current = props.value !== undefined ? props.value : inner;
   return (
-    <Field.Root className="ds-field" invalid={Boolean(error)} disabled={disabled} name={name}>
-      <Base.Root {...props} id={id} disabled={disabled} onValueChange={(next) => onValueChange?.(next)}>
+    <Field.Root className="ds-field" data-layout={layout} invalid={Boolean(error)} disabled={disabled} name={name}>
+      <Base.Root className="ds-number-root" {...props} id={id} disabled={disabled} onValueChange={(next) => { setInner(next); onValueChange?.(next); }}>
         <label htmlFor={id} className="ds-field-label ds-text-label">{label}</label>
         <Base.Group className="ds-number" data-size={size}>
-          <Base.Decrement className="ds-number-button ds-focusable" aria-label="Decrease"><MinusIcon /></Base.Decrement>
-          <Base.Input className="ds-number-input ds-text-body" />
-          <Base.Increment className="ds-number-button ds-focusable" aria-label="Increase"><PlusIcon /></Base.Increment>
+          <Base.Decrement className="ds-number-button ds-focusable" aria-label={typeof label === 'string' ? `Decrease ${label.toLowerCase()}` : 'Decrease'}><MinusIcon /></Base.Decrement>
+          <span className="ds-number-value" data-formatted={formatValue && current !== null ? '' : undefined}>
+            <Base.Input className="ds-number-input ds-text-body" />
+            {formatValue && current !== null && <span className="ds-number-words ds-text-body" aria-hidden="true">{formatValue(current)}</span>}
+          </span>
+          <Base.Increment className="ds-number-button ds-focusable" aria-label={typeof label === 'string' ? `Increase ${label.toLowerCase()}` : 'Increase'}><PlusIcon /></Base.Increment>
         </Base.Group>
       </Base.Root>
       {description && <Field.Description className="ds-field-description ds-text-body">{description}</Field.Description>}

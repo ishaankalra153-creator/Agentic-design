@@ -49,3 +49,5 @@
 /* A key inside a button takes the button's own ink, and hides where there is no keyboard. */
 .ds-button-shortcut.ds-kbd { background: color-mix(in oklab, currentColor 10%, transparent); color: inherit; box-shadow: none; margin-inline-end: calc(-1 * var(--ds-space-gap-xs)); }
 @media (pointer: coarse) { .ds-button-shortcut.ds-kbd { display: none; } }
+.ds-button[data-round] { border-radius: var(--ds-radius-pill); }
+@media (pointer: coarse) { .ds-button[data-size="lg"] { height: var(--ds-size-mobile-touch-android); } .ds-button[data-size="lg"][data-icon-only] { width: var(--ds-size-mobile-touch-android); } }

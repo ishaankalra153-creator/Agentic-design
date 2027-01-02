@@ -14,7 +14,9 @@ A detail page is long. The price and the next step must not scroll out of reach.
 | --- | --- |
 | Excerpt first, full text on demand | Keeps the page scannable without hiding anything |
 | Reasons to trust near the top | Host, check-in and cancellation answer the first doubts |
-| Price recalculates in place | The total is never a surprise on the next screen |
+| Price recalculates in place, tax included | The total matches the one at checkout |
+| One range calendar | Both days are picked in one place, with weekdays in view |
+| Reserve goes to checkout | One booking flow, not two |
 | Disabled with a reason | A two-night minimum is said beside the button, not after pressing it |
 
 ## Desktop and phone
@@ -22,7 +24,7 @@ A detail page is long. The price and the next step must not scroll out of reach.
 | Part | Desktop | Phone |
 | --- | --- | --- |
 | Photos | Mosaic of five | Full-width swipe |
-| Booking | Card that stays beside the content | Price bar that opens a bottom sheet |
+| Booking | Card that stays beside the content | Price bar; "Check dates" opens a bottom sheet |
 | Share | Menu | Action sheet |
 | Title bar | Page heading with actions | Top bar with back, share and save |
 
@@ -30,10 +32,10 @@ A detail page is long. The price and the next step must not scroll out of reach.
 
 | Moment | What happens |
 | --- | --- |
-| No check-out date | Asks for dates and disables the request |
+| No dates | Asks for them and disables Reserve |
 | One night | Explains the minimum |
-| Request sent | The form becomes a confirmation with a way to change it |
-| Save | Heart fills and a toast names the list |
+| Reserve | Hands the dates and guests to Confirm and pay |
+| Save | Heart fills and a toast confirms |
 
 ## Built from
 
@@ -56,8 +58,8 @@ Airbnb's listing page, from general product knowledge: photo mosaic, host row, s
 3. Replace:
 
 - `amenities`, `reviews`, `about`: your listing
-- `NIGHTLY` and `CLEANING`: your price quote
-- The request button: your booking call
+- `stay`, `CLEANING` and `TAX`: your price quote
+- `onBack` and `onReserve`: your navigation
 
 ## Code
 

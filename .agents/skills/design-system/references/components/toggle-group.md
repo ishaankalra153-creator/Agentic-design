@@ -111,6 +111,7 @@ ToggleGroup
 | ToggleGroup | `disabled` | `boolean` (`false`) |  |
 | ToggleGroup | `className` | `string` |  |
 | ToggleGroup | `aria-label` | `string` **required** |  |
+| `variant` | `'joined' \| 'chips'` | `'joined'` | `chips` are separate rounded choices |
 
 ## Keyboard
 
@@ -138,3 +139,7 @@ Classes `ds-toggle-group`, `ds-toggle`. Attributes: `data-pressed`, `data-disabl
 ## Rules
 
 - `rule/toggle-named`: every group has an accessible name.
+
+## Chips
+
+`variant="chips"` renders separate rounded choices for filters and categories. Keep `joined` for view settings such as layout or text style.

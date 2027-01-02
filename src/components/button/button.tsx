@@ -18,11 +18,13 @@ export type ButtonProps = BaseButton.Props & {
   iconOnly?: boolean;
   /** Keys shown after the label, such as `['⌘', 'K']`. Visual only: bind them yourself. */
   shortcut?: string[];
+  /** Fully rounded ends: for buttons that float over photos, and for chips. */
+  round?: boolean;
   /** Fill the width of the container, for forms and narrow screens. */
   fullWidth?: boolean;
 };
 
-export function Button({ variant = 'primary', size = 'md', loading = false, iconStart, iconEnd, iconOnly = false, shortcut, fullWidth = false, disabled, className, children, ...props }: ButtonProps) {
+export function Button({ variant = 'primary', size = 'md', loading = false, iconStart, iconEnd, iconOnly = false, shortcut, round = false, fullWidth = false, disabled, className, children, ...props }: ButtonProps) {
   const content = (
     <>
       {iconStart}
@@ -39,6 +41,7 @@ export function Button({ variant = 'primary', size = 'md', loading = false, icon
       data-size={size}
       data-icon-only={iconOnly || undefined}
       data-full={fullWidth || undefined}
+      data-round={round || undefined}
       data-loading={loading || undefined}
       aria-busy={loading || undefined}
       disabled={disabled || loading}

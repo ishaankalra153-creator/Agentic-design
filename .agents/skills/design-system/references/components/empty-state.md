@@ -108,6 +108,7 @@ div
 | EmptyState | `headingLevel` | `2 \| 3 \| 4` (`3`) |  |
 | EmptyState | `size` | `'sm' \| 'md'` (`'md'`) |  |
 | EmptyState | `className` | `string` |  |
+| `tone` | `'neutral' \| 'success'` | `'neutral'` | Success mark for confirmations |
 
 ## Keyboard
 
@@ -133,3 +134,7 @@ Classes `ds-empty`, `ds-empty-icon`, `ds-empty-actions`. Attribute: `data-size`.
 ## Rules
 
 - `rule/empty-next-step`: say what to do when something can be done.
+
+## Confirmations
+
+`tone="success"` shows a filled success mark and announces the message. Use it at the end of a flow.

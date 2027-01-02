@@ -4,7 +4,7 @@
  * Phone: swipeable photos under a top bar, one column, price bar that opens a sheet.
  */
 import { useState } from 'react';
-import { Accordion, ActionSheet, Alert, Avatar, BackIcon, BottomSheet, Button, Card, CheckIcon, DatePicker, Dialog, HeartIcon, LinkIcon, ListGroup, ListRow, Menu, NumberField, ShareIcon, StarIcon, TopBar, useCompact, useToast } from '../../../src';
+import { Accordion, ActionSheet, Alert, Avatar, BackIcon, BottomSheet, Button, Card, CheckIcon, DateRangePicker, Dialog, HeartIcon, LinkIcon, ListGroup, ListRow, Menu, NumberField, ShareIcon, StarIcon, TopBar, useCompact, useToast } from '../../../src';
 import './listing.css';
 
 const amenities = {
@@ -18,55 +18,56 @@ const reviews = [
 ];
 const about = 'A restored vineyard cottage on the slope above Pinhão, with two bedrooms, a stone-floored kitchen and a terrace that looks straight down the river. Mornings are quiet; the village bakery is a ten minute walk. The road up is narrow but paved, and there is parking beside the gate. We leave a bottle from the family vineyard for every arrival.';
 const day = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+const range = (a: Date, b: Date) => (a.getMonth() === b.getMonth() ? `${a.getDate()}–${day(b)}` : `${day(a)} – ${day(b)}`);
 const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
-const NIGHTLY = 131, CLEANING = 45;
+const CLEANING = 45, TAX = 2;
 
-export default function Listing() {
+export type Stay = { title: string; short: string; place: string; price: number; rating: number };
+export type Trip = { from: Date; to: Date; guests: number };
+const vineyard: Stay = { title: 'Vineyard cottage with a terrace', short: 'Vineyard cottage', place: 'Pinhão, Douro Valley', price: 131, rating: 4.97 };
+
+export default function Listing({ stay = vineyard, onBack, onReserve }: { stay?: Stay; onBack?: () => void; onReserve?: (trip: Trip) => void }) {
   const compact = useCompact();
   const { toast } = useToast();
   const today = new Date();
-  const [from, setFrom] = useState<Date | null>(addDays(today, 14));
-  const [to, setTo] = useState<Date | null>(addDays(today, 19));
+  const [dates, setDates] = useState<{ start: Date; end: Date } | null>({ start: addDays(today, 21), end: addDays(today, 26) });
   const [guests, setGuests] = useState<number | null>(2);
   const [saved, setSaved] = useState(false);
   const [more, setMore] = useState<'about' | 'amenities' | null>(null);
   const [booking, setBooking] = useState(false);
-  const [requested, setRequested] = useState(false);
 
-  const nights = from && to ? Math.round((to.getTime() - from.getTime()) / 86400000) : 0;
-  const total = nights * NIGHTLY + (nights ? CLEANING : 0);
-  const problem = nights === 0 ? 'Choose your dates.' : nights < 2 ? 'This home needs at least 2 nights.' : undefined;
+  const nights = dates ? Math.round((dates.end.getTime() - dates.start.getTime()) / 86400000) : 0;
+  const total = nights ? nights * (stay.price + TAX) + CLEANING : 0;
+  const problem = nights === 0 ? 'Choose a check-in and a check-out day.' : nights < 2 ? 'This stay needs at least 2 nights.' : undefined;
+  const description = stay.title === vineyard.title ? about : `A hand-picked place in ${stay.place}, with self check-in and free cancellation up to 5 days before you arrive.`;
+  const reserve = () => {
+    if (!dates) return;
+    setBooking(false);
+    if (onReserve) onReserve({ from: dates.start, to: dates.end, guests: guests ?? 1 });
+    else toast({ title: 'Opening checkout', timeout: 2000 });
+  };
 
-  const save = () => { setSaved(!saved); toast({ title: saved ? 'Removed from saved' : 'Saved to Douro weekend', timeout: 2500 }); };
+  const save = () => { setSaved(!saved); toast({ title: saved ? 'Removed from saved' : 'Saved', timeout: 2500 }); };
   const share = [
     { label: 'Copy link', icon: <LinkIcon />, onSelect: () => { void navigator.clipboard?.writeText(location.href); toast({ title: 'Link copied', timeout: 2000 }); } },
     { label: 'Share by email', icon: <ShareIcon />, onSelect: () => { location.href = `mailto:?body=${encodeURIComponent(location.href)}`; } },
   ];
 
-  const form = requested ? (
-    <div className="ld-done" role="status">
-      <span className="ld-tick"><CheckIcon /></span>
-      <strong>Request sent</strong>
-      <p className="ld-muted">Inês usually replies within an hour. You pay only if she accepts.</p>
-      <Button variant="secondary" fullWidth onClick={() => { setRequested(false); setBooking(false); }}>Change request</Button>
-    </div>
-  ) : (
+  const form = (
     <div className="ld-form">
-      <div className="ld-dates">
-        <DatePicker label="Check in" value={from} min={today} onValueChange={(d) => { setFrom(d); if (to && to <= d) setTo(null); }} />
-        <DatePicker label="Check out" value={to} min={from ? addDays(from, 1) : today} onValueChange={setTo} />
-      </div>
-      <NumberField label="Guests" value={guests} min={1} max={4} onValueChange={setGuests} description="Sleeps 4" />
+      <DateRangePicker label="Dates" presets={[]} value={dates} min={today} onValueChange={setDates} />
+      <NumberField layout="row" label="Guests" value={guests} min={1} max={4} onValueChange={setGuests} description="Sleeps 4" />
       {nights > 0 && (
         <dl className="ld-price">
-          <div><dt>€{NIGHTLY} × {nights} nights</dt><dd>€{nights * NIGHTLY}</dd></div>
+          <div><dt>€{stay.price} × {nights} {nights === 1 ? 'night' : 'nights'}</dt><dd>€{nights * stay.price}</dd></div>
           <div><dt>Cleaning fee</dt><dd>€{CLEANING}</dd></div>
+          <div><dt>City tax</dt><dd>€{nights * TAX}</dd></div>
           <div className="ld-total"><dt>Total</dt><dd>€{total}</dd></div>
         </dl>
       )}
       {problem && <Alert variant="warning" title={problem} />}
-      <Button fullWidth size="lg" disabled={!!problem || !guests} onClick={() => setRequested(true)}>Request to book</Button>
-      <p className="ld-muted ld-center">You will not be charged yet.</p>
+      <Button fullWidth size="lg" disabled={!!problem || !guests} onClick={reserve}>Reserve</Button>
+      <p className="ld-muted ld-center">You won’t be charged yet.</p>
     </div>
   );
 
@@ -76,8 +77,8 @@ export default function Listing() {
     <div className="ld">
       {compact && (
         <TopBar
-          title="Vineyard cottage"
-          leading={<Button variant="ghost" iconOnly aria-label="Back to results" iconStart={<BackIcon />} />}
+          title={stay.short}
+          leading={<Button variant="ghost" iconOnly aria-label="Back to results" iconStart={<BackIcon />} onClick={onBack} />}
           actions={
             <>
               <ActionSheet title="Share this home" actions={share} trigger={<Button variant="ghost" iconOnly aria-label="Share" iconStart={<ShareIcon />} />} />
@@ -90,7 +91,7 @@ export default function Listing() {
         <div className="ld-page">
           {!compact && (
             <header className="ld-head">
-              <h1>Vineyard cottage with a terrace</h1>
+              <h1>{stay.title}</h1>
               <div>
                 <Menu align="end" groups={[share]} trigger={<Button variant="ghost" size="sm" iconStart={<ShareIcon />}>Share</Button>} />
                 <Button variant="ghost" size="sm" aria-pressed={saved} className="ld-save" iconStart={<HeartIcon />} onClick={save}>{saved ? 'Saved' : 'Save'}</Button>
@@ -101,10 +102,10 @@ export default function Listing() {
           <div className="ld-columns">
             <div className="ld-content">
               <section>
-                {compact && <h1>Vineyard cottage with a terrace</h1>}
-                <p>Entire home in Pinhão, Douro Valley</p>
+                {compact && <h1>{stay.title}</h1>}
+                <p>Entire home in {stay.place}</p>
                 <p className="ld-muted">4 guests · 2 bedrooms · 3 beds · 1 bathroom</p>
-                <p className="ld-rating"><StarIcon />4.97 · <a href="#reviews">128 reviews</a></p>
+                <p className="ld-rating"><StarIcon />{stay.rating.toFixed(2)} · <a href="#reviews">128 reviews</a></p>
               </section>
               <section>
                 <ListGroup>
@@ -115,7 +116,7 @@ export default function Listing() {
               </section>
               <section>
                 <h2>About this place</h2>
-                <p className="ld-clamp">{about}</p>
+                <p className="ld-clamp">{description}</p>
                 <Button variant="secondary" size="sm" onClick={() => setMore('about')}>Read more</Button>
               </section>
               <section>
@@ -143,20 +144,20 @@ export default function Listing() {
                 ]} />
               </section>
             </div>
-            {!compact && <aside aria-label="Book"><Card variant="raised" className="ld-book"><p><strong className="ld-big">€{NIGHTLY}</strong> a night</p>{form}</Card></aside>}
+            {!compact && <aside aria-label="Book"><Card variant="raised" className="ld-book"><p><strong className="ld-big">€{stay.price}</strong> a night</p>{form}</Card></aside>}
           </div>
         </div>
       </main>
       {compact && (
         <footer className="ld-bar">
-          <div><strong>{nights ? `€${total}` : `€${NIGHTLY} a night`}</strong><span className="ld-muted">{from && to ? `${day(from)} to ${day(to)}` : 'Add dates'}</span></div>
-          <BottomSheet title="Your stay" open={booking} onOpenChange={setBooking} trigger={<Button size="lg">Reserve</Button>}>{form}</BottomSheet>
+          <div><strong>{nights ? `€${total} total` : `€${stay.price} a night`}</strong><span className="ld-muted">{dates ? range(dates.start, dates.end) : 'Add dates'}</span></div>
+          <BottomSheet title="Your stay" open={booking} onOpenChange={setBooking} trigger={<Button size="lg">Check dates</Button>}>{form}</BottomSheet>
         </footer>
       )}
       <Dialog open={more !== null} onOpenChange={(o) => !o && setMore(null)} title={more === 'amenities' ? 'What this place offers' : 'About this place'}>
         {more === 'amenities'
           ? Object.entries(amenities).map(([group, items]) => <ListGroup key={group} header={group}>{items.map((a) => <ListRow key={a} title={a} />)}</ListGroup>)
-          : <p>{about}</p>}
+          : <p>{description}</p>}
       </Dialog>
     </div>
   );

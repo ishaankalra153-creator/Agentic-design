@@ -1,6 +1,6 @@
 .ld { display: flex; flex-direction: column; height: 100dvh; background: var(--ds-color-bg-surface-rest); color: var(--ds-color-fg-neutral-rest); font-family: var(--ds-typography-body-font-family); font-size: var(--ds-typography-body-font-size); line-height: var(--ds-typography-body-line-height); }
-.ld *, .ld-form *, .ld-done * { box-sizing: border-box; }
-.ld h1, .ld h2, .ld p, .ld-done p { margin: 0; }
+.ld *, .ld-form * { box-sizing: border-box; }
+.ld h1, .ld h2, .ld p { margin: 0; }
 .ld h1 { font-size: var(--ds-typography-heading-lg-font-size); line-height: var(--ds-typography-heading-lg-line-height); font-weight: var(--ds-typography-heading-lg-font-weight); }
 .ld h2 { font-size: var(--ds-typography-title-font-size); line-height: var(--ds-typography-title-line-height); font-weight: var(--ds-typography-title-font-weight); }
 .ld-muted { color: var(--ds-color-fg-neutral-muted); }
@@ -31,10 +31,7 @@
 .ld-columns aside { padding-top: 0; }
 .ld .ld-book { position: sticky; top: var(--ds-space-inset-lg); display: flex; flex-direction: column; gap: var(--ds-space-gap-lg); }
 .ld-big { font-size: var(--ds-typography-heading-md-font-size); }
-.ld-form, .ld-done { display: flex; flex-direction: column; gap: var(--ds-space-gap-md); }
-.ld-done { align-items: center; text-align: center; }
-.ld-tick { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--ds-radius-pill); background: var(--ds-color-bg-success-rest); color: var(--ds-color-fg-success-text); }
-.ld-dates { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-gap-sm); }
+.ld-form { display: flex; flex-direction: column; gap: var(--ds-space-gap-md); }
 .ld-price { display: flex; flex-direction: column; gap: var(--ds-space-gap-sm); margin: 0; font-variant-numeric: tabular-nums; }
 .ld-price div { display: flex; justify-content: space-between; }
 .ld-price dd { margin: 0; }

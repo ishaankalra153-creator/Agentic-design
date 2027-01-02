@@ -40,3 +40,4 @@
 .ds-switch[data-loading] { cursor: progress; }
 @keyframes ds-switch-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .ds-switch-thumb { transition: none; } }
+@media (pointer: coarse) { .ds-switch { --_width: 2.75rem; --_height: 1.625rem; --_thumb: 1.375rem; --_thumb-height: 1.375rem; } }

@@ -18,7 +18,7 @@
 .ds-dialog-backdrop[data-starting-style], .ds-dialog-backdrop[data-ending-style],
 .ds-dialog[data-starting-style], .ds-dialog[data-ending-style] { opacity: var(--ds-opacity-hidden); }
 .ds-dialog[data-starting-style], .ds-dialog[data-ending-style] { transform: scale(var(--ds-motion-scale-enter)); }
-.ds-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ds-space-gap-md); }
+.ds-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-gap-md); }
 .ds-dialog-title {
   margin: 0;
   font-size: var(--ds-typography-title-font-size); line-height: var(--ds-typography-title-line-height);

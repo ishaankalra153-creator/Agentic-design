@@ -14,3 +14,8 @@
 .ds-toggle[data-pressed] { background: var(--ds-toggle-group-item-bg-selected); color: var(--ds-toggle-group-item-fg-selected); }
 .ds-toggle:active:not([data-disabled]) { transform: scale(var(--ds-motion-scale-press)); }
 .ds-toggle[data-disabled] { color: var(--ds-toggle-group-item-fg-disabled); cursor: not-allowed; }
+.ds-toggle-group[data-variant="chips"] { gap: var(--ds-space-gap-sm); padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.ds-toggle-group[data-variant="chips"] .ds-toggle { flex: none; height: var(--ds-size-control-md); padding-inline: var(--ds-space-inset-md); border: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); border-radius: var(--ds-radius-pill); background: var(--ds-color-bg-surface-rest); color: var(--ds-color-fg-neutral-rest); }
+@media (hover: hover) { .ds-toggle-group[data-variant="chips"] .ds-toggle:hover:not([data-disabled], [data-pressed]) { border-color: var(--ds-color-border-neutral-strong); background: var(--ds-color-bg-neutral-hover); } }
+.ds-toggle-group[data-variant="chips"] .ds-toggle[data-pressed] { border-color: var(--ds-color-bg-solid-rest); background: var(--ds-color-bg-solid-rest); color: var(--ds-color-fg-solid-on); }
+@media (pointer: coarse) { .ds-toggle-group[data-variant="chips"] .ds-toggle { height: var(--ds-size-mobile-touch-ios); } }
