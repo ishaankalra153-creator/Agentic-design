@@ -10,7 +10,7 @@ Narrow hundreds of results without hitting an empty page.
 
 ## Reference
 
-Airbnb's filter sheet, inspected on the live site: type of place, a price histogram over a range, steppers for rooms, amenity chips with Show more, and a footer with Clear all and "Show N places".
+Airbnb's filter sheet, inspected on the live site: type of place, a price histogram over a range, counters for rooms, amenity chips with Show more, and a footer with Clear all and "Show N places".
 
 ## What is in it
 
@@ -26,7 +26,7 @@ Airbnb's filter sheet, inspected on the live site: type of place, a price histog
 | Moment | What happens |
 | --- | --- |
 | Change a filter in the sheet | Only the count updates; results wait |
-| Show homes | Applies and closes |
+| Show stays | Applies and closes |
 | Close the sheet | Discards the draft |
 | No matches | The button says so and is disabled |
 
@@ -42,7 +42,7 @@ A bottom sheet with its own scroll and a pinned footer; the applied chips scroll
 
 - Options are toggle buttons with a pressed state.
 - The price slider has two named thumbs.
-- Stepper values are announced.
+- Each counter button names what it changes.
 
 ## Use it
 

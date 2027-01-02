@@ -323,11 +323,11 @@
   --ds-size-mobile-tab-android: var(--ds-ref-size-80);
   --ds-size-mobile-fab: var(--ds-ref-size-56);
   --ds-size-mobile-fab-lg: var(--ds-ref-size-80);
-  --ds-radius-control: var(--ds-ref-radius-md);
-  --ds-radius-surface: var(--ds-ref-radius-lg);
+  --ds-radius-control: var(--ds-ref-radius-lg);
+  --ds-radius-surface: var(--ds-ref-radius-xl);
   --ds-radius-overlay: var(--ds-ref-radius-2xl);
   --ds-radius-pill: var(--ds-ref-radius-full);
-  --ds-radius-indicator: var(--ds-ref-radius-sm);
+  --ds-radius-indicator: var(--ds-ref-radius-md);
   --ds-radius-track: var(--ds-ref-radius-md);
   --ds-radius-thumb: var(--ds-ref-radius-sm);
   --ds-radius-container: var(--ds-ref-radius-xl);
@@ -868,7 +868,7 @@
   --ds-list-bg-rest: var(--ds-color-bg-surface-rest);
   --ds-list-fg-rest: var(--ds-color-fg-neutral-rest);
   --ds-list-border-rest: var(--ds-color-border-neutral-rest);
-  --ds-list-radius: var(--ds-radius-overlay);
+  --ds-list-radius: var(--ds-radius-surface);
   --ds-list-row-bg-active: var(--ds-color-bg-neutral-active);
   --ds-list-action-bg-rest: var(--ds-color-bg-secondary-rest);
   --ds-list-action-fg-rest: var(--ds-color-fg-secondary-on);

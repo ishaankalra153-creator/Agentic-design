@@ -77,7 +77,7 @@ export function DateRangePicker({ label, value, defaultValue = null, onValueChan
   const short = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' });
   const full = new Intl.DateTimeFormat(locale, { dateStyle: 'full' });
   const presetLabel = current && presets.find((p) => { const r = p.range(); return same(r.start, current.start) && same(r.end, current.end); })?.label;
-  const text = !current ? placeholder : presetLabel ?? (same(current.start, current.end) ? short.format(current.start) : `${short.format(current.start)} – ${short.format(current.end)}`);
+  const text = !current ? placeholder : presetLabel ?? (same(current.start, current.end) ? short.format(current.start) : short.formatRange(current.start, current.end));
 
   const shown = anchor ? { a: anchor, b: hover ?? anchor } : current ? { a: current.start, b: current.end } : null;
   const from = shown && (shown.a < shown.b ? shown.a : shown.b);

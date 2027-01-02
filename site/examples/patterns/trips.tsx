@@ -4,16 +4,16 @@
  * Phone: the list, then a screen per trip. Steps open as a sheet.
  */
 import { useState } from 'react';
-import { Badge, Button, Card, CheckIcon, Dialog, DialogClose, EmptyState, ListGroup, ListRow, PinIcon, RadioGroup, StarIcon, SuitcaseIcon, Tabs, Textarea, ToggleGroup, TopBar, ChatIcon, CalendarIcon, useCompact, useToast } from '../../../src';
+import { Badge, Button, Card, CheckIcon, Dialog, DialogClose, EmptyState, ListGroup, ListRow, PinIcon, RadioGroup, StarIcon, SuitcaseIcon, Tabs, Textarea, TopBar, ChatIcon, CalendarIcon, useCompact, useToast } from '../../../src';
 import './trips.css';
 
 type Status = 'upcoming' | 'past' | 'cancelled';
-type Trip = { id: string; place: string; home: string; dates: string; total: number; status: Status; tone: number; daysAway?: number; reviewed?: boolean };
+type Trip = { id: string; place: string; home: string; dates: string; total: number; status: Status; tone: number; nights: number; daysAway?: number; reviewed?: boolean };
 
 const initial: Trip[] = [
-  { id: 't1', place: 'Pinhão', home: 'Vineyard cottage with a terrace', dates: '23 to 28 Jan', total: 710, status: 'upcoming', tone: 1, daysAway: 21 },
-  { id: 't2', place: 'Sagres', home: 'Whitewashed house above the bay', dates: '3 to 6 Jan', total: 471, status: 'upcoming', tone: 0, daysAway: 1 },
-  { id: 't3', place: 'Porto', home: 'Top-floor flat by the cathedral', dates: '12 to 15 Oct 2026', total: 399, status: 'past', tone: 2 },
+  { id: 't1', place: 'Pinhão', home: 'Vineyard cottage with a terrace', dates: '23–28 Jan', nights: 5, total: 710, status: 'upcoming', tone: 1, daysAway: 21 },
+  { id: 't2', place: 'Sagres', home: 'Whitewashed house above the bay', dates: '3–6 Jan', nights: 3, total: 471, status: 'upcoming', tone: 0, daysAway: 1 },
+  { id: 't3', place: 'Porto', home: 'Top-floor flat by the cathedral', dates: '12–15 Oct 2026', nights: 3, total: 399, status: 'past', tone: 2 },
 ];
 const reasons = [
   { value: 'plans', label: 'My plans changed' },
@@ -23,24 +23,24 @@ const reasons = [
 ];
 const empty: Record<Status, string> = { upcoming: 'No trips coming up', past: 'No past trips', cancelled: 'Nothing cancelled' };
 
-export default function Trips() {
+export default function Trips({ onExplore }: { onExplore?: () => void }) {
   const compact = useCompact();
   const { toast } = useToast();
   const [trips, setTrips] = useState(initial);
   const [tab, setTab] = useState<Status>('upcoming');
   const [openId, setOpenId] = useState<string | null>(null);
-  const [flow, setFlow] = useState<'reason' | 'review' | 'done' | 'rate' | null>(null);
+  const [flow, setFlow] = useState<'reason' | 'review' | 'done' | 'rate' | 'message' | null>(null);
   const [reason, setReason] = useState('');
   const [stars, setStars] = useState('');
   const [note, setNote] = useState('');
   const [target, setTarget] = useState<Trip | null>(null);
 
-  const list = trips.filter((t) => t.status === tab);
+  const list = trips.filter((t) => t.status === tab).sort((a, b) => (a.daysAway ?? 0) - (b.daysAway ?? 0));
   const open = trips.find((t) => t.id === openId) ?? (compact ? undefined : list[0]);
   // Inside five days the first night is kept.
-  const fee = target && (target.daysAway ?? 99) < 5 ? Math.round(target.total / 3) : 0;
-  const start = (t: Trip, step: 'reason' | 'rate') => { setTarget(t); setReason(''); setStars(''); setNote(''); setFlow(step); };
-  const cancel = () => { setTrips(trips.map((t) => (t.id === target!.id ? { ...t, status: 'cancelled' } : t))); setOpenId(null); setFlow('done'); };
+  const fee = target && (target.daysAway ?? 99) < 5 ? Math.round(target.total / target.nights) : 0;
+  const start = (t: Trip, step: 'reason' | 'rate' | 'message') => { setTarget(t); setReason(''); setStars(''); setNote(''); setFlow(step); };
+  const cancel = () => { setTrips(trips.map((t) => (t.id === target!.id ? { ...t, status: 'cancelled' } : t))); setOpenId(null); setTab('cancelled'); setFlow('done'); };
 
   const detail = (t: Trip) => (
     <article className="tp-detail" aria-label={`Trip to ${t.place}`}>
@@ -51,8 +51,8 @@ export default function Trips() {
       </div>
       <ListGroup>
         <ListRow leading={<CalendarIcon />} title={t.dates} subtitle="Check in 15:00 · check out 11:00" />
-        <ListRow leading={<PinIcon />} title="Get directions" onPress={() => toast({ title: 'Opens your maps app' })} />
-        <ListRow leading={<ChatIcon />} title="Message your host" onPress={() => toast({ title: 'Opens the conversation' })} />
+        <ListRow leading={<PinIcon />} title="Get directions" onPress={() => window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${t.place}, Portugal`)}`, '_blank', 'noreferrer')} />
+        <ListRow leading={<ChatIcon />} title="Message your host" onPress={() => start(t, 'message')} />
         <ListRow title="Total paid" trailing={`€${t.total}`} />
       </ListGroup>
       {t.status === 'upcoming' && <Button variant="secondary" onClick={() => start(t, 'reason')}>Cancel booking</Button>}
@@ -78,7 +78,7 @@ export default function Trips() {
       ))}
     </ul>
   ) : (
-    <EmptyState icon={<SuitcaseIcon />} title={empty[tab]} description={tab === 'upcoming' ? 'When you book a stay, it appears here.' : undefined} actions={tab === 'upcoming' ? <Button onClick={() => toast({ title: 'Opens search' })}>Find a stay</Button> : undefined} />
+    <EmptyState icon={<SuitcaseIcon />} title={empty[tab]} description={tab === 'upcoming' ? 'When you book a stay, it appears here.' : undefined} actions={tab === 'upcoming' ? <Button onClick={() => (onExplore ? onExplore() : toast({ title: 'Opening search', timeout: 2000 }))}>Find a stay</Button> : undefined} />
   );
 
   const showDetail = compact && open;
@@ -109,10 +109,11 @@ export default function Trips() {
         size="sm"
         open={flow !== null}
         onOpenChange={(o) => !o && setFlow(null)}
-        title={flow === 'rate' ? `How was ${target?.place}?` : flow === 'done' ? 'Booking cancelled' : flow === 'review' ? 'Check your refund' : 'Why are you cancelling?'}
+        title={flow === 'rate' ? `How was ${target?.place}?` : flow === 'message' ? 'Message your host' : flow === 'done' ? 'Booking cancelled' : flow === 'review' ? 'Check your refund' : 'Why are you cancelling?'}
         description={flow === 'reason' ? 'Step 1 of 2. Only Wayfare sees this.' : flow === 'review' ? 'Step 2 of 2.' : undefined}
         footer={
-          flow === 'reason' ? <Button disabled={!reason} onClick={() => setFlow('review')}>Continue</Button>
+          flow === 'message' ? <Button disabled={!note.trim()} onClick={() => { setFlow(null); toast({ title: 'Message sent', timeout: 2500 }); }}>Send message</Button>
+          : flow === 'reason' ? <Button disabled={!reason} onClick={() => setFlow('review')}>Continue</Button>
           : flow === 'review' ? <><Button variant="ghost" onClick={() => setFlow('reason')}>Back</Button><Button variant="destructive" onClick={cancel}>Cancel booking</Button></>
           : flow === 'rate' ? <Button disabled={!stars} onClick={() => { setTrips(trips.map((t) => (t.id === target!.id ? { ...t, reviewed: true } : t))); setFlow(null); toast({ title: 'Review published', variant: 'success' }); }}>Publish review</Button>
           : <DialogClose render={<Button />}>Done</DialogClose>
@@ -126,16 +127,20 @@ export default function Trips() {
             <div className="tp-total"><dt>You get back</dt><dd>€{target.total - fee}</dd></div>
           </dl>
         )}
-        {flow === 'done' && target && (
-          <div className="tp-done" role="status">
-            <span className="tp-tick"><CheckIcon /></span>
-            <p>€{target.total - fee} is on its way to your original payment method.</p>
-          </div>
-        )}
+        {flow === 'done' && target && <EmptyState tone="success" icon={<CheckIcon />} title={`€${target.total - fee} is on its way`} description="It goes back to your original payment method in 5 to 10 working days." />}
+        {flow === 'message' && <Textarea label={`About ${target?.place}`} rows={4} value={note} onChange={(e) => setNote(e.target.value)} />}
         {flow === 'rate' && (
           <div className="tp-rate">
-            <ToggleGroup aria-label="Rating out of 5" options={['1', '2', '3', '4', '5'].map((n) => ({ value: n, label: `${n} ★` }))} value={stars ? [stars] : []} onValueChange={(v) => setStars(v[0] ?? '')} />
-            <Textarea label="What should the next guest know?" rows={4} value={note} onChange={(e) => setNote(e.target.value)} />
+            <fieldset className="tp-stars">
+              <legend>Your rating</legend>
+              {[1, 2, 3, 4, 5].map((n) => (
+                <label key={n} data-on={n <= Number(stars) || undefined}>
+                  <input type="radio" name="rating" value={n} checked={stars === String(n)} onChange={() => setStars(String(n))} aria-label={`${n} out of 5`} />
+                  <StarIcon />
+                </label>
+              ))}
+            </fieldset>
+            <Textarea label="What should the next guest know? (optional)" rows={4} value={note} onChange={(e) => setNote(e.target.value)} />
           </div>
         )}
       </Dialog>

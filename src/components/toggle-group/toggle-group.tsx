@@ -23,15 +23,17 @@ export type ToggleGroupProps = {
   /** Allow several pressed at once. */
   multiple?: boolean;
   size?: 'sm' | 'md';
+  /** `chips` are separate rounded choices, for filters and categories. `joined` is one bar, for view settings. */
+  variant?: 'joined' | 'chips';
   disabled?: boolean;
   className?: string;
   /** Accessible name for the group. */
   'aria-label': string;
 };
 
-export function ToggleGroup({ options, size = 'md', className, onValueChange, ...props }: ToggleGroupProps) {
+export function ToggleGroup({ options, size = 'md', variant = 'joined', className, onValueChange, ...props }: ToggleGroupProps) {
   return (
-    <Base {...props} className={cx('ds-toggle-group', className)} data-size={size} onValueChange={(next) => onValueChange?.(next as string[])}>
+    <Base {...props} className={cx('ds-toggle-group', className)} data-size={size} data-variant={variant} onValueChange={(next) => onValueChange?.(next as string[])}>
       {options.map((o) => (
         <Toggle key={o.value} value={o.value} disabled={o.disabled} className="ds-toggle ds-focusable ds-text-label" aria-label={o.iconOnly ? o.label : undefined}>
           {o.icon}

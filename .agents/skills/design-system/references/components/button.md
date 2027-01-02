@@ -134,6 +134,7 @@ A single element. While loading, an `aria-hidden` spinner is added before the la
 | Button | `iconOnly` | `boolean` (`false`) | Square, icon from `iconStart`; needs `aria-label` |
 | Button | `fullWidth` | `boolean` (`false`) | Fills the container |
 | Button | `shortcut` | `string[]` | Keys after the label; hidden on touch |
+| `round` | `boolean` | `false` | Fully rounded ends |
 
 ## Keyboard
 
@@ -165,3 +166,7 @@ Class `ds-button`. Attributes: `data-variant`, `data-size`, `data-loading`, `dat
 - `rule/button-one-primary`: At most one primary button per view or dialog.
 - `rule/button-verb-noun`: Label with a verb and a noun, such as Delete project.
 - `rule/button-destructive`: `destructive` only for actions that remove or revoke.
+
+## Shape
+
+`round` gives fully rounded ends. Use it for buttons floating over photos and for chips; everything else keeps the control radius.

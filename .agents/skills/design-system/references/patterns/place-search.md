@@ -17,9 +17,9 @@ Airbnb's mobile web search, inspected on the live site: a pill that summarises t
 | Part | What it does |
 | --- | --- |
 | Search pill | The current place, dates and guests; opens the sheet |
-| Search sheet | Three steps, one open at a time |
-| Result cards | Swipeable photos, rating, type and the total price with fees |
-| Wishlist | Saved homes, with an empty state |
+| Search sheet | Three steps, one open at a time, with a date range calendar |
+| Result cards | Swipeable photos, rating, type and the nightly price, or the total once dates are chosen |
+| Saved | Saved stays, with an empty state |
 | Tab bar | Top-level destinations, with the saved count |
 
 ## Behaviour and states
@@ -41,7 +41,7 @@ Fills the height of the screen and stays centred at 30rem on wider ones.
 
 ## Accessibility
 
-- The heart is a toggle button that names the home.
+- The heart is a toggle button that names the stay.
 - Each step says whether it is expanded.
 - The result count is announced when it changes.
 - Targets are at least 44px.

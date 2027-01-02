@@ -28,7 +28,16 @@ const tabs = [
   { value: 'profile', label: 'Profile', icon: <UserIcon /> },
 ];
 
-export default function Explore() {
+const count = (n: number) => `${n} ${n === 1 ? 'stay' : 'stays'}`;
+/** Matches the start of any word in the town name, so "po" finds Porto and not every place in Portugal. */
+const matches = (place: string, needle: string) => {
+  const town = place.split(',')[0]!.toLowerCase();
+  return place.toLowerCase() === needle || town.startsWith(needle) || town.split(' ').some((w) => w.startsWith(needle));
+};
+
+type Props = { onOpenStay?: (stay: Stay) => void; onOpenTrips?: () => void };
+
+export default function Explore({ onOpenStay, onOpenTrips }: Props) {
   const compact = useCompact();
   const { toast } = useToast();
   const [query, setQuery] = useState('');
@@ -37,20 +46,19 @@ export default function Explore() {
   const [where, setWhere] = useState('');
   const [category, setCategory] = useState('all');
   const [saved, setSaved] = useState<string[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState('explore');
 
-  // Stands in for a request: swap for your data fetching state.
+  // Stands in for the first request: swap for your data fetching state.
   useEffect(() => {
-    setLoading(true);
     const timer = setTimeout(() => setLoading(false), 450);
     return () => clearTimeout(timer);
-  }, [category, where]);
+  }, []);
 
   const results = stays.filter((s) => (category === 'all' || s.category === category) && (!where || s.place === where));
   const shown = tab === 'saved' ? stays.filter((s) => saved.includes(s.id)) : results;
   const needle = query.trim().toLowerCase();
-  const suggestions = needle ? places.filter((p) => p.toLowerCase().includes(needle)) : places.slice(0, 4);
+  const suggestions = needle ? places.filter((p) => matches(p, needle)) : places.slice(0, 4);
 
   const choose = (place: string) => {
     setWhere(place);
@@ -64,6 +72,9 @@ export default function Explore() {
     setSaved(had ? saved.filter((i) => i !== s.id) : [...saved, s.id]);
     toast({ title: had ? 'Removed from saved' : 'Saved', description: s.title, timeout: 2500 });
   };
+
+  const trips = () => (onOpenTrips ? onOpenTrips() : setTab('trips'));
+  const heading = tab === 'saved' ? 'Saved stays' : tab === 'trips' ? 'Trips' : tab === 'profile' ? 'Profile' : loading ? 'Finding stays' : `${count(shown.length)}${where ? ` in ${where.split(',')[0]}` : ''}`;
 
   return (
     <div className="ex" onKeyDown={(e) => e.key === 'Escape' && setSearching(false)}>
@@ -86,7 +97,7 @@ export default function Explore() {
                 </ListGroup>
               )}
               <ListGroup header={needle ? 'Places' : 'Popular right now'}>
-                {suggestions.map((p) => <ListRow key={p} leading={<PinIcon />} title={p} subtitle={`${stays.filter((s) => s.place === p).length} stays`} onPress={() => choose(p)} />)}
+                {suggestions.map((p) => <ListRow key={p} leading={<PinIcon />} title={p} subtitle={count(stays.filter((s) => s.place === p).length)} onPress={() => choose(p)} />)}
               </ListGroup>
               {suggestions.length === 0 && <p className="ex-muted">No places match “{query}”.</p>}
             </div>
@@ -95,7 +106,7 @@ export default function Explore() {
         {!compact && (
           <nav className="ex-nav" aria-label="Main">
             <Button variant="ghost" size="sm" aria-pressed={tab === 'saved'} iconStart={<HeartIcon />} onClick={() => setTab(tab === 'saved' ? 'explore' : 'saved')}>Saved{saved.length > 0 && ` (${saved.length})`}</Button>
-            <Button variant="ghost" size="sm" iconStart={<SuitcaseIcon />}>Trips</Button>
+            <Button variant="ghost" size="sm" iconStart={<SuitcaseIcon />} onClick={trips}>Trips</Button>
           </nav>
         )}
       </header>
@@ -103,12 +114,12 @@ export default function Explore() {
       <main className="ex-main" inert={searching && compact}>
         {tab === 'explore' && (
           <div className="ex-cats">
-            <ToggleGroup aria-label="Category" options={categories} value={[category]} onValueChange={(v) => setCategory(v[0] ?? 'all')} />
+            <ToggleGroup variant="chips" aria-label="Category" options={categories} value={[category]} onValueChange={(v) => setCategory(v[0] ?? 'all')} />
           </div>
         )}
-        <h1 aria-live="polite">{tab === 'saved' ? 'Saved stays' : loading ? 'Finding stays' : `${shown.length} ${shown.length === 1 ? 'stay' : 'stays'}${where ? ` in ${where.split(',')[0]}` : ''}`}</h1>
+        <h1 aria-live="polite">{heading}</h1>
         {tab === 'trips' || tab === 'profile' ? (
-          <EmptyState title={tab === 'trips' ? 'No trips booked yet' : 'Your profile'} description="Connect this tab to your own screen." />
+          <EmptyState icon={tab === 'trips' ? <SuitcaseIcon /> : <UserIcon />} title={tab === 'trips' ? 'No trips yet' : 'You’re browsing as a guest'} description={tab === 'trips' ? 'Stays you book appear here.' : 'Sign in to keep saved stays across devices.'} actions={<Button variant="secondary" onClick={() => { setTab('explore'); clear(); }}>Explore stays</Button>} />
         ) : loading && tab === 'explore' ? (
           <ul className="ex-grid" aria-busy="true">
             {[0, 1, 2, 3].map((n) => <li key={n}><Skeleton shape="block" height="12rem" /><Skeleton lines={2} /></li>)}
@@ -120,13 +131,13 @@ export default function Explore() {
                 <Card interactive className="ex-card">
                   <div className="ex-photo" data-tone={s.tone} aria-hidden="true"><HomeIcon /></div>
                   <div className="ex-title">
-                    <h2><a href={`#stay-${s.id}`}>{s.title}</a></h2>
+                    <h2><a href={`#stay-${s.id}`} onClick={(e) => { if (onOpenStay) { e.preventDefault(); onOpenStay(s); } }}>{s.title}</a></h2>
                     <span><StarIcon />{s.rating.toFixed(2)}</span>
                   </div>
                   <p className="ex-muted">{s.place}</p>
                   <p><strong>€{s.price}</strong> a night</p>
                 </Card>
-                <Button variant="secondary" size="sm" iconOnly className="ex-heart" aria-pressed={saved.includes(s.id)} aria-label={`Save ${s.title}`} iconStart={<HeartIcon />} onClick={() => save(s)} />
+                <Button variant="secondary" size="sm" iconOnly round className="ex-heart" aria-pressed={saved.includes(s.id)} aria-label={`Save ${s.title}`} iconStart={<HeartIcon />} onClick={() => save(s)} />
               </li>
             ))}
           </ul>
@@ -139,7 +150,7 @@ export default function Explore() {
           />
         )}
       </main>
-      {compact && <TabBar items={tabs.map((t) => (t.value === 'saved' && saved.length ? { ...t, badge: saved.length } : t))} value={tab} onValueChange={(v) => { setTab(v); setSearching(false); }} />}
+      {compact && <TabBar items={tabs.map((t) => (t.value === 'saved' && saved.length ? { ...t, badge: saved.length } : t))} value={tab} onValueChange={(v) => { setSearching(false); if (v === 'trips') trips(); else setTab(v); }} />}
     </div>
   );
 }

@@ -111,6 +111,8 @@ Field
 | NumberField | `readOnly` | `boolean` (`false`) |  |
 | NumberField | `required` | `boolean` (`false`) |  |
 | NumberField | `name` | `string` |  |
+| `layout` | `'stacked' \| 'row'` | `'stacked'` | `row` is a compact counter |
+| `formatValue` | `(value: number) => string` | — | Words for the shown value |
 
 ## Keyboard
 
@@ -139,3 +141,7 @@ Classes `ds-number`, `ds-number-input`, `ds-number-button`. Attributes: `data-si
 ## Rules
 
 - `rule/number-not-id`: never use for identifiers that only look like numbers.
+
+## Counter layout
+
+`layout="row"` puts the label beside a compact counter. `formatValue` words the value (`0` as "Any", `2` as "2+") without changing what the field holds.

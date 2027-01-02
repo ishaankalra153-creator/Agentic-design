@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, DatePicker, Drawer, EmptyState, Input, TabBar, useToast } from '../../../src';
+import { Button, DateRangePicker, Drawer, EmptyState, HeartIcon, Input, NumberField, SearchIcon, SuitcaseIcon, TabBar, UserIcon, useToast } from '../../../src';
 import './place-search.css';
 
 export type Place = { id: string; title: string; city: string; kind: string; rating: number; reviews: number; total: number; sleeps: number; badge?: string; tone: number };
@@ -14,14 +14,16 @@ const sample: Place[] = [
 ];
 const destinations = [{ name: 'Lisbon', hint: 'Hills, trams and river views' }, { name: 'Porto', hint: 'Port cellars and the Douro' }, { name: 'Faro', hint: 'Beaches and the old town' }];
 const day = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+const range = (a: Date, b: Date) => (a.getMonth() === b.getMonth() ? `${a.getDate()}–${day(b)}` : `${day(a)} – ${day(b)}`);
 
-const icon = (d: string) => <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
 const tabs = [
-  { value: 'explore', label: 'Explore', icon: icon('M10.5 17a6.5 6.5 0 100-13 6.5 6.5 0 000 13zM15.5 15.5L20 20') },
-  { value: 'saved', label: 'Wishlists', icon: icon('M12 20s-7-4.3-7-9.5A3.8 3.8 0 0112 8a3.8 3.8 0 017 2.5C19 15.7 12 20 12 20z') },
-  { value: 'trips', label: 'Trips', icon: icon('M5 8h14v11H5zM9 8V5h6v3') },
-  { value: 'profile', label: 'Profile', icon: icon('M12 12a4 4 0 100-8 4 4 0 000 8zM5 20c1-3.5 3.8-5 7-5s6 1.5 7 5') },
+  { value: 'explore', label: 'Explore', icon: <SearchIcon /> },
+  { value: 'saved', label: 'Saved', icon: <HeartIcon /> },
+  { value: 'trips', label: 'Trips', icon: <SuitcaseIcon /> },
+  { value: 'profile', label: 'Profile', icon: <UserIcon /> },
 ];
+const stays = (n: number) => `${n} ${n === 1 ? 'stay' : 'stays'}`;
+const between = (a: Date, b: Date) => Math.round((b.getTime() - a.getTime()) / 86400000);
 
 export default function PlaceSearch({ places = sample }: { places?: Place[] }) {
   const { toast } = useToast();
@@ -33,29 +35,30 @@ export default function PlaceSearch({ places = sample }: { places?: Place[] }) {
   const [saved, setSaved] = useState<string[]>([]);
   const [photo, setPhoto] = useState<Record<string, number>>({});
 
-  const dates = search.from && search.to ? `${day(search.from)} to ${day(search.to)}` : 'Any week';
+  const dates = search.from && search.to ? range(search.from, search.to) : 'Any week';
+  const nights = search.from && search.to ? between(search.from, search.to) : 0;
   const guests = search.guests ? `${search.guests} ${search.guests === 1 ? 'guest' : 'guests'}` : 'Add guests';
   const results = places.filter((p) => p.city.toLowerCase().includes(search.where.trim().toLowerCase()) && p.sleeps >= search.guests);
 
   const save = (p: Place) => {
     const had = saved.includes(p.id);
     setSaved(had ? saved.filter((s) => s !== p.id) : [...saved, p.id]);
-    toast({ title: had ? 'Removed from wishlist' : `Saved to ${p.city}`, timeout: 2500 });
+    toast({ title: had ? 'Removed from saved' : 'Saved', description: p.title, timeout: 2500 });
   };
 
   const card = (p: Place) => (
     <li key={p.id} className="ps-card">
       <div className="ps-photos">
-        <div className="ps-strip" tabIndex={0} role="group" aria-label={`Photos of ${p.title}`} onScroll={(e) => { const el = e.currentTarget; setPhoto({ ...photo, [p.id]: Math.round(el.scrollLeft / el.clientWidth) }); }}>
+        <div className="ps-strip" tabIndex={0} role="group" aria-label={`Photos of ${p.title}`} onScroll={(e) => { const el = e.currentTarget; const at = Math.round(el.scrollLeft / el.clientWidth); setPhoto((now) => ((now[p.id] ?? 0) === at ? now : { ...now, [p.id]: at })); }}>
           {[0, 1, 2, 3].map((n) => <div key={n} className="ps-photo" role="img" aria-label={`Photo ${n + 1} of 4`} data-tone={(p.tone + n) % 4} />)}
         </div>
         {p.badge && <span className="ps-badge">{p.badge}</span>}
-        <button type="button" className="ps-heart ds-focusable" aria-pressed={saved.includes(p.id)} aria-label={`Save ${p.title}`} onClick={() => save(p)}>♥</button>
+        <Button variant="secondary" iconOnly round className="ps-heart" aria-pressed={saved.includes(p.id)} aria-label={`Save ${p.title}`} iconStart={<HeartIcon />} onClick={() => save(p)} />
         <span className="ps-dots" aria-hidden="true">{[0, 1, 2, 3].map((n) => <i key={n} data-on={(photo[p.id] ?? 0) === n || undefined} />)}</span>
       </div>
       <div className="ps-title"><h3><a className="ds-focusable" href={`#place-${p.id}`}>{p.title}</a></h3><span><span aria-hidden="true">★ </span><span className="ps-sr">Rated </span>{p.rating.toFixed(2)} ({p.reviews})</span></div>
       <p className="ps-muted">{p.kind} in {p.city} · sleeps {p.sleeps}</p>
-      <p><strong>€{p.total}</strong> for 5 nights, fees included</p>
+      {nights ? <p><strong>€{Math.round(p.total / 5) * nights}</strong> for {nights} {nights === 1 ? 'night' : 'nights'}, fees included</p> : <p><strong>€{Math.round(p.total / 5)}</strong> a night, fees included</p>}
     </li>
   );
 
@@ -73,38 +76,38 @@ export default function PlaceSearch({ places = sample }: { places?: Place[] }) {
       {tab === 'explore' && (
         <>
           <header className="ps-header">
-            <h1 className="ps-sr">Search homes</h1>
+            <h1 className="ps-sr">Search stays</h1>
             <button type="button" className="ps-pill ds-focusable" onClick={() => { setDraft(search); setStep('where'); setOpen(true); }}>
-              <strong>Homes in {search.where || 'any city'}</strong>
+              <strong>Stays in {search.where || 'any city'}</strong>
               <span className="ps-muted">{dates} · {guests}</span>
               <span className="ps-sr">Change search</span>
             </button>
           </header>
           <main className="ps-scroll">
-            <h2 aria-live="polite">{results.length} {results.length === 1 ? 'home' : 'homes'}{search.where && ` in ${search.where}`}</h2>
+            <h2 aria-live="polite">{stays(results.length)}{search.where && ` in ${search.where}`}</h2>
             {results.length ? <ul className="ps-list">{results.map(card)}</ul> : (
-              <EmptyState title="No homes match this search" description="Try another city or fewer guests." actions={<Button variant="secondary" onClick={() => setSearch({ ...search, where: '', guests: 0 })}>Search everywhere</Button>} />
+              <EmptyState title="No stays match this search" description="Try another city or fewer guests." actions={<Button variant="secondary" onClick={() => setSearch({ ...search, where: '', guests: 0 })}>Search everywhere</Button>} />
             )}
           </main>
         </>
       )}
       {tab === 'saved' && (
         <main className="ps-scroll">
-          <h1 className="ps-sr">Saved homes</h1>
-          <h2>Wishlists</h2>
+          <h1 className="ps-sr">Saved stays</h1>
+          <h2>Saved</h2>
           {saved.length ? <ul className="ps-list">{places.filter((p) => saved.includes(p.id)).map(card)}</ul> : (
-            <EmptyState title="No saved homes yet" description="Tap the heart on a home to keep it here." actions={<Button onClick={() => setTab('explore')}>Start exploring</Button>} />
+            <EmptyState title="Nothing saved yet" description="Press the heart on a stay to keep it here." actions={<Button variant="secondary" onClick={() => setTab('explore')}>Explore stays</Button>} />
           )}
         </main>
       )}
       {(tab === 'trips' || tab === 'profile') && (
-        <main className="ps-scroll"><EmptyState title={tab === 'trips' ? 'No trips booked' : 'Your profile'} description="Connect this tab to your own screen." /></main>
+        <main className="ps-scroll"><EmptyState title={tab === 'trips' ? 'No trips yet' : 'You’re browsing as a guest'} description={tab === 'trips' ? 'Stays you book appear here.' : 'Sign in to keep saved stays across devices.'} actions={<Button variant="secondary" onClick={() => setTab('explore')}>Explore stays</Button>} /></main>
       )}
       <TabBar items={tabs.map((t) => (t.value === 'saved' && saved.length ? { ...t, badge: saved.length } : t))} value={tab} onValueChange={setTab} />
 
       <Drawer
         side="bottom"
-        title="Search homes"
+        title="Search stays"
         open={open}
         onOpenChange={setOpen}
         footer={
@@ -125,20 +128,14 @@ export default function PlaceSearch({ places = sample }: { places?: Place[] }) {
               </ul>
             </>
           ))}
-          {section('when', 'When', draft.from && draft.to ? `${day(draft.from)} to ${day(draft.to)}` : 'Add dates', (
+          {section('when', 'When', draft.from && draft.to ? range(draft.from, draft.to) : 'Add dates', (
             <>
-              <DatePicker label="Check in" value={draft.from} min={new Date()} onValueChange={(from) => setDraft({ ...draft, from, to: draft.to && draft.to > from ? draft.to : null })} />
-              <DatePicker label="Check out" value={draft.to} min={draft.from ? new Date(draft.from.getTime() + 86400000) : new Date()} onValueChange={(to) => setDraft({ ...draft, to })} />
+              <DateRangePicker label="Dates" presets={[]} min={new Date()} value={draft.from && draft.to ? { start: draft.from, end: draft.to } : null} onValueChange={({ start, end }) => setDraft({ ...draft, from: start, to: end > start ? end : new Date(start.getTime() + 86400000) })} />
               <Button variant="secondary" onClick={() => setStep('who')}>Next</Button>
             </>
           ))}
-          {section('who', 'Who', draft.guests ? `${draft.guests} guests` : 'Add guests', (
-            <div className="ps-stepper">
-              <span>Guests</span>
-              <button type="button" className="ds-focusable" aria-label="Fewer guests" disabled={draft.guests === 0} onClick={() => setDraft({ ...draft, guests: draft.guests - 1 })}>−</button>
-              <output aria-live="polite">{draft.guests}</output>
-              <button type="button" className="ds-focusable" aria-label="More guests" disabled={draft.guests === 16} onClick={() => setDraft({ ...draft, guests: draft.guests + 1 })}>+</button>
-            </div>
+          {section('who', 'Who', draft.guests ? `${draft.guests} ${draft.guests === 1 ? 'guest' : 'guests'}` : 'Add guests', (
+            <NumberField layout="row" label="Guests" min={0} max={16} value={draft.guests} formatValue={(n) => (n ? String(n) : 'Any')} onValueChange={(v) => setDraft({ ...draft, guests: v ?? 0 })} />
           ))}
         </div>
       </Drawer>

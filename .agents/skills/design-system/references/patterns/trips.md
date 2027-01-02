@@ -30,7 +30,8 @@ Managing an existing booking is where a wrong press costs money.
 | Moment | What happens |
 | --- | --- |
 | Trip within five days | A fee is shown before confirming |
-| Cancelled | Moves to Cancelled and states the refund |
+| Cancelled | Opens the Cancelled tab and states the refund |
+| Upcoming | Soonest trip first |
 | Empty tab | Explains it, with a way to search |
 | Review published | The button is replaced by a thank you |
 
@@ -42,7 +43,7 @@ Managing an existing booking is where a wrong press costs money.
 
 - Each trip is a button that names the place.
 - The refund is a description list.
-- Rating options read as stars out of five.
+- The star rating is a radio group, read as a number out of five.
 
 ## Reference
 

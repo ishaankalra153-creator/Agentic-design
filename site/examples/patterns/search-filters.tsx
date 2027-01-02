@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Drawer, EmptyState, SegmentedControl, Slider, Switch } from '../../../src';
+import { Button, CloseIcon, Drawer, EmptyState, NumberField, SegmentedControl, Slider, Switch, ToggleGroup } from '../../../src';
 import './search-filters.css';
 
 type Home = { id: number; title: string; type: 'home' | 'room'; price: number; bedrooms: number; beds: number; bathrooms: number; amenities: string[]; instant: boolean };
@@ -24,7 +24,7 @@ const apply = (f: Filters) => homes.filter((h) =>
 /** One removable chip per active filter, so nothing narrows results invisibly. */
 const chips = (f: Filters): { label: string; without: Filters }[] => [
   ...(f.type !== 'any' ? [{ label: f.type === 'home' ? 'Entire home' : 'Room', without: { ...f, type: 'any' } }] : []),
-  ...(f.price[0] !== MIN || f.price[1] !== MAX ? [{ label: `€${f.price[0]} to €${f.price[1]}`, without: { ...f, price: none.price } }] : []),
+  ...(f.price[0] !== MIN || f.price[1] !== MAX ? [{ label: `€${f.price[0]}–€${f.price[1]}`, without: { ...f, price: none.price } }] : []),
   ...(['bedrooms', 'beds', 'bathrooms'] as const).filter((k) => f[k]).map((k) => ({ label: `${f[k]}+ ${k}`, without: { ...f, [k]: 0 } })),
   ...f.amenities.map((a) => ({ label: a, without: { ...f, amenities: f.amenities.filter((x) => x !== a) } })),
   ...(f.instant ? [{ label: 'Instant Book', without: { ...f, instant: false } }] : []),
@@ -44,35 +44,29 @@ export default function SearchFilters() {
   const count = apply(draft).length;
   const active = chips(applied);
   const show = () => { setDraft(applied); setOpen(true); };
-  const toggle = (a: string) => setDraft({ ...draft, amenities: draft.amenities.includes(a) ? draft.amenities.filter((x) => x !== a) : [...draft.amenities, a] });
 
-  const stepper = (key: 'bedrooms' | 'beds' | 'bathrooms', label: string) => (
-    <div className="sf-stepper">
-      <span>{label}</span>
-      <button type="button" className="ds-focusable" aria-label={`Fewer ${key}`} disabled={!draft[key]} onClick={() => setDraft({ ...draft, [key]: draft[key] - 1 })}>−</button>
-      <output aria-live="polite">{draft[key] ? `${draft[key]}+` : 'Any'}</output>
-      <button type="button" className="ds-focusable" aria-label={`More ${key}`} disabled={draft[key] === 8} onClick={() => setDraft({ ...draft, [key]: draft[key] + 1 })}>+</button>
-    </div>
+  const counter = (key: 'bedrooms' | 'beds' | 'bathrooms', label: string) => (
+    <NumberField layout="row" label={label} min={0} max={8} value={draft[key]} formatValue={(n) => (n ? `${n}+` : 'Any')} onValueChange={(v) => setDraft({ ...draft, [key]: v ?? 0 })} />
   );
 
   return (
     <div className="sf">
       <header className="sf-header">
-        <div><h1>Homes in Lisbon</h1><p className="sf-muted">12 to 17 May · 2 guests</p></div>
+        <div><h1>Stays in Lisbon</h1><p className="sf-muted">12–17 May · 2 guests</p></div>
         <Button variant="secondary" size="sm" onClick={show} aria-label={`Filters, ${active.length} applied`}>Filters{active.length > 0 && <span className="sf-count">{active.length}</span>}</Button>
       </header>
       {active.length > 0 && (
         <div className="sf-applied">
-          {active.map((c) => <button key={c.label} type="button" className="sf-chip ds-focusable" aria-label={`Remove filter: ${c.label}`} onClick={() => setApplied(c.without)}>{c.label} <span aria-hidden="true">×</span></button>)}
+          {active.map((c) => <Button key={c.label} variant="secondary" size="sm" round aria-label={`Remove filter: ${c.label}`} iconEnd={<CloseIcon />} onClick={() => setApplied(c.without)}>{c.label}</Button>)}
         </div>
       )}
       <main className="sf-results" tabIndex={0}>
-        <p aria-live="polite"><strong>{results.length} homes</strong></p>
+        <p aria-live="polite"><strong>{results.length} {results.length === 1 ? 'stay' : 'stays'}</strong></p>
         {results.length ? (
           <ul>
             {results.map((h) => <li key={h.id}><span className="sf-thumb" aria-hidden="true" /><div><strong>{h.title}</strong><span className="sf-muted">{h.bedrooms} {h.bedrooms === 1 ? 'bedroom' : 'bedrooms'} · {h.beds} {h.beds === 1 ? 'bed' : 'beds'}</span><span>€{h.price} a night</span></div></li>)}
           </ul>
-        ) : <EmptyState title="No homes match" description="Remove a filter above, or start again." actions={<Button variant="secondary" onClick={() => setApplied(none)}>Clear all filters</Button>} />}
+        ) : <EmptyState title="No stays match" description="Remove a filter above, or start again." actions={<Button variant="secondary" onClick={() => setApplied(none)}>Clear all filters</Button>} />}
       </main>
 
       <Drawer
@@ -83,7 +77,7 @@ export default function SearchFilters() {
         footer={
           <div className="sf-foot">
             <Button variant="ghost" onClick={() => setDraft(none)} disabled={!chips(draft).length}>Clear all</Button>
-            <Button disabled={!count} onClick={() => { setApplied(draft); setOpen(false); }}>{count ? `Show ${count} ${count === 1 ? 'home' : 'homes'}` : 'No exact matches'}</Button>
+            <Button disabled={!count} onClick={() => { setApplied(draft); setOpen(false); }}>{count ? `Show ${count} ${count === 1 ? 'stay' : 'stays'}` : 'No matching stays'}</Button>
           </div>
         }
       >
@@ -101,13 +95,11 @@ export default function SearchFilters() {
           </section>
           <section aria-labelledby="sf-rooms">
             <h3 id="sf-rooms">Rooms and beds</h3>
-            {stepper('bedrooms', 'Bedrooms')}{stepper('beds', 'Beds')}{stepper('bathrooms', 'Bathrooms')}
+            {counter('bedrooms', 'Bedrooms')}{counter('beds', 'Beds')}{counter('bathrooms', 'Bathrooms')}
           </section>
           <section aria-labelledby="sf-amenities">
             <h3 id="sf-amenities">Amenities</h3>
-            <div className="sf-options">
-              {(more ? amenityList : amenityList.slice(0, 5)).map((a) => <button key={a} type="button" className="sf-option ds-focusable" aria-pressed={draft.amenities.includes(a)} onClick={() => toggle(a)}>{a}</button>)}
-            </div>
+            <ToggleGroup variant="chips" multiple aria-label="Amenities" value={draft.amenities} onValueChange={(amenities) => setDraft({ ...draft, amenities })} options={(more ? amenityList : amenityList.slice(0, 5)).map((a) => ({ value: a, label: a }))} />
             <Button variant="ghost" size="sm" aria-expanded={more} onClick={() => setMore(!more)}>{more ? 'Show less' : `Show ${amenityList.length - 5} more`}</Button>
           </section>
           <section aria-labelledby="sf-booking">

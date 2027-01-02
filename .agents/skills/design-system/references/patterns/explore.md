@@ -30,7 +30,8 @@ People arrive with anything from an exact town to no idea at all. Both need a fa
 | Moment | What happens |
 | --- | --- |
 | Typing | Suggestions narrow as you type |
-| Changing category | Skeletons keep the layout still while loading |
+| Typing part of a name | Matches the start of a town name, not the whole address |
+| Changing category | Results change at once; skeletons show only on first load |
 | No matches | Says so and offers to clear |
 | Nothing saved | Explains the heart and links back to browsing |
 
@@ -56,6 +57,7 @@ Airbnb's home and search entry, from the live-site study done for the search pat
 
 - `stays` and `categories`: your data
 - The loading timer: your request state
+- `onOpenStay` and `onOpenTrips`: your navigation
 - The `href` on each card: your routes
 
 ## Code
