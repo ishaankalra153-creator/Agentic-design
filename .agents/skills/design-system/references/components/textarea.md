@@ -15,6 +15,12 @@ Several lines of text, with the same label, help and error model as Input.
 
 ## Examples
 
+### Reply composer
+
+A toolbar inside the field, with the send action at the end, and `autoResize`.
+
+<!-- example: textarea/composer -->
+
 ### A trip review with a limit
 
 The count appears only when length matters.
@@ -90,6 +96,8 @@ Field.Root
 | Textarea | `error` | `ReactNode` | Marks invalid |
 | Textarea | `...props` | `textarea` props | `rows` defaults to 4 |
 | Textarea | `showCount` | `boolean` (`false`) | Character count, against `maxLength` when set |
+| Textarea | `toolbar` | `ReactNode` | Controls inside the field; the last child sits at the end |
+| Textarea | `autoResize` | `boolean` (`false`) | Grows with the text where supported |
 
 ## Keyboard
 

@@ -16,6 +16,12 @@ A small static label for status or category.
 
 ## Examples
 
+### Applied filters
+
+`onRemove` turns a badge into a filter the person can take away.
+
+<!-- example: badge/filters -->
+
 ### Issue statuses and labels
 
 Status is subtle with a dot, labels are outlined, and only the release blocker is solid. Emphasis follows urgency.
@@ -115,6 +121,7 @@ span
 | Badge | `size` | `'inline' \| 'sm' \| 'md'` (`'md'`) | `inline` sits in a sentence |
 | Badge | `icon` | `ReactNode` | `null` removes the status icon |
 | Badge | `loading` | `boolean` | Spinner in the icon slot |
+| Badge | `onRemove` | `() => void` | Adds a remove button |
 
 ## Keyboard
 

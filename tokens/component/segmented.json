@@ -28,9 +28,6 @@
         "$value": "{color.bg.muted.rest}"
       }
     },
-    "shadow": {
-      "$value": "{shadow.well}"
-    },
     "item": {
       "fg": {
         "rest": {

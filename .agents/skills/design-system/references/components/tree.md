@@ -16,6 +16,12 @@ Folders and pages that open in place, with keyboard navigation and optional chec
 
 ## Examples
 
+### Workspace navigation
+
+`size="sm"` with custom icons and counts.
+
+<!-- example: tree/nav -->
+
 ### Files with a current item
 
 The open file is tinted. Counts sit at the far end.
@@ -59,6 +65,8 @@ ul[role=tree]
 | Tree | `checked` | `string[]` | Leaf ids |
 | Tree | `defaultChecked` | `string[]` |  |
 | Tree | `onCheckedChange` | `(ids) => void` | Leaf ids |
+| Tree | `size` | `'sm' \| 'md'` (`'md'`) |  |
+| Tree | `hideChevrons` | `boolean` (`false`) | The folder icon shows what is open |
 | Tree | `className` | `string` |  |
 
 ## Keyboard

@@ -6,10 +6,10 @@
   font-weight: var(--ds-typography-label-font-weight);
   background: var(--ds-badge-neutral-bg-rest); color: var(--ds-badge-neutral-fg-rest);
 }
-.ds-badge[data-variant="primary"] { background: var(--ds-badge-primary-bg-rest); color: var(--ds-badge-primary-fg-rest); }
-.ds-badge[data-variant="success"] { background: var(--ds-badge-success-bg-rest); color: var(--ds-badge-success-fg-rest); }
-.ds-badge[data-variant="warning"] { background: var(--ds-badge-warning-bg-rest); color: var(--ds-badge-warning-fg-rest); }
-.ds-badge[data-variant="destructive"] { background: var(--ds-badge-destructive-bg-rest); color: var(--ds-badge-destructive-fg-rest); }
+.ds-badge[data-variant="primary"] { --badge-tone: var(--ds-badge-solid-primary-bg-rest); color: var(--ds-badge-primary-fg-rest); background: color-mix(in oklab, var(--badge-tone) 11%, transparent); }
+.ds-badge[data-variant="success"] { --badge-tone: var(--ds-badge-solid-success-bg-rest); color: var(--ds-badge-success-fg-rest); background: color-mix(in oklab, var(--badge-tone) 11%, transparent); }
+.ds-badge[data-variant="warning"] { --badge-tone: var(--ds-badge-solid-warning-bg-rest); color: var(--ds-badge-warning-fg-rest); background: color-mix(in oklab, var(--badge-tone) 11%, transparent); }
+.ds-badge[data-variant="destructive"] { --badge-tone: var(--ds-badge-solid-destructive-bg-rest); color: var(--ds-badge-destructive-fg-rest); background: color-mix(in oklab, var(--badge-tone) 11%, transparent); }
 .ds-badge-dot { width: var(--ds-space-gap-xs); height: var(--ds-space-gap-xs); border-radius: var(--ds-radius-pill); background: currentColor; }
 .ds-badge[data-size="sm"] { height: var(--ds-badge-height-sm); padding-inline: var(--ds-space-inset-xs); }
 .ds-badge-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
@@ -22,12 +22,12 @@
 .ds-badge[data-appearance="solid"][data-variant="success"] { background: var(--ds-badge-solid-success-bg-rest); color: var(--ds-badge-solid-success-fg-rest); }
 .ds-badge[data-appearance="solid"][data-variant="warning"] { background: var(--ds-badge-solid-warning-bg-rest); color: var(--ds-badge-solid-warning-fg-rest); }
 .ds-badge[data-appearance="solid"][data-variant="destructive"] { background: var(--ds-badge-solid-destructive-bg-rest); color: var(--ds-badge-solid-destructive-fg-rest); }
-.ds-badge[data-variant="info"] { background: var(--ds-badge-info-bg-rest); color: var(--ds-badge-info-fg-rest); }
-.ds-badge[data-variant="violet"] { background: var(--ds-badge-violet-bg-rest); color: var(--ds-badge-violet-fg-rest); }
-.ds-badge[data-variant="sky"] { background: var(--ds-badge-sky-bg-rest); color: var(--ds-badge-sky-fg-rest); }
-.ds-badge[data-variant="teal"] { background: var(--ds-badge-teal-bg-rest); color: var(--ds-badge-teal-fg-rest); }
-.ds-badge[data-variant="plum"] { background: var(--ds-badge-plum-bg-rest); color: var(--ds-badge-plum-fg-rest); }
-.ds-badge[data-variant="crimson"] { background: var(--ds-badge-crimson-bg-rest); color: var(--ds-badge-crimson-fg-rest); }
+.ds-badge[data-variant="info"] { --badge-tone: var(--ds-badge-info-fg-rest); color: var(--ds-badge-info-fg-rest); background: color-mix(in oklab, var(--badge-tone) 11%, transparent); }
+.ds-badge[data-variant="violet"] { --badge-tone: var(--ds-badge-violet-fg-rest); color: var(--ds-badge-violet-fg-rest); background: color-mix(in oklab, var(--badge-tone) 11%, transparent); }
+.ds-badge[data-variant="sky"] { --badge-tone: var(--ds-badge-sky-fg-rest); color: var(--ds-badge-sky-fg-rest); background: color-mix(in oklab, var(--badge-tone) 11%, transparent); }
+.ds-badge[data-variant="teal"] { --badge-tone: var(--ds-badge-teal-fg-rest); color: var(--ds-badge-teal-fg-rest); background: color-mix(in oklab, var(--badge-tone) 11%, transparent); }
+.ds-badge[data-variant="plum"] { --badge-tone: var(--ds-badge-plum-fg-rest); color: var(--ds-badge-plum-fg-rest); background: color-mix(in oklab, var(--badge-tone) 11%, transparent); }
+.ds-badge[data-variant="crimson"] { --badge-tone: var(--ds-badge-crimson-fg-rest); color: var(--ds-badge-crimson-fg-rest); background: color-mix(in oklab, var(--badge-tone) 11%, transparent); }
 /* Surface and outline keep the ink neutral and leave the tone to the icon. */
 .ds-badge[data-appearance="surface"] { background: var(--ds-color-bg-surface-rest); box-shadow: var(--ds-shadow-control); }
 .ds-badge[data-appearance="surface"] .ds-badge-label, .ds-badge[data-appearance="outline"] .ds-badge-label { color: var(--ds-color-fg-neutral-rest); }
@@ -37,3 +37,13 @@
 .ds-badge[data-icon-only][data-size="sm"] { width: var(--ds-badge-height-sm); }
 .ds-badge[data-size="sm"] .ds-badge-icon svg { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); }
 .ds-badge-icon svg { width: 0.875rem; height: 0.875rem; }
+/* The status mark: a 12px tile in the tone, with the glyph cut out in the surface colour. */
+.ds-badge-status { display: inline-flex; align-items: center; justify-content: center; width: var(--ds-size-badge-mark); height: var(--ds-size-badge-mark); border-radius: var(--ds-radius-mark); background: var(--badge-tone); color: var(--ds-color-bg-surface-rest); }
+.ds-badge .ds-badge-status svg { width: 100%; height: 100%; }
+.ds-badge-icon { align-items: center; }
+.ds-badge:has(.ds-badge-icon, .ds-badge-dot) { padding-inline-start: var(--ds-space-inset-xs); }
+.ds-badge[data-appearance="solid"] .ds-badge-status { background: currentColor; color: var(--badge-tone, var(--ds-badge-neutral-bg-rest)); }
+.ds-badge-remove { display: inline-flex; flex: none; align-items: center; justify-content: center; width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); margin-inline-end: calc(-1 * var(--ds-border-width-focus)); padding: 0; border: 0; border-radius: var(--ds-radius-mark); background: none; color: inherit; opacity: var(--ds-opacity-disabled); cursor: pointer; }
+.ds-badge .ds-badge-remove svg { width: var(--ds-size-badge-mark); height: var(--ds-size-badge-mark); }
+@media (hover: hover) { .ds-badge-remove:hover { opacity: var(--ds-opacity-visible); background: color-mix(in oklab, currentColor 14%, transparent); } }
+.ds-badge-remove:focus-visible { opacity: var(--ds-opacity-visible); }

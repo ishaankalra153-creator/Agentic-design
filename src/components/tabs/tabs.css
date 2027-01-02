@@ -33,7 +33,7 @@
 
 .ds-tabs[data-variant="segmented"] .ds-tabs-list {
   display: inline-flex; max-width: 100%; gap: 0; padding: var(--ds-tabs-segmented-padding);
-  border-radius: var(--ds-tabs-segmented-radius); background: var(--ds-tabs-segmented-bg-rest); box-shadow: var(--ds-tabs-segmented-shadow);
+  border-radius: var(--ds-tabs-segmented-radius); background: var(--ds-tabs-segmented-bg-rest);
 }
 .ds-tabs[data-variant="segmented"] .ds-tab { height: var(--ds-size-control-sm); margin-block: 0; padding-inline: var(--ds-space-inset-md); border-radius: var(--ds-tabs-segmented-indicator-radius); }
 .ds-tabs[data-variant="segmented"] .ds-tabs-indicator {

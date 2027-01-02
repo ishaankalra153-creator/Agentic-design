@@ -324,6 +324,7 @@
   --ds-size-mobile-tab-android: var(--ds-ref-size-80);
   --ds-size-mobile-fab: var(--ds-ref-size-56);
   --ds-size-mobile-fab-lg: var(--ds-ref-size-80);
+  --ds-size-badge-mark: var(--ds-ref-size-12);
   --ds-radius-control: var(--ds-ref-radius-lg);
   --ds-radius-surface: var(--ds-ref-radius-xl);
   --ds-radius-overlay: var(--ds-ref-radius-2xl);
@@ -333,6 +334,7 @@
   --ds-radius-thumb: var(--ds-ref-radius-sm);
   --ds-radius-container: var(--ds-ref-radius-xl);
   --ds-radius-media: var(--ds-ref-radius-2xl);
+  --ds-radius-mark: var(--ds-ref-radius-xs);
   --ds-border-width-default: var(--ds-ref-border-width-1);
   --ds-border-width-focus: var(--ds-ref-border-width-2);
   --ds-layer-base: var(--ds-ref-z-0);
@@ -643,7 +645,7 @@
   --ds-badge-radius: var(--ds-radius-indicator);
   --ds-badge-padding-x: var(--ds-ref-space-1-5);
   --ds-badge-height-sm: var(--ds-ref-size-20);
-  --ds-badge-height-md: var(--ds-ref-size-24);
+  --ds-badge-height-md: var(--ds-ref-size-22);
   --ds-badge-gap: var(--ds-space-gap-xs);
   --ds-badge-neutral-bg-rest: var(--ds-color-bg-muted-rest);
   --ds-badge-neutral-fg-rest: var(--ds-color-fg-neutral-muted);
@@ -744,7 +746,7 @@
   --ds-chart-series-5-bg-rest: var(--ds-color-bg-warning-strong);
   --ds-checkbox-width: var(--ds-size-toggle-box);
   --ds-checkbox-height: var(--ds-size-toggle-box);
-  --ds-checkbox-radius: var(--ds-radius-indicator);
+  --ds-checkbox-radius: var(--ds-ref-radius-sm);
   --ds-checkbox-border-width: var(--ds-border-width-default);
   --ds-checkbox-gap: var(--ds-space-gap-sm);
   --ds-checkbox-bg-rest: var(--ds-color-bg-surface-rest);
@@ -967,7 +969,6 @@
   --ds-segmented-height-sm: var(--ds-size-control-sm);
   --ds-segmented-height-md: var(--ds-size-control-md);
   --ds-segmented-bg-rest: var(--ds-color-bg-muted-rest);
-  --ds-segmented-shadow: var(--ds-ref-shadow-well);
   --ds-segmented-item-fg-rest: var(--ds-color-fg-neutral-muted);
   --ds-segmented-item-fg-checked: var(--ds-color-fg-neutral-rest);
   --ds-segmented-item-fg-disabled: var(--ds-color-fg-neutral-disabled);
@@ -1088,7 +1089,6 @@
   --ds-tabs-segmented-bg-rest: var(--ds-color-bg-muted-rest);
   --ds-tabs-segmented-radius: var(--ds-radius-control);
   --ds-tabs-segmented-padding: var(--ds-border-width-focus);
-  --ds-tabs-segmented-shadow: var(--ds-ref-shadow-well);
   --ds-tabs-segmented-indicator-bg-rest: var(--ds-color-bg-secondary-rest);
   --ds-tabs-segmented-indicator-shadow: var(--ds-ref-shadow-control);
   --ds-tabs-segmented-indicator-radius: var(--ds-radius-indicator);

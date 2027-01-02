@@ -1,6 +1,6 @@
 import { Autocomplete } from '@base-ui/react/autocomplete';
 import { Dialog } from '@base-ui/react/dialog';
-import type { ReactElement, ReactNode } from 'react';
+import { useState, type ReactElement, type ReactNode } from 'react';
 import { Kbd } from '../kbd';
 import { Spinner } from '../spinner';
 import { SearchIcon } from '../../utils/icons';
@@ -61,12 +61,23 @@ export function Command({ title, groups, trigger, open, onOpenChange, placeholde
 }
 
 function Body({ groups, placeholder, loading, empty }: { groups: CommandGroup[]; placeholder: string; loading?: boolean; empty: ReactNode }) {
-  const items = groups.map((group) => ({ value: group.label, items: group.items }));
+  const [query, setQuery] = useState('');
+  // Best match first: a name that starts with the search, then one that holds it, then the rest.
+  const needle = query.trim().toLowerCase();
+  const score = (item: CommandItem) => {
+    const label = item.label.toLowerCase();
+    return !needle ? 0 : label.startsWith(needle) ? 0 : label.includes(needle) ? 1 : 2;
+  };
+  const items = groups
+    .map((group) => ({ value: group.label, items: [...group.items].sort((a, b) => score(a) - score(b)) }))
+    .sort((a, b) => Math.min(...a.items.map(score)) - Math.min(...b.items.map(score)));
   const contains = Autocomplete.useFilter({ sensitivity: 'base' });
   return (
     <Autocomplete.Root
       inline
       open
+      value={query}
+      onValueChange={setQuery}
       items={items}
       autoHighlight="always"
       keepHighlight

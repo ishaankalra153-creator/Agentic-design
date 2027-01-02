@@ -1,6 +1,7 @@
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
-import { CheckIcon, ChevronIcon, FileIcon, FolderIcon, MinusIcon } from '../../utils/icons';
+import { CheckIcon, ChevronIcon, FileIcon, FolderIcon, FolderOpenIcon, MinusIcon } from '../../utils/icons';
+import { Spinner } from '../spinner';
 import './tree.css';
 
 export type TreeNode = {
@@ -12,6 +13,8 @@ export type TreeNode = {
   /** Trailing text, such as a count. */
   end?: ReactNode;
   disabled?: boolean;
+  /** Shows a spinner in place of the icon while the children are fetched. */
+  loading?: boolean;
 };
 
 export type TreeProps = {
@@ -31,6 +34,10 @@ export type TreeProps = {
   checked?: string[];
   defaultChecked?: string[];
   onCheckedChange?: (ids: string[]) => void;
+  /** `sm` for dense sidebars and inspectors. */
+  size?: 'sm' | 'md';
+  /** Hides the chevrons, for small trees where the folder icon already shows what is open. */
+  hideChevrons?: boolean;
   className?: string;
 };
 
@@ -44,7 +51,7 @@ function useControlled<T>(value: T | undefined, initial: T, onChange?: (next: T)
   return [current, (next: T) => { setInner(next); onChange?.(next); }] as const;
 }
 
-export function Tree({ label, items, expanded, defaultExpanded = [], onExpandedChange, selected, defaultSelected = null, onSelectedChange, checkable, checked, defaultChecked = [], onCheckedChange, className }: TreeProps) {
+export function Tree({ label, items, expanded, defaultExpanded = [], onExpandedChange, selected, defaultSelected = null, onSelectedChange, checkable, checked, defaultChecked = [], onCheckedChange, size = 'md', hideChevrons, className }: TreeProps) {
   const [open, setOpen] = useControlled(expanded, defaultExpanded, onExpandedChange);
   const [current, setCurrent] = useControlled<string | null>(selected, defaultSelected, onSelectedChange as (next: string | null) => void);
   const [marks, setMarks] = useControlled(checked, defaultChecked, onCheckedChange);
@@ -125,20 +132,20 @@ export function Tree({ label, items, expanded, defaultExpanded = [], onExpandedC
         onFocus={(e) => { if (e.target === e.currentTarget) setFocus(node.id); }}
       >
         <div className="ds-tree-row" style={{ paddingInlineStart: `calc(var(--ds-space-inset-sm) + ${depth} * var(--ds-space-gap-xl))` }} onClick={() => { activate(node); go(node.id); }}>
-          <span className="ds-tree-chevron">{node.children && <ChevronIcon />}</span>
+          {!hideChevrons && <span className="ds-tree-chevron">{node.children && <ChevronIcon />}</span>}
           {checkable && (
             <span className="ds-tree-check" data-state={state === true ? 'on' : state === 'mixed' ? 'mixed' : 'off'} aria-hidden="true" onClick={(e) => { e.stopPropagation(); check(node); go(node.id); }}>
               {state === true ? <CheckIcon /> : state === 'mixed' ? <MinusIcon /> : null}
             </span>
           )}
-          <span className="ds-tree-icon">{node.icon ?? (node.children ? <FolderIcon /> : <FileIcon />)}</span>
+          <span className="ds-tree-icon">{node.loading ? <Spinner label="Loading" /> : node.icon ?? (node.children ? (isOpen ? <FolderOpenIcon /> : <FolderIcon />) : <FileIcon />)}</span>
           <span className="ds-tree-label" id={labelId} title={node.label}>{node.label}</span>
           {node.end != null && <span className="ds-tree-end ds-text-caption" id={`${labelId}-end`}>{node.end}</span>}
         </div>
-        {node.children && isOpen && <ul role="group" className="ds-tree-group" style={{ ['--tree-depth' as string]: depth }}>{render(node.children, node.id, depth + 1)}</ul>}
+        {node.children && isOpen && <ul role="group" className="ds-tree-group" style={{ ['--tree-depth' as string]: depth }} data-flat={hideChevrons || undefined}>{render(node.children, node.id, depth + 1)}</ul>}
       </li>
     );
   });
 
-  return <ul role="tree" aria-label={label} aria-multiselectable={checkable || undefined} className={cx('ds-tree ds-text-body', className)}>{render(items, null, 0)}</ul>;
+  return <ul role="tree" aria-label={label} aria-multiselectable={checkable || undefined} data-size={size} className={cx('ds-tree ds-text-body', className)}>{render(items, null, 0)}</ul>;
 }

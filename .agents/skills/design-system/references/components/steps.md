@@ -16,6 +16,12 @@ An ordered set of steps, with or without progress.
 
 ## Examples
 
+### Checkout progress
+
+Completed steps are buttons, so people can go back and change an answer.
+
+<!-- example: steps/checkout -->
+
 ### Progress through setup
 
 Finished steps show a check and a solid connector; what is ahead stays dashed.
@@ -48,8 +54,9 @@ ol
 | --- | --- | --- | --- |
 | Steps | `items` | `StepItem[]`, required | `{ title, description?, icon? }` |
 | Steps | `current` | `number` | From 0. Omit for instructions |
-| Steps | `variant` | `'timeline' \| 'cards'` (`'timeline'`) |  |
+| Steps | `variant` | `'timeline' \| 'cards' \| 'divided' \| 'bar'` (`'timeline'`) |  |
 | Steps | `orientation` | `'vertical' \| 'horizontal'` (`'vertical'`) |  |
+| Steps | `onStepSelect` | `(index) => void` | Makes completed steps buttons |
 | Steps | `...props` | `ol` props |  |
 
 ## Keyboard
@@ -72,3 +79,5 @@ Classes `ds-steps`, `ds-step`. Attribute: `data-state`.
 ## Rules
 
 - `rule/steps-order`: Use only when order matters.
+
+Each item also takes `status` (`error` or `loading`), `optional`, and `content`, which shows under the current step in a vertical list.
