@@ -9,6 +9,8 @@ Exactly one choice from a short list, with every option visible.
 - Two to five options that need comparing
 - Options that need a line of explanation
 
+A selected radio uses the neutral solid colour, not the primary colour.
+
 ## When not to use
 
 - Many options: use Select

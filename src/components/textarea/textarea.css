@@ -16,6 +16,9 @@
 .ds-textarea[data-disabled] { color: var(--ds-textarea-fg-disabled); cursor: not-allowed; resize: none; }
 @media (pointer: coarse) { .ds-textarea { font-size: var(--ds-typography-body-lg-font-size); } }
 /* Tools sit at the start; the last child, the primary action, is pushed to the end. */
+/* A field with tools is one surface: the tools sit under a hairline, and the drag handle goes. */
+.ds-textarea-box:has(.ds-textarea-toolbar) .ds-textarea { resize: none; }
+.ds-textarea-toolbar { border-top: var(--ds-border-width-default) solid var(--ds-color-border-neutral-subtle); }
 .ds-textarea-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-gap-xs); padding: var(--ds-space-inset-xs); }
 .ds-textarea-toolbar > :last-child { margin-inline-start: auto; }
 .ds-textarea-foot { display: flex; align-items: flex-start; gap: var(--ds-space-gap-md); }

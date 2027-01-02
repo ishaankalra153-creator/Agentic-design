@@ -131,7 +131,7 @@ Classes `ds-toast-viewport`, `ds-toast`, `ds-toast-title`, `ds-toast-description
 
 - `useToast` works only inside `ToastProvider`.
 - At most three show; older ones are hidden.
-- Fixed at the bottom end. Below 640px it moves to the top, clear of sheets and bottom actions.
+- Fixed at the bottom end. Below 640px it becomes a centred, content-sized capsule under the status bar, clear of sheets and bottom actions. Swipe up to dismiss; the close button is hidden visually (still there for screen readers and keyboards) unless `timeout` is `0`.
 - Pressing the action runs it and closes the toast.
 
 ## Rules

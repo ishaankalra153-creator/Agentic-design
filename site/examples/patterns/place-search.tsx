@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, DateRangePicker, Drawer, EmptyState, HeartIcon, Input, NumberField, SearchIcon, SuitcaseIcon, TabBar, UserIcon, useToast, StarIcon } from '../../../src';
+import { Button, DateRangePicker, Drawer, EmptyState, HeartIcon, SearchBar, NumberField, SearchIcon, SuitcaseIcon, TabBar, UserIcon, useToast, StarIcon } from '../../../src';
 import './place-search.css';
 
 export type Place = { id: string; title: string; city: string; kind: string; rating: number; reviews: number; total: number; sleeps: number; badge?: string; tone: number };
@@ -120,7 +120,7 @@ export default function PlaceSearch({ places = sample }: { places?: Place[] }) {
         <div className="ps-steps">
           {section('where', 'Where', draft.where || 'Anywhere', (
             <>
-              <Input label="City" type="search" enterKeyHint="next" autoComplete="off" placeholder="Search destinations" value={draft.where} onValueChange={(where) => setDraft({ ...draft, where })} />
+              <SearchBar label="City" placeholder="Search destinations" value={draft.where} onValueChange={(where) => setDraft({ ...draft, where })} />
               <ul className="ps-suggest">
                 {destinations.map((d) => (
                   <li key={d.name}><button type="button" className="ds-focusable" onClick={() => { setDraft({ ...draft, where: d.name }); setStep('when'); }}><strong>{d.name}</strong><span className="ps-muted">{d.hint}</span></button></li>

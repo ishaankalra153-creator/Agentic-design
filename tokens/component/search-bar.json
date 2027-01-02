@@ -5,15 +5,12 @@
         "parts": [
           "field"
         ],
-        "variants": [
-          "ios",
-          "android"
-        ]
+        "variants": []
       }
     },
     "bg": {
       "rest": {
-        "$value": "{color.bg.muted.rest}"
+        "$value": "{color.bg.surface.rest}"
       }
     },
     "fg": {
@@ -22,16 +19,33 @@
       }
     },
     "radius": {
-      "$value": "{radius.pill}"
+      "$value": "{radius.control}"
     },
-    "ios": {
-      "height": {
+    "height": {
+      "md": {
         "$value": "{size.control.md}"
+      },
+      "lg": {
+        "$value": "{size.control.lg}"
       }
     },
-    "android": {
-      "height": {
-        "$value": "{size.mobile.fab}"
+    "padding-x": {
+      "$value": "{space.inset.sm}"
+    },
+    "border": {
+      "rest": {
+        "$value": "{color.border.neutral.rest}"
+      },
+      "hover": {
+        "$value": "{color.border.neutral.strong}"
+      },
+      "focus": {
+        "$value": "{color.border.primary.rest}"
+      }
+    },
+    "shadow": {
+      "focus": {
+        "$value": "{shadow.focus}"
       }
     }
   }

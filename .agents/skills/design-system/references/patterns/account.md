@@ -2,7 +2,7 @@
 
 A profile tab with account settings: personal details edited one at a time, notification switches and logging out.
 
-<!-- screen: account phone -->
+<!-- screen: account both -->
 
 ## The problem
 
@@ -16,7 +16,9 @@ Airbnb's profile and personal information screens, from general product knowledg
 
 | Part | What it does |
 | --- | --- |
-| Profile card | Who is signed in |
+| Identity | Who is signed in, with trips, reviews and year joined |
+| Next trip | The thing most people came to check |
+| Finish your profile | Appears while a detail is missing and opens that field |
 | Grouped rows | Account settings and support |
 | Personal information | One field per row with Add or Edit |
 | Notifications | Switches that apply at once |
@@ -37,7 +39,7 @@ Airbnb's profile and personal information screens, from general product knowledg
 
 ## Responsive behaviour
 
-Fills the height of the screen and stays centred at 30rem on wider ones.
+On wide screens, identity and section navigation sit in a side column beside the chosen section. On a phone it is one column with a large title, grouped rows and a floating tab bar.
 
 ## Accessibility
 

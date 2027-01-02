@@ -1,12 +1,13 @@
 # Search Bar
 
-A search field sized and behaved for a phone.
+The one search field in the system, on desktop and phone. Command draws the same field inside its palette.
 
 <!-- playground: search-bar -->
 
 ## When to use
 
 - Filtering or searching the current screen
+- Opening a command palette, with `SearchTrigger`
 
 ## When not to use
 
@@ -25,8 +26,9 @@ Results update as people type; Cancel restores the screen.
 
 | Option | Use it when |
 | --- | --- |
-| Search Bar | Phone screens |
-| Input with a search icon | Desktop toolbars |
+| `size="md"` | Toolbars, lists and sheets |
+| `size="lg"` | Search is the main thing on the screen |
+| `SearchTrigger` | Typing happens somewhere else, such as a palette |
 
 ## Writing the content
 
@@ -43,7 +45,7 @@ Results update as people type; Cancel restores the screen.
 
 | Aspect | iOS | Android |
 | --- | --- | --- |
-| Shape | Rounded rectangle, 32px | Pill, 56dp |
+| Field | The same on both | The same on both |
 | Leaving | Cancel beside the field | Back arrow inside it |
 
 ## Guidelines
@@ -68,8 +70,8 @@ Fills its container. Input text is 16px so iOS does not zoom.
 ## Import
 
 ```tsx
-import { SearchBar } from '../src';
-import type { SearchBarProps } from '../src';
+import { SearchBar, SearchTrigger } from '../src';
+import type { SearchBarProps, SearchTriggerProps } from '../src';
 ```
 
 ## Anatomy
@@ -90,8 +92,11 @@ form[role=search]
 | SearchBar | `onValueChange` | `(value) => void` |  |
 | SearchBar | `onSearch` | `(value) => void` |  |
 | SearchBar | `onCancel` | `() => void` |  |
+| SearchBar | `size` | `'md' \| 'lg'` (`'md'`) |  |
 | SearchBar | `platform` | `'ios' \| 'android'` (from `PlatformProvider`, else `'ios'`) |  |
 | SearchBar | `className` | `string` |  |
+| SearchTrigger | `children` | `ReactNode` **required** | What is searched |
+| SearchTrigger | `shortcut` | `string[]` | Shown as keys |
 
 ## Keyboard
 

@@ -1,10 +1,10 @@
 import { useEffect, useState, useMemo } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
-import { Button, Tooltip, Command } from '../src';
+import { Button, Tooltip, Command, SearchTrigger } from '../src';
 import { ChevronIcon } from '../src/utils/icons';
 import { Blueprint, cardArt } from './art';
 import { useCopy } from './Code';
-import { ArrowIcon, CodeIcon, CopyIcon, FileIcon, Logo, MenuIcon, MoonIcon, SearchIcon, SunIcon } from './icons';
+import { ArrowIcon, CodeIcon, CopyIcon, FileIcon, Logo, MenuIcon, MoonIcon, SunIcon } from './icons';
 import { Markdown } from './Markdown';
 import { PatternGallery } from './Patterns';
 import { previews } from './Previews';
@@ -168,9 +168,7 @@ function Search({ open, setOpen }: { open: boolean; setOpen: (open: boolean) => 
       onOpenChange={setOpen}
       empty="No pages match your search."
       trigger={
-        <Button variant="secondary" size="sm" className="search-trigger" aria-label="Search docs ⌘K">
-          <SearchIcon /><span>Search docs</span><kbd aria-hidden="true">⌘K</kbd>
-        </Button>
+        <SearchTrigger className="search-trigger" shortcut={['⌘', 'K']} aria-label="Search docs ⌘K">Search docs</SearchTrigger>
       }
     />
   );

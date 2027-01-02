@@ -5,7 +5,6 @@
 .ex-header { position: relative; display: grid; grid-template-columns: 1fr minmax(0, 28rem) 1fr; align-items: center; gap: var(--ds-space-gap-lg); padding: var(--ds-space-inset-sm) var(--ds-space-inset-lg); border-bottom: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); }
 .ex-brand { justify-self: start; border: 0; background: none; color: inherit; font: inherit; font-size: var(--ds-typography-title-font-size); font-weight: var(--ds-typography-heading-md-font-weight); cursor: pointer; }
 .ex-search { position: relative; min-width: 0; }
-.ex-search .ds-search-field { min-height: 3rem; padding-inline: var(--ds-space-inset-lg); border-radius: var(--ds-radius-pill); background: var(--ds-color-bg-surface-rest); box-shadow: var(--ds-shadow-raised); }
 .ex-suggest { position: absolute; top: 100%; left: 0; z-index: var(--ds-layer-sticky); display: flex; flex-direction: column; gap: var(--ds-space-gap-md); width: 100%; max-height: 30rem; overflow-y: auto; padding: var(--ds-space-inset-sm); border: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); border-radius: var(--ds-radius-overlay); background: var(--ds-color-bg-surface-rest); box-shadow: var(--ds-shadow-overlay); }
 .ex-group-head { display: flex; justify-content: space-between; align-items: center; }
 .ex-nav { display: flex; justify-self: end; gap: var(--ds-space-gap-xs); }

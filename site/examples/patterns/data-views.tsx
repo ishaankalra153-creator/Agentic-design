@@ -4,7 +4,7 @@
  * Phone: cards, with Filter and Sort as sheets and a live result count.
  */
 import { useState, type FormEvent } from 'react';
-import { Badge, BottomSheet, Button, Card, Checkbox, Dialog, EmptyState, FilterIcon, Input, Pagination, Popover, RadioGroup, SearchBar, SegmentedControl, SortIcon, Table, useCompact, useToast, type TableSort, FilterChip, FilterChipGroup } from '../../../src';
+import { Badge, BottomSheet, Button, Card, Checkbox, Dialog, EmptyState, FilterIcon, Input, Menu, Pagination, Popover, RadioGroup, SearchBar, SortIcon, Table, useCompact, useToast, type TableSort, FilterChip, FilterChipGroup } from '../../../src';
 import './data-views.css';
 
 type Request = { id: string; title: string; customer: string; plan: string; status: string; votes: number; age: number };
@@ -65,6 +65,7 @@ export default function DataViews() {
     setNaming(false);
     toast({ title: 'View saved', variant: 'success' });
   };
+  const applySort = (v: string) => { const [key, direction] = v.split(':') as [string, 'asc' | 'desc']; setSort({ key, direction }); setPage(1); };
   const checks = (value: Filters, set: (f: Filters) => void) => (
     <div className="dv-checks">
       {([['status', 'Status', statuses], ['plan', 'Plan', plans]] as const).map(([key, label, options]) => (
@@ -87,26 +88,35 @@ export default function DataViews() {
     <div className="dv">
       <header className="dv-head"><h1>Requests</h1><p className="dv-muted" aria-live="polite">{found.length} of {rows.length}</p></header>
       <main className="dv-page" tabIndex={0}>
-        <div className="dv-bar">
-        <div className="dv-views">
-          <SegmentedControl size="sm" aria-label="Saved views" value={view?.name ?? ''} options={views.map((v) => ({ value: v.name, label: v.name }))} onValueChange={(name) => change(views.find((x) => x.name === name)!.filters)} />
-          {!view && <Button variant="ghost" size="sm" onClick={() => { setName(''); setNaming(true); }}>Save view</Button>}
-        </div>
+        <nav className="dv-views" aria-label="Saved views">
+          {views.map((v) => (
+            <button key={v.name} type="button" className="dv-view ds-focusable" aria-pressed={view?.name === v.name} onClick={() => change(v.filters)}>
+              {v.name}<span>{apply(v.filters, '').length}</span>
+            </button>
+          ))}
+          {!view && <>
+            <span className="dv-view" data-current="">Unsaved view<span>{apply(filters, '').length}</span></span>
+            <Button variant="ghost" size="sm" onClick={() => { setName(''); setNaming(true); }}>Save view</Button>
+          </>}
+        </nav>
         <div className="dv-tools">
           <SearchBar label="Search requests" placeholder="Search requests" value={query} onValueChange={(v) => { setQuery(v); setPage(1); }} />
           {compact ? <>
-            <Button variant="secondary" size="sm" iconStart={<FilterIcon />} onClick={() => { setDraft(filters); setSheet('filter'); }}>Filter{active.length > 0 && ` (${active.length})`}</Button>
-            <Button variant="secondary" size="sm" iconStart={<SortIcon />} onClick={() => setSheet('sort')}>Sort</Button>
-          </> : (
-            <Popover title="Filter requests" align="end" trigger={<Button variant="secondary" size="sm" iconStart={<FilterIcon />}>Filter{active.length > 0 && ` (${active.length})`}</Button>}>
+            <Button variant="secondary" iconStart={<FilterIcon />} onClick={() => { setDraft(filters); setSheet('filter'); }}>Filter{active.length > 0 && ` (${active.length})`}</Button>
+            <Button variant="secondary" iconStart={<SortIcon />} onClick={() => setSheet('sort')}>Sort</Button>
+          </> : <>
+            <Popover title="Filter requests" align="start" trigger={<Button variant="secondary" iconStart={<FilterIcon />}>Filter{active.length > 0 && <span className="dv-count">{active.length}</span>}</Button>}>
               {checks(filters, change)}
               <div className="dv-filter-foot">
                 <span className="dv-muted">{found.length} {found.length === 1 ? 'request' : 'requests'}</span>
                 <Button variant="ghost" size="sm" disabled={!active.length} onClick={() => change(none)}>Clear all</Button>
               </div>
             </Popover>
-          )}
-        </div>
+            <Menu
+              trigger={<Button variant="secondary" iconStart={<SortIcon />}>{sorts.find((o) => o.value === `${sort.key}:${sort.direction}`)?.label ?? 'Sort'}</Button>}
+              groups={[sorts.map((o) => ({ label: o.label, checked: o.value === `${sort.key}:${sort.direction}`, onSelect: () => applySort(o.value) }))]}
+            />
+          </>}
         </div>
         {active.length > 0 && (
           <div className="dv-chips">
@@ -153,7 +163,7 @@ export default function DataViews() {
         </div>
       </BottomSheet>
       <BottomSheet title="Sort by" open={sheet === 'sort'} onOpenChange={(o) => !o && setSheet(null)}>
-        <RadioGroup label="Order" value={`${sort.key}:${sort.direction}`} options={sorts} onValueChange={(v) => { const [key, direction] = v.split(':') as [string, 'asc' | 'desc']; setSort({ key, direction }); setPage(1); setSheet(null); }} />
+        <RadioGroup label="Order" value={`${sort.key}:${sort.direction}`} options={sorts} onValueChange={(v) => { applySort(v); setSheet(null); }} />
       </BottomSheet>
       <Dialog size="sm" open={naming} onOpenChange={setNaming} title="Save this view" description={active.join(', ')}>
         <form className="dv-sheet" onSubmit={saveView}>

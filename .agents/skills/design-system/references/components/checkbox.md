@@ -10,6 +10,8 @@ Includes or excludes an option. The value applies when the form is submitted.
 - A single yes or no inside a form, such as accepting terms
 - A parent that selects a group, using `indeterminate`
 
+A checked box is filled with the neutral solid colour, not the primary colour, so selected lists stay quiet.
+
 ## When not to use
 
 - A setting that applies at once: use Switch

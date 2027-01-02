@@ -53,7 +53,7 @@ export function useToast() {
 function ToastList() {
   const { toasts } = BaseToast.useToastManager();
   return toasts.map((toast) => (
-    <BaseToast.Root key={toast.id} toast={toast} className="ds-toast ds-text-body" swipeDirection={['right', 'down', 'up']}>
+    <BaseToast.Root key={toast.id} toast={toast} data-sticky={toast.timeout === 0 || undefined} className="ds-toast ds-text-body" swipeDirection={['right', 'down', 'up']}>
       {toast.type === 'loading' && <span className="ds-toast-spinner" aria-hidden="true" />}
       {toast.type === 'info' && <InfoFilledIcon className="ds-toast-icon" />}
       {toast.type === 'success' && <SuccessFilledIcon className="ds-toast-icon" />}

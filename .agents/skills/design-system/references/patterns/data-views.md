@@ -13,6 +13,7 @@ Teams ask the same questions of the same data every week.
 | Choice | Why |
 | --- | --- |
 | Views are just saved filters | One idea to learn, and the active view is detected |
+| Views as tabs, tools on one row below | A view is a place; search, filter and sort act inside it |
 | Options show a count | An empty result is visible before it is chosen |
 | Active filters are visible chips | Nothing hides rows without saying so |
 | Count updates everywhere | In the header and on the phone filter button |
@@ -24,7 +25,8 @@ Teams ask the same questions of the same data every week.
 | --- | --- | --- |
 | Results | Table with sortable headers | Cards |
 | Filter | Popover that applies at once | Sheet with a draft and a result count |
-| Sort | Column headers | Sheet of named orders |
+| Sort | Column headers, or a menu of named orders | Sheet of named orders |
+| Saved views | Tabs with counts | Tabs with counts |
 
 ## Behaviour and states
 
