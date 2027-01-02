@@ -10,7 +10,7 @@
 .ps-list { display: flex; flex-direction: column; gap: var(--ds-space-gap-xl); margin: 0; padding: 0; list-style: none; }
 .ps-card { display: flex; flex-direction: column; gap: var(--ds-space-gap-xs); }
 .ps-photos { position: relative; margin-bottom: var(--ds-space-gap-sm); }
-.ps-strip { display: flex; overflow-x: auto; border-radius: var(--ds-radius-surface); scroll-snap-type: x mandatory; scrollbar-width: none; }
+.ps-strip { display: flex; overflow-x: auto; border-radius: var(--ds-radius-media); scroll-snap-type: x mandatory; scrollbar-width: none; }
 .ps-photo { flex: 0 0 100%; aspect-ratio: 4 / 3; scroll-snap-align: start; background: linear-gradient(160deg, color-mix(in oklab, var(--ps-from) 25%, var(--ds-color-bg-surface-rest)), color-mix(in oklab, var(--ps-to) 55%, var(--ds-color-bg-surface-rest))); }
 .ps-photo[data-tone="0"] { --ps-from: var(--ds-color-bg-info-rest); --ps-to: var(--ds-color-bg-primary-rest); }
 .ps-photo[data-tone="1"] { --ps-from: var(--ds-color-bg-success-rest); --ps-to: var(--ds-color-bg-info-rest); }

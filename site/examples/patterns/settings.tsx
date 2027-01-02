@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { AlertDialog, Avatar, Badge, Button, Dialog, DialogClose, Input, Select, Switch, useToast } from '../../../src';
+import { AlertDialog, Avatar, Badge, Button, Dialog, DialogClose, Input, Select, Switch, useToast, ArrowBackIcon, BackIcon } from '../../../src';
 import './settings.css';
 
 const pages = [
@@ -71,7 +71,7 @@ export default function Settings() {
   return (
     <div className="st" data-menu={menuOpen || undefined} data-pointer={prefs.pointer || undefined}>
       <nav className="st-nav" aria-label="Settings">
-        <a className="st-back-app ds-focusable" href="#app">← Back to app</a>
+        <a className="st-back-app ds-focusable" href="#app"><ArrowBackIcon />Back to app</a>
         <p className="st-nav-title">Account</p>
         <ul>
           {pages.map((p) => (
@@ -81,7 +81,7 @@ export default function Settings() {
       </nav>
       <main className="st-main">
         <div className="st-page">
-          <Button variant="ghost" size="sm" className="st-back" onClick={() => request('list')}>← Settings</Button>
+          <Button variant="ghost" size="sm" className="st-back" iconStart={<BackIcon />} onClick={() => request('list')}>Settings</Button>
           <header>
             <h1 ref={heading} tabIndex={-1}>{current.label}</h1>
             <p className="st-muted">{current.intro}</p>

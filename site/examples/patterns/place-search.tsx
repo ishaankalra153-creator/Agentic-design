@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, DateRangePicker, Drawer, EmptyState, HeartIcon, Input, NumberField, SearchIcon, SuitcaseIcon, TabBar, UserIcon, useToast } from '../../../src';
+import { Button, DateRangePicker, Drawer, EmptyState, HeartIcon, Input, NumberField, SearchIcon, SuitcaseIcon, TabBar, UserIcon, useToast, StarIcon } from '../../../src';
 import './place-search.css';
 
 export type Place = { id: string; title: string; city: string; kind: string; rating: number; reviews: number; total: number; sleeps: number; badge?: string; tone: number };
@@ -17,10 +17,10 @@ const day = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
 const range = (a: Date, b: Date) => (a.getMonth() === b.getMonth() ? `${a.getDate()}–${day(b)}` : `${day(a)} – ${day(b)}`);
 
 const tabs = [
-  { value: 'explore', label: 'Explore', icon: <SearchIcon /> },
-  { value: 'saved', label: 'Saved', icon: <HeartIcon /> },
-  { value: 'trips', label: 'Trips', icon: <SuitcaseIcon /> },
-  { value: 'profile', label: 'Profile', icon: <UserIcon /> },
+  { value: 'explore', label: 'Explore', icon: <SearchIcon variant="outline" /> },
+  { value: 'saved', label: 'Saved', icon: <HeartIcon variant="outline" /> },
+  { value: 'trips', label: 'Trips', icon: <SuitcaseIcon variant="outline" /> },
+  { value: 'profile', label: 'Profile', icon: <UserIcon variant="outline" /> },
 ];
 const stays = (n: number) => `${n} ${n === 1 ? 'stay' : 'stays'}`;
 const between = (a: Date, b: Date) => Math.round((b.getTime() - a.getTime()) / 86400000);
@@ -53,10 +53,10 @@ export default function PlaceSearch({ places = sample }: { places?: Place[] }) {
           {[0, 1, 2, 3].map((n) => <div key={n} className="ps-photo" role="img" aria-label={`Photo ${n + 1} of 4`} data-tone={(p.tone + n) % 4} />)}
         </div>
         {p.badge && <span className="ps-badge">{p.badge}</span>}
-        <Button variant="secondary" iconOnly round className="ps-heart" aria-pressed={saved.includes(p.id)} aria-label={`Save ${p.title}`} iconStart={<HeartIcon />} onClick={() => save(p)} />
+        <Button variant="secondary" iconOnly round className="ps-heart" aria-pressed={saved.includes(p.id)} aria-label={`Save ${p.title}`} iconStart={<HeartIcon variant="outline" />} onClick={() => save(p)} />
         <span className="ps-dots" aria-hidden="true">{[0, 1, 2, 3].map((n) => <i key={n} data-on={(photo[p.id] ?? 0) === n || undefined} />)}</span>
       </div>
-      <div className="ps-title"><h3><a className="ds-focusable" href={`#place-${p.id}`}>{p.title}</a></h3><span><span aria-hidden="true">★ </span><span className="ps-sr">Rated </span>{p.rating.toFixed(2)} ({p.reviews})</span></div>
+      <div className="ps-title"><h3><a className="ds-focusable" href={`#place-${p.id}`}>{p.title}</a></h3><span><StarIcon /><span className="ps-sr">Rated </span>{p.rating.toFixed(2)} ({p.reviews})</span></div>
       <p className="ps-muted">{p.kind} in {p.city} · sleeps {p.sleeps}</p>
       {nights ? <p><strong>€{Math.round(p.total / 5) * nights}</strong> for {nights} {nights === 1 ? 'night' : 'nights'}, fees included</p> : <p><strong>€{Math.round(p.total / 5)}</strong> a night, fees included</p>}
     </li>

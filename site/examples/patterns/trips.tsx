@@ -78,7 +78,7 @@ export default function Trips({ onExplore }: { onExplore?: () => void }) {
       ))}
     </ul>
   ) : (
-    <EmptyState icon={<SuitcaseIcon />} title={empty[tab]} description={tab === 'upcoming' ? 'When you book a stay, it appears here.' : undefined} actions={tab === 'upcoming' ? <Button onClick={() => (onExplore ? onExplore() : toast({ title: 'Opening search', timeout: 2000 }))}>Find a stay</Button> : undefined} />
+    <EmptyState icon={<SuitcaseIcon variant="outline" />} title={empty[tab]} description={tab === 'upcoming' ? 'When you book a stay, it appears here.' : undefined} actions={tab === 'upcoming' ? <Button onClick={() => (onExplore ? onExplore() : toast({ title: 'Opening search', timeout: 2000 }))}>Find a stay</Button> : undefined} />
   );
 
   const showDetail = compact && open;
@@ -127,7 +127,7 @@ export default function Trips({ onExplore }: { onExplore?: () => void }) {
             <div className="tp-total"><dt>You get back</dt><dd>€{target.total - fee}</dd></div>
           </dl>
         )}
-        {flow === 'done' && target && <EmptyState tone="success" icon={<CheckIcon />} title={`€${target.total - fee} is on its way`} description="It goes back to your original payment method in 5 to 10 working days." />}
+        {flow === 'done' && target && <EmptyState tone="success" icon={<CheckIcon variant="outline" />} title={`€${target.total - fee} is on its way`} description="It goes back to your original payment method in 5 to 10 working days." />}
         {flow === 'message' && <Textarea label={`About ${target?.place}`} rows={4} value={note} onChange={(e) => setNote(e.target.value)} />}
         {flow === 'rate' && (
           <div className="tp-rate">

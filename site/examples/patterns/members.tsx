@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { AlertDialog, Avatar, Badge, Button, Checkbox, Dialog, DialogClose, EmptyState, Input, Menu, Progress, RadioGroup, Select, Tabs, Textarea, useToast } from '../../../src';
+import { AlertDialog, Avatar, Badge, Button, Checkbox, Dialog, DialogClose, EmptyState, Input, Menu, Progress, RadioGroup, Select, Tabs, Textarea, useToast, MoreIcon } from '../../../src';
 import './members.css';
 
 export type Role = 'admin' | 'member' | 'guest';
@@ -107,7 +107,7 @@ export default function Members({ seats = 10 }: { seats?: number }) {
                             toast({ title: `${m.name} is now ${v === 'admin' ? 'an admin' : `a ${v}`}`, action: { label: 'Undo', onClick: () => setMembers(before) } });
                           }} />
                       </div>
-                      <Menu align="end" trigger={<Button variant="ghost" size="sm" aria-label={`Actions for ${m.name}`}>⋯</Button>}
+                      <Menu align="end" trigger={<Button variant="ghost" size="sm" aria-label={`Actions for ${m.name}`}><MoreIcon /></Button>}
                         groups={[[{ label: 'Copy email', onSelect: () => { navigator.clipboard?.writeText(m.email); toast({ title: 'Email copied' }); } }], [{ label: m.email === you ? 'Leave workspace' : 'Remove from workspace', variant: 'destructive', disabled: onlyAdmin, description: onlyAdmin ? 'Make someone else an admin first' : undefined, onSelect: () => { setRemoving(m); setConfirming(true); } }]]} />
                     </li>
                   );

@@ -1,7 +1,7 @@
 import { Popover } from '@base-ui/react/popover';
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
 import { cx } from '../../utils/cx';
-import { BackIcon, CalendarIcon, ChevronIcon } from '../../utils/icons';
+import { BackIcon, CalendarIcon, ChevronIcon, ChevronRightIcon } from '../../utils/icons';
 import './date-range-picker.css';
 
 export type DateRange = { start: Date; end: Date };
@@ -131,7 +131,7 @@ export function DateRangePicker({ label, value, defaultValue = null, onValueChan
                 <div className="ds-range-month">
                   <button type="button" className="ds-range-nav ds-focusable" aria-label="Previous month" disabled={Boolean(low && day(y, m, 1) <= low)} onClick={() => setCursor(clamp(month(cursor, -1)))}><BackIcon /></button>
                   <span className="ds-text-label" aria-live="polite">{new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(cursor)}</span>
-                  <button type="button" className="ds-range-nav ds-focusable" aria-label="Next month" disabled={Boolean(high && day(y, m + 1, 1) > high)} onClick={() => setCursor(clamp(month(cursor, 1)))}><BackIcon className="ds-icon ds-range-forward" /></button>
+                  <button type="button" className="ds-range-nav ds-focusable" aria-label="Next month" disabled={Boolean(high && day(y, m + 1, 1) > high)} onClick={() => setCursor(clamp(month(cursor, 1)))}><ChevronRightIcon /></button>
                 </div>
                 <table ref={grid} className="ds-range-grid" role="grid" aria-label={new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(cursor)} onKeyDown={key} onPointerLeave={() => anchor && setHover(cursor)}>
                   <thead>

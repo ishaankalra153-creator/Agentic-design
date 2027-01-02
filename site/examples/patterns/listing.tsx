@@ -82,7 +82,7 @@ export default function Listing({ stay = vineyard, onBack, onReserve }: { stay?:
           actions={
             <>
               <ActionSheet title="Share this home" actions={share} trigger={<Button variant="ghost" iconOnly aria-label="Share" iconStart={<ShareIcon />} />} />
-              <Button variant="ghost" iconOnly aria-label="Save" aria-pressed={saved} className="ld-save" iconStart={<HeartIcon />} onClick={save} />
+              <Button variant="ghost" iconOnly aria-label="Save" aria-pressed={saved} className="ld-save" iconStart={<HeartIcon variant="outline" />} onClick={save} />
             </>
           }
         />
@@ -94,7 +94,7 @@ export default function Listing({ stay = vineyard, onBack, onReserve }: { stay?:
               <h1>{stay.title}</h1>
               <div>
                 <Menu align="end" groups={[share]} trigger={<Button variant="ghost" size="sm" iconStart={<ShareIcon />}>Share</Button>} />
-                <Button variant="ghost" size="sm" aria-pressed={saved} className="ld-save" iconStart={<HeartIcon />} onClick={save}>{saved ? 'Saved' : 'Save'}</Button>
+                <Button variant="ghost" size="sm" aria-pressed={saved} className="ld-save" iconStart={<HeartIcon variant="outline" />} onClick={save}>{saved ? 'Saved' : 'Save'}</Button>
               </div>
             </header>
           )}

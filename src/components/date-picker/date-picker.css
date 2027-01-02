@@ -8,7 +8,7 @@
 .ds-picker-title { margin: 0 0 var(--ds-space-gap-md); font-size: 0.875rem; font-weight: 500; color: var(--ds-color-fg-neutral-muted); }
 .ds-picker-month { display: flex; align-items: center; font-weight: 600; }
 .ds-picker-month > span { flex: 1; }
-.ds-picker-nav { width: var(--ds-size-mobile-touch-ios); height: var(--ds-size-mobile-touch-ios); border: 0; border-radius: var(--ds-radius-pill); background: none; color: inherit; font: inherit; font-size: 1.5rem; cursor: pointer; }
+.ds-picker-nav { width: var(--ds-size-mobile-touch-ios); height: var(--ds-size-mobile-touch-ios); border: 0; border-radius: var(--ds-radius-pill); background: none; display: inline-grid; place-items: center; padding: 0; color: inherit; cursor: pointer; }
 .ds-picker-nav:disabled { color: var(--ds-color-fg-neutral-disabled); cursor: not-allowed; }
 .ds-picker-grid { display: grid; grid-template-columns: repeat(7, 1fr); justify-items: center; }
 .ds-picker-weekday { padding-block: var(--ds-space-inset-sm); color: var(--ds-color-fg-neutral-muted); font-size: 0.75rem; }

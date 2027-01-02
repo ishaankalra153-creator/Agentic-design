@@ -4,7 +4,7 @@
  * Phone: a Select mode (or long press) with the actions pinned to the bottom.
  */
 import { useEffect, useRef, useState } from 'react';
-import { ActionSheet, Button, Checkbox, Dialog, DownloadIcon, EmptyState, FileIcon, FolderIcon, GridIcon, RadioGroup, RowsIcon, ToggleGroup, TopBar, TrashIcon, useCompact, useToast } from '../../../src';
+import { ActionSheet, Button, Checkbox, Dialog, DownloadIcon, EmptyState, FileIcon, FolderIcon, GridIcon, RadioGroup, RowsIcon, ToggleGroup, TopBar, TrashIcon, useCompact, useToast, CheckIcon } from '../../../src';
 import './file-selection.css';
 
 type Item = { id: string; name: string; size: number; folder: string };
@@ -98,7 +98,7 @@ export default function FileSelection() {
           </div>
         )}
         {shown.length === 0 ? (
-          <EmptyState icon={<FileIcon />} title="No files here" description="Everything has been moved or deleted." actions={<Button variant="secondary" onClick={() => setItems(initial)}>Restore sample files</Button>} />
+          <EmptyState icon={<FileIcon variant="outline" />} title="No files here" description="Everything has been moved or deleted." actions={<Button variant="secondary" onClick={() => setItems(initial)}>Restore sample files</Button>} />
         ) : (
           <ul className="fs-items" data-view={compact ? 'rows' : view}>
             {shown.map((i) => {
@@ -120,7 +120,7 @@ export default function FileSelection() {
                       else toast({ title: `Opens ${i.name}`, timeout: 2000 });
                     }}
                   >
-                    <span className="fs-art" aria-hidden="true">{selecting && compact ? <span className="fs-mark" data-on={on || undefined}>{on ? '✓' : ''}</span> : <FileIcon />}</span>
+                    <span className="fs-art" aria-hidden="true">{selecting && compact ? <span className="fs-mark" data-on={on || undefined}>{on && <CheckIcon />}</span> : <FileIcon />}</span>
                     <span className="fs-name">{i.name}</span>
                     <span className="fs-muted">{mb(i.size)}</span>
                   </button>

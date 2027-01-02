@@ -207,7 +207,7 @@
   --ds-ref-shadow-none: 0 0 #0000;
   --ds-ref-shadow-control: 0 0 0 0.5px oklch(0 0 0 / 0.16), 0 1px 2px -0.5px oklch(0 0 0 / 0.12), inset 0 0 0 0.5px oklch(1 0 0 / 0.8);
   --ds-ref-shadow-control-deep: 0 0 0 0.5px oklch(0 0 0 / 0.6), 0 1px 2px -0.5px oklch(0 0 0 / 0.5), inset 0 0.5px 0 oklch(1 0 0 / 0.12), inset 0 0 0 0.5px oklch(1 0 0 / 0.07);
-  --ds-ref-shadow-raised: 0 0 0 0.5px oklch(0 0 0 / 0.14), 0 1px 2px -0.5px oklch(0 0 0 / 0.1), 0 4px 8px -4px oklch(0 0 0 / 0.1);
+  --ds-ref-shadow-raised: 0 0 0 1px oklch(0 0 0 / 0.06), 0 2px 6px oklch(0 0 0 / 0.04), 0 4px 8px oklch(0 0 0 / 0.08);
   --ds-ref-shadow-raised-deep: 0 0 0 0.5px oklch(0 0 0 / 0.6), 0 2px 4px -1px oklch(0 0 0 / 0.4), 0 6px 12px -4px oklch(0 0 0 / 0.4), inset 0 0 0 0.5px oklch(1 0 0 / 0.08);
   --ds-ref-shadow-overlay: 0 0 0 0.5px oklch(0 0 0 / 0.16), 0 2px 4px -1px oklch(0 0 0 / 0.08), 0 8px 16px -4px oklch(0 0 0 / 0.1), 0 20px 32px -12px oklch(0 0 0 / 0.12);
   --ds-ref-shadow-overlay-deep: 0 0 0 0.5px oklch(0 0 0 / 0.7), 0 4px 8px -2px oklch(0 0 0 / 0.4), 0 16px 32px -8px oklch(0 0 0 / 0.55), inset 0 0.5px 0 oklch(1 0 0 / 0.14), inset 0 0 0 0.5px oklch(1 0 0 / 0.08);
@@ -297,6 +297,7 @@
   --ds-size-icon-sm: var(--ds-ref-size-12);
   --ds-size-icon-md: var(--ds-ref-size-16);
   --ds-size-icon-lg: var(--ds-ref-size-20);
+  --ds-size-icon-xl: var(--ds-ref-size-24);
   --ds-size-container-dialog: var(--ds-ref-size-480);
   --ds-size-container-prose: var(--ds-ref-size-720);
   --ds-size-container-page: var(--ds-ref-size-1200);
@@ -331,6 +332,7 @@
   --ds-radius-track: var(--ds-ref-radius-md);
   --ds-radius-thumb: var(--ds-ref-radius-sm);
   --ds-radius-container: var(--ds-ref-radius-xl);
+  --ds-radius-media: var(--ds-ref-radius-2xl);
   --ds-border-width-default: var(--ds-ref-border-width-1);
   --ds-border-width-focus: var(--ds-ref-border-width-2);
   --ds-layer-base: var(--ds-ref-z-0);

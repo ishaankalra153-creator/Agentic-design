@@ -92,7 +92,7 @@ export default function SavedLists() {
           ))}
         </ListGroup>
       ) : (
-        <EmptyState icon={<FolderIcon />} title="No lists yet" description="Group the places you are considering, one list per trip." actions={<Button onClick={() => startName('new')}>Create your first list</Button>} />
+        <EmptyState icon={<FolderIcon variant="outline" />} title="No lists yet" description="Group the places you are considering, one list per trip." actions={<Button onClick={() => startName('new')}>Create your first list</Button>} />
       )}
     </>
   );
@@ -123,7 +123,7 @@ export default function SavedLists() {
           ))}
         </ListGroup>
       ) : (
-        <EmptyState icon={<PinIcon />} title="This list is empty" description="Save a place from search, and choose this list." actions={<Button variant="secondary" onClick={() => toast({ title: 'Opens search' })}>Find places</Button>} />
+        <EmptyState icon={<PinIcon variant="outline" />} title="This list is empty" description="Save a place from search, and choose this list." actions={<Button variant="secondary" onClick={() => toast({ title: 'Opens search' })}>Find places</Button>} />
       )}
     </>
   );

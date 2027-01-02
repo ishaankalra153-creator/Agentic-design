@@ -1,8 +1,5 @@
 import { useEffect, useState } from 'react';
-import {
-  Avatar, Badge, Button, Checkbox, Drawer, EmptyState, Input, Menu, SegmentedControl,
-  Select, Textarea, useToast,
-} from '../../../src';
+import { Avatar, Badge, Button, Checkbox, Drawer, EmptyState, Input, Menu, SegmentedControl, Select, Textarea, useToast, CloseIcon, ChevronIcon, PlusIcon, RowsIcon, FilterIcon, InboxIcon, UserIcon, FileIcon, ClockIcon, EditIcon, GridIcon } from '../../../src';
 import './issue-tracker.css';
 
 export type Status = 'in_progress' | 'todo' | 'backlog' | 'done';
@@ -120,16 +117,16 @@ export default function IssueTracker({ initialIssues = sample }: { initialIssues
         trigger={<button type="button" className="it-workspace ds-focusable"><Avatar name="Wayfare Labs" shape="square" size="sm" />Wayfare Labs</button>}
         groups={[[{ label: 'Workspace settings' }, { label: 'Invite members' }], [{ label: 'Switch workspace' }, { label: 'Log out' }]]}
       />
-      <Button variant="secondary" size="sm" fullWidth onClick={() => { setNav(false); setAdding('todo'); setGroupBy('status'); }}>New issue</Button>
+      <Button variant="secondary" size="sm" fullWidth iconStart={<EditIcon />} onClick={() => { setNav(false); setAdding('todo'); setGroupBy('status'); }}>New issue</Button>
       <ul>
-        <li><a className="it-link ds-focusable" href="#inbox">Inbox<span className="it-count">3</span></a></li>
-        <li><a className="it-link ds-focusable" href="#my-issues">My issues<span className="it-count">{issues.filter((i) => i.assignee === me && i.status !== 'done').length}</span></a></li>
+        <li><a className="it-link ds-focusable" href="#inbox"><InboxIcon variant="outline" />Inbox<span className="it-count">3</span></a></li>
+        <li><a className="it-link ds-focusable" href="#my-issues"><UserIcon variant="outline" />My issues<span className="it-count">{issues.filter((i) => i.assignee === me && i.status !== 'done').length}</span></a></li>
       </ul>
       <p className="it-nav-title">Mobile team</p>
       <ul>
-        <li><a className="it-link ds-focusable" href="#issues" aria-current="page">Issues</a></li>
-        <li><a className="it-link ds-focusable" href="#cycles">Cycles</a></li>
-        <li><a className="it-link ds-focusable" href="#projects">Projects</a></li>
+        <li><a className="it-link ds-focusable" href="#issues" aria-current="page"><FileIcon variant="outline" />Issues</a></li>
+        <li><a className="it-link ds-focusable" href="#cycles"><ClockIcon variant="outline" />Cycles</a></li>
+        <li><a className="it-link ds-focusable" href="#projects"><GridIcon variant="outline" />Projects</a></li>
       </ul>
     </nav>
   );
@@ -139,13 +136,13 @@ export default function IssueTracker({ initialIssues = sample }: { initialIssues
       <aside className="it-side">{navigation}</aside>
       <main className="it-main">
         <header className="it-header">
-          <Drawer side="left" size="sm" title="Navigation" open={nav} onOpenChange={setNav} trigger={<Button variant="ghost" size="sm" className="it-menu" aria-label="Open navigation">☰</Button>}>{navigation}</Drawer>
+          <Drawer side="left" size="sm" title="Navigation" open={nav} onOpenChange={setNav} trigger={<Button variant="ghost" size="sm" className="it-menu" aria-label="Open navigation" iconStart={<RowsIcon />} iconOnly />}>{navigation}</Drawer>
           <h1>Mobile issues</h1>
           <SegmentedControl size="sm" aria-label="View" value={view} onValueChange={(v) => { setView(v); setSelected([]); }} options={[{ value: 'all', label: 'All' }, { value: 'active', label: 'Active' }, { value: 'backlog', label: 'Backlog' }]} />
           <div className="it-tools">
             <Menu
               align="end"
-              trigger={<Button variant="ghost" size="sm">Filter</Button>}
+              trigger={<Button variant="ghost" size="sm" iconStart={<FilterIcon />}>Filter</Button>}
               groups={[
                 { label: 'Assignee', items: [...people, 'Unassigned'].map((p) => ({ label: p, checked: assignees.includes(p), onSelect: () => setAssignees((a) => toggle(a, p)) })) },
                 { label: 'Priority', items: (Object.keys(priorities) as Priority[]).map((p) => ({ label: priorities[p], checked: priorityFilter.includes(p), onSelect: () => setPriorityFilter((a) => toggle(a, p)) })) },
@@ -161,8 +158,8 @@ export default function IssueTracker({ initialIssues = sample }: { initialIssues
 
         {(assignees.length > 0 || priorityFilter.length > 0) && (
           <div className="it-filters">
-            {assignees.map((a) => <button key={a} type="button" className="it-chip ds-focusable" onClick={() => setAssignees(toggle(assignees, a))} aria-label={`Remove filter: ${a}`}>Assignee is {a} <span aria-hidden="true">×</span></button>)}
-            {priorityFilter.map((p) => <button key={p} type="button" className="it-chip ds-focusable" onClick={() => setPriorityFilter(toggle(priorityFilter, p))} aria-label={`Remove filter: ${priorities[p]} priority`}>Priority is {priorities[p]} <span aria-hidden="true">×</span></button>)}
+            {assignees.map((a) => <button key={a} type="button" className="it-chip ds-focusable" onClick={() => setAssignees(toggle(assignees, a))} aria-label={`Remove filter: ${a}`}>Assignee is {a} <CloseIcon /></button>)}
+            {priorityFilter.map((p) => <button key={p} type="button" className="it-chip ds-focusable" onClick={() => setPriorityFilter(toggle(priorityFilter, p))} aria-label={`Remove filter: ${priorities[p]} priority`}>Priority is {priorities[p]} <CloseIcon /></button>)}
             <Button variant="ghost" size="sm" onClick={clearFilters}>Clear all</Button>
           </div>
         )}
@@ -183,11 +180,11 @@ export default function IssueTracker({ initialIssues = sample }: { initialIssues
             <section key={g.key} aria-label={`${g.label}, ${g.items.length} issues`}>
               <div className="it-group">
                 <button type="button" className="it-group-toggle ds-focusable" aria-expanded={!collapsed.includes(g.key)} onClick={() => setCollapsed(toggle(collapsed, g.key))}>
-                  <span className="it-caret" aria-hidden="true">▾</span>
+                  <span className="it-caret" aria-hidden="true"><ChevronIcon /></span>
                   {groupBy === 'status' ? <StatusIcon status={g.key as Status} /> : <Avatar name={g.label} size="xs" />}
                   <h2>{g.label}</h2><span className="it-count">{g.items.length}</span>
                 </button>
-                <Button variant="ghost" size="sm" aria-label={`New issue in ${g.label}`} onClick={() => { setAdding(g.key); setCollapsed(collapsed.filter((c) => c !== g.key)); }}>+</Button>
+                <Button variant="ghost" size="sm" iconOnly iconStart={<PlusIcon />} aria-label={`New issue in ${g.label}`} onClick={() => { setAdding(g.key); setCollapsed(collapsed.filter((c) => c !== g.key)); }} />
               </div>
               {!collapsed.includes(g.key) && (
                 <ul className="it-rows">
@@ -223,7 +220,7 @@ export default function IssueTracker({ initialIssues = sample }: { initialIssues
             <Menu trigger={<Button variant="ghost" size="sm">Priority</Button>} groups={[priorityActions(selected)]} />
             <Menu trigger={<Button variant="ghost" size="sm">Assign</Button>} groups={[assigneeActions(selected)]} />
             <Button variant="ghost" size="sm" onClick={() => remove(selected)}>Delete</Button>
-            <Button variant="ghost" size="sm" aria-label="Clear selection" onClick={() => setSelected([])}>×</Button>
+            <Button variant="ghost" size="sm" aria-label="Clear selection" onClick={() => setSelected([])}><CloseIcon /></Button>
           </div>
         )}
       </main>

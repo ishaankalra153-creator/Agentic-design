@@ -1,16 +1,22 @@
 # Icons
 
-A small internal set drawn on a 16px grid with a 1.5px `currentColor` stroke. It covers what the components need; it is not a general icon library.
+Every icon is a [Heroicons](https://heroicons.com) glyph (MIT, by Tailwind Labs), exported from the package under a name that says what it means.
 
 <!-- demo: icons -->
 
-## Included
+## Two cuts
 
-Check, Minus, Chevron, Close and Alert, defined in `src/utils/icons.tsx`. They are internal and not exported from the package.
+- `solid` (default): the 16px cut, for buttons, menus, list rows and text.
+- `outline`: the 24px cut, for tab bars, empty states and toggles that fill when on.
+
+```tsx
+<SearchIcon />
+<HeartIcon variant="outline" />
+```
 
 ## Using your own
 
-Pass an SVG as a child. Use `currentColor`, size it with `--ds-size-icon-md`, and hide decorative icons with `aria-hidden="true"`.
+Import other glyphs from `@heroicons/react` so the set stays consistent. Use `currentColor`, size it with `--ds-size-icon-md`, and hide decorative icons with `aria-hidden="true"`.
 
 ## Rules
 
