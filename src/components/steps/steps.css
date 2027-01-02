@@ -1,29 +1,58 @@
-.ds-steps { display: flex; flex-direction: column; width: 100%; margin: 0; padding: 0; list-style: none; color: var(--ds-color-fg-neutral-rest); }
-.ds-step { position: relative; display: flex; gap: var(--ds-space-gap-md); min-width: 0; padding-bottom: var(--ds-space-gap-xl); }
+.ds-steps { display: flex; flex-direction: column; box-sizing: border-box; width: 100%; margin: 0; padding: 0; list-style: none; color: var(--ds-color-fg-neutral-rest); text-align: start; }
+.ds-step { position: relative; display: flex; flex-direction: column; min-width: 0; padding-bottom: var(--ds-space-gap-xl); }
 .ds-step:last-child { padding-bottom: 0; }
-/* The connector is dashed ahead of the current step and solid behind it. */
-.ds-steps[data-variant="timeline"] .ds-step:not(:last-child)::before { content: ""; position: absolute; top: calc(1.5rem + var(--ds-space-gap-xs)); bottom: var(--ds-space-gap-xs); inset-inline-start: 0.75rem; border-inline-start: var(--ds-border-width-default) dashed var(--ds-color-border-neutral-strong); opacity: var(--ds-opacity-disabled); }
-.ds-steps[data-variant="timeline"] .ds-step[data-state="complete"]:not(:last-child)::before { border-inline-start-style: solid; border-color: var(--ds-color-border-primary-rest); opacity: var(--ds-opacity-visible); }
-.ds-step-marker { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; border-radius: var(--ds-radius-control); background: var(--ds-color-bg-muted-rest); color: var(--ds-color-fg-neutral-muted); font-size: var(--ds-typography-caption-font-size); font-weight: var(--ds-typography-label-font-weight); font-variant-numeric: tabular-nums; }
+.ds-step-head { display: flex; align-items: flex-start; gap: var(--ds-space-gap-md); min-width: 0; margin: 0; padding: 0; border: 0; border-radius: var(--ds-radius-control); background: none; color: inherit; font: inherit; text-align: start; }
+button.ds-step-head { cursor: pointer; }
+@media (hover: hover) { button.ds-step-head:hover .ds-step-title { text-decoration: underline; text-underline-offset: 0.2em; } }
+.ds-step-marker { display: inline-flex; flex: none; align-items: center; justify-content: center; width: var(--ds-size-icon-xl); height: var(--ds-size-icon-xl); border-radius: var(--ds-radius-pill); background: var(--ds-color-bg-surface-rest); box-shadow: var(--ds-shadow-control); color: var(--ds-color-fg-neutral-muted); font-size: var(--ds-typography-caption-font-size); font-weight: var(--ds-typography-label-font-weight); font-variant-numeric: tabular-nums; transition: background-color var(--ds-motion-duration-hover) var(--ds-motion-easing-color), box-shadow var(--ds-motion-duration-hover) var(--ds-motion-easing-color); }
 .ds-step-marker .ds-icon { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); }
-.ds-step[data-state="current"] .ds-step-marker { background: var(--ds-color-bg-primary-rest); color: var(--ds-color-fg-primary-on); box-shadow: var(--ds-shadow-solid); }
-.ds-step[data-state="complete"] .ds-step-marker { background: var(--ds-color-bg-primary-subtle); color: var(--ds-color-fg-primary-text); }
-.ds-step-content { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
-.ds-step-title { line-height: 1.5rem; }
+.ds-step[data-state="current"] .ds-step-marker { background: var(--ds-color-bg-primary-rest); color: var(--ds-color-fg-primary-on); box-shadow: 0 0 0 var(--ds-space-inset-xs) color-mix(in oklab, var(--ds-color-bg-primary-rest) 16%, transparent); }
+.ds-step[data-state="complete"] .ds-step-marker { background: var(--ds-color-bg-primary-rest); color: var(--ds-color-fg-primary-on); box-shadow: none; }
+.ds-step[data-status="error"] .ds-step-marker { background: var(--ds-color-bg-destructive-rest); color: var(--ds-color-fg-destructive-on); box-shadow: none; }
+.ds-step[data-status="error"] .ds-step-title, .ds-step[data-status="error"] .ds-step-description { color: var(--ds-color-fg-destructive-text); }
+.ds-step-text { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.ds-step-title { line-height: var(--ds-size-icon-xl); }
+.ds-step-optional { margin-inline-start: var(--ds-space-gap-sm); color: var(--ds-color-fg-neutral-muted); font-weight: var(--ds-typography-body-font-weight); }
 .ds-step[data-state="upcoming"] .ds-step-title { color: var(--ds-color-fg-neutral-muted); }
 .ds-step-description { color: var(--ds-color-fg-neutral-muted); }
+.ds-step-body { margin-top: var(--ds-space-gap-md); margin-inline-start: calc(var(--ds-size-icon-xl) + var(--ds-space-gap-md)); }
 .ds-step-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Timeline: a hairline from one marker to the next, filled in once the step is done. */
+.ds-steps[data-variant="timeline"][data-orientation="vertical"] .ds-step:not(:last-child)::before { content: ""; position: absolute; top: calc(var(--ds-size-icon-xl) + var(--ds-space-gap-xs)); bottom: var(--ds-space-gap-xs); inset-inline-start: calc(var(--ds-size-icon-xl) / 2); border-inline-start: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); }
+.ds-steps[data-variant="timeline"][data-orientation="vertical"] .ds-step[data-state="complete"]:not(:last-child)::before { border-color: var(--ds-color-border-primary-rest); }
+
 .ds-steps[data-variant="cards"] { gap: var(--ds-space-gap-sm); }
 .ds-steps[data-variant="cards"] .ds-step { padding: var(--ds-space-inset-md); border-radius: var(--ds-radius-surface); background: var(--ds-color-bg-surface-rest); box-shadow: var(--ds-shadow-control); }
-.ds-steps[data-orientation="horizontal"] { flex-direction: row; gap: var(--ds-space-gap-md); }
-.ds-steps[data-orientation="horizontal"] .ds-step { flex: 1; flex-direction: column; gap: var(--ds-space-gap-sm); padding-bottom: 0; }
-.ds-steps[data-orientation="horizontal"][data-variant="cards"] .ds-step { padding: var(--ds-space-inset-md); }
-.ds-steps[data-orientation="horizontal"][data-variant="timeline"] .ds-step:not(:last-child)::before { top: 0.75rem; bottom: auto; inset-inline: calc(1.5rem + var(--ds-space-gap-sm)) calc(-1 * var(--ds-space-gap-xs)); border-inline-start: 0; border-top: var(--ds-border-width-default) dashed var(--ds-color-border-neutral-strong); }
-.ds-steps[data-orientation="horizontal"][data-variant="timeline"] .ds-step[data-state="complete"]:not(:last-child)::before { border-top-style: solid; border-color: var(--ds-color-border-primary-rest); }
+.ds-steps[data-variant="cards"] .ds-step[data-state="current"] { box-shadow: var(--ds-shadow-control), 0 0 0 var(--ds-border-width-default) var(--ds-color-border-primary-rest); }
+
+.ds-steps[data-variant="divided"] .ds-step { padding-block: var(--ds-space-inset-md); border-top: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); }
+.ds-steps[data-variant="divided"] .ds-step:first-child { border-top: 0; padding-top: 0; }
+.ds-steps[data-variant="divided"] .ds-step:last-child { padding-bottom: 0; }
+.ds-steps[data-variant="divided"] .ds-step .ds-step-marker { background: none; box-shadow: none; color: var(--ds-color-fg-neutral-muted); }
+.ds-steps[data-variant="divided"] .ds-step[data-state="current"] .ds-step-marker, .ds-steps[data-variant="divided"] .ds-step[data-state="complete"] .ds-step-marker { color: var(--ds-color-fg-primary-text); }
+.ds-steps[data-variant="divided"] .ds-step[data-status="error"] .ds-step-marker { color: var(--ds-color-fg-destructive-text); }
+
+/* Horizontal: equal columns, the line running from each marker to the next one. */
+.ds-steps[data-orientation="horizontal"] { flex-direction: row; gap: var(--ds-space-gap-sm); }
+.ds-steps[data-orientation="horizontal"] .ds-step { flex: 1 1 0; padding-bottom: 0; }
+.ds-steps[data-orientation="horizontal"] .ds-step-head { flex-direction: column; gap: var(--ds-space-gap-sm); }
+.ds-steps[data-orientation="horizontal"][data-variant="timeline"] .ds-step:not(:last-child)::before { content: ""; position: absolute; top: calc(var(--ds-size-icon-xl) / 2); inset-inline-start: calc(var(--ds-size-icon-xl) + var(--ds-space-gap-sm)); inset-inline-end: 0; border-top: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); }
+.ds-steps[data-orientation="horizontal"][data-variant="timeline"] .ds-step[data-state="complete"]:not(:last-child)::before { border-color: var(--ds-color-border-primary-rest); }
+
+/* Bar: one segment per step, for narrow screens and flows where the count matters more than the names. */
+.ds-steps[data-variant="bar"] { gap: var(--ds-space-gap-xs); }
+.ds-steps[data-variant="bar"] .ds-step { padding-top: var(--ds-space-inset-sm); }
+.ds-steps[data-variant="bar"] .ds-step::before { content: ""; position: absolute; top: 0; inset-inline: 0; height: var(--ds-space-gap-xs); border-radius: var(--ds-radius-pill); background: var(--ds-color-bg-muted-rest); }
+.ds-steps[data-variant="bar"] .ds-step[data-state="complete"]::before, .ds-steps[data-variant="bar"] .ds-step[data-state="current"]::before { background: var(--ds-color-bg-primary-rest); }
+.ds-steps[data-variant="bar"] .ds-step[data-status="error"]::before { background: var(--ds-color-bg-destructive-rest); }
+
 @media (max-width: 30rem) {
-  .ds-steps[data-orientation="horizontal"] { flex-direction: column; }
-  .ds-steps[data-orientation="horizontal"] .ds-step { flex-direction: row; }
+  /* Too narrow for columns of names: the bar keeps only the current one, other variants stack. */
+  .ds-steps[data-variant="bar"] .ds-step:not([data-state="current"]) .ds-step-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ds-steps[data-variant="bar"] .ds-step[data-state="current"] { flex: 3 1 0; }
+  .ds-steps[data-orientation="horizontal"]:not([data-variant="bar"]) { flex-direction: column; }
+  .ds-steps[data-orientation="horizontal"]:not([data-variant="bar"]) .ds-step { flex: none; }
+  .ds-steps[data-orientation="horizontal"]:not([data-variant="bar"]) .ds-step-head { flex-direction: row; gap: var(--ds-space-gap-md); }
   .ds-steps[data-orientation="horizontal"][data-variant="timeline"] .ds-step::before { display: none; }
 }
-.ds-steps[data-orientation="horizontal"] { min-width: min(100%, 26rem); }
-.ds-steps[data-orientation="horizontal"] .ds-step { flex: 1 1 auto; }

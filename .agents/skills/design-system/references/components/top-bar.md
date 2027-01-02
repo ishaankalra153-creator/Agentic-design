@@ -16,6 +16,12 @@ The bar at the top of a screen: where you are, how to go back and what you can d
 
 ## Examples
 
+### Over a photo, and selecting
+
+`variant="overlay"` floats controls over a picture; a selection swaps the title and actions in place.
+
+<!-- example: top-bar/contextual -->
+
 ### A detail screen
 
 Back on the leading edge, one or two actions at the end.
@@ -100,6 +106,9 @@ header
 | TopBar | `backLabel` | `string` (`'Back'`) |  |
 | TopBar | `leading` | `ReactNode` | Replaces back |
 | TopBar | `actions` | `ReactNode` |  |
+| TopBar | `accessory` | `ReactNode` | Search, segmented control or progress under the title |
+| TopBar | `variant` | `'solid' \| 'overlay'` (`'solid'`) |  |
+| TopBar | `scrolled` | `boolean` (`false`) | Lifts the bar once content is under it |
 | TopBar | `platform` | `'ios' \| 'android'` (from `PlatformProvider`, else `'ios'`) |  |
 | TopBar | `headingLevel` | `1 \| 2` (`2`) | Use 1 when the title is the page heading |
 | TopBar | `className` | `string` |  |

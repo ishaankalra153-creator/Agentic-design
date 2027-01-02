@@ -22,3 +22,29 @@
 @media (hover: hover) { .ds-image-close:hover { background: var(--ds-color-bg-neutral-hover); } }
 .ds-image-backdrop[data-starting-style], .ds-image-backdrop[data-ending-style], .ds-image-full[data-starting-style], .ds-image-full[data-ending-style] { opacity: var(--ds-opacity-hidden); }
 .ds-image-full[data-starting-style], .ds-image-full[data-ending-style] { transform: translate(-50%, -50%) scale(var(--ds-motion-scale-enter)); }
+.ds-image-stage { position: relative; min-width: 0; }
+.ds-image-overlay, .ds-image-actions { position: absolute; z-index: var(--ds-layer-sticky); display: flex; flex-wrap: wrap; gap: var(--ds-space-gap-xs); }
+.ds-image-overlay { top: var(--ds-space-inset-sm); inset-inline-start: var(--ds-space-inset-sm); pointer-events: none; }
+.ds-image-actions { bottom: var(--ds-space-inset-sm); inset-inline-end: var(--ds-space-inset-sm); justify-content: flex-end; }
+
+.ds-gallery { display: flex; flex-direction: column; gap: var(--ds-space-gap-sm); width: 100%; min-width: 0; }
+.ds-gallery ul { margin: 0; padding: 0; list-style: none; }
+.ds-gallery-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--ds-space-gap-sm); }
+.ds-gallery-item { position: relative; display: block; width: 100%; height: 100%; aspect-ratio: 4 / 3; overflow: hidden; padding: 0; border: 0; border-radius: var(--ds-image-radius); background: var(--ds-image-bg-rest); cursor: zoom-in; }
+.ds-gallery img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ds-gallery-item img { transition: transform var(--ds-motion-duration-enter) var(--ds-motion-easing-enter); }
+@media (hover: hover) { .ds-gallery-item:hover img { transform: scale(1.03); } }
+.ds-gallery[data-layout="mosaic"] .ds-gallery-list { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: var(--ds-space-gap-xs); overflow: hidden; border-radius: var(--ds-radius-media); aspect-ratio: 2 / 1; }
+.ds-gallery[data-layout="mosaic"] li { min-height: 0; }
+.ds-gallery[data-layout="mosaic"] li:first-child { grid-row: span 2; }
+.ds-gallery[data-layout="mosaic"] .ds-gallery-item { aspect-ratio: auto; border-radius: 0; }
+.ds-gallery-more { position: absolute; bottom: var(--ds-space-inset-sm); inset-inline-end: var(--ds-space-inset-sm); padding: var(--ds-space-inset-xs) var(--ds-space-inset-sm); border-radius: var(--ds-radius-pill); background: var(--ds-color-bg-overlay-rest); color: var(--ds-color-fg-neutral-rest); box-shadow: var(--ds-shadow-control); font-size: var(--ds-typography-caption-font-size); font-weight: var(--ds-typography-label-font-weight); white-space: nowrap; }
+.ds-gallery[data-layout="strip"] .ds-gallery-list { grid-template-columns: 1fr; }
+.ds-gallery[data-layout="strip"] .ds-gallery-item { aspect-ratio: 16 / 9; }
+.ds-gallery-thumbs { display: flex; gap: var(--ds-space-gap-sm); overflow-x: auto; padding-block: var(--ds-border-width-focus) !important; padding-inline: var(--ds-border-width-focus) !important; }
+.ds-gallery-thumb { display: block; flex: none; width: 4.5rem; aspect-ratio: 4 / 3; overflow: hidden; padding: 0; border: 0; border-radius: var(--ds-radius-control); background: none; opacity: var(--ds-opacity-disabled); cursor: pointer; transition: opacity var(--ds-motion-duration-hover) var(--ds-motion-easing-color); }
+@media (hover: hover) { .ds-gallery-thumb:hover { opacity: var(--ds-opacity-visible); } }
+.ds-gallery-thumb[aria-pressed="true"] { opacity: var(--ds-opacity-visible); box-shadow: 0 0 0 var(--ds-border-width-focus) var(--ds-color-border-primary-rest); }
+.ds-gallery-nav { display: flex; align-items: center; justify-content: space-between; color: var(--ds-color-fg-neutral-muted); font-variant-numeric: tabular-nums; }
+.ds-gallery-nav-end { display: flex; gap: var(--ds-space-gap-xs); }
+.ds-gallery-step { display: inline-flex; align-items: center; justify-content: center; width: var(--ds-size-control-lg); height: var(--ds-size-control-lg); padding: 0; border: 0; border-radius: var(--ds-radius-control); background: var(--ds-color-bg-neutral-hover); color: var(--ds-color-fg-neutral-rest); cursor: pointer; }

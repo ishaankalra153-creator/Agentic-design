@@ -85,9 +85,6 @@
       "padding": {
         "$value": "{border-width.focus}"
       },
-      "shadow": {
-        "$value": "{shadow.well}"
-      },
       "indicator": {
         "bg": {
           "rest": {

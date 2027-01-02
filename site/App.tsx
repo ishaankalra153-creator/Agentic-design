@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
-import { Button, Dialog, Input, Tooltip } from '../src';
+import { Button, Tooltip, Command } from '../src';
 import { ChevronIcon } from '../src/utils/icons';
 import { Blueprint, cardArt } from './art';
 import { useCopy } from './Code';
@@ -142,42 +142,37 @@ function PageView({ page, theme }: { page: Page; theme: string }) {
   );
 }
 
+/** Words people type that the page itself may not use. */
+const aliases: Record<string, string> = { Steps: 'stepper wizard progress', 'Image view': 'image preview gallery lightbox', 'Segmented control': 'toggle switcher', 'Top bar': 'navigation header app bar', Kbd: 'keyboard shortcut key', Command: 'command palette search' };
+
+/** The docs search is the library's own Command, so the site and the library cannot drift apart. */
 function Search({ open, setOpen }: { open: boolean; setOpen: (open: boolean) => void }) {
-  const [query, setQuery] = useState('');
   const navigate = useNavigate();
-  const field = useRef<HTMLInputElement>(null);
-  const needle = query.trim().toLowerCase();
-  const byTitle = pages.filter((p) => p.title.toLowerCase().includes(needle));
-  const byText = needle ? pages.filter((p) => !byTitle.includes(p) && read(p.source).toLowerCase().includes(needle)) : [];
-  const matches = [...byTitle, ...byText];
-  const go = (path: string) => {
-    setOpen(false);
-    navigate(path);
-  };
+  const groups = useMemo(() => [...new Set(pages.map((p) => p.group))].map((group) => ({
+    label: group,
+    items: pages.filter((p) => p.group === group).map((p) => ({
+      id: p.path,
+      label: p.title,
+      icon: <FileIcon />,
+      path: p.category ?? p.group,
+      keywords: `${aliases[p.title] ?? ''} ${read(p.source)}`,
+      onSelect: () => navigate(p.path),
+    })),
+  })), [navigate]);
   return (
-    <Dialog
-      open={open}
-      onOpenChange={(next) => { setOpen(next); setQuery(''); }}
+    <Command
       title="Search the docs"
-      initialFocus={field}
+      placeholder="Search components, foundations and guides"
+      groups={groups}
+      open={open}
+      onOpenChange={setOpen}
+      empty="No pages match your search."
       trigger={
         <Button variant="secondary" size="sm" className="search-trigger" aria-label="Search docs ⌘K">
           <SearchIcon /><span>Search docs</span><kbd aria-hidden="true">⌘K</kbd>
         </Button>
       }
-    >
-      <form onSubmit={(event) => { event.preventDefault(); if (matches[0]) go(matches[0].path); }}>
-        <Input ref={field} label="Page or term" type="search" autoComplete="off" value={query} onValueChange={setQuery} />
-      </form>
-      <ul className="results">
-        {matches.map((p) => (
-          <li key={p.path}>
-            <button type="button" className="ds-focusable" onClick={() => go(p.path)}><span>{p.title}</span><small>{p.category ?? p.group}</small></button>
-          </li>
-        ))}
-        {matches.length === 0 && <li className="empty">No pages match “{query}”.</li>}
-      </ul>
-    </Dialog>
+    />
   );
 }
 

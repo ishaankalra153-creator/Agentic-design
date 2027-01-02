@@ -155,6 +155,12 @@
       "fab-lg": {
         "$value": "{size.80}"
       }
+    },
+    "badge": {
+      "$type": "dimension",
+      "mark": {
+        "$value": "{size.12}"
+      }
     }
   },
   "radius": {
@@ -185,6 +191,9 @@
     },
     "media": {
       "$value": "{radius.2xl}"
+    },
+    "mark": {
+      "$value": "{radius.xs}"
     }
   },
   "border-width": {

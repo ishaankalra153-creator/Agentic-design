@@ -17,6 +17,30 @@ Rows of records with shared columns, with sorting, selection, loading and empty 
 
 ## Examples
 
+### Team management
+
+Toolbar filters and search, row selection, a row menu and pages.
+
+<!-- example: table/members -->
+
+### Totals and downloads
+
+A column `footer` keeps the total aligned under its figures.
+
+<!-- example: table/invoices -->
+
+### Expandable rows
+
+`getSubRows` breaks a total into its parts without leaving the table.
+
+<!-- example: table/usage -->
+
+### Rows that open something
+
+`onRowClick` with an index column. A chevron button gives keyboard users the same action.
+
+<!-- example: table/deployments -->
+
 ### Working through a list
 
 Sortable headers, selection with a bulk action, and rich cells.
@@ -111,7 +135,7 @@ div[role=region]
 | Part | Prop | Values (default) | Note |
 | --- | --- | --- | --- |
 | Table | `caption` | `string` **required** | Accessible name |
-| Table | `columns` | `TableColumn[]` **required** | `key`, `header`, `hideHeader`, `render`, `sortValue`, `align` |
+| Table | `columns` | `TableColumn[]` **required** | `key`, `header`, `hideHeader`, `render`, `sortValue`, `align`, `width`, `footer` |
 | Table | `rows` | `Row[]` **required** |  |
 | Table | `rowKey` | `(row) => string` **required** | Stable id |
 | Table | `sort` | `TableSort \| null` | Controlled; no client sorting |
@@ -125,6 +149,12 @@ div[role=region]
 | Table | `empty` | `ReactNode` (`'Nothing to show'`) |  |
 | Table | `density` | `'comfortable' \| 'compact'` (`'comfortable'`) |  |
 | Table | `className` | `string` |  |
+| Table | `pageSize` | `number` | Adds a pager under the rows |
+| Table | `indexColumn` | `boolean` (`false`) | Row numbers |
+| Table | `onRowClick` | `(row) => void` | Adds a trailing chevron button |
+| Table | `getSubRows` | `(row) => Row[] \| undefined` | Expandable rows |
+| Table | `defaultExpanded` | `string[]` |  |
+| Table | `toolbar` | `ReactNode` | Filters and actions above the header; the last child sits at the end |
 
 ## Keyboard
 
@@ -142,7 +172,7 @@ div[role=region]
 
 ## Styling hooks
 
-Classes `ds-table-scroll`, `ds-table`, `ds-table-sort`. Attributes: `data-density`, `data-selected`, `data-align`, `data-direction`.
+Classes `ds-table-tray`, `ds-table-scroll`, `ds-table`, `ds-table-sort`. Attributes: `data-density`, `data-selected`, `data-align`, `data-direction`.
 
 <!-- tokens: table -->
 

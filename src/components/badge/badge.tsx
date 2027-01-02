@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import { cx } from '../../utils/cx';
-import { ErrorSolidIcon, InfoSolidIcon, SuccessSolidIcon, WarningSolidIcon } from '../../utils/icons';
+import { CheckIcon, CloseIcon, MinusIcon, MoreIcon } from '../../utils/icons';
 import { Spinner } from '../spinner';
 import './badge.css';
 
@@ -17,13 +17,17 @@ export type BadgeProps = ComponentPropsWithoutRef<'span'> & {
   dot?: boolean;
   /** Puts a spinner in the icon slot while the state is still being decided. */
   loading?: boolean;
+  /** Adds a remove button, for filters and tags the person can take away. */
+  onRemove?: () => void;
 };
 
+/** A filled square with a glyph: readable at 12px, and the shape differs per status, not only the hue. */
+const statusMark = (glyph: ReactNode) => <span className="ds-badge-status">{glyph}</span>;
 const statusIcons: Record<string, ReactNode> = {
-  success: <SuccessSolidIcon />, warning: <WarningSolidIcon />, destructive: <ErrorSolidIcon />, info: <InfoSolidIcon />,
+  success: statusMark(<CheckIcon />), warning: statusMark(<MinusIcon />), destructive: statusMark(<CloseIcon />), info: statusMark(<MoreIcon />),
 };
 
-export function Badge({ variant = 'neutral', appearance = 'subtle', size = 'md', icon, dot = false, loading, className, children, ...props }: BadgeProps) {
+export function Badge({ variant = 'neutral', appearance = 'subtle', size = 'md', icon, dot = false, loading, onRemove, className, children, ...props }: BadgeProps) {
   // A solid badge is already loud, and a dot already marks the state: neither needs a glyph too.
   const fallback = appearance === 'solid' || dot || size === 'inline' ? null : statusIcons[variant];
   const mark = loading ? <Spinner /> : icon === undefined ? fallback : icon;
@@ -33,6 +37,11 @@ export function Badge({ variant = 'neutral', appearance = 'subtle', size = 'md',
       {dot && !mark && <span className="ds-badge-dot" aria-hidden="true" />}
       {mark && <span className="ds-badge-icon" aria-hidden="true">{mark}</span>}
       {!bare && <span className="ds-badge-label">{children}</span>}
+      {onRemove && (
+        <button type="button" className="ds-badge-remove ds-focusable" aria-label={typeof children === 'string' ? `Remove ${children}` : 'Remove'} onClick={onRemove}>
+          <CloseIcon />
+        </button>
+      )}
     </span>
   );
 }

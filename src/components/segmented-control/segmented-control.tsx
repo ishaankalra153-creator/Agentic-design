@@ -4,7 +4,7 @@ import { useState, type CSSProperties, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import './segmented-control.css';
 
-export type SegmentedOption = { value: string; label: string; icon?: ReactNode; disabled?: boolean };
+export type SegmentedOption = { value: string; label: string; icon?: ReactNode; count?: number; disabled?: boolean };
 
 export type SegmentedControlProps = {
   options: SegmentedOption[];
@@ -41,6 +41,7 @@ export function SegmentedControl({ options, value, defaultValue = options[0]?.va
         <Radio.Root key={option.value} value={option.value} disabled={option.disabled} className="ds-segmented-item ds-focusable ds-text-label">
           {option.icon}
           {option.label}
+          {option.count !== undefined && <span className="ds-segmented-count">{option.count}</span>}
         </Radio.Root>
       ))}
     </RadioGroup>

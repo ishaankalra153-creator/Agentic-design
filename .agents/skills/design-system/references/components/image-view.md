@@ -15,6 +15,24 @@ A picture with reserved space, caption, loading and error states and optional zo
 
 ## Examples
 
+### Listing gallery
+
+`ImageGallery layout="mosaic"` with a lightbox. Arrow keys move between pictures.
+
+<!-- example: image-view/gallery -->
+
+### Picture with thumbnails
+
+`ImageGallery layout="strip"`.
+
+<!-- example: image-view/product -->
+
+### Covers, uploads and failures
+
+Overlays and actions on a cover, a grid of uploads and a file that did not load.
+
+<!-- example: image-view/states -->
+
 ### Framed, captioned, zoomable
 
 The second image fails on purpose, to show the fallback.
@@ -47,7 +65,13 @@ figure
 | ImageView | `fit` | `'cover' \| 'contain'` | Default `cover` |
 | ImageView | `framed` | `boolean` | Tinted mat |
 | ImageView | `zoom` | `boolean` | Full-screen view |
+| ImageView | `overlay` | `ReactNode` | Labels over the top start corner |
+| ImageView | `actions` | `ReactNode` | Buttons over the bottom end corner |
 | ImageView | `className` | `string` |  |
+| ImageGallery | `label` | `string`, required | Names the set |
+| ImageGallery | `images` | `{ src, alt, caption? }[]`, required |  |
+| ImageGallery | `layout` | `'grid' \| 'mosaic' \| 'strip'` (`'grid'`) |  |
+| ImageGallery | `className` | `string` |  |
 
 ## Keyboard
 
