@@ -41,6 +41,13 @@ description: Use whenever building or reviewing UI with this design system - cho
 - [toast](references/components/toast.md): A short report on something that just happened, shown briefly in a corner.
 - [toggle-group](references/components/toggle-group.md): A row of buttons that stay pressed, for switching options on and off.
 - [tooltip](references/components/tooltip.md): A short label for a control, shown on hover and keyboard focus.
+- [button-group](references/components/button-group.md): Joins related buttons into one control.
+- [code-block](references/components/code-block.md): Code with copy, wrap, line marks and expand.
+- [command](references/components/command.md): A searchable list of actions and destinations in a modal.
+- [kbd](references/components/kbd.md): A keyboard key or shortcut.
+- [otp-input](references/components/otp-input.md): One box per character for a one-time code.
+- [spinner](references/components/spinner.md): A turning ring for waits of unknown length.
+- [steps](references/components/steps.md): Ordered steps, with or without progress.
 
 ## Mobile
 Set the platform with `PlatformProvider`. See [mobile overview](../../../docs/mobile.md).
@@ -69,14 +76,34 @@ Set the platform with `PlatformProvider`. See [mobile overview](../../../docs/mo
 - [typography](references/foundations/typography.md)
 
 ## Patterns
-- [accessibility](references/patterns/accessibility.md)
-- [feedback](references/patterns/feedback.md)
-- [forms](references/patterns/forms.md)
-- [overlays](references/patterns/overlays.md)
-- [records-list](references/patterns/records-list.md)
-- [invite-people](references/patterns/invite-people.md)
-- [plan-and-usage](references/patterns/plan-and-usage.md)
-- [loading-empty-error](references/patterns/loading-empty-error.md)
+Complete screens. Start from one before composing your own.
+- [explore](references/patterns/explore.md): code in `site/examples/patterns/explore.tsx`
+- [place-search](references/patterns/place-search.md): code in `site/examples/patterns/place-search.tsx`
+- [search-filters](references/patterns/search-filters.md): code in `site/examples/patterns/search-filters.tsx`
+- [listing](references/patterns/listing.md): code in `site/examples/patterns/listing.tsx`
+- [booking](references/patterns/booking.md): code in `site/examples/patterns/booking.tsx`
+- [trips](references/patterns/trips.md): code in `site/examples/patterns/trips.tsx`
+- [saved-lists](references/patterns/saved-lists.md): code in `site/examples/patterns/saved-lists.tsx`
+- [inbox](references/patterns/inbox.md): code in `site/examples/patterns/inbox.tsx`
+- [file-selection](references/patterns/file-selection.md): code in `site/examples/patterns/file-selection.tsx`
+- [members](references/patterns/members.md): code in `site/examples/patterns/members.tsx`
+- [issue-tracker](references/patterns/issue-tracker.md): code in `site/examples/patterns/issue-tracker.tsx`
+- [create-issue](references/patterns/create-issue.md): code in `site/examples/patterns/create-issue.tsx`
+- [command-menu](references/patterns/command-menu.md): code in `site/examples/patterns/command-menu.tsx`
+- [project-detail](references/patterns/project-detail.md): code in `site/examples/patterns/project-detail.tsx`
+- [data-views](references/patterns/data-views.md): code in `site/examples/patterns/data-views.tsx`
+- [cycle-dashboard](references/patterns/cycle-dashboard.md): code in `site/examples/patterns/cycle-dashboard.tsx`
+- [first-run](references/patterns/first-run.md): code in `site/examples/patterns/first-run.tsx`
+- [settings](references/patterns/settings.md): code in `site/examples/patterns/settings.tsx`
+- [account](references/patterns/account.md): code in `site/examples/patterns/account.tsx`
+- [what earns a place](references/patterns/overview.md)
+
+## Guidelines
+- [accessibility](references/guidelines/accessibility.md)
+- [forms](references/guidelines/forms.md)
+- [overlays](references/guidelines/overlays.md)
+- [feedback](references/guidelines/feedback.md)
+- [loading-empty-error](references/guidelines/loading-empty-error.md)
 
 ## Tokens
 Read [naming](../../../docs/tokens/naming.md) and [extending](../../../docs/tokens/extending.md). Token categories are covered by the foundation files above.

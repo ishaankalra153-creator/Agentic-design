@@ -15,11 +15,31 @@ Several lines of text, with the same label, help and error model as Input.
 
 ## Examples
 
-### States
+### A trip review with a limit
 
-Description, error and disabled.
+The count appears only when length matters.
 
-<!-- example: textarea/basic -->
+<!-- example: textarea/review -->
+
+### A comment composer
+
+The field grows with the writing and the actions stay attached to it.
+
+<!-- example: textarea/comment -->
+
+## Writing the content
+
+- Ask a question the person can answer.
+- Say who will see it.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Pasted wall of text | The box grows, then scrolls |
+| At `maxLength` | Typing stops; say why in the description if people hit it |
+| Unsaved writing | Keep a draft if the person navigates away |
+| Errors | Keep the text; never clear it on failure |
 
 ## Guidelines
 
@@ -69,6 +89,7 @@ Field.Root
 | Textarea | `description` | `ReactNode` | Help text |
 | Textarea | `error` | `ReactNode` | Marks invalid |
 | Textarea | `...props` | `textarea` props | `rows` defaults to 4 |
+| Textarea | `showCount` | `boolean` (`false`) | Character count, against `maxLength` when set |
 
 ## Keyboard
 

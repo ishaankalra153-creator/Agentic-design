@@ -16,17 +16,42 @@ A short report on something that just happened, shown briefly in a corner.
 
 ## Examples
 
-### Variants
+### Undo instead of confirm
 
-Default, success and destructive.
+For a reversible action, do it at once and offer the way back.
+
+<!-- example: toast/undo -->
+
+### Work that takes a while
+
+One toast starts as loading and is updated in place with the outcome, so messages do not pile up.
+
+<!-- example: toast/progress -->
+
+### All tones
+
+Failures stay long enough to act on and are announced assertively.
 
 <!-- example: toast/variants -->
 
-### With an action
+## Choosing a variant
 
-Offer Undo or Retry, and keep it open with `timeout: 0` if it matters.
+| Option | Use it when |
+| --- | --- |
+| `default`, `success` | Confirming something the person just did |
+| `warning` | It worked, with a caveat |
+| `destructive` | It failed; set `timeout: 0` if they must act |
+| `loading` | The result is a few seconds away; follow with `update` |
+| `action` | Undo, or view the result |
 
-<!-- example: toast/action -->
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Many in a row | Three are visible; older ones are held back |
+| Important information | Never only in a toast: show it on the page too |
+| Reading time | Keep under two lines |
+| Touch | Swipe right, up or down to dismiss |
 
 ## Guidelines
 
@@ -48,7 +73,7 @@ toast({ title: 'Invoice ready. Find it in Billing.' });
 | State | What happens |
 | --- | --- |
 | Enter | Slides up from below over 400ms and reverses on exit |
-| Swipe | Drag right or down to dismiss |
+| Swipe | Drag right, up or down to dismiss |
 | Stack | At most three; hovering pauses the timer |
 
 ## Import
@@ -77,7 +102,7 @@ Viewport → Toast → icon + Title + Description + Action + Close
 | ToastProvider | `children` | `ReactNode` **required** | Your app |
 | toast() | `title` | `string` **required** |  |
 | toast() | `description` | `string` |  |
-| toast() | `variant` | `default` \| `success` \| `destructive` (`'default'`) |  |
+| toast() | `variant` | `default` \| `success` \| `warning` \| `destructive` (`'default'`) |  |
 | toast() | `timeout` | `number` (`5000`) | Milliseconds; `0` stays open |
 | toast() | `action` | `{ label: string; onClick: () => void }` |  |
 | useToast() | `toast` | `(options: ToastOptions) => string` | Returns the id |
@@ -106,7 +131,8 @@ Classes `ds-toast-viewport`, `ds-toast`, `ds-toast-title`, `ds-toast-description
 
 - `useToast` works only inside `ToastProvider`.
 - At most three show; older ones are hidden.
-- Position is fixed at the bottom end.
+- Fixed at the bottom end. Below 640px it moves to the top, clear of sheets and bottom actions.
+- Pressing the action runs it and closes the toast.
 
 ## Rules
 

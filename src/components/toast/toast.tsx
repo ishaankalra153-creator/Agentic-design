@@ -1,9 +1,9 @@
 import { Toast as BaseToast } from '@base-ui/react/toast';
 import type { ReactNode } from 'react';
-import { AlertIcon, CheckIcon, CloseIcon } from '../../utils/icons';
+import { AlertIcon, WarningIcon, CheckIcon, CloseIcon } from '../../utils/icons';
 import './toast.css';
 
-export type ToastVariant = 'default' | 'success' | 'destructive';
+export type ToastVariant = 'default' | 'success' | 'warning' | 'destructive' | 'loading';
 
 export type ToastOptions = {
   title: string;
@@ -31,15 +31,21 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 export function useToast() {
   const manager = BaseToast.useToastManager();
   return {
-    toast: ({ title, description, variant = 'default', timeout, action }: ToastOptions) =>
-      manager.add({
+    toast: ({ title, description, variant = 'default', timeout, action }: ToastOptions) => {
+      // Using the action answers the toast, so it closes instead of covering what comes next.
+      const id: string = manager.add({
         title,
         description,
         type: variant,
         timeout,
         priority: variant === 'destructive' ? 'high' : 'low',
-        actionProps: action ? { children: action.label, onClick: action.onClick } : undefined,
-      }),
+        actionProps: action ? { children: action.label, onClick: () => { action.onClick(); manager.close(id); } } : undefined,
+      });
+      return id;
+    },
+    /** Replace a toast in place, typically a `loading` one once the work finishes. */
+    update: (id: string, { title, description, variant = 'default', timeout }: ToastOptions) =>
+      manager.update(id, { title, description, type: variant, timeout: timeout ?? 5000 }),
     dismiss: manager.close,
   };
 }
@@ -47,7 +53,9 @@ export function useToast() {
 function ToastList() {
   const { toasts } = BaseToast.useToastManager();
   return toasts.map((toast) => (
-    <BaseToast.Root key={toast.id} toast={toast} className="ds-toast ds-text-body" swipeDirection={['right', 'down']}>
+    <BaseToast.Root key={toast.id} toast={toast} className="ds-toast ds-text-body" swipeDirection={['right', 'down', 'up']}>
+      {toast.type === 'loading' && <span className="ds-toast-spinner" aria-hidden="true" />}
+      {toast.type === 'warning' && <WarningIcon className="ds-icon ds-toast-icon" />}
       {toast.type === 'success' && <CheckIcon className="ds-icon ds-toast-icon" />}
       {toast.type === 'destructive' && <AlertIcon className="ds-icon ds-toast-icon" />}
       <BaseToast.Content className="ds-toast-content">

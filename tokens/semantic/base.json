@@ -44,13 +44,13 @@
     "control": {
       "$type": "dimension",
       "sm": {
-        "$value": "{size.32}"
+        "$value": "{size.28}"
       },
       "md": {
-        "$value": "{size.36}"
+        "$value": "{size.32}"
       },
       "lg": {
-        "$value": "{size.44}"
+        "$value": "{size.40}"
       }
     },
     "icon": {
@@ -88,22 +88,25 @@
         "$value": "{size.16}"
       },
       "track-width": {
-        "$value": "{size.34}"
-      },
-      "track-height": {
-        "$value": "{size.20}"
-      },
-      "thumb": {
-        "$value": "{size.16}"
-      },
-      "track-width-sm": {
         "$value": "{size.28}"
       },
+      "track-height": {
+        "$value": "{size.18}"
+      },
+      "thumb": {
+        "$value": "{size.14}"
+      },
+      "track-width-sm": {
+        "$value": "{size.24}"
+      },
       "track-height-sm": {
-        "$value": "{size.16}"
+        "$value": "{size.14}"
       },
       "thumb-sm": {
         "$value": "{size.12}"
+      },
+      "thumb-height": {
+        "$value": "{size.16}"
       }
     },
     "avatar": {
@@ -116,6 +119,12 @@
       },
       "lg": {
         "$value": "{size.40}"
+      },
+      "xs": {
+        "$value": "{size.20}"
+      },
+      "xl": {
+        "$value": "{size.56}"
       }
     },
     "mobile": {
@@ -148,10 +157,10 @@
   "radius": {
     "$type": "dimension",
     "control": {
-      "$value": "{radius.lg}"
+      "$value": "{radius.md}"
     },
     "surface": {
-      "$value": "{radius.xl}"
+      "$value": "{radius.lg}"
     },
     "overlay": {
       "$value": "{radius.2xl}"
@@ -160,13 +169,16 @@
       "$value": "{radius.full}"
     },
     "indicator": {
-      "$value": "{radius.md}"
+      "$value": "{radius.sm}"
     },
     "track": {
       "$value": "{radius.md}"
     },
     "thumb": {
       "$value": "{radius.sm}"
+    },
+    "container": {
+      "$value": "{radius.xl}"
     }
   },
   "border-width": {

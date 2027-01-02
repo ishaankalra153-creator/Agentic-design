@@ -5,7 +5,7 @@ export function Blueprint() {
   const tiers = [
     { y: 112, name: 'component', sample: '--ds-button-primary-bg-rest' },
     { y: 202, name: 'semantic', sample: '--ds-color-bg-primary-rest' },
-    { y: 292, name: 'primitive', sample: '--ds-ref-color-blue-600' },
+    { y: 292, name: 'primitive', sample: '--ds-ref-color-pink-600' },
   ];
   return (
     <figure className="blueprint" aria-hidden="true">
@@ -65,7 +65,7 @@ export const cardArt = {
   color: (
     <span className="art-ramp">
       {[50, 100, 200, 300, 400, 500, 600, 700, 800, 900].map((step) => (
-        <i key={step} style={{ background: `var(--ds-ref-color-blue-${step})` }} />
+        <i key={step} style={{ background: `var(--ds-ref-color-pink-${step})` }} />
       ))}
     </span>
   ),

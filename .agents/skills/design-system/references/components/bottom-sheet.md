@@ -17,17 +17,35 @@ A panel from the bottom edge for a short task or extra detail, dismissed by swip
 
 ## Examples
 
-### Header actions
+### A task over the current screen
 
-Dismiss and confirm.
+The page stays visible behind a short form.
 
-<!-- example: bottom-sheet/basic -->
+<!-- example: bottom-sheet/seat -->
 
-### Detents
+### Resizable browsing
 
-Rests at half and full height.
+Opens at half height and expands by dragging or pressing the handle.
 
 <!-- example: bottom-sheet/detents -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| `detents={["medium","large"]}` | Browsable content |
+| `action` | A form that needs confirming |
+
+## Writing the content
+
+- Title with the task.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Keyboard open | Keep the field and action visible |
+| Scroll versus drag | The list scrolls first |
 
 ## Platform differences
 

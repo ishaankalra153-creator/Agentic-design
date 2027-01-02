@@ -4,22 +4,37 @@
       "ds": {
         "parts": [],
         "variants": [
+          "destructive",
           "neutral",
+          "outline",
           "primary",
+          "solid",
           "success",
           "warning",
-          "destructive"
+          "info",
+          "surface",
+          "dashed",
+          "violet",
+          "sky",
+          "teal",
+          "plum",
+          "crimson"
         ]
       }
     },
     "radius": {
-      "$value": "{radius.pill}"
+      "$value": "{radius.indicator}"
     },
     "padding-x": {
-      "$value": "{space.inset.sm}"
+      "$value": "{space.1-5}"
     },
     "height": {
-      "$value": "{size.icon.lg}"
+      "sm": {
+        "$value": "{size.20}"
+      },
+      "md": {
+        "$value": "{size.24}"
+      }
     },
     "gap": {
       "$value": "{space.gap.xs}"
@@ -81,6 +96,147 @@
       "fg": {
         "rest": {
           "$value": "{color.fg.destructive.text}"
+        }
+      }
+    },
+    "solid": {
+      "neutral": {
+        "bg": {
+          "rest": {
+            "$value": "{color.bg.inverse.rest}"
+          }
+        },
+        "fg": {
+          "rest": {
+            "$value": "{color.fg.inverse.on}"
+          }
+        }
+      },
+      "primary": {
+        "bg": {
+          "rest": {
+            "$value": "{color.bg.primary.rest}"
+          }
+        },
+        "fg": {
+          "rest": {
+            "$value": "{color.fg.primary.on}"
+          }
+        }
+      },
+      "success": {
+        "bg": {
+          "rest": {
+            "$value": "{color.bg.success.rest}"
+          }
+        },
+        "fg": {
+          "rest": {
+            "$value": "{color.fg.success.on}"
+          }
+        }
+      },
+      "warning": {
+        "bg": {
+          "rest": {
+            "$value": "{color.bg.warning.rest}"
+          }
+        },
+        "fg": {
+          "rest": {
+            "$value": "{color.fg.warning.on}"
+          }
+        }
+      },
+      "destructive": {
+        "bg": {
+          "rest": {
+            "$value": "{color.bg.destructive.rest}"
+          }
+        },
+        "fg": {
+          "rest": {
+            "$value": "{color.fg.destructive.on}"
+          }
+        }
+      }
+    },
+    "outline": {
+      "border": {
+        "rest": {
+          "$value": "{color.border.neutral.rest}"
+        }
+      }
+    },
+    "info": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.info.subtle}"
+        }
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.info.text}"
+        }
+      }
+    },
+    "violet": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.violet.subtle}"
+        }
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.violet.text}"
+        }
+      }
+    },
+    "sky": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.sky.subtle}"
+        }
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.sky.text}"
+        }
+      }
+    },
+    "teal": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.teal.subtle}"
+        }
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.teal.text}"
+        }
+      }
+    },
+    "plum": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.plum.subtle}"
+        }
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.plum.text}"
+        }
+      }
+    },
+    "crimson": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.crimson.subtle}"
+        }
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.crimson.text}"
         }
       }
     }

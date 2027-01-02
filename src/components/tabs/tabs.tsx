@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import './tabs.css';
 
-export type TabItem = { value: string; label: string; content: ReactNode; icon?: ReactNode; disabled?: boolean };
+export type TabItem = { value: string; label: string; content: ReactNode; icon?: ReactNode; count?: number; disabled?: boolean };
 
 export type TabsProps = {
   items: TabItem[];
@@ -33,6 +33,7 @@ export function Tabs({ items, variant = 'underline', value, defaultValue = items
           <BaseTabs.Tab key={item.value} value={item.value} disabled={item.disabled} className="ds-tab ds-focusable ds-text-label">
             {item.icon}
             {item.label}
+            {item.count !== undefined && <span className="ds-tab-count">{item.count}</span>}
           </BaseTabs.Tab>
         ))}
       </BaseTabs.List>

@@ -1,0 +1,9 @@
+/* The group owns the ring and shadow; segments keep only their fill and a seam. */
+.ds-button-group { display: inline-flex; flex: none; max-width: 100%; border-radius: var(--ds-radius-control); box-shadow: var(--ds-shadow-control); }
+.ds-button-group > .ds-button { border-radius: 0; box-shadow: none; }
+.ds-button-group > .ds-button:first-child { border-start-start-radius: var(--ds-radius-control); border-end-start-radius: var(--ds-radius-control); }
+.ds-button-group > .ds-button:last-child { border-start-end-radius: var(--ds-radius-control); border-end-end-radius: var(--ds-radius-control); }
+.ds-button-group > .ds-button + .ds-button { border-inline-start: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); }
+.ds-button-group > .ds-button[data-variant="primary"] + .ds-button { border-inline-start-color: color-mix(in oklab, var(--ds-color-fg-primary-on) 28%, transparent); }
+.ds-button-group > .ds-button:focus-visible { position: relative; z-index: var(--ds-layer-base); }
+.ds-button-group > .ds-button:active { transform: none; }

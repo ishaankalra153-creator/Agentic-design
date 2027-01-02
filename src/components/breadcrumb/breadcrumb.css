@@ -10,3 +10,4 @@ a.ds-crumb, button.ds-crumb { cursor: pointer; }
 @media (hover: hover) { a.ds-crumb:hover, button.ds-crumb:hover { color: var(--ds-breadcrumb-item-fg-hover); } }
 .ds-crumb[aria-current] { color: var(--ds-breadcrumb-item-fg-selected); font-weight: var(--ds-typography-label-font-weight); }
 @media (pointer: coarse) { .ds-crumb { line-height: var(--ds-size-control-lg); } }
+.ds-crumb { max-width: 16rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

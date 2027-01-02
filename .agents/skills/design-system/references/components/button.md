@@ -18,41 +18,62 @@ Starts an action: saving, sending, creating or deleting. Use a link, not a Butto
 
 ## Examples
 
-### Variants
+### Page header actions
 
-One primary action per view; the rest step down in weight.
+One primary action per view. Filters and overflow stay quiet beside it, and the primary button is the only filled colour on the surface.
 
-<!-- example: button/variants -->
+<!-- example: button/page-header -->
 
-### Sizes
+### A checkout step that waits for the server
 
-32, 36 and 44px. On touch screens `sm` and `md` grow to 44px.
+The label says what is paid. While the request runs the button keeps its width, shows a spinner and ignores further presses.
 
-<!-- example: button/sizes -->
+<!-- example: button/checkout -->
 
-### Loading
+### Destructive actions
 
-`loading` blocks presses, keeps focus and shows a spinner beside the label.
+Red is reserved for what cannot be undone. The consequence sits next to the button, and a blocked action says why.
 
-<!-- example: button/loading -->
+<!-- example: button/danger-zone -->
 
-### Disabled
+### Every variant, size and state
 
-Say why nearby, so people know how to enable it.
+A reference sheet for design review.
 
-<!-- example: button/disabled -->
+<!-- example: button/all-variants -->
 
-### As a link
+### Variants and shortcuts
 
-Renders an anchor with button styling.
+Tertiary is a tinted button for repeated actions on a surface. Destructive stays quiet until pressed. Shortcuts sit inside the button.
 
-<!-- example: button/link -->
+<!-- example: button/shortcuts -->
 
-### Icons
+## Choosing a variant
 
-An icon before or after the label.
+| Option | Use it when |
+| --- | --- |
+| `primary` | The one action that completes the task on this surface |
+| `secondary` | A real alternative, or any action when nothing is primary |
+| `ghost` | Toolbars, table rows and dismissals |
+| `destructive` | Deleting or revoking, at the point of confirmation |
+| `size="lg"` | The single action of a checkout or sign-in step |
+| `iconOnly` | The icon is universally understood and space is tight |
 
-<!-- example: button/icons -->
+## Writing the content
+
+- Start with a verb and name the object: "Create project", not "Submit".
+- Keep it to three words where possible. Put explanation beside the button.
+- Repeat the verb in the confirmation: "Delete project" opens a dialog whose button says "Delete project".
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Long or translated label | The label truncates with an ellipsis inside the button; give it `fullWidth` or wrap the row |
+| Narrow screen | Stack actions with `fullWidth`, primary first |
+| Request in flight | `loading` keeps focus, blocks presses and announces busy |
+| Action not permitted | Prefer saying why in text over a silent disabled button |
+| Navigation | Render a link: `render={<a href="…" />}` with `nativeButton={false}` |
 
 ## Guidelines
 
@@ -99,8 +120,8 @@ A single element. While loading, an `aria-hidden` spinner is added before the la
 
 | Part | Prop | Values (default) | Note |
 | --- | --- | --- | --- |
-| Button | `variant` | `primary` \| `secondary` \| `ghost` \| `destructive` (`'primary'`) | Visual weight |
-| Button | `size` | `sm` \| `md` \| `lg` (`'md'`) | 32, 36 or 44px tall |
+| Button | `variant` | `'primary' \| 'secondary' \| 'tertiary' \| 'ghost' \| 'destructive'` (`'primary'`) | `destructive` is a quiet button with red text |
+| Button | `size` | `sm` \| `md` \| `lg` (`'md'`) | 28, 32 or 40px tall (44px on touch) |
 | Button | `loading` | `boolean` (`false`) | Sets `aria-busy`, blocks presses, keeps focus |
 | Button | `disabled` | `boolean` (`false`) | Removes it from the tab order unless loading |
 | Button | `focusableWhenDisabled` | `boolean` | Overridden by `loading`; do not set it |
@@ -110,6 +131,9 @@ A single element. While loading, an `aria-hidden` spinner is added before the la
 | Button | `...props` | `button` attributes | `onClick`, `type`, `form`, `aria-*`, `data-*` |
 | Button | `iconStart` | `ReactNode` | Before the label; replaced by the spinner while loading |
 | Button | `iconEnd` | `ReactNode` | After the label |
+| Button | `iconOnly` | `boolean` (`false`) | Square, icon from `iconStart`; needs `aria-label` |
+| Button | `fullWidth` | `boolean` (`false`) | Fills the container |
+| Button | `shortcut` | `string[]` | Keys after the label; hidden on touch |
 
 ## Keyboard
 

@@ -17,29 +17,51 @@ Includes or excludes an option. The value applies when the form is submitted.
 
 ## Examples
 
-### States
+### Bulk selection
 
-Unchecked, checked, indeterminate and disabled.
+The header box shows a mixed state when only some rows are chosen.
 
-<!-- example: checkbox/basic -->
+<!-- example: checkbox/bulk -->
 
-### Controlled
+### Optional extras
 
-Keep the value in state.
+Card checkboxes suit choices that carry a price or need a sentence of explanation.
 
-<!-- example: checkbox/controlled -->
+<!-- example: checkbox/addons -->
 
-### Select all
+### Required agreement
 
-The parent is indeterminate when only some are checked.
+The error sits with the box and is read with it.
 
-<!-- example: checkbox/group -->
+<!-- example: checkbox/consent -->
 
-### With description
+### Settings rows
 
-Explain the consequence under the label.
+With the box at the end, labels line up and read as a list of settings.
 
-<!-- example: checkbox/description -->
+<!-- example: checkbox/settings -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| Default | Lists, forms and tables |
+| `variant="card"` | Extras worth comparing |
+| `indeterminate` | A parent of a partly chosen set |
+| Switch instead | The change applies immediately |
+
+## Writing the content
+
+- Word the label so ticked means yes.
+- Avoid negatives such as "Do not email me".
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Long label | Wraps; the box stays aligned with the first line |
+| Nested choices | Indent children and drive the parent from them |
+| Required | Explain on submit, beside the box |
 
 ## Guidelines
 
@@ -99,6 +121,10 @@ label
 | Checkbox | `className` | `string \| (state) => string` | On the box |
 | Checkbox | `...props` | Base UI `Checkbox.Root` props |  |
 | Checkbox | `description` | `ReactNode` | Detail under the label |
+| Checkbox | `variant` | `'default' \| 'card'` (`'default'`) | Bordered selectable row |
+| Checkbox | `error` | `ReactNode` | Marks invalid and explains why |
+| Checkbox | `side` | `'start' \| 'end'` (`'start'`) | `end` for settings rows |
+| Checkbox | `hint` | `ReactNode` | Short note at the end of the label |
 
 ## Keyboard
 

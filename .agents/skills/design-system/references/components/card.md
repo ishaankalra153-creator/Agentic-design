@@ -16,23 +16,47 @@ Groups related content and its actions on one surface.
 
 ## Examples
 
-### Variants
+### Choosing a plan
 
-Outlined by default; raised for content that sits above the page.
+Cards hold comparable objects. The chosen one is outlined in brand pink and says so in text.
 
-<!-- example: card/variants -->
+<!-- example: card/plans -->
 
-### Free content
+### Cards that open something
 
-Any content can sit between the title and footer.
+With `interactive`, the title link covers the whole card, so there is one target, one focus ring and no nested clicks.
 
-<!-- example: card/content -->
+<!-- example: card/trips -->
 
-### With a footer
+### A settings section
 
-The footer sits on its own band, set apart from the content.
+Related controls share one card, and the footer holds the action that saves them.
 
-<!-- example: card/footer -->
+<!-- example: card/settings -->
+
+### Groups, icons and joined cards
+
+A group folds by its own width. `joined` makes one object out of several cards.
+
+<!-- example: card/groups -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| `outlined` | The default, on the page canvas |
+| `raised` | Content that sits above its surroundings |
+| `interactive` | The card is one destination |
+| `selected` | One of a set is chosen |
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Long title or unbroken text | Wraps; the header action keeps its size |
+| Cards of unequal content | Let the grid stretch them so footers align |
+| A second action on an interactive card | Put it in `CardHeader` `action`, which stays above the link |
+| Loading | Keep the card and replace its content with Skeleton |
 
 ## Guidelines
 
@@ -78,11 +102,19 @@ Card (article)
 
 | Part | Prop | Values (default) | Note |
 | --- | --- | --- | --- |
-| Card | `variant` | `outlined` \| `raised` (`'outlined'`) |  |
+| Card | `variant` | `'outlined' \| 'raised' \| 'plain'` (`'outlined'`) |  |
 | Card | `...props` | `article` attributes |  |
 | CardTitle | `as` | `h2` \| `h3` \| `h4` (`'h3'`) | Match the page outline |
 | CardDescription | `...props` | `p` attributes |  |
 | CardFooter | `...props` | `div` attributes | Wraps actions |
+| Card | `interactive` | `boolean` (`false`) | The title link or button covers the card |
+| Card | `selected` | `boolean` (`false`) | Chosen card in a set |
+| CardHeader | `action` | `ReactNode` | Badge, menu or button at the end |
+| Card | `orientation` | `'vertical' \| 'horizontal'` (`'vertical'`) |  |
+| CardGroup | `columns` | `1`–`4` (`2`) | Folds by the group width |
+| CardGroup | `joined` | `boolean` | One surface with hairlines |
+| CardIcon | `...props` | `span` props | Decorative |
+| CardMedia | `...props` | `div` props | Bleeds to the edges |
 
 ## Keyboard
 

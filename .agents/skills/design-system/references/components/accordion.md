@@ -16,17 +16,38 @@ Shows headings and reveals their content on demand, in place.
 
 ## Examples
 
-### Single
+### Reference material
 
-Opening one closes the other.
+Titles must let people choose without opening. `meta` answers the question at a glance.
 
-<!-- example: accordion/basic -->
+<!-- example: accordion/policy -->
 
-### Multiple
+### Variants, sides and indicators
 
-Let readers compare.
+`separate` gives each question its own block. `plain` with a leading indicator suits long documentation.
 
-<!-- example: accordion/multiple -->
+<!-- example: accordion/variants -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| Single (default) | Answers read one at a time |
+| `multiple` | People compare sections |
+| `meta` | A short value or status belongs to the title |
+| Tabs instead | Every section is equally important |
+
+## Writing the content
+
+- Write titles as the thing people look for.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Long title | Wraps; meta stays on the right |
+| Find in page | Closed text is not searchable; do not hide essentials |
+| Errors inside | Open that section for the person |
 
 ## Guidelines
 
@@ -79,6 +100,11 @@ Accordion.Root
 | Accordion | `defaultValue` | `string[]` |  |
 | Accordion | `onValueChange` | `(value: string[]) => void` |  |
 | Accordion | `className` | `string` |  |
+| AccordionItem | `meta` | `ReactNode` | Short value at the end of the trigger |
+| Accordion | `variant` | `'joined' \| 'separate' \| 'plain'` (`'joined'`) |  |
+| Accordion | `size` | `'sm' \| 'md'` (`'md'`) |  |
+| Accordion | `side` | `'start' \| 'end'` (`'end'`) | Where the indicator sits |
+| Accordion | `indicator` | `'chevron' \| 'plus'` (`'chevron'`) |  |
 
 ## Keyboard
 

@@ -16,11 +16,35 @@ The one main action of an Android screen, floating above the content. Android on
 
 ## Examples
 
+### One creating action
+
+Anchored above the tab bar, for the thing people do most.
+
+<!-- example: fab/compose -->
+
 ### Sizes
 
-Default, large and extended.
+Extended shows the label; round sizes keep it as the accessible name.
 
-<!-- example: fab/basic -->
+<!-- example: fab/sizes -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| `extended` | The action is not obvious from a plus |
+| `size="lg"` | It is the purpose of the screen |
+
+## Writing the content
+
+- A verb and noun: "Add expense".
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Covers content | Add bottom space to the list |
+| Two main actions | Use buttons instead |
 
 ## Platform differences
 

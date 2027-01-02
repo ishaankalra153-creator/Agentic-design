@@ -15,23 +15,35 @@ A search field sized and behaved for a phone.
 
 ## Examples
 
-### Platforms
+### Searching a screen
 
-Focus each to see the difference.
+Results update as people type; Cancel restores the screen.
 
-<!-- example: search-bar/basic -->
+<!-- example: search-bar/find -->
 
-### Filtering
+## Choosing a variant
 
-Results update as you type.
+| Option | Use it when |
+| --- | --- |
+| Search Bar | Phone screens |
+| Input with a search icon | Desktop toolbars |
 
-<!-- example: search-bar/filter -->
+## Writing the content
+
+- The placeholder says what can be searched.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| No results | Repeat the query and suggest a change |
+| Slow search | Keep old results until new ones arrive |
 
 ## Platform differences
 
 | Aspect | iOS | Android |
 | --- | --- | --- |
-| Shape | Rounded rectangle, 36px | Pill, 56dp |
+| Shape | Rounded rectangle, 32px | Pill, 56dp |
 | Leaving | Cancel beside the field | Back arrow inside it |
 
 ## Guidelines

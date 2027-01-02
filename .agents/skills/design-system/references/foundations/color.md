@@ -1,6 +1,6 @@
 # Color
 
-Every colour is a token with one job: pick the surface first, then the text that sits on it.
+Every colour is a token with one job: pick the surface first, then the text that sits on it. The screen below is built only from semantic tokens. Switch the theme, or show which token paints each area. The full architecture is on [Design tokens](tokens.md).
 
 <!-- demo: colour-play -->
 
@@ -24,7 +24,7 @@ Dividers are quiet. Control edges and the focus ring reach 3:1.
 
 ## Actions and status
 
-Ink fills the primary button. Blue marks focus, links and selection. Green, amber and red carry meaning only.
+Pink is the brand: the primary button, focus, links and selection. Blue means information; green, amber and red carry meaning only.
 
 <!-- demo: colour-status -->
 

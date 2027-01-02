@@ -17,29 +17,51 @@ A list of actions that opens from a button.
 
 ## Examples
 
-### Groups
+### Actions on a row
 
-Groups are separated; destructive actions go last.
+Group by intent, keep destructive actions last and apart.
 
-<!-- example: menu/basic -->
+<!-- example: menu/row -->
 
-### Handling a choice
+### Display options
 
-`onSelect` runs and the menu closes.
+Checkable items keep view settings in one place, under headings.
 
-<!-- example: menu/select -->
+<!-- example: menu/display -->
 
-### Alignment and disabled items
+### Settings, submenus and sheets
 
-Align to the end for triggers at the right edge.
+A menu can hold a pick-one setting and a submenu. Below 640px it opens as a sheet from the bottom edge.
 
-<!-- example: menu/align -->
+<!-- example: menu/settings -->
 
-### Icons and shortcuts
+## Choosing a variant
 
-Help people scan and learn the keys.
+| Option | Use it when |
+| --- | --- |
+| Plain item | A command |
+| `description` | The outcome is not obvious, or why it is disabled |
+| `checked` | A setting that stays on |
+| `variant="destructive"` | Removes or revokes |
+| Group `label` | Two or more kinds of action |
 
-<!-- example: menu/icons -->
+### Right-click and long press
+
+`ContextMenu` opens the same groups where the person points. It is a shortcut, so keep a visible `Menu` button for the same actions. See the [Command menu](/patterns/command-menu) pattern.
+
+## Writing the content
+
+- Verbs for commands, nouns for toggles.
+- End with an ellipsis when more input follows: "Move…".
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Long label | Wraps |
+| Many items | Scrolls; consider a Combobox above about ten |
+| Shortcuts | Displayed only: bind them yourself |
+| Touch | Targets stay large |
 
 ## Guidelines
 
@@ -67,8 +89,8 @@ Help people scan and learn the keys.
 ## Import
 
 ```tsx
-import { Menu } from '../src';
-import type { MenuAction, MenuProps } from '../src';
+import { ContextMenu, Menu } from '../src';
+import type { ContextMenuProps, MenuAction, MenuProps } from '../src';
 ```
 
 ## Anatomy
@@ -86,12 +108,16 @@ Menu.Root
 | Menu | `trigger` | `ReactElement` **required** | Usually a `Button` |
 | Menu | `groups` | `MenuAction[][]` **required** |  |
 | Menu | `align` | `start` \| `center` \| `end` (`'start'`) |  |
+| ContextMenu | `children` | `ReactElement` **required** | The right-click or long-press area |
+| ContextMenu | `groups` | `MenuAction[][]` **required** | Same shape as `Menu` |
 | MenuAction | `label` | `string` **required** | Unique within its group |
 | MenuAction | `onSelect` | `() => void` |  |
 | MenuAction | `variant` | `default` \| `destructive` (`'default'`) |  |
 | MenuAction | `disabled` | `boolean` (`false`) |  |
 | MenuAction | `icon` | `ReactNode` | 16px decorative icon |
 | MenuAction | `shortcut` | `string` | Displayed only; bind the key yourself |
+| MenuAction | `description` | `string` | Second line |
+| MenuAction | `checked` | `boolean` | Toggle item with a check mark |
 
 ## Keyboard
 

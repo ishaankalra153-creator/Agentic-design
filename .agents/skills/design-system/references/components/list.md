@@ -16,17 +16,38 @@ Rows grouped under a heading: settings, inboxes and menus. Rows can navigate, ho
 
 ## Examples
 
-### Rows
+### Account settings
 
-Navigation, a value and a switch.
+Rows lead somewhere, show a value, or hold a switch. Each group says what it covers.
 
-<!-- example: list/basic -->
+<!-- example: list/settings -->
 
 ### Swipe actions
 
-Swipe toward the start, or press the actions button.
+Swiping reveals the actions, and a button reaches them without a gesture.
 
-<!-- example: list/swipe -->
+<!-- example: list/inbox -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| `onPress` | The row opens something |
+| `trailing` text | A current value |
+| `trailing` control | The setting changes in place |
+| `actions` | Frequent shortcuts that also exist elsewhere |
+
+## Writing the content
+
+- Title first, then one line of context.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Long title | Wraps; trailing content keeps its width |
+| Empty group | Say so in the footer or show Empty State |
+| Swipe | Never the only way to an action |
 
 ## Platform differences
 

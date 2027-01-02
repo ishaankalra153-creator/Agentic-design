@@ -17,23 +17,41 @@ A modal task or decision. Centred on wide screens, a bottom sheet below 640px.
 
 ## Examples
 
-### Confirmation
+### Creating something
 
-State the consequence; put the action last.
+A short task that keeps the page behind it. The primary button stays disabled until the task can succeed.
+
+<!-- example: dialog/new-issue -->
+
+### Confirming a destructive action
+
+Name the thing and the consequence. Typing the name is for losses that affect other people.
 
 <!-- example: dialog/confirm -->
 
-### Form
+## Choosing a variant
 
-Control `open` to close after saving.
+| Option | Use it when |
+| --- | --- |
+| `size="sm"` | A confirmation |
+| `size="md"` | A short form |
+| `size="lg"` | Side by side content or a preview |
+| Drawer instead | Long forms, or the page must stay readable |
+| Popover instead | A small edit tied to one control |
 
-<!-- example: dialog/form -->
+## Writing the content
 
-### Sizes
+- The title is a question or a task: "Delete Wayfare Labs?"
+- Buttons repeat the verb. Avoid "Yes" and "OK".
 
-Narrow for a confirmation, wide for a form.
+## States and edge cases
 
-<!-- example: dialog/sizes -->
+| Situation | What happens, and what you do |
+| --- | --- |
+| Tall content | The body scrolls; title and actions stay |
+| Small screens | Becomes a bottom sheet with full-width actions |
+| Unsaved input | Confirm before closing by Escape or outside press |
+| Dialog on dialog | Avoid; replace the content instead |
 
 ## Guidelines
 

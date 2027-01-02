@@ -18,23 +18,30 @@ A text field that filters a list, for picking one or several values from many.
 
 ## Examples
 
-### Single
+### Searching a long list
 
-Type to filter, press Enter to choose.
+Typing filters. A second line disambiguates places with similar names.
 
-<!-- example: combobox/basic -->
+<!-- example: combobox/airport -->
 
-### Multiple
+### Picking several
 
-Chosen values become removable chips.
+Selections become removable chips that wrap onto new lines.
 
-<!-- example: combobox/multiple -->
+<!-- example: combobox/labels -->
 
-### States
+## Writing the content
 
-Invalid and disabled.
+- Label with what is chosen, not "Search".
 
-<!-- example: combobox/states -->
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| No match | Show `emptyText` with a suggestion |
+| Many chips | The field grows; consider a list above about ten |
+| Remote results | Filter on the server and show a loading row |
+| Free text not allowed | The value reverts on blur |
 
 ## Variants and states
 
@@ -107,6 +114,7 @@ Field
 | Combobox | `disabled` | `boolean` (`false`) |  |
 | Combobox | `required` | `boolean` (`false`) |  |
 | Combobox | `name` | `string` | For form submission |
+| ComboboxOption | `description` | `string` | Second line in the list |
 
 ## Keyboard
 

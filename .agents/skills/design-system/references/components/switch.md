@@ -17,29 +17,47 @@ Turns one setting on or off, effective immediately.
 
 ## Examples
 
-### States
+### Notification settings
 
-On, off and disabled.
+Each row names a setting and says what being on does. It applies at once.
 
-<!-- example: switch/basic -->
+<!-- example: switch/notifications -->
 
-### Controlled
+### Saving to a server
 
-Apply the change in the handler.
+The thumb moves at once and shows a spinner until the change is confirmed. A failure puts it back and says so.
 
-<!-- example: switch/controlled -->
+<!-- example: switch/saving -->
 
-### Settings list
+### Sizes and states
 
-Control at the end, one row per setting.
+`sm` suits dense lists and toolbars. The target stays larger than the track.
 
-<!-- example: switch/settings -->
+<!-- example: switch/states -->
 
-### Sizes
+## Choosing a variant
 
-`sm` for dense layouts.
+| Option | Use it when |
+| --- | --- |
+| `size="md"` | Settings pages |
+| `size="sm"` | Dense panels and toolbars |
+| `side="end"` | A column of settings |
+| `loading` | The change needs a round trip |
+| Checkbox instead | It applies on Save |
 
-<!-- example: switch/sizes -->
+## Writing the content
+
+- Name the thing being turned on: "Fare drops", not "Enable fare drops?".
+- The label never changes with the state.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Save fails | Return the switch and show a toast with retry |
+| Locked by policy | Disable and say who controls it |
+| Long label | Wraps; the switch stays on the first line |
+| Reduced motion | The thumb moves without animation |
 
 ## Guidelines
 
@@ -100,7 +118,8 @@ label
 | Switch | `className` | `string \| (state) => string` | On the track |
 | Switch | `...props` | Base UI `Switch.Root` props |  |
 | Switch | `description` | `ReactNode` | Detail under the label |
-| Switch | `size` | `'sm' \| 'md'` (`'md'`) | 28×16 or 34×20 track |
+| Switch | `size` | `'sm' \| 'md'` (`'md'`) | 24×14 or 28×18 track |
+| Switch | `loading` | `boolean` (`false`) | Saving: shows a spinner in the thumb and ignores presses |
 | Switch | `side` | `'start' \| 'end'` (`'start'`) | `end` puts the control at the far edge of the row |
 
 ## Keyboard

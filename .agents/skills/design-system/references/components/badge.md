@@ -16,17 +16,56 @@ A small static label for status or category.
 
 ## Examples
 
-### Variants
+### Issue statuses and labels
 
-Five tones. The word carries the meaning; colour supports it.
+Status is subtle with a dot, labels are outlined, and only the release blocker is solid. Emphasis follows urgency.
 
-<!-- example: badge/variants -->
+<!-- example: badge/issue-list -->
 
-### With a dot
+### Fare attributes on a search result
 
-For live status.
+Badges summarise what differs between options, so people can compare without reading the fine print.
 
-<!-- example: badge/dot -->
+<!-- example: badge/fare-cards -->
+
+### Tones and appearances
+
+Every tone in every appearance, both sizes, with dot and icon.
+
+<!-- example: badge/all-variants -->
+
+### Statuses, drafts and categories
+
+Status tones bring their own icon. Drafts are dashed because they do not exist yet. Named hues mark categories and carry no judgement. `inline` sits inside a sentence.
+
+<!-- example: badge/treatments -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| `subtle` | The default for status: visible without competing |
+| `outline` | Categories and tags, which are not states |
+| `solid` | At most one thing per view that must not be missed |
+| `dot` | A live or changing state |
+| `icon` | The state has a recognised symbol, such as verified |
+| `size="sm"` | Table cells and single-line rows |
+
+## Writing the content
+
+- One or two words, in sentence case.
+- Name the state, not the colour or the system code.
+- Use the same word for the same state across the product.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Long label | Truncates with an ellipsis; shorten the wording first |
+| Several badges on one row | Show the status, then at most one label; count the rest as `+2` |
+| Counts above 99 | Write `99+` |
+| Colour blindness | The text alone must carry the meaning |
+| Needs to be clicked | Use a Button or Toggle Group; a badge never takes a press |
 
 ## Guidelines
 
@@ -69,9 +108,13 @@ span
 
 | Part | Prop | Values (default) | Note |
 | --- | --- | --- | --- |
-| Badge | `variant` | `neutral` \| `primary` \| `success` \| `warning` \| `destructive` (`neutral`) | Tone |
+| Badge | `variant` | `neutral` \| `primary` \| `success` \| `warning` \| `destructive` \| `info` \| `violet` \| `sky` \| `teal` \| `plum` \| `crimson` (`neutral`) | Status tones bring an icon |
 | Badge | `dot` | `boolean` (`false`) | Status dot |
 | Badge | `...props` | `span` props |  |
+| Badge | `appearance` | `'subtle' \| 'surface' \| 'outline' \| 'dashed' \| 'solid'` (`'subtle'`) | Emphasis |
+| Badge | `size` | `'inline' \| 'sm' \| 'md'` (`'md'`) | `inline` sits in a sentence |
+| Badge | `icon` | `ReactNode` | `null` removes the status icon |
+| Badge | `loading` | `boolean` | Spinner in the icon slot |
 
 ## Keyboard
 

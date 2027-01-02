@@ -13,7 +13,7 @@ export type ProgressProps = {
   showValue?: boolean;
   /** `Intl.NumberFormat` options. Percent of `max` by default. */
   format?: Intl.NumberFormatOptions;
-  tone?: 'default' | 'success' | 'destructive';
+  tone?: 'default' | 'success' | 'warning' | 'destructive';
   size?: 'sm' | 'md';
   className?: string;
 };

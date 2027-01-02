@@ -15,11 +15,28 @@ Chooses a time on a 24-hour clock with hour and minute wheels.
 
 ## Examples
 
-### Platforms
+### Booking a pickup
 
-With a 15 minute step.
+Steps match what the service can honour.
 
-<!-- example: time-picker/basic -->
+<!-- example: time-picker/pickup -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| `minuteStep` | Slots rather than exact minutes |
+
+## Writing the content
+
+- Say which time zone when travel is involved.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| 12 or 24 hour | Follows the platform; the value is `HH:mm` |
+| Unavailable times | Use a list of slots instead |
 
 ## Platform differences
 

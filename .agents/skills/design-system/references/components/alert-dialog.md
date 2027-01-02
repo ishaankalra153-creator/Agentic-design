@@ -17,17 +17,37 @@ Interrupts for something that needs a decision now. It does not close when the b
 
 ## Examples
 
-### Confirm
+### An interruption that needs an answer
 
-Cancel sits where each platform expects it.
+The platform decides the layout; the destructive choice is marked and Cancel is always there.
 
-<!-- example: alert-dialog/basic -->
+<!-- example: alert-dialog/confirm -->
 
-### Three choices
+### Three outcomes
 
-iOS stacks them, with Cancel last.
+Use three only when leaving without saving is a real choice.
 
-<!-- example: alert-dialog/stacked -->
+<!-- example: alert-dialog/three -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| Alert Dialog | A decision that cannot be skipped |
+| Action Sheet | Choosing among actions the person asked for |
+| Snackbar | Reversible actions: offer undo |
+
+## Writing the content
+
+- The title asks; the message states the consequence.
+- Label buttons with outcomes, never "Yes" or "No".
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Outside press | Does not dismiss |
+| Long labels | Buttons stack |
 
 ## Platform differences
 

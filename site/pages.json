@@ -24,6 +24,12 @@
   "source": "docs/get-started/for-agents.md"
  },
  {
+  "path": "/foundations/tokens",
+  "title": "Design tokens",
+  "group": "Foundations",
+  "source": ".agents/skills/design-system/references/foundations/tokens.md"
+ },
+ {
   "path": "/foundations/color",
   "title": "Color",
   "group": "Foundations",
@@ -81,7 +87,31 @@
   "path": "/foundations/accessibility",
   "title": "Accessibility",
   "group": "Foundations",
-  "source": ".agents/skills/design-system/references/patterns/accessibility.md"
+  "source": ".agents/skills/design-system/references/guidelines/accessibility.md"
+ },
+ {
+  "path": "/foundations/forms",
+  "title": "Forms",
+  "group": "Foundations",
+  "source": ".agents/skills/design-system/references/guidelines/forms.md"
+ },
+ {
+  "path": "/foundations/overlays",
+  "title": "Overlays",
+  "group": "Foundations",
+  "source": ".agents/skills/design-system/references/guidelines/overlays.md"
+ },
+ {
+  "path": "/foundations/feedback",
+  "title": "Feedback and loading",
+  "group": "Foundations",
+  "source": ".agents/skills/design-system/references/guidelines/feedback.md"
+ },
+ {
+  "path": "/foundations/loading-empty-error",
+  "title": "Loading, empty and error",
+  "group": "Foundations",
+  "source": ".agents/skills/design-system/references/guidelines/loading-empty-error.md"
  },
  {
   "path": "/components",
@@ -108,6 +138,20 @@
   "title": "Toggle Group",
   "group": "Components",
   "source": ".agents/skills/design-system/references/components/toggle-group.md",
+  "category": "Actions"
+ },
+ {
+  "path": "/components/button-group",
+  "title": "Button Group",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/button-group.md",
+  "category": "Actions"
+ },
+ {
+  "path": "/components/kbd",
+  "title": "Kbd",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/kbd.md",
   "category": "Actions"
  },
  {
@@ -181,6 +225,13 @@
   "category": "Forms"
  },
  {
+  "path": "/components/otp-input",
+  "title": "OTP Input",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/otp-input.md",
+  "category": "Forms"
+ },
+ {
   "path": "/components/dialog",
   "title": "Dialog",
   "group": "Components",
@@ -206,6 +257,13 @@
   "title": "Drawer",
   "group": "Components",
   "source": ".agents/skills/design-system/references/components/drawer.md",
+  "category": "Overlays"
+ },
+ {
+  "path": "/components/command",
+  "title": "Command",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/command.md",
   "category": "Overlays"
  },
  {
@@ -248,6 +306,13 @@
   "title": "Empty State",
   "group": "Components",
   "source": ".agents/skills/design-system/references/components/empty-state.md",
+  "category": "Feedback"
+ },
+ {
+  "path": "/components/spinner",
+  "title": "Spinner",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/spinner.md",
   "category": "Feedback"
  },
  {
@@ -297,6 +362,20 @@
   "title": "Table",
   "group": "Components",
   "source": ".agents/skills/design-system/references/components/table.md",
+  "category": "Data display"
+ },
+ {
+  "path": "/components/code-block",
+  "title": "Code Block",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/code-block.md",
+  "category": "Data display"
+ },
+ {
+  "path": "/components/steps",
+  "title": "Steps",
+  "group": "Components",
+  "source": ".agents/skills/design-system/references/components/steps.md",
   "category": "Data display"
  },
  {
@@ -390,46 +469,143 @@
   "category": "Pickers"
  },
  {
-  "path": "/patterns/records-list",
-  "title": "Records list",
+  "path": "/patterns",
+  "title": "Overview",
   "group": "Patterns",
-  "source": ".agents/skills/design-system/references/patterns/records-list.md"
+  "source": ".agents/skills/design-system/references/patterns/overview.md"
  },
  {
-  "path": "/patterns/invite-people",
-  "title": "Invite people",
+  "path": "/patterns/explore",
+  "title": "Search and discovery",
   "group": "Patterns",
-  "source": ".agents/skills/design-system/references/patterns/invite-people.md"
+  "category": "Discover and book",
+  "source": ".agents/skills/design-system/references/patterns/explore.md"
  },
  {
-  "path": "/patterns/plan-and-usage",
-  "title": "Plan and usage",
+  "path": "/patterns/place-search",
+  "title": "Search and results",
   "group": "Patterns",
-  "source": ".agents/skills/design-system/references/patterns/plan-and-usage.md"
+  "category": "Discover and book",
+  "source": ".agents/skills/design-system/references/patterns/place-search.md"
  },
  {
-  "path": "/patterns/loading-empty-error",
-  "title": "Loading, empty and error",
+  "path": "/patterns/search-filters",
+  "title": "Search filters",
   "group": "Patterns",
-  "source": ".agents/skills/design-system/references/patterns/loading-empty-error.md"
+  "category": "Discover and book",
+  "source": ".agents/skills/design-system/references/patterns/search-filters.md"
  },
  {
-  "path": "/patterns/forms",
-  "title": "Forms",
+  "path": "/patterns/listing",
+  "title": "Listing detail",
   "group": "Patterns",
-  "source": ".agents/skills/design-system/references/patterns/forms.md"
+  "category": "Discover and book",
+  "source": ".agents/skills/design-system/references/patterns/listing.md"
  },
  {
-  "path": "/patterns/overlays",
-  "title": "Overlays",
+  "path": "/patterns/booking",
+  "title": "Confirm and pay",
   "group": "Patterns",
-  "source": ".agents/skills/design-system/references/patterns/overlays.md"
+  "category": "Discover and book",
+  "source": ".agents/skills/design-system/references/patterns/booking.md"
  },
  {
-  "path": "/patterns/feedback",
-  "title": "Feedback and loading",
+  "path": "/patterns/trips",
+  "title": "Trips and cancellation",
   "group": "Patterns",
-  "source": ".agents/skills/design-system/references/patterns/feedback.md"
+  "category": "Discover and book",
+  "source": ".agents/skills/design-system/references/patterns/trips.md"
+ },
+ {
+  "path": "/patterns/saved-lists",
+  "title": "Saved lists",
+  "group": "Patterns",
+  "category": "Lists and selection",
+  "source": ".agents/skills/design-system/references/patterns/saved-lists.md"
+ },
+ {
+  "path": "/patterns/inbox",
+  "title": "Inbox triage",
+  "group": "Patterns",
+  "category": "Lists and selection",
+  "source": ".agents/skills/design-system/references/patterns/inbox.md"
+ },
+ {
+  "path": "/patterns/file-selection",
+  "title": "File selection and bulk actions",
+  "group": "Patterns",
+  "category": "Lists and selection",
+  "source": ".agents/skills/design-system/references/patterns/file-selection.md"
+ },
+ {
+  "path": "/patterns/members",
+  "title": "Members and invitations",
+  "group": "Patterns",
+  "category": "Lists and selection",
+  "source": ".agents/skills/design-system/references/patterns/members.md"
+ },
+ {
+  "path": "/patterns/issue-tracker",
+  "title": "Issue tracker",
+  "group": "Patterns",
+  "category": "Work and data",
+  "source": ".agents/skills/design-system/references/patterns/issue-tracker.md"
+ },
+ {
+  "path": "/patterns/create-issue",
+  "title": "Create issue",
+  "group": "Patterns",
+  "category": "Work and data",
+  "source": ".agents/skills/design-system/references/patterns/create-issue.md"
+ },
+ {
+  "path": "/patterns/command-menu",
+  "title": "Command menu and contextual actions",
+  "group": "Patterns",
+  "category": "Work and data",
+  "source": ".agents/skills/design-system/references/patterns/command-menu.md"
+ },
+ {
+  "path": "/patterns/project-detail",
+  "title": "Project overview",
+  "group": "Patterns",
+  "category": "Work and data",
+  "source": ".agents/skills/design-system/references/patterns/project-detail.md"
+ },
+ {
+  "path": "/patterns/data-views",
+  "title": "Filters, sorting and saved views",
+  "group": "Patterns",
+  "category": "Work and data",
+  "source": ".agents/skills/design-system/references/patterns/data-views.md"
+ },
+ {
+  "path": "/patterns/cycle-dashboard",
+  "title": "Cycle dashboard",
+  "group": "Patterns",
+  "category": "Work and data",
+  "source": ".agents/skills/design-system/references/patterns/cycle-dashboard.md"
+ },
+ {
+  "path": "/patterns/first-run",
+  "title": "First-run and empty states",
+  "group": "Patterns",
+  "category": "Account and setup",
+  "source": ".agents/skills/design-system/references/patterns/first-run.md"
+ },
+ {
+  "path": "/patterns/settings",
+  "title": "Settings and profile",
+  "group": "Patterns",
+  "category": "Account and setup",
+  "source": ".agents/skills/design-system/references/patterns/settings.md"
+ },
+ {
+  "path": "/patterns/account",
+  "title": "Account and profile",
+  "group": "Patterns",
+  "category": "Account and setup",
+  "source": ".agents/skills/design-system/references/patterns/account.md"
  },
  {
   "path": "/tokens/architecture",

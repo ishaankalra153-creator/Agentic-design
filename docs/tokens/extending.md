@@ -31,7 +31,7 @@ Base UI components are unstyled and expose state as data attributes. Map those t
 
 Write the disabled rule after the hover rules and give it equal or higher specificity.
 
-Don't: `background: #2563eb;` (hardcoded) or `var(--ds-ref-color-blue-600)` (skips two tiers).
+Don't: `background: #2563eb;` (hardcoded) or `var(--ds-ref-color-pink-600)` (skips two tiers).
 
 Popups animate with Base UI's `data-starting-style` and `data-ending-style`:
 

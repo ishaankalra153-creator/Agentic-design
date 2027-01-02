@@ -17,11 +17,30 @@ A short list of actions for something the person just chose.
 
 ## Examples
 
-### Actions
+### Choices for one item
 
-With a disabled and a destructive one.
+A short list that follows a press, with Cancel set apart.
 
-<!-- example: action-sheet/basic -->
+<!-- example: action-sheet/share -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| Action Sheet | Two to six actions on a phone |
+| Menu | The same on desktop |
+| Bottom Sheet | Content or a form |
+
+## Writing the content
+
+- Start each action with a verb.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Many actions | Move to a full screen |
+| Destructive | Last, marked, and confirmed if it cannot be undone |
 
 ## Platform differences
 

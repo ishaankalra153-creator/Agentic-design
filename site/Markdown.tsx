@@ -2,9 +2,12 @@ import { useEffect, useId, useState, type ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { Link } from 'react-router-dom';
 import remarkGfm from 'remark-gfm';
-import { Example, TokenTable } from './blocks';
+import { Source, Example, TokenTable } from './blocks';
+import { Screen } from './Screen';
+import { Uses } from './Patterns';
 import { Code } from './Code';
 import { demos } from './pages/Foundations';
+import { tokenDemos } from './pages/Tokens';
 import { Playground } from './playgrounds';
 import { routeFor } from './registry';
 
@@ -67,7 +70,7 @@ function Text({ text, theme }: { text: string; theme: string }) {
   );
 }
 
-const MARKER = /<!-- (playground|example|tokens|demo): ([\w/-]+) -->/g;
+const MARKER = /<!-- (playground|example|tokens|demo|screen|source|uses): ([\w/-]+(?: desktop| phone| both)?) -->/g;
 
 /** Markdown with live blocks where the source has markers. */
 export function Markdown({ text, theme }: { text: string; theme: string }) {
@@ -89,11 +92,17 @@ export function Markdown({ text, theme }: { text: string; theme: string }) {
     }
     const kind = parts[i + 1];
     const id = parts[i + 2]!;
-    const Demo = kind === 'demo' ? demos[id] : undefined;
+    const Demo = kind === 'demo' ? { ...demos, ...tokenDemos }[id] : undefined;
     if (Demo) out.push(<Demo key={id} />);
     if (kind === 'playground') out.push(<Playground key={id} name={id} />);
     if (kind === 'example') out.push(<Example key={id} id={id} />);
     if (kind === 'tokens') out.push(<TokenTable key={`t-${id}`} name={id} />);
+    if (kind === 'screen') {
+      const [slug, device] = id.split(' ') as [string, 'desktop' | 'phone' | 'both'];
+      out.push(<Screen key={slug} slug={slug} device={device} />);
+    }
+    if (kind === 'uses') out.push(<Uses key={`b-${id}`} slug={id} />);
+    if (kind === 'source') out.push(<Source key={`c-${id}`} slug={id} />);
   }
   return <div className="prose">{out}</div>;
 }

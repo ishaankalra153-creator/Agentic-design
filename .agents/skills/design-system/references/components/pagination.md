@@ -17,17 +17,30 @@ Moves through a list that is split into pages.
 
 ## Examples
 
-### Basic
+### Paging search results
 
-The number of buttons stays steady, so they do not move under the pointer.
+Say which results are on screen as well as the page.
 
-<!-- example: pagination/basic -->
+<!-- example: pagination/results -->
 
-### Sizes and siblings
+## Choosing a variant
 
-Two paginations need different labels.
+| Option | Use it when |
+| --- | --- |
+| `size="sm"` | Table footers |
+| `siblings` | Wider windows for long lists |
 
-<!-- example: pagination/sizes -->
+## Writing the content
+
+- Keep the page in the URL.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| One page | Hide it |
+| Filters change | Return to page 1 |
+| Endless feeds | Use "Load more" instead |
 
 ## Variants and states
 

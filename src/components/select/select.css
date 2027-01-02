@@ -40,3 +40,8 @@
 }
 .ds-select-item[data-highlighted] { background: var(--ds-select-item-bg-highlighted); }
 .ds-select-item[data-disabled] { color: var(--ds-select-item-fg-disabled); cursor: not-allowed; }
+.ds-select[data-size="sm"] { height: var(--ds-select-height-sm); }
+.ds-option { display: flex; align-items: center; gap: var(--ds-space-gap-sm); min-width: 0; padding-block: var(--ds-space-inset-xs); }
+.ds-option-icon { display: inline-flex; flex: none; color: var(--ds-color-fg-neutral-muted); }
+.ds-option-text { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.ds-option-description { color: var(--ds-color-fg-neutral-muted); font-size: var(--ds-typography-caption-font-size); }

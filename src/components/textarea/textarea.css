@@ -10,3 +10,4 @@
 .ds-textarea[data-invalid] { box-shadow: var(--ds-textarea-shadow-invalid); }
 .ds-textarea[data-disabled] { background: var(--ds-textarea-bg-disabled); color: var(--ds-textarea-fg-disabled); cursor: not-allowed; resize: none; }
 @media (pointer: coarse) { .ds-textarea { font-size: var(--ds-typography-body-lg-font-size); } }
+.ds-textarea-count { align-self: flex-end; color: var(--ds-color-fg-neutral-muted); font-size: var(--ds-typography-caption-font-size); font-variant-numeric: tabular-nums; }

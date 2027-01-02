@@ -17,23 +17,38 @@ Switches between sibling panels of content without leaving the page.
 
 ## Examples
 
-### Uncontrolled
+### Sections of a record
 
-The first item is selected by default.
+Counts tell people where there is something to read.
 
-<!-- example: tabs/basic -->
+<!-- example: tabs/project -->
 
-### Controlled
+### Switching a view inside a panel
 
-Drive the selection from state.
-
-<!-- example: tabs/controlled -->
-
-### Segmented
-
-A view switch inside a panel, with icons.
+The segmented variant suits compact panels.
 
 <!-- example: tabs/segmented -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| `underline` | Sections of a page |
+| `segmented` | A view switch inside a card |
+| `count` | The number changes what someone opens |
+| Segmented Control instead | There are no separate panels |
+
+## Writing the content
+
+- One or two nouns per tab, no repeated words.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Too many tabs | The list scrolls sideways; six is a sensible ceiling |
+| Deep linking | Control `value` from the URL |
+| Keyboard | Arrows move between tabs |
 
 ## Guidelines
 
@@ -90,6 +105,7 @@ Tabs.Root
 | TabItem | `disabled` | `boolean` (`false`) |  |
 | Tabs | `variant` | `'underline' \| 'segmented'` (`'underline'`) | Page sections or a view switch |
 | TabItem | `icon` | `ReactNode` | 16px decorative icon |
+| TabItem | `count` | `number` | Count beside the label |
 
 ## Keyboard
 

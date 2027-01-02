@@ -27,9 +27,21 @@
 .ds-menu-popup { min-width: var(--ds-menu-popup-width); }
 .ds-menu-item[data-variant="destructive"] { color: var(--ds-menu-destructive-fg-rest); }
 .ds-menu-item[data-variant="destructive"][data-highlighted] { background: var(--ds-menu-destructive-bg-highlighted); }
-.ds-menu-separator { height: var(--ds-border-width-default); margin-block: var(--ds-space-gap-xs); background: var(--ds-menu-separator-bg-rest); }
+.ds-menu-separator { height: 0; margin-block: var(--ds-space-gap-xs); border-top: var(--ds-border-width-default) dashed var(--ds-color-border-neutral-strong); opacity: var(--ds-opacity-disabled); }
 .ds-menu-separator { margin-inline: calc(-1 * var(--ds-menu-popup-padding)); }
 .ds-menu-label { display: inline-flex; align-items: center; gap: var(--ds-menu-item-gap); }
 .ds-menu-shortcut { font-family: var(--ds-typography-caption-font-family); font-size: var(--ds-typography-caption-font-size); color: var(--ds-color-fg-neutral-muted); }
 /* Highlight follows the pointer at once: it happens too often to animate. */
 .ds-menu-item:active:not([data-disabled]) { transform: scale(var(--ds-motion-scale-press)); }
+.ds-menu-heading { padding: var(--ds-space-inset-xs) var(--ds-menu-item-padding-x); color: var(--ds-color-fg-neutral-muted); font-size: var(--ds-typography-caption-font-size); }
+.ds-menu-item .ds-option-text { padding-block: var(--ds-space-inset-xs); }
+/* Dashes separate groups without drawing a box around them. Below 640px the menu becomes a sheet. */
+.ds-menu-more { transform: rotate(-90deg); color: var(--ds-color-fg-neutral-muted); }
+.ds-menu-item[data-popup-open] { background: var(--ds-menu-item-bg-highlighted); }
+.ds-menu-backdrop { display: none; }
+@media (max-width: 39.99rem) {
+  .ds-menu-backdrop { display: block; position: fixed; inset: 0; z-index: var(--ds-menu-popup-layer); background: var(--ds-color-bg-scrim-rest); }
+  .ds-menu-positioner { position: fixed !important; inset: auto var(--ds-space-inset-sm) var(--ds-space-inset-sm) !important; transform: none !important; }
+  .ds-menu-popup { width: 100%; max-height: 70vh; border-radius: var(--ds-radius-overlay); transform-origin: bottom center; }
+  .ds-menu-item { min-height: var(--ds-size-control-lg); }
+}

@@ -17,23 +17,54 @@ A message that stays in the page next to what it is about.
 
 ## Examples
 
-### Variants
+### A problem that needs action
 
-Each has its own icon, so colour is not the only signal.
+The title says what happened, the body what it means, and the action fixes it.
+
+<!-- example: alert/page-banner -->
+
+### Context beside the decision
+
+Warnings and notes sit next to the control they affect, not at the top of the page.
+
+<!-- example: alert/inline -->
+
+### All tones
+
+Only `destructive` interrupts a screen reader.
 
 <!-- example: alert/variants -->
 
-### With an action
+### Actions, progress and banners
 
-One follow-up control.
+Actions sit under the message. Work in progress swaps the icon for a spinner. A banner runs across the top of a page or panel.
 
-<!-- example: alert/action -->
+<!-- example: alert/treatments -->
 
-### Dismissible
+## Choosing a variant
 
-Remove it yourself in `onDismiss`.
+| Option | Use it when |
+| --- | --- |
+| `neutral` | A fact worth knowing that is not a status |
+| `info` | Something new or helpful |
+| `success` | A lasting result; use Toast for a passing one |
+| `warning` | A risk the person can still avoid |
+| `destructive` | Something failed and needs attention now |
 
-<!-- example: alert/dismiss -->
+## Writing the content
+
+- Put the fact in the title, not a category such as "Warning".
+- Say what happens next and by when.
+- One action. Link to details instead of explaining everything.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Narrow container | The action wraps under the text |
+| Several at once | Show the most severe; summarise the rest |
+| Dismissal | Only dismiss information the person can find again |
+| Appears after load | `destructive` is announced; for others, move focus or use Toast |
 
 ## Guidelines
 
@@ -78,12 +109,15 @@ div (role="note" or "alert")
 
 | Part | Prop | Values (default) | Note |
 | --- | --- | --- | --- |
-| Alert | `variant` | `info` \| `success` \| `warning` \| `destructive` (`info`) |  |
+| Alert | `variant` | `neutral` \| `info` \| `success` \| `warning` \| `destructive` (`info`) |  |
 | Alert | `title` | `ReactNode` **required** |  |
-| Alert | `action` | `ReactNode` | Usually a small Button |
+| Alert | `action` | `ReactNode` | One or two small Buttons |
 | Alert | `children` | `ReactNode` | Description |
 | Alert | `...props` | `div` props |  |
 | Alert | `onDismiss` | `() => void` | Adds a dismiss button |
+| Alert | `layout` | `'default' \| 'banner'` (`'default'`) | `banner` spans a page or panel |
+| Alert | `icon` | `ReactNode` | `null` removes it |
+| Alert | `loading` | `boolean` | Spinner in the icon slot |
 
 ## Keyboard
 

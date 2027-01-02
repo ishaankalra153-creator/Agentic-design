@@ -1,0 +1,20 @@
+.ds-code { display: flex; flex-direction: column; min-width: 0; width: 100%; margin: 0; padding: var(--ds-space-inset-xs); box-sizing: border-box; border-radius: var(--ds-radius-container); background: var(--ds-color-bg-muted-rest); color: var(--ds-color-fg-neutral-rest); }
+.ds-code-header { display: flex; align-items: center; gap: var(--ds-space-gap-xs); padding-block-end: var(--ds-space-inset-xs); padding-inline-start: var(--ds-space-inset-sm); }
+.ds-code-title { flex: 1; min-width: 0; overflow: hidden; color: var(--ds-color-fg-neutral-muted); font-family: var(--ds-typography-code-font-family); font-size: var(--ds-typography-caption-font-size); text-overflow: ellipsis; white-space: nowrap; }
+.ds-code-action { display: inline-flex; flex: none; align-items: center; justify-content: center; width: var(--ds-size-control-sm); height: var(--ds-size-control-sm); padding: 0; border: 0; border-radius: var(--ds-radius-control); background: var(--ds-color-bg-neutral-rest); color: var(--ds-color-fg-neutral-muted); cursor: pointer; }
+@media (hover: hover) { .ds-code-action:hover { background: var(--ds-color-bg-neutral-active); color: var(--ds-color-fg-neutral-rest); } }
+.ds-code-action[aria-pressed="true"] { background: var(--ds-color-bg-surface-rest); color: var(--ds-color-fg-neutral-rest); box-shadow: var(--ds-shadow-control); }
+.ds-code-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ds-code-body { margin: 0; overflow-x: auto; padding-block: var(--ds-space-inset-sm); border-radius: var(--ds-radius-surface); background: var(--ds-color-bg-surface-rest); box-shadow: var(--ds-shadow-control); font-family: var(--ds-typography-code-font-family); font-size: var(--ds-typography-caption-font-size); line-height: 1.7; tab-size: 2; }
+.ds-code-body code { display: block; width: max-content; min-width: 100%; font: inherit; }
+.ds-code-line { display: flex; gap: var(--ds-space-gap-md); padding-inline: var(--ds-space-inset-md); white-space: pre; }
+.ds-code-number { flex: none; width: 2ch; color: var(--ds-color-fg-neutral-muted); text-align: end; user-select: none; }
+.ds-code-body[data-wrap] code { width: auto; }
+.ds-code-body[data-wrap] .ds-code-line { white-space: pre-wrap; }
+.ds-code-body[data-wrap] .ds-code-text { min-width: 0; overflow-wrap: anywhere; }
+/* Marks pair a tint with an edge bar, so they read without colour vision. */
+.ds-code-line[data-mark="added"] { background: color-mix(in oklab, var(--ds-color-fg-success-text) 10%, transparent); box-shadow: inset var(--ds-border-width-focus) 0 0 var(--ds-color-fg-success-text); }
+.ds-code-line[data-mark="removed"] { background: color-mix(in oklab, var(--ds-color-fg-destructive-text) 10%, transparent); box-shadow: inset var(--ds-border-width-focus) 0 0 var(--ds-color-fg-destructive-text); text-decoration: line-through; }
+.ds-code-line[data-mark="highlighted"] { background: color-mix(in oklab, var(--ds-color-fg-primary-text) 9%, transparent); box-shadow: inset var(--ds-border-width-focus) 0 0 var(--ds-color-fg-primary-text); }
+.ds-code-expand { margin-top: var(--ds-space-gap-xs); min-height: var(--ds-size-control-sm); border: 0; border-radius: var(--ds-radius-control); background: var(--ds-color-bg-neutral-rest); color: var(--ds-color-fg-neutral-muted); font: inherit; font-size: var(--ds-typography-caption-font-size); cursor: pointer; }
+@media (hover: hover) { .ds-code-expand:hover { background: var(--ds-color-bg-neutral-active); color: var(--ds-color-fg-neutral-rest); } }

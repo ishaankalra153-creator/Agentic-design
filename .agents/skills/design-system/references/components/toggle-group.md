@@ -18,23 +18,37 @@ A row of buttons that stay pressed, for switching options on and off.
 
 ## Examples
 
-### Icon toggles
+### Quick filters
 
-`iconOnly` uses the label as the accessible name.
-
-<!-- example: toggle-group/basic -->
-
-### Controlled filters
-
-Several at once.
+Several can be on at once, and the list responds.
 
 <!-- example: toggle-group/filters -->
 
-### Sizes
+### Icon toolbar
 
-And a disabled option.
+Icon-only toggles keep their names for assistive technology.
 
-<!-- example: toggle-group/sizes -->
+<!-- example: toggle-group/toolbar -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| `multiple` | Independent filters or formats |
+| Single | One of a few, and none is allowed |
+| Segmented Control | Exactly one must be on |
+| `iconOnly` | Well-known symbols in toolbars |
+
+## Writing the content
+
+- Name the quality being filtered for.
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| Nothing pressed | Valid: show the unfiltered result |
+| Too wide | Wrap or move filters into a Popover |
 
 ## Variants and states
 

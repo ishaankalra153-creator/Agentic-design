@@ -1,0 +1,46 @@
+.cd { min-height: 100dvh; background: var(--ds-color-bg-canvas-rest); color: var(--ds-color-fg-neutral-rest); font-family: var(--ds-typography-body-font-family); font-size: var(--ds-typography-body-font-size); line-height: var(--ds-typography-body-line-height); }
+.cd * { box-sizing: border-box; }
+.cd h1, .cd h2, .cd p, .cd dl, .cd dd { margin: 0; }
+.cd-muted { color: var(--ds-color-fg-neutral-muted); }
+.cd-page { display: flex; flex-direction: column; gap: var(--ds-space-gap-lg); max-width: 60rem; margin: 0 auto; padding: var(--ds-space-inset-xl) var(--ds-space-inset-md); container: cd / inline-size; }
+.cd-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--ds-space-gap-md); }
+.cd h1 { font-size: var(--ds-typography-heading-lg-font-size); line-height: var(--ds-typography-heading-lg-line-height); font-weight: var(--ds-typography-heading-lg-font-weight); }
+.cd h2 { font-size: var(--ds-typography-body-font-size); font-weight: var(--ds-typography-label-font-weight); }
+.cd-loading { display: flex; flex-direction: column; gap: var(--ds-space-gap-lg); }
+.cd-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ds-space-gap-md); }
+.cd-stats > div:not(.ds-skeleton), .cd-card { min-width: 0; padding: var(--ds-space-inset-md); border: var(--ds-border-width-default) solid var(--ds-color-border-neutral-rest); border-radius: var(--ds-radius-surface); background: var(--ds-color-bg-surface-rest); }
+.cd dt { color: var(--ds-color-fg-neutral-muted); }
+.cd dd:first-of-type { font-size: var(--ds-typography-display-font-size); line-height: var(--ds-typography-display-line-height); font-weight: var(--ds-typography-display-font-weight); }
+.cd dd + dd { font-size: var(--ds-typography-caption-font-size); }
+.cd-card { display: flex; flex-direction: column; gap: var(--ds-space-gap-md); }
+.cd-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--ds-space-gap-sm); }
+.cd-scroll { max-height: 18rem; overflow: auto; }
+.cd-chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.cd-chart text { fill: var(--ds-color-fg-neutral-muted); font-size: 0.6875rem; font-variant-numeric: tabular-nums; }
+.cd-grid { stroke: var(--ds-color-border-neutral-rest); }
+.cd-done, .cd-scope { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.cd-done { stroke: var(--ds-color-fg-primary-text); }
+.cd-scope { stroke: var(--ds-color-fg-neutral-muted); }
+.cd-ideal { stroke: var(--ds-color-border-neutral-strong); stroke-dasharray: 4 4; }
+.cd-cross { stroke: var(--ds-color-border-neutral-strong); }
+.cd-dot-done { fill: var(--ds-color-fg-primary-text); stroke: var(--ds-color-bg-surface-rest); stroke-width: 2; }
+.cd-dot-scope { fill: var(--ds-color-fg-neutral-muted); stroke: var(--ds-color-bg-surface-rest); stroke-width: 2; }
+.cd-readout { min-height: 1.5em; font-size: var(--ds-typography-caption-font-size); }
+.cd-legend { display: flex; flex-wrap: wrap; gap: var(--ds-space-gap-lg); margin: 0; padding: 0; list-style: none; font-size: var(--ds-typography-caption-font-size); color: var(--ds-color-fg-neutral-muted); }
+.cd-legend li { display: flex; align-items: center; gap: var(--ds-space-gap-xs); }
+.cd-legend span { width: 1rem; border-top: 2px solid var(--ds-color-fg-primary-text); }
+.cd-legend span[data-key="scope"] { border-color: var(--ds-color-fg-neutral-muted); }
+.cd-legend span[data-key="ideal"] { border-top-style: dashed; border-color: var(--ds-color-border-neutral-strong); }
+.cd-columns { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--ds-space-gap-lg); align-items: start; }
+.cd-list { display: flex; flex-direction: column; gap: var(--ds-space-gap-md); margin: 0; padding: 0; list-style: none; }
+.cd-person { display: flex; align-items: center; gap: var(--ds-space-gap-sm); }
+.cd-person > div { flex: 1; min-width: 0; }
+.cd-risk { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-gap-sm); }
+.cd-risk > div { display: flex; flex: 1 1 14rem; flex-direction: column; min-width: 0; }
+.cd .cd-risk a { color: inherit; text-decoration: none; font-weight: var(--ds-typography-label-font-weight); }
+@media (hover: hover) { .cd .cd-risk a:hover { text-decoration: underline; } }
+.cd-risk > div span { font-size: var(--ds-typography-caption-font-size); }
+@container cd (max-width: 44rem) {
+  .cd-columns { grid-template-columns: minmax(0, 1fr); }
+  .cd-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

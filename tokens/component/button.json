@@ -7,7 +7,8 @@
           "primary",
           "secondary",
           "destructive",
-          "ghost"
+          "ghost",
+          "tertiary"
         ]
       }
     },
@@ -15,10 +16,10 @@
       "$value": "{radius.control}"
     },
     "gap": {
-      "$value": "{space.gap.sm}"
+      "$value": "{space.1-5}"
     },
     "padding-x": {
-      "$value": "{space.inset.md}"
+      "$value": "{space.3}"
     },
     "height": {
       "sm": {
@@ -44,18 +45,18 @@
     "primary": {
       "bg": {
         "rest": {
-          "$value": "{color.bg.solid.rest}"
+          "$value": "{color.bg.primary.rest}"
         },
         "hover": {
-          "$value": "{color.bg.solid.hover}"
+          "$value": "{color.bg.primary.hover}"
         },
         "active": {
-          "$value": "{color.bg.solid.active}"
+          "$value": "{color.bg.primary.active}"
         }
       },
       "fg": {
         "rest": {
-          "$value": "{color.fg.solid.on}"
+          "$value": "{color.fg.primary.on}"
         }
       },
       "shadow": {
@@ -89,25 +90,22 @@
     "destructive": {
       "bg": {
         "rest": {
-          "$value": "{color.bg.destructive.rest}"
+          "$value": "{color.bg.secondary.rest}"
         },
         "hover": {
-          "$value": "{color.bg.destructive.hover}"
+          "$value": "{color.bg.destructive.subtle}"
         },
         "active": {
-          "$value": "{color.bg.destructive.active}"
+          "$value": "{color.bg.destructive.subtle}"
         }
       },
       "fg": {
         "rest": {
-          "$value": "{color.fg.destructive.on}"
+          "$value": "{color.fg.destructive.text}"
         }
       },
       "shadow": {
-        "$value": "{shadow.solid}"
-      },
-      "gradient": {
-        "$value": "{gradient.sheen}"
+        "$value": "{shadow.control}"
       }
     },
     "ghost": {
@@ -117,6 +115,24 @@
         },
         "hover": {
           "$value": "{color.bg.neutral.hover}"
+        },
+        "active": {
+          "$value": "{color.bg.neutral.active}"
+        }
+      },
+      "fg": {
+        "rest": {
+          "$value": "{color.fg.neutral.rest}"
+        }
+      }
+    },
+    "tertiary": {
+      "bg": {
+        "rest": {
+          "$value": "{color.bg.neutral.hover}"
+        },
+        "hover": {
+          "$value": "{color.bg.neutral.active}"
         },
         "active": {
           "$value": "{color.bg.neutral.active}"

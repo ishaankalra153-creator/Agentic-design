@@ -6,7 +6,7 @@ Base UI supplies behaviour and accessibility. Tokens supply every visual value. 
 
 | Tier | Example variable | Used by |
 | --- | --- | --- |
-| Primitive | `--ds-ref-color-blue-600` | Semantic tokens only |
+| Primitive | `--ds-ref-color-pink-600` | Semantic tokens only |
 | Semantic | `--ds-color-bg-primary-rest` | Component tokens and layouts |
 | Component | `--ds-button-primary-bg-rest` | That component's stylesheet |
 

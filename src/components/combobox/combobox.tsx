@@ -5,7 +5,7 @@ import { CheckIcon, ChevronIcon, CloseIcon } from '../../utils/icons';
 import '../input/input.css';
 import './combobox.css';
 
-export type ComboboxOption = { value: string; label: string; disabled?: boolean };
+export type ComboboxOption = { value: string; label: string; description?: string; disabled?: boolean };
 
 export type ComboboxProps = {
   /** Visible label. */
@@ -74,7 +74,10 @@ export function Combobox({ label, options, multiple = false, value, defaultValue
               <Base.List>
                 {(o: ComboboxOption) => (
                   <Base.Item key={o.value} value={o} disabled={o.disabled} className="ds-combobox-item">
-                    {o.label}
+                    <span className="ds-option-text">
+                      {o.label}
+                      {o.description && <span className="ds-option-description">{o.description}</span>}
+                    </span>
                     <Base.ItemIndicator><CheckIcon /></Base.ItemIndicator>
                   </Base.Item>
                 )}

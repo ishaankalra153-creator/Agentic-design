@@ -12,6 +12,9 @@
     "height": {
       "md": {
         "$value": "{size.control.md}"
+      },
+      "sm": {
+        "$value": "{size.control.sm}"
       }
     },
     "radius": {
@@ -53,7 +56,7 @@
         "$value": "{shadow.overlay}"
       },
       "layer": {
-        "$value": "{layer.dropdown}"
+        "$value": "{layer.modal}"
       },
       "duration": {
         "$value": "{motion.duration.enter}"

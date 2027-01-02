@@ -16,17 +16,48 @@ A person or team, shown as a picture or initials.
 
 ## Examples
 
-### Sizes
+### Assignees and reviewers
 
-24, 32 and 40 pixels.
+Groups show who is involved at a glance. Beyond the limit the rest are counted, and their names are still read aloud.
+
+<!-- example: avatar/assignees -->
+
+### Presence in a support inbox
+
+The dot is part of the accessible name, so availability is not colour alone. The text repeats it where it matters.
+
+<!-- example: avatar/presence -->
+
+### Sizes and shapes
+
+Circles are people. Squares are workspaces and companies. Initials stand in when there is no photo or it fails to load.
 
 <!-- example: avatar/sizes -->
 
-### With a name
+### Tints and icon fallbacks
 
-Pair it with text wherever there is room.
+`tinted` gives each name a stable colour, which helps people scan a list without photos.
 
-<!-- example: avatar/group -->
+<!-- example: avatar/tinted -->
+
+## Choosing a variant
+
+| Option | Use it when |
+| --- | --- |
+| `xs` | Inside a single-line row or next to a name in text |
+| `sm`, `md` | Lists and comments |
+| `lg`, `xl` | Profile headers |
+| `shape="square"` | The subject is an organisation, not a person |
+| `AvatarGroup` | Two or more people share one item |
+
+## States and edge cases
+
+| Situation | What happens, and what you do |
+| --- | --- |
+| No image or broken link | Initials from the first two words of the name |
+| One-word name | One initial |
+| More than `max` | The last slot becomes `+N` with every hidden name in its label |
+| Avatar beside the visible name | It repeats the name to screen readers; wrap it in `aria-hidden` if that is noise |
 
 ## Guidelines
 
@@ -73,6 +104,13 @@ Avatar.Root (role="img")
 | Avatar | `src` | `string` | Image address |
 | Avatar | `size` | `sm` \| `md` \| `lg` (`md`) |  |
 | Avatar | `className` | `string` | On the root |
+| Avatar | `shape` | `'circle' \| 'square'` (`'circle'`) | Square for workspaces |
+| Avatar | `status` | `'online' \| 'away' \| 'busy' \| 'offline'` | Presence, read with the name |
+| AvatarGroup | `people` | `{ name, src? }[]` **required** | Who is shown |
+| AvatarGroup | `max` | `number` (`4`) | Slots before +N |
+| AvatarGroup | `label` | `string` **required** | Names the group |
+| Avatar | `icon` | `ReactNode` | Replaces initials |
+| Avatar | `tinted` | `boolean` | Colour seeded from the name |
 
 ## Keyboard
 

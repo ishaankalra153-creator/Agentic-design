@@ -2,8 +2,16 @@
   "avatar": {
     "$extensions": {
       "ds": {
-        "parts": [],
-        "variants": []
+        "parts": [
+          "status"
+        ],
+        "variants": [
+          "away",
+          "busy",
+          "offline",
+          "online",
+          "square"
+        ]
       }
     },
     "radius": {
@@ -18,6 +26,12 @@
       },
       "lg": {
         "$value": "{size.avatar.lg}"
+      },
+      "xs": {
+        "$value": "{size.avatar.xs}"
+      },
+      "xl": {
+        "$value": "{size.avatar.xl}"
       }
     },
     "bg": {
@@ -32,6 +46,41 @@
     },
     "shadow": {
       "$value": "{shadow.control}"
+    },
+    "square": {
+      "radius": {
+        "$value": "{radius.indicator}"
+      }
+    },
+    "status": {
+      "online": {
+        "bg": {
+          "rest": {
+            "$value": "{color.bg.success.rest}"
+          }
+        }
+      },
+      "away": {
+        "bg": {
+          "rest": {
+            "$value": "{color.bg.warning.rest}"
+          }
+        }
+      },
+      "busy": {
+        "bg": {
+          "rest": {
+            "$value": "{color.bg.destructive.rest}"
+          }
+        }
+      },
+      "offline": {
+        "bg": {
+          "rest": {
+            "$value": "{color.bg.neutral.strong}"
+          }
+        }
+      }
     }
   }
 }

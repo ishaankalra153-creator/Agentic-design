@@ -15,3 +15,9 @@
 .ds-radio-indicator { width: var(--ds-space-gap-sm); height: var(--ds-space-gap-sm); border-radius: var(--ds-radio-radius); background: var(--ds-radio-indicator-bg-rest); box-shadow: var(--ds-shadow-control); }
 .ds-radio-text { display: flex; flex-direction: column; }
 .ds-radio-description { color: var(--ds-color-fg-neutral-muted); }
+.ds-radio-group[data-orientation="horizontal"] { flex-direction: row; flex-wrap: wrap; }
+.ds-radio-group[data-orientation="horizontal"][data-variant="card"] > * { flex: 1; min-width: 10rem; }
+.ds-radio-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ds-radio-meta { flex: none; font-weight: var(--ds-typography-label-font-weight); font-variant-numeric: tabular-nums; }
+.ds-radio-group[data-variant="card"] > .ds-radio-row { padding: var(--ds-space-inset-md); border-radius: var(--ds-radius-surface); background: var(--ds-color-bg-surface-rest); box-shadow: var(--ds-shadow-control); }
+.ds-radio-group[data-variant="card"] > .ds-radio-row:has([data-checked]) { background: color-mix(in oklab, var(--ds-color-bg-primary-rest) 5%, var(--ds-color-bg-surface-rest)); box-shadow: var(--ds-shadow-control), 0 0 0 var(--ds-border-width-default) color-mix(in oklab, var(--ds-color-bg-primary-rest) 45%, transparent); }

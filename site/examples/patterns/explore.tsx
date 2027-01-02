@@ -1,0 +1,145 @@
+/**
+ * Search and discovery.
+ * Desktop: header search with suggestions under it, category filters, a card grid.
+ * Phone: search takes over the screen, categories scroll, one card per row, tab bar.
+ */
+import { useEffect, useState } from 'react';
+import { Button, Card, EmptyState, HeartIcon, HomeIcon, ListGroup, ListRow, PinIcon, SearchBar, SearchIcon, Skeleton, StarIcon, SuitcaseIcon, TabBar, ToggleGroup, UserIcon, ClockIcon, useCompact, useToast } from '../../../src';
+import './explore.css';
+
+type Stay = { id: string; title: string; place: string; category: string; price: number; rating: number; tone: number };
+
+const stays: Stay[] = [
+  { id: 'a', title: 'Whitewashed house above the bay', place: 'Sagres, Portugal', category: 'beach', price: 142, rating: 4.94, tone: 0 },
+  { id: 'b', title: 'Cedar cabin with a wood stove', place: 'Gerês, Portugal', category: 'cabins', price: 96, rating: 4.88, tone: 1 },
+  { id: 'c', title: 'Top-floor flat by the cathedral', place: 'Porto, Portugal', category: 'city', price: 118, rating: 4.81, tone: 2 },
+  { id: 'd', title: 'Vineyard cottage with a terrace', place: 'Douro Valley, Portugal', category: 'countryside', price: 131, rating: 4.97, tone: 3 },
+  { id: 'e', title: 'Surf studio two minutes from sand', place: 'Ericeira, Portugal', category: 'beach', price: 84, rating: 4.76, tone: 1 },
+  { id: 'f', title: 'Tiled loft on a quiet street', place: 'Lisbon, Portugal', category: 'city', price: 127, rating: 4.9, tone: 0 },
+  { id: 'g', title: 'Stone barn under the oaks', place: 'Évora, Portugal', category: 'countryside', price: 109, rating: 4.85, tone: 2 },
+  { id: 'h', title: 'Lakeside cabin with canoes', place: 'Castelo de Bode, Portugal', category: 'cabins', price: 152, rating: 4.92, tone: 3 },
+];
+const categories = [{ value: 'all', label: 'All stays' }, { value: 'beach', label: 'Beach' }, { value: 'cabins', label: 'Cabins' }, { value: 'city', label: 'City' }, { value: 'countryside', label: 'Countryside' }];
+const places = [...new Set(stays.map((s) => s.place))];
+const tabs = [
+  { value: 'explore', label: 'Explore', icon: <SearchIcon /> },
+  { value: 'saved', label: 'Saved', icon: <HeartIcon /> },
+  { value: 'trips', label: 'Trips', icon: <SuitcaseIcon /> },
+  { value: 'profile', label: 'Profile', icon: <UserIcon /> },
+];
+
+export default function Explore() {
+  const compact = useCompact();
+  const { toast } = useToast();
+  const [query, setQuery] = useState('');
+  const [searching, setSearching] = useState(false);
+  const [recent, setRecent] = useState(['Sagres, Portugal', 'Porto, Portugal']);
+  const [where, setWhere] = useState('');
+  const [category, setCategory] = useState('all');
+  const [saved, setSaved] = useState<string[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [tab, setTab] = useState('explore');
+
+  // Stands in for a request: swap for your data fetching state.
+  useEffect(() => {
+    setLoading(true);
+    const timer = setTimeout(() => setLoading(false), 450);
+    return () => clearTimeout(timer);
+  }, [category, where]);
+
+  const results = stays.filter((s) => (category === 'all' || s.category === category) && (!where || s.place === where));
+  const shown = tab === 'saved' ? stays.filter((s) => saved.includes(s.id)) : results;
+  const needle = query.trim().toLowerCase();
+  const suggestions = needle ? places.filter((p) => p.toLowerCase().includes(needle)) : places.slice(0, 4);
+
+  const choose = (place: string) => {
+    setWhere(place);
+    setQuery(place);
+    setRecent([place, ...recent.filter((r) => r !== place)].slice(0, 3));
+    setSearching(false);
+  };
+  const clear = () => { setWhere(''); setQuery(''); setCategory('all'); };
+  const save = (s: Stay) => {
+    const had = saved.includes(s.id);
+    setSaved(had ? saved.filter((i) => i !== s.id) : [...saved, s.id]);
+    toast({ title: had ? 'Removed from saved' : 'Saved', description: s.title, timeout: 2500 });
+  };
+
+  return (
+    <div className="ex" onKeyDown={(e) => e.key === 'Escape' && setSearching(false)}>
+      <header className="ex-header">
+        {!compact && <button type="button" className="ex-brand ds-focusable" onClick={() => { setTab('explore'); clear(); }}>Wayfare</button>}
+        <div className="ex-search" onFocus={() => setSearching(true)} onBlur={(e) => { if (!compact && !e.currentTarget.contains(e.relatedTarget)) setSearching(false); }}>
+          <SearchBar
+            label="Where to?"
+            placeholder="Where to?"
+            value={query}
+            onValueChange={(v) => { setQuery(v); if (!v) setWhere(''); setSearching(true); }}
+            onSearch={() => { if (suggestions[0]) return choose(suggestions[0]); setWhere(query.trim()); setSearching(false); }}
+            onCancel={() => { setSearching(false); setQuery(where); }}
+          />
+          {searching && (
+            <div className="ex-suggest">
+              {!needle && recent.length > 0 && (
+                <ListGroup header={<span className="ex-group-head">Recent searches<Button variant="ghost" size="sm" onClick={() => setRecent([])}>Clear</Button></span>}>
+                  {recent.map((p) => <ListRow key={p} leading={<ClockIcon />} title={p} onPress={() => choose(p)} />)}
+                </ListGroup>
+              )}
+              <ListGroup header={needle ? 'Places' : 'Popular right now'}>
+                {suggestions.map((p) => <ListRow key={p} leading={<PinIcon />} title={p} subtitle={`${stays.filter((s) => s.place === p).length} stays`} onPress={() => choose(p)} />)}
+              </ListGroup>
+              {suggestions.length === 0 && <p className="ex-muted">No places match “{query}”.</p>}
+            </div>
+          )}
+        </div>
+        {!compact && (
+          <nav className="ex-nav" aria-label="Main">
+            <Button variant="ghost" size="sm" aria-pressed={tab === 'saved'} iconStart={<HeartIcon />} onClick={() => setTab(tab === 'saved' ? 'explore' : 'saved')}>Saved{saved.length > 0 && ` (${saved.length})`}</Button>
+            <Button variant="ghost" size="sm" iconStart={<SuitcaseIcon />}>Trips</Button>
+          </nav>
+        )}
+      </header>
+
+      <main className="ex-main" inert={searching && compact}>
+        {tab === 'explore' && (
+          <div className="ex-cats">
+            <ToggleGroup aria-label="Category" options={categories} value={[category]} onValueChange={(v) => setCategory(v[0] ?? 'all')} />
+          </div>
+        )}
+        <h1 aria-live="polite">{tab === 'saved' ? 'Saved stays' : loading ? 'Finding stays' : `${shown.length} ${shown.length === 1 ? 'stay' : 'stays'}${where ? ` in ${where.split(',')[0]}` : ''}`}</h1>
+        {tab === 'trips' || tab === 'profile' ? (
+          <EmptyState title={tab === 'trips' ? 'No trips booked yet' : 'Your profile'} description="Connect this tab to your own screen." />
+        ) : loading && tab === 'explore' ? (
+          <ul className="ex-grid" aria-busy="true">
+            {[0, 1, 2, 3].map((n) => <li key={n}><Skeleton shape="block" height="12rem" /><Skeleton lines={2} /></li>)}
+          </ul>
+        ) : shown.length ? (
+          <ul className="ex-grid">
+            {shown.map((s) => (
+              <li key={s.id}>
+                <Card interactive className="ex-card">
+                  <div className="ex-photo" data-tone={s.tone} aria-hidden="true"><HomeIcon /></div>
+                  <div className="ex-title">
+                    <h2><a href={`#stay-${s.id}`}>{s.title}</a></h2>
+                    <span><StarIcon />{s.rating.toFixed(2)}</span>
+                  </div>
+                  <p className="ex-muted">{s.place}</p>
+                  <p><strong>€{s.price}</strong> a night</p>
+                </Card>
+                <Button variant="secondary" size="sm" iconOnly className="ex-heart" aria-pressed={saved.includes(s.id)} aria-label={`Save ${s.title}`} iconStart={<HeartIcon />} onClick={() => save(s)} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <EmptyState
+            icon={tab === 'saved' ? <HeartIcon /> : <SearchIcon />}
+            title={tab === 'saved' ? 'Nothing saved yet' : 'No stays match'}
+            description={tab === 'saved' ? 'Press the heart on a stay to keep it here.' : 'Try another category, or search everywhere.'}
+            actions={<Button variant="secondary" onClick={() => { setTab('explore'); clear(); }}>{tab === 'saved' ? 'Browse stays' : 'Clear search'}</Button>}
+          />
+        )}
+      </main>
+      {compact && <TabBar items={tabs.map((t) => (t.value === 'saved' && saved.length ? { ...t, badge: saved.length } : t))} value={tab} onValueChange={(v) => { setTab(v); setSearching(false); }} />}
+    </div>
+  );
+}
